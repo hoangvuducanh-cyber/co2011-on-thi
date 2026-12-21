@@ -802,6 +802,168 @@
     return { lua_chon: out, dap_an: newAns };
   }
 
+  function formatSecClock(sec) {
+    var val = Math.max(0, Number(sec) || 0);
+    var m = Math.floor(val / 60);
+    var s = Math.floor(val % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function createVideoSegmentEl(v) {
+    var start = Number(v && v.start) || 0;
+    var end = (v && v.end !== undefined && v.end !== null && v.end !== '') ? Number(v.end) : NaN;
+    var rangeLbl = formatSecClock(start) + (!isNaN(end) ? ' – ' + formatSecClock(end) : '');
+
+    var segBox = document.createElement('div');
+    segBox.className = 'panel-soft vid-seg-box';
+    segBox.style.marginTop = '8px';
+
+    var lbl = document.createElement('div');
+    lbl.style.cssText = 'margin-bottom:6px;font-weight:800';
+    lbl.textContent = (v && v.kho ? 'Đoạn trọng tâm (' : 'Đoạn (') + rangeLbl + ')';
+    segBox.appendChild(lbl);
+
+    var vid = document.createElement('video');
+    vid.controls = true;
+    vid.playsInline = true;
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('preload', 'none');
+    vid.setAttribute('data-vfile', (v && v.file) || '');
+    vid.setAttribute('data-vstart', String(start));
+    if (!isNaN(end)) vid.setAttribute('data-vend', String(end));
+    vid.setAttribute('src', String((v && v.file) || '') + '#t=' + start);
+
+    vid.addEventListener('loadedmetadata', function () {
+      if (start > 0) {
+        try { vid.currentTime = start; } catch (e) {}
+      }
+    });
+    if (!isNaN(end)) {
+      vid.addEventListener('timeupdate', function () {
+        if (!vid._endDone && vid.currentTime >= end && !vid.paused) {
+          vid._endDone = true;
+          vid.pause();
+        }
+      });
+    }
+    vid.addEventListener('error', function () {
+      segBox.style.display = 'none';
+      var vbox = segBox.closest('.video-box');
+      if (vbox && !vbox.querySelector('.vid-seg-box:not([style*="display: none"])')) {
+        vbox.style.display = 'none';
+        var wrap = vbox.closest('.vid-toggle-wrap');
+        if (wrap && !vbox.closest('.vid-extra-wrap')) {
+          var btn = wrap.querySelector('.vid-toggle-btn');
+          if (btn) btn.style.display = 'none';
+        }
+      }
+    });
+
+    segBox.appendChild(vid);
+    return segBox;
+  }
+
+  function renderVideoBlock(containerEl, tid, vmap) {
+    if (!containerEl || !tid) return;
+    var vids = (vmap && vmap.dang && Array.isArray(vmap.dang[tid])) ? vmap.dang[tid] : [];
+    if (!vids.length) return;
+
+    var box = document.createElement('div');
+    box.className = 'video-box sol-video';
+
+    var head = document.createElement('div');
+    head.className = 'sol-subhead';
+    head.textContent = '🎬 Video giải';
+    box.appendChild(head);
+
+    box.appendChild(createVideoSegmentEl(vids[0]));
+
+    for (var vi = 1; vi < vids.length; vi++) {
+      (function (seg) {
+        var s = Number(seg && seg.start) || 0;
+        var e = (seg && seg.end !== undefined && seg.end !== null && seg.end !== '') ? Number(seg.end) : NaN;
+        var rangeLbl = formatSecClock(s) + (!isNaN(e) ? ' – ' + formatSecClock(e) : '');
+
+        var wrap = document.createElement('div');
+        wrap.className = 'vid-extra-wrap';
+        wrap.style.marginTop = '8px';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '🎬 Xem thêm đoạn video (' + rangeLbl + ')';
+
+        var body = document.createElement('div');
+        body.hidden = true;
+        var mounted = false;
+
+        btn.onclick = function () {
+          if (!mounted) {
+            body.appendChild(createVideoSegmentEl(seg));
+            mounted = true;
+          }
+          var nextOpen = body.hidden;
+          body.hidden = !nextOpen;
+          btn.setAttribute('aria-expanded', String(nextOpen));
+          if (!nextOpen) {
+            body.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (err) {} });
+          }
+        };
+
+        wrap.appendChild(btn);
+        wrap.appendChild(body);
+        box.appendChild(wrap);
+      })(vids[vi]);
+    }
+
+    containerEl.appendChild(box);
+  }
+
+  function renderVideoToggle(containerEl, tid, vmap) {
+    if (!containerEl || !tid) return;
+    var vids = (vmap && vmap.dang && Array.isArray(vmap.dang[tid])) ? vmap.dang[tid] : [];
+    if (!vids.length) return;
+
+    var first = vids[0];
+    var s = Number(first && first.start) || 0;
+    var e = (first && first.end !== undefined && first.end !== null && first.end !== '') ? Number(first.end) : NaN;
+    var rangeLbl = formatSecClock(s) + (!isNaN(e) ? ' – ' + formatSecClock(e) : '');
+
+    var wrap = document.createElement('div');
+    wrap.className = 'vid-toggle-wrap';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill-btn vid-toggle-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '🎬 Video giải (' + rangeLbl + (vids.length > 1 ? ' +' + (vids.length - 1) : '') + ')';
+
+    var body = document.createElement('div');
+    body.className = 'video-box vid-toggle-body';
+    body.hidden = true;
+
+    var mounted = false;
+    btn.onclick = function () {
+      if (!mounted) {
+        vids.forEach(function (seg) {
+          body.appendChild(createVideoSegmentEl(seg));
+        });
+        mounted = true;
+      }
+      var nextOpen = body.hidden;
+      body.hidden = !nextOpen;
+      btn.setAttribute('aria-expanded', String(nextOpen));
+      if (!nextOpen) {
+        body.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (err) {} });
+      }
+    };
+
+    wrap.appendChild(btn);
+    wrap.appendChild(body);
+    containerEl.appendChild(wrap);
+  }
+
   window.RENDER = {
     esc: esc,
     tex: tex,
@@ -832,6 +994,10 @@
     highlightKeywordsText: highlightKeywordsText,
     showModal: showModal,
     shuffleArray: shuffleArray,
-    shuffleOptions: shuffleOptions
+    shuffleOptions: shuffleOptions,
+    formatSecClock: formatSecClock,
+    createVideoSegmentEl: createVideoSegmentEl,
+    renderVideoBlock: renderVideoBlock,
+    renderVideoToggle: renderVideoToggle
   };
 })();

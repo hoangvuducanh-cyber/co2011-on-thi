@@ -82,8 +82,13 @@
 
     container.innerHTML = '<div class="panel">Đang chuẩn bị đề thi thử 25 câu…</div>';
 
-    RENDER.loadAllTopics().then(function (allData) {
+    Promise.all([
+      RENDER.loadAllTopics(),
+      RENDER.loadVideoMap()
+    ]).then(function (res) {
       if (ctx.isCancelled && ctx.isCancelled()) return;
+      var allData = res[0];
+      var vmap = res[1];
 
       var hot = (ctx.hotData && ctx.hotData.mode === 'thithu') ? ctx.hotData : null;
       var exam = hot || {
@@ -248,7 +253,7 @@
           '</div>' +
           '<div class="q-text">' + RENDER.para(q.text) + '</div>' +
           (q.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(q.cho_them) + '</div>' : '') +
-          '<div class="choice-list" id="mock-choices">' +
+          '<div class="choice-list" id="mock-choices" data-qid="mock:' + exam.startTs + ':' + exam.curIdx + '">' +
           q.lua_chon.map(function (c) {
             var p = RENDER.letter(c);
             return '<button type="button" class="choice-btn' + (q.picked === p[0] ? ' is-picked' : '') + '" data-opt="' + RENDER.esc(p[0]) + '">' +
@@ -422,6 +427,7 @@
                   '<div class="btn-row" style="margin-top:8px">' +
                   '<a class="pill-btn" href="#' + RENDER.esc(it.tid) + '">Xem dạng #' + it.so + '</a>' +
                   '</div>' +
+                  '<div class="mock-vid-slot" data-vid-tid="' + RENDER.esc(it.tid) + '" style="margin-top:8px"></div>' +
                   '<details class="fold-more" data-fold-key="mock:w:' + it.origIdx + '">' +
                   '<summary id="mock-cause-sum-' + it.origIdx + '">🏷️ Gắn nguyên nhân sai' + (it.cause ? ' (' + RENDER.esc(it.cause) + ')' : '') + ' \u25BE</summary>' +
                   '<div class="fold-body btn-row">' +
@@ -441,10 +447,31 @@
               '<span>' + (idx + 1) + '</span><small style="font-size:11px">' + TIMER.fmtSec(it.sec) + '</small></a>';
           }).join('') +
           '</div>' +
+          '<details class="fold-more" id="mock-all-review" style="margin-top:12px">' +
+          '<summary>🎬 Xem lại tất cả ' + (rec.items || []).length + ' câu &amp; video giải \u25BE</summary>' +
+          '<div class="fold-body">' +
+          (rec.items || []).map(function (it, idx) {
+            return '<div class="panel-soft" style="margin-top:8px">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">' +
+              '<b>Câu ' + (idx + 1) + ' (#' + it.so + ' ' + RENDER.esc(it.ten) + ')</b>' +
+              '<span class="badge ' + (it.correct ? 'ok' : 'bad') + '">' +
+              (it.correct ? ('Đúng (' + it.ans + ')') : ('Chọn: ' + (it.picked || 'Bỏ trống') + ' · Đúng: ' + it.ans)) +
+              ' · ' + TIMER.fmtSec(it.sec) + '</span>' +
+              '</div>' +
+              '<div class="btn-row" style="margin-top:8px">' +
+              '<a class="pill-btn" href="#' + RENDER.esc(it.tid) + '">Xem dạng #' + it.so + '</a>' +
+              '</div>' +
+              '<div class="mock-vid-slot" data-vid-tid="' + RENDER.esc(it.tid) + '" style="margin-top:8px"></div>' +
+              '</div>';
+          }).join('') +
+          '</div></details>' +
           '</div>';
 
         container.innerHTML = html;
         RENDER.wireFolds(container);
+        container.querySelectorAll('.mock-vid-slot[data-vid-tid]').forEach(function (slot) {
+          RENDER.renderVideoToggle(slot, slot.getAttribute('data-vid-tid'), vmap);
+        });
 
         container.querySelector('#btn-new-mock').onclick = function () {
           exam.active = false;

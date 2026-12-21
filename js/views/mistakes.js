@@ -24,8 +24,13 @@
 
     container.innerHTML = '<div class="panel">Đang tổng hợp Sổ lỗi…</div>';
 
-    RENDER.loadAllTopics().then(function (allData) {
+    Promise.all([
+      RENDER.loadAllTopics(),
+      RENDER.loadVideoMap()
+    ]).then(function (res) {
       if (ctx.isCancelled && ctx.isCancelled()) return;
+      var allData = res[0];
+      var vmap = res[1];
 
       var qMap = {};
       allData.bank.forEach(function (q) { qMap[q.qid] = q; });
@@ -109,14 +114,6 @@
 
         container.innerHTML = html;
         RENDER.wireFolds(container);
-        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
-          window.SCRATCH.attach({
-            qid: 'solo:' + q.qid,
-            topicId: q.tid,
-            phan: q.phan,
-            text: q.text || ''
-          });
-        }
 
         var btnDrill = container.querySelector('#btn-start-drill');
         if (btnDrill) {
@@ -194,8 +191,9 @@
           '<span class="badge bad">Ôn lỗi câu ' + (drill.idx + 1) + '/' + drill.list.length + ' · #' + q.so + ' ' + RENDER.esc(q.ten) + '</span>' +
           '<div id="drill-timer"></div>' +
           '</div>' +
-          '<div class="q-text" style="margin-top:12px">' + RENDER.foldText(q.text, { limit: 260, key: 'solo:' + q.qid, para: true }) + '</div>' +
-          '<div class="choice-list" id="drill-choices">' +
+          '<div class="q-text" style="margin-top:12px">' + RENDER.para(q.text) + '</div>' +
+          (q.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(q.cho_them) + '</div>' : '') +
+          '<div class="choice-list" id="drill-choices" data-qid="solo:' + RENDER.esc(q.qid) + '">' +
           q.lua_chon.map(function (c) {
             var p = RENDER.letter(c);
             return '<button type="button" class="choice-btn" data-opt="' + RENDER.esc(p[0]) + '">' +
@@ -259,9 +257,21 @@
               else if (o === opt && !ok) x.classList.add('is-wrong');
             });
             var fb = container.querySelector('#drill-fb');
+            var t = tMap[q.tid];
+            var steps = (q.loi_giai && q.loi_giai.length) ? q.loi_giai : (t && t.buoc ? t.buoc.map(function (b) { return b.y; }) : []);
             fb.innerHTML =
               '<div class="badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Đúng! Đã cộng 1 lần vượt lỗi cho phiên này.' : 'Vẫn nhầm · Đáp án ' + RENDER.esc(q.dap_an)) + '</div> ' +
-              '<a class="pill-btn" href="#' + RENDER.esc(q.tid) + '">Xem lại dạng #' + q.so + '</a>';
+              '<span class="badge">' + TIMER.fmtSec(tRes.elapsedSec) + '</span>' +
+              '<div class="panel-soft" style="margin-top:8px">' +
+              (steps.length
+                ? '<div style="font-weight:800;margin-bottom:4px">Lời giải từng bước:</div>' +
+                  RENDER.stepStrip(steps, { keyPrefix: 'solo:lg:' + q.qid })
+                : '') +
+              '<div class="solo-vid-slot" style="margin-top:8px"></div>' +
+              '<div class="btn-row" style="margin-top:8px"><a class="pill-btn" href="#' + RENDER.esc(q.tid) + '">Xem lại dạng #' + q.so + '</a></div>' +
+              '</div>';
+            RENDER.wireFolds(fb);
+            RENDER.renderVideoToggle(fb.querySelector('.solo-vid-slot'), q.tid, vmap);
             container.querySelector('#btn-next-drill').removeAttribute('hidden');
             if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
               window.SCRATCH.onAnswered();

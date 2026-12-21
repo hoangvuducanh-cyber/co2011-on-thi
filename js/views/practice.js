@@ -55,8 +55,13 @@
 
     container.innerHTML = '<div class="panel">Đang nạp ngân hàng câu hỏi…</div>';
 
-    RENDER.loadAllTopics().then(function (allData) {
+    Promise.all([
+      RENDER.loadAllTopics(),
+      RENDER.loadVideoMap()
+    ]).then(function (res) {
       if (ctx.isCancelled && ctx.isCancelled()) return;
+      var allData = res[0];
+      var vmap = res[1];
 
       var topicMap = {};
       allData.topics.forEach(function (t) { topicMap[t.id] = t; });
@@ -213,7 +218,7 @@
 
           '<div class="panel-soft" style="margin-top:14px" id="step2-box"' + (session.step1Done ? '' : ' hidden') + '>' +
           '<div style="font-weight:800;margin-bottom:8px">Bước 2: Chọn đáp án</div>' +
-          '<div class="choice-list" id="ans-choices">' +
+          '<div class="choice-list" id="ans-choices" data-qid="luyen:' + RENDER.esc(q.qid) + '">' +
           q.lua_chon.map(function (c) {
             var p = RENDER.letter(c);
             return '<button type="button" class="choice-btn" data-opt="' + RENDER.esc(p[0]) + '">' +
@@ -308,26 +313,29 @@
             });
 
             var fb = container.querySelector('#luyen-feedback');
-            var expHTML = '';
-            if (!ok) {
-              var steps = q.loi_giai && q.loi_giai.length ? q.loi_giai : (t && t.buoc ? t.buoc.map(function (b) { return b.y; }) : []);
-              expHTML =
-                '<div class="panel-soft" style="margin-top:8px">' +
-                '<div style="font-weight:800;margin-bottom:4px">Chỗ cần chú ý / lời giải nhanh:</div>' +
-                (steps.length ? RENDER.stepStrip(steps, { keyPrefix: 'luyen:lg:' + q.qid }) : '') +
-                '<div class="btn-row" style="margin-top:8px"><a class="pill-btn pri" href="#' + RENDER.esc(q.tid) + '">Xem lời giải dạng này (#' + q.so + ')</a></div>' +
-                '<div style="font-weight:800;margin:10px 0 6px">Chọn nguyên nhân sai:</div>' +
-                '<div class="btn-row" id="luyen-causes">' +
-                STORE.CAUSES.map(function (c) {
-                  return '<button type="button" class="pill-btn" data-cause="' + RENDER.esc(c) + '">' + RENDER.esc(c) + '</button>';
-                }).join('') +
-                '</div>' +
-                '</div>';
-            }
+            var steps = (q.loi_giai && q.loi_giai.length) ? q.loi_giai : (t && t.buoc ? t.buoc.map(function (b) { return b.y; }) : []);
+            var expHTML =
+              '<div class="panel-soft" style="margin-top:8px">' +
+              (steps.length
+                ? '<div style="font-weight:800;margin-bottom:4px">Lời giải từng bước:</div>' +
+                  RENDER.stepStrip(steps, { keyPrefix: 'luyen:lg:' + q.qid })
+                : '') +
+              '<div class="luyen-vid-slot" style="margin-top:8px"></div>' +
+              '<div class="btn-row" style="margin-top:8px"><a class="pill-btn pri" href="#' + RENDER.esc(q.tid) + '">Xem lời giải dạng này (#' + q.so + ')</a></div>' +
+              (!ok
+                ? '<div style="font-weight:800;margin:10px 0 6px">Chọn nguyên nhân sai:</div>' +
+                  '<div class="btn-row" id="luyen-causes">' +
+                  STORE.CAUSES.map(function (c) {
+                    return '<button type="button" class="pill-btn" data-cause="' + RENDER.esc(c) + '">' + RENDER.esc(c) + '</button>';
+                  }).join('') +
+                  '</div>'
+                : '') +
+              '</div>';
             fb.innerHTML =
               '<div class="badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Chính xác!' : 'Sai · Đáp án đúng: ' + RENDER.esc(q.dap_an)) + '</div> ' +
               '<span class="badge">' + TIMER.fmtSec(tRes.elapsedSec) + '</span>' + expHTML;
             RENDER.wireFolds(fb);
+            RENDER.renderVideoToggle(fb.querySelector('.luyen-vid-slot'), q.tid, vmap);
 
             var causesBox = fb.querySelector('#luyen-causes');
             if (causesBox) {

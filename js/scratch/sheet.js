@@ -326,7 +326,12 @@
 
   // các nút A-D thật đang hiện trên trang (của câu hiện tại)
   function realChoiceBtns() {
-    var m = /:bt:(\d+)$/.exec((currentCtx && currentCtx.qid) || '');
+    var qid = (currentCtx && currentCtx.qid) || '';
+    if (qid) {
+      var byQid = document.querySelector('.choice-list[data-qid="' + qid.replace(/"/g, '\\"') + '"]');
+      if (byQid) return byQid.querySelectorAll('.choice-btn');
+    }
+    var m = /:bt:(\d+)$/.exec(qid);
     if (m) return document.querySelectorAll('.choice-btn[data-bt="' + m[1] + '"]');
     var list = document.querySelector('.choice-list');
     return list ? list.querySelectorAll('.choice-btn') : [];

@@ -977,7 +977,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   }
 }
 
-#luyen-timer, #drill-timer, #main-ring-timer, [id^="bt-timer-"] { flex: 1 1 100%; min-width: 0; }
+#luyen-timer, #drill-timer, #main-ring-timer, [id^="bt-timer-"], .q-timer-slot { flex: 1 1 100%; min-width: 0; }
 
 /* ===== Essence Micro-cards, Step Strips, Step Rail & Folds ===== */
 .essence-grid {
@@ -1305,4 +1305,176 @@ details.why-fold[open] > summary {
 
 .a4-pill.is-tip {
   background: color-mix(in srgb, var(--c-a0) 14%, var(--spanel));
+}
+
+/* ===== Per-question cards, TOC bar & Bí kíp ===== */
+.q-toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.q-toc-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--sline);
+  border-radius: var(--radius-pill);
+  background: var(--ssoft);
+  color: var(--sink);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 14px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.q-toc-chip:hover {
+  transform: translateY(-1px);
+}
+
+.q-toc-chip.is-ok {
+  background: color-mix(in srgb, var(--c-ok) 18%, var(--spanel));
+  border-color: var(--c-ok);
+  color: var(--c-ok);
+}
+
+.q-toc-chip.is-bad {
+  background: color-mix(in srgb, var(--c-bad) 18%, var(--spanel));
+  border-color: var(--c-bad);
+  color: var(--c-bad);
+}
+
+.q-toc-chip.is-skip {
+  background: color-mix(in srgb, var(--c-a0) 20%, var(--spanel));
+  border-color: var(--c-a0);
+  color: var(--c-a0);
+}
+
+.q-toc-chip.is-bikip {
+  margin-left: auto;
+  font-family: var(--font-body);
+  background: color-mix(in srgb, var(--acc) 12%, var(--spanel));
+  border-color: color-mix(in srgb, var(--acc) 30%, var(--sline));
+  color: var(--acc);
+}
+
+.q-card, #sec-bikip {
+  scroll-margin-top: 76px;
+}
+
+.q-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-mini-bikip {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+}
+
+.q-timer-slot {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.timer-wrap.is-idle .tbar > i,
+.q-timer-idle .tbar > i {
+  background: color-mix(in srgb, var(--acc) 38%, var(--sline));
+}
+
+.timer-wrap.is-idle .timer-num {
+  color: var(--smut);
+}
+
+.q-solution {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--sline);
+}
+
+.sol-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sol-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  font-size: 15.5px;
+  margin: 14px 0 8px;
+}
+
+.sol-buoc-wrap {
+  margin-top: 10px;
+}
+
+.sol-steps-wrap {
+  margin-top: 10px;
+}
+
+.sol-video {
+  margin-top: 12px;
+}
+
+.vid-toggle-wrap {
+  margin-top: 10px;
+}
+
+.vid-toggle-body {
+  margin-top: 8px;
+}
+
+.bikip-list {
+  display: grid;
+  gap: 10px;
+}
+
+details.bikip-fold {
+  border-radius: 18px;
+  background: var(--ssoft);
+  padding: 4px 12px;
+}
+
+details.bikip-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 6px 4px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--sink);
+  user-select: none;
+}
+
+details.bikip-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bikip-body {
+  padding: 6px 2px 12px;
+}
+
+#mock-all-review .fold-body {
+  max-width: none;
 }
