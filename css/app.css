@@ -157,12 +157,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   bottom: 0;
   z-index: 95;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   background: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--nav-shadow);
-  padding: 4px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  padding: 4px max(4px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
 }
 
 .nav-mobile a {
@@ -174,10 +174,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   min-height: 50px;
   text-decoration: none;
   color: var(--page-mut);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
-  border-radius: 14px;
-  padding: 2px 4px;
+  border-radius: 12px;
+  padding: 2px 2px;
+  white-space: nowrap;
 }
 
 .nav-mobile a .ico {
@@ -1878,3 +1879,501 @@ details.bikip-fold > summary::-webkit-details-marker {
   font-size: 13.5px;
 }
 .play-conf-bar { background: var(--spanel, #fff); }
+
+/* ===== "Dễ hiểu nhất" Cards, Slow Steps, Chốt, Thẻ nhớ (#nho), A4 ===== */
+.dh-bikip-wrap {
+  display: grid;
+  gap: 14px;
+}
+
+.dh-section {
+  display: grid;
+  gap: 10px;
+}
+
+.dh-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(16px, 1.9vw, 19px);
+  font-weight: 800;
+  color: var(--sink);
+}
+
+.dh-hinhdung {
+  background: color-mix(in srgb, var(--c-xs) 8%, var(--ssoft));
+  border: 1.5px solid color-mix(in srgb, var(--c-xs) 24%, var(--sline));
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.dh-hinhdung-text {
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--sink);
+}
+
+.dh-nho-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dh-nho-card {
+  background: var(--spanel);
+  border: 2px solid color-mix(in srgb, var(--c-xs) 22%, var(--sline));
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  box-shadow: var(--shadow-panel);
+}
+
+.dh-nho-card.is-thuoc {
+  border-color: color-mix(in srgb, var(--c-bad) 45%, var(--sline));
+}
+
+.dh-nho-card.is-hieu {
+  border-color: color-mix(in srgb, var(--c-ok) 40%, var(--sline));
+}
+
+.dh-nho-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dh-nho-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dh-muc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.dh-muc-badge.is-thuoc {
+  background: var(--c-bad);
+}
+
+.dh-muc-badge.is-hieu {
+  background: var(--c-ok);
+}
+
+.dh-add-nho-btn {
+  min-height: 38px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.dh-formula-big {
+  padding: 12px 14px;
+  background: var(--ssoft);
+  border-radius: 14px;
+}
+
+.dh-formula-big .katex {
+  font-size: 1.24em;
+}
+
+.dh-formula-big.is-compact {
+  padding: 8px 10px;
+}
+
+.dh-formula-big.is-compact .katex {
+  font-size: 1.08em;
+}
+
+.dh-formula-big.is-step .katex {
+  font-size: 1.15em;
+}
+
+.dh-nho-line {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sink);
+}
+
+.dh-nho-line .dh-lbl {
+  font-weight: 800;
+}
+
+.dh-khoinho {
+  background: color-mix(in srgb, var(--page-ink) 4%, var(--ssoft));
+  border: 1.5px dashed var(--sline);
+  border-radius: 18px;
+  padding: 12px 16px;
+  color: var(--smut);
+}
+
+.dh-khoinho .dh-sec-title {
+  color: var(--smut);
+  font-size: 15px;
+}
+
+.dh-khoinho-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+}
+
+.dh-quytrinh {
+  background: var(--ssoft);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.dh-flow-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.dh-flow-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.dh-flow-num {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--onacc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.dh-slow-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.dh-slow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dh-step-prog {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--page-ink) 10%, transparent);
+  overflow: hidden;
+}
+
+.dh-step-prog i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.dh-slow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dh-slow-step {
+  background: var(--ssoft);
+  border: 1.5px solid var(--sline);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.dh-slow-step-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dh-step-num {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--onacc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.dh-step-lam {
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 800;
+  color: var(--sink);
+}
+
+.dh-step-visao {
+  font-size: 14px;
+  color: var(--smut);
+  line-height: 1.45;
+}
+
+.dh-slow-actions {
+  gap: 10px;
+}
+
+.dh-step-next-btn {
+  min-height: 48px;
+  padding: 10px 22px;
+  font-size: 16px;
+}
+
+.dh-casio-box {
+  background: color-mix(in srgb, var(--c-b) 8%, var(--ssoft));
+  border: 1.5px solid color-mix(in srgb, var(--c-b) 30%, var(--sline));
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.dh-casio-lbl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+.dh-casio-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.dh-chot-card {
+  background: color-mix(in srgb, var(--c-a0) 18%, var(--spanel));
+  border: 2px solid color-mix(in srgb, var(--c-a0) 58%, var(--sline));
+  border-radius: 20px;
+  padding: 14px 18px;
+  display: grid;
+  gap: 6px;
+  box-shadow: var(--shadow-panel);
+}
+
+.dh-chot-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--sink);
+}
+
+.dh-chot-text {
+  font-size: clamp(16px, 1.9vw, 18.5px);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--sink);
+}
+
+.dh-more-body {
+  display: grid;
+  gap: 12px;
+}
+
+/* ===== Trang #nho (Thẻ nhớ công thức) ===== */
+.nho-hero {
+  display: grid;
+  gap: 12px;
+}
+
+.nho-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nho-stat-pill {
+  background: var(--ssoft);
+  border: 1.5px solid var(--sline);
+  border-radius: 16px;
+  padding: 10px 14px;
+  min-width: 180px;
+  display: grid;
+  gap: 6px;
+}
+
+.nho-stat-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--page-ink) 10%, transparent);
+  overflow: hidden;
+}
+
+.nho-stat-bar i {
+  display: block;
+  height: 100%;
+  background: var(--c-ok);
+  border-radius: 999px;
+}
+
+.nho-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nho-flashcard {
+  display: grid;
+  gap: 14px;
+}
+
+.nho-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nho-queue-meta {
+  font-size: 13.5px;
+}
+
+.nho-front-box {
+  background: var(--ssoft);
+  border: 2px solid color-mix(in srgb, var(--c-xs) 25%, var(--sline));
+  border-radius: 20px;
+  padding: clamp(16px, 2.5vw, 24px);
+  display: grid;
+  gap: 8px;
+}
+
+.nho-prompt-lbl {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--smut);
+}
+
+.nho-prompt-text {
+  font-size: clamp(17px, 2.1vw, 21px);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--sink);
+}
+
+.nho-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.nho-flip-btn {
+  min-height: 50px;
+  padding: 10px 22px;
+  font-size: 16px;
+}
+
+.nho-back-box {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1.5px dashed var(--sline);
+}
+
+.nho-grade-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.nho-btn-forget {
+  min-height: 52px;
+  background: color-mix(in srgb, var(--c-bad) 14%, var(--spanel));
+  border: 2px solid color-mix(in srgb, var(--c-bad) 50%, var(--sline));
+  color: var(--sink);
+  font-weight: 800;
+}
+
+.nho-btn-remember {
+  min-height: 52px;
+  background: var(--c-ok);
+  border: 2px solid var(--c-ok);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.nho-done-card {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.nho-mini-list {
+  display: grid;
+  gap: 10px;
+}
+
+.nho-mini-item {
+  background: var(--ssoft);
+  border: 1.5px solid var(--sline);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.nho-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.a4-quytrinh {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sink);
+}
+
+.a4-qarrow {
+  color: var(--acc);
+  font-weight: 800;
+}

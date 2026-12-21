@@ -27,7 +27,33 @@
       "B": "số nhiễu, không theo cách tính nào",
       "D": "đáp án đúng là $31$ tháng ở C ($30{,}16$ làm tròn lên)"
     },
-    "doc_de": "'Tăng theo hàm mũ' biết $2$ mốc → lập $P(t)=1000\\cdot2{,}5^t$, giải $t$ rồi đổi tháng và làm tròn lên."
+    "doc_de": "'Tăng theo hàm mũ' biết $2$ mốc → lập $P(t)=1000\\cdot2{,}5^t$, giải $t$ rồi đổi tháng và làm tròn lên.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: đầu $P_0=1000$, sau $1$ năm có $2500$, mục tiêu đạt $10000$.",
+          "tex": "$P_0 = 1000,\\quad P(1) = 2500,\\quad P(t) = 10000$",
+          "vi_sao": "Đổi $2500/1000 = 2{,}5$ là hệ số nhân sau mỗi $1$ năm."
+        },
+        {
+          "lam": "Viết công thức hàm mũ theo năm $t$: mỗi năm nhân $2{,}5$.",
+          "tex": "$P(t) = 1000 \\cdot 2{,}5^t = 10000 \\implies 2{,}5^t = 10$",
+          "vi_sao": "Chia hai vế cho $1000$ để cô lập $2{,}5^t$."
+        },
+        {
+          "lam": "Lấy $\\ln$ hai vế để tìm $t$ theo đơn vị năm.",
+          "tex": "$t = \\dfrac{\\ln 10}{\\ln 2{,}5} \\approx 2{,}5129\\;\\text{yr}$",
+          "vi_sao": "Lấy $\\ln$ giúp hạ số mũ $t$ xuống."
+        },
+        {
+          "lam": "Đổi $t$ sang tháng (nhân $12$) và làm tròn lên vì hỏi lúc 'đạt' $10000$.",
+          "tex": "$2{,}5129 \\times 12 \\approx 30{,}16 \\implies 31$",
+          "vi_sao": "Ở tháng $30$ mới có $9882$ con (chưa đạt), sang tháng $31$ mới đủ, chọn C."
+        }
+      ],
+      "chot": "Hỏi khi nào 'đạt' mốc thì số thập phân $30{,}16$ phải làm tròn lên $31$, đừng làm tròn xuống.",
+      "may_tinh": "MENU 1: 12 * ln(10) / ln(2.5) = 30.16"
+    }
   },
   "de_khac": [
     {
@@ -49,7 +75,28 @@
         "B": "chia nhầm cho $10$ thay vì $20$: $\\ln(2)/10\\approx0{,}069$",
         "C": "bấm $\\log_{10}(2)=0{,}301$ và quên chia $20$ năm"
       },
-      "doc_de": "Cho $dy/dt=ky$ và gấp đôi mỗi $20$ năm → thế $e^{20k}=2$, suy ra $k=(\\ln 2)/20$."
+      "doc_de": "Cho $dy/dt=ky$ và gấp đôi mỗi $20$ năm → thế $e^{20k}=2$, suy ra $k=(\\ln 2)/20$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dy/dt=ky$, gấp đôi ($y=2y_0$) sau $t=20$ năm, hỏi $k$.",
+            "tex": "$y(t) = y_0 e^{kt},\\quad y(20) = 2y_0$",
+            "vi_sao": "Mô hình $dy/dt=ky$ có nghiệm là hàm mũ $y_0 e^{kt}$."
+          },
+          {
+            "lam": "Thế $t=20$ và rút gọn $y_0$ hai vế.",
+            "tex": "$e^{20k} = 2$",
+            "vi_sao": "Dù ban đầu bao nhiêu con thì tỉ số sau $20$ năm vẫn là $2$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế rồi chia cho $20$.",
+            "tex": "$20k = \\ln 2 \\implies k = \\dfrac{\\ln 2}{20} \\approx 0{,}03466 \\approx 0{,}035$",
+            "vi_sao": "Làm tròn $3$ chữ số thành $0{,}035$, chọn D."
+          }
+        ],
+        "chot": "Gấp đôi sau $T$ năm thì luôn có $k = \\ln(2)/T$, nhớ bấm $\\ln$ chứ không phải $\\log$.",
+        "may_tinh": "MENU 1: ln(2) / 20 = 0.0347"
+      }
     },
     {
       "text": "Giả sử phương trình phân rã của một chất phóng xạ được biết đến là $y=y_0 e^{-0{,}03t}$, với $t$ là số ngày. Hỏi sẽ mất bao lâu để lượng chất phân hủy chỉ còn $40\\%$ khối lượng gốc của nó?",
@@ -70,7 +117,28 @@
         "C": "quên lấy $\\ln$ của $0{,}4$, chia thẳng $0{,}4/0{,}03=13{,}3$",
         "D": "đáp án đúng là $30{,}5$ ngày ở A"
       },
-      "doc_de": "Cho $y=y_0e^{-0{,}03t}$ hỏi lúc còn $40\\%$ → giải $e^{-0{,}03t}=0{,}4$, lấy $\\ln(0{,}4)/(-0{,}03)$."
+      "doc_de": "Cho $y=y_0e^{-0{,}03t}$ hỏi lúc còn $40\\%$ → giải $e^{-0{,}03t}=0{,}4$, lấy $\\ln(0{,}4)/(-0{,}03)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $y = y_0 e^{-0{,}03t}$, hỏi lúc còn $40\\%$ khối lượng gốc.",
+            "tex": "$y(t) = 0{,}4\\,y_0,\\quad k = -0{,}03$",
+            "vi_sao": "'Còn $40\\%$' nghĩa là lấy $y/y_0 = 0{,}4$ (nếu đề nói 'mất $40\\%$' thì mới còn $0{,}6$)."
+          },
+          {
+            "lam": "Thế vào phương trình phân rã và rút gọn $y_0$.",
+            "tex": "$e^{-0{,}03t} = 0{,}4$",
+            "vi_sao": "Đưa về phương trình mũ đơn giản."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế rồi chia cho $-0{,}03$.",
+            "tex": "$t = \\dfrac{\\ln(0{,}4)}{-0{,}03} \\approx 30{,}54$",
+            "vi_sao": "Âm chia âm ra dương $30{,}5$ ngày, chọn A."
+          }
+        ],
+        "chot": "Phân biệt kỹ 'còn $40\\%$' (lấy $0{,}4$) với 'mất $40\\%$' (lấy $0{,}6$), và không được quên $\\ln$.",
+        "may_tinh": "MENU 1: ln(0.4) / (-0.03) = 30.54"
+      }
     },
     {
       "text": "Trong một đợt dịch bệnh, giả sử số người bị nhiễm bệnh bất cứ lúc nào cũng tăng theo thời gian liên tục. Nếu $500$ người bị nhiễm khi dịch bệnh được phát hiện lần đầu tiên và $1000$ người bị nhiễm $10$ ngày sau đó, thì có khoảng bao nhiêu người bị nhiễm $15$ ngày sau khi dịch bệnh được phát hiện lần đầu tiên?",
@@ -91,7 +159,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "đáp án đúng là $1415$ ở B ($500\\cdot2^{1{,}5}\\approx1414{,}2$)"
       },
-      "doc_de": "Tăng liên tục gấp đôi mỗi $10$ ngày → viết $P(t)=500\\cdot2^{t/10}$ rồi thay $t=15$."
+      "doc_de": "Tăng liên tục gấp đôi mỗi $10$ ngày → viết $P(t)=500\\cdot2^{t/10}$ rồi thay $t=15$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: đầu $P_0=500$, sau $10$ ngày là $1000$ (gấp đôi), hỏi lúc $t=15$ ngày.",
+            "tex": "$P_0 = 500,\\quad T = 10,\\quad t = 15$",
+            "vi_sao": "Số ca tăng gấp đôi mỗi $10$ ngày nên dùng thẳng $2^{t/10}$."
+          },
+          {
+            "lam": "Lập công thức và thay $t=15$ vào.",
+            "tex": "$P(15) = 500 \\cdot 2^{15/10} = 500 \\cdot 2^{1{,}5}$",
+            "vi_sao": "Sau $15$ ngày là trải qua $1{,}5$ lần gấp đôi."
+          },
+          {
+            "lam": "Tính giá trị $500\\cdot 2^{1{,}5}$ và đối chiếu đáp án.",
+            "tex": "$P(15) \\approx 1414{,}21 \\to 1415$",
+            "vi_sao": "Theo đề gốc HK233, kết quả $1414{,}21$ được làm tròn lên $1415$ người (chọn B)."
+          }
+        ],
+        "chot": "Gặp bài đề gốc $500 \\cdot 2^{1{,}5} = 1414{,}2$ thì chọn $1415$ (đề làm tròn lên số người).",
+        "may_tinh": "MENU 1: 500 * 2^1.5 = 1414.21"
+      }
     },
     {
       "text": "Lượng dự trữ dầu của một quốc gia giảm theo tỷ lệ không đổi, $k>0$, biết $\\dfrac{dN}{dt}=-kN$ trong đó $N(t)$ là số thùng dầu còn lại sau $t$ năm. Hỏi sau bao lâu lượng dữ trữ dầu giảm xuống còn một nửa mức hiện tại?",
@@ -112,7 +201,28 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "đáp án đúng là $\\ln(2)/k$ ở C"
       },
-      "doc_de": "Cho $dN/dt=-kN$ hỏi thời gian giảm còn một nửa → giải $e^{-kt}=1/2$ lấy $\\ln$."
+      "doc_de": "Cho $dN/dt=-kN$ hỏi thời gian giảm còn một nửa → giải $e^{-kt}=1/2$ lấy $\\ln$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dN/dt = -kN$, hỏi thời gian để giảm còn một nửa $N_0/2$.",
+            "tex": "$N(t) = N_0 e^{-kt},\\quad N(t) = \\dfrac{1}{2}N_0$",
+            "vi_sao": "Đây chính là bài tìm chu kỳ bán rã theo tham số $k$."
+          },
+          {
+            "lam": "Rút gọn $N_0$ ở hai vế.",
+            "tex": "$e^{-kt} = \\dfrac{1}{2}$",
+            "vi_sao": "Tìm thời gian giảm còn $50\\%$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế rồi giải ra $t$.",
+            "tex": "$-kt = \\ln\\left(\\dfrac{1}{2}\\right) = -\\ln 2 \\implies t = \\dfrac{\\ln 2}{k}$",
+            "vi_sao": "Chia cho $k$ (không phải nhân $k$), chọn đáp án C."
+          }
+        ],
+        "chot": "Chu kỳ bán rã luôn là $\\ln(2)/k$: tốc độ $k$ càng lớn thì thời gian càng ngắn (nằm ở mẫu).",
+        "may_tinh": "Luu cong thuc t = ln(2)/k"
+      }
     },
     {
       "text": "Trong thành phố Công Nghệ, TS.Sáng Tạo bắt đầu với một quần thể $1000$ vi khuẩn, số lượng này tăng gấp ba mỗi $6$ giờ. Trong khi đó, TS.Tiến Bộ bắt đầu với một quần thể khác gồm $3375$ vi khuẩn và số lượng này tăng gấp đôi mỗi $6$ giờ. Họ so sánh xem quần thể của ai đạt số lượng cao nhất trong một khung thời gian nhất định. Phát biểu nào sau đây là đúng?",
@@ -133,7 +243,33 @@
         "B": "sau $18$ giờ Tiến Bộ cũng đạt $3375\\cdot8=27000$, không phải $100000$",
         "D": "sau $24$ giờ $81000$ là Sáng Tạo, Tiến Bộ chỉ đạt $54000$"
       },
-      "doc_de": "So $2$ quần thể tăng theo chu kỳ $6$ giờ → viết $1000\\cdot3^{t/6}$ và $3375\\cdot2^{t/6}$ để thay các mốc."
+      "doc_de": "So $2$ quần thể tăng theo chu kỳ $6$ giờ → viết $1000\\cdot3^{t/6}$ và $3375\\cdot2^{t/6}$ để thay các mốc.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: Sáng Tạo $1000$, gấp $3$ mỗi $6$ giờ; Tiến Bộ $3375$, gấp $2$ mỗi $6$ giờ.",
+            "tex": "$S(t) = 1000 \\cdot 3^{t/6},\\quad T(t) = 3375 \\cdot 2^{t/6}$",
+            "vi_sao": "Hai bên chung chu kỳ $6$ giờ nên viết công thức $t/6$ rất gọn."
+          },
+          {
+            "lam": "Thử $t=18$ ($3$ chu kỳ) và $t=24$ ($4$ chu kỳ) để loại các câu B, D.",
+            "tex": "$S(18)=27000,\\; T(18)=27000;\\quad S(24)=81000,\\; T(24)=54000$",
+            "vi_sao": "Tại $18$ giờ hai bên bằng nhau $27000$, loại B và D (D bị tráo tên)."
+          },
+          {
+            "lam": "Thử $t=30$ ($5$ chu kỳ) để loại A.",
+            "tex": "$T(30) = 3375 \\cdot 2^5 = 108000 < 200000$",
+            "vi_sao": "Tiến Bộ mới đạt $108000$, nên câu A ('cả hai vượt $200000$') sai."
+          },
+          {
+            "lam": "Kiểm lại câu C tại $t=15$ ($2{,}5$ chu kỳ).",
+            "tex": "$S(15) = 1000\\cdot 3^{2{,}5} \\approx 15588 < T(15) = 3375\\cdot 2^{2{,}5} \\approx 19092$",
+            "vi_sao": "Trước giờ $18$, Tiến Bộ luôn lớn hơn Sáng Tạo, nên C đúng."
+          }
+        ],
+        "chot": "So hai hàm mũ hãy tìm giao điểm trước ($t=18$): trước giao điểm thằng xuất phát cao hơn vẫn dẫn trước.",
+        "may_tinh": "MENU 9: f(X)=1000*3^(X/6), g(X)=3375*2^(X/6)"
+      }
     },
     {
       "text": "Một doanh nghiệp vận tải có $9$ xe buýt và $840$ khách hàng. Doanh nghiệp dự tính mỗi xe có thể phục vụ tối đa $100$ khách hàng. Biết rằng lượng khách hàng đi xe buýt chiếm $5\\%$ dân số khu vực và dân số thì tăng liên tục theo một tỉ lệ cố định và sẽ tăng gấp đôi sau $5$ năm. Đâu là số lượng xe buýt mà hãng phải bổ sung sau $100$ tháng để phục vụ đầy đủ các khách hàng?",
@@ -154,7 +290,33 @@
         "C": "tính tăng tuyến tính $840(1+100/60)=2240$ nên ra $23-9=14$ xe",
         "D": "lấy $840\\cdot(100/60)=1400$ khách nên ra $14-9=5$ xe"
       },
-      "doc_de": "Tăng gấp đôi mỗi $60$ tháng, hỏi xe BỔ SUNG sau $100$ tháng → tính $840\\cdot2^{100/60}$, chia $100$ rồi trừ $9$."
+      "doc_de": "Tăng gấp đôi mỗi $60$ tháng, hỏi xe BỔ SUNG sau $100$ tháng → tính $840\\cdot2^{100/60}$, chia $100$ rồi trừ $9$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: hiện có $9$ xe, $840$ khách, $1$ xe chở tối đa $100$, dân gấp đôi sau $5$ năm ($60$ tháng), hỏi xe BỔ SUNG sau $100$ tháng.",
+            "tex": "$P_0 = 840,\\quad T = 60,\\quad t = 100$",
+            "vi_sao": "Vì khách luôn chiếm $5\\%$ dân số nên khách cũng tăng gấp đôi sau $60$ tháng."
+          },
+          {
+            "lam": "Tính số khách sau $100$ tháng bằng hàm mũ gấp đôi mỗi $60$ tháng.",
+            "tex": "$P(100) = 840 \\cdot 2^{100/60} \\approx 2666{,}8$",
+            "vi_sao": "Không được tính tuyến tính kiểu $1+100/60$."
+          },
+          {
+            "lam": "Tính tổng số xe cần để chở hết $2666{,}8$ khách (mỗi xe tối đa $100$).",
+            "tex": "$\\dfrac{2666{,}8}{100} = 26{,}67 \\implies 27$",
+            "vi_sao": "Cần $27$ xe mới đủ chở hết khách."
+          },
+          {
+            "lam": "Trừ đi $9$ xe có sẵn để ra số xe phải BỔ SUNG.",
+            "tex": "$27 - 9 = 18$",
+            "vi_sao": "Đề hỏi xe bổ sung chứ không hỏi tổng xe, chọn A."
+          }
+        ],
+        "chot": "Đọc kỹ chữ 'bổ sung' (trừ số xe sẵn có) và đừng bỏ nhầm số $27$ (bẫy B).",
+        "may_tinh": "MENU 1: 840 * 2^(100/60) / 100 = 26.67"
+      }
     },
     {
       "text": "Giả sử quần thể cá tăng theo hàm mũ. Một cái ao ban đầu nuôi $500$ con cá. Biết rằng sau $6$ tháng, trong ao có $1000$ con cá. Người chủ sẽ cho phép bạn bè và hàng xóm câu cá trên ao của mình sau khi số lượng cá đạt $10.000$ con. Khi nào bạn bè của chủ sở hữu sẽ được phép câu cá?",
@@ -175,7 +337,28 @@
         "B": "làm tròn xuống từ $25{,}93$ tháng nên chưa đủ $10000$ cá",
         "D": "làm tròn dư lên $27$ tháng, thực ra $26$ tháng đã vượt $10000$"
       },
-      "doc_de": "Hàm mũ gấp đôi mỗi $6$ tháng → lập $500\\cdot2^{m/6}=10000$, tìm $m$ rồi làm tròn lên."
+      "doc_de": "Hàm mũ gấp đôi mỗi $6$ tháng → lập $500\\cdot2^{m/6}=10000$, tìm $m$ rồi làm tròn lên.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: đầu $500$ cá, sau $6$ tháng có $1000$ (gấp đôi), mục tiêu đạt $10000$.",
+            "tex": "$P_0 = 500,\\quad T = 6,\\quad P(m) = 10000$",
+            "vi_sao": "Cứ mỗi $6$ tháng số cá lại nhân đôi."
+          },
+          {
+            "lam": "Lập phương trình hàm mũ theo số tháng $m$.",
+            "tex": "$500 \\cdot 2^{m/6} = 10000 \\implies 2^{m/6} = 20$",
+            "vi_sao": "Chia hai vế cho $500$ được $20$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế để tìm $m$ rồi làm tròn lên.",
+            "tex": "$m = 6 \\cdot \\dfrac{\\ln 20}{\\ln 2} \\approx 25{,}93 \\implies 26$",
+            "vi_sao": "Ở tháng $25$ chưa đủ $10000$ con, phải qua tháng $26$ mới đạt, chọn C."
+          }
+        ],
+        "chot": "Hỏi khi nào đạt được mốc số lượng thì $25{,}93$ luôn làm tròn lên $26$.",
+        "may_tinh": "MENU 1: 6 * ln(20) / ln(2) = 25.93"
+      }
     },
     {
       "text": "Giả sử một quần thể loài nào đó đang tăng trưởng với tốc độ liên tục để số lượng tăng lên được gấp ba cứ sau $20$ năm. Hỏi phải mất bao lâu để số lượng cá thể của loài đó tăng gấp đôi?",
@@ -196,7 +379,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Gấp ba mỗi $20$ năm, hỏi lúc gấp đôi → viết $3^{t/20}=2$ suy ra $t=20\\ln 2/\\ln 3$."
+      "doc_de": "Gấp ba mỗi $20$ năm, hỏi lúc gấp đôi → viết $3^{t/20}=2$ suy ra $t=20\\ln 2/\\ln 3$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: tăng gấp ba sau $20$ năm, hỏi thời gian tăng gấp đôi.",
+            "tex": "$3^{t/20} = 2$",
+            "vi_sao": "Sau $20$ năm nhân $3$ thì sau $t$ năm nhân $3^{t/20}$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế để hạ $t/20$ xuống.",
+            "tex": "$\\dfrac{t}{20}\\ln 3 = \\ln 2$",
+            "vi_sao": "Biến đổi trực tiếp, không cần tìm hằng số $k$ trung gian."
+          },
+          {
+            "lam": "Tính giá trị $t$ theo năm.",
+            "tex": "$t = \\dfrac{20\\ln 2}{\\ln 3} \\approx 12{,}618 \\approx 12{,}6$",
+            "vi_sao": "Khớp đáp án B ($12{,}6$ năm)."
+          }
+        ],
+        "chot": "Đừng tính tỉ lệ tuyến tính $20 \\times (2/3) = 13{,}3$ (bẫy A), hàm mũ phải dùng $\\ln$.",
+        "may_tinh": "MENU 1: 20 * ln(2) / ln(3) = 12.62"
+      }
     }
   ],
   "nhan_dang": [
@@ -304,7 +508,28 @@
         "C": "chia thẳng $1/20=0{,}05$ như lãi đơn thay vì $2^{1/20}-1$",
         "D": "tính $1+(\\ln 2)/10$ (sai cả dạng lẫn chu kỳ $10$ năm)"
       },
-      "doc_de": "Đổi tăng liên tục sang rời rạc $P(n+1)=rP(n)$ → đặt $r^{20}=2$ nên $r=2^{1/20}$."
+      "doc_de": "Đổi tăng liên tục sang rời rạc $P(n+1)=rP(n)$ → đặt $r^{20}=2$ nên $r=2^{1/20}$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: gấp đôi sau $20$ năm, tìm $r$ cho mô hình rời rạc $P(n+1)=rP(n)$.",
+            "tex": "$P(20) = 2\\,P(0),\\quad P(n+1) = r\\,P(n)$",
+            "vi_sao": "Mỗi năm nhân thêm một lần $r$."
+          },
+          {
+            "lam": "Lập phương trình cho $20$ năm tăng gấp đôi.",
+            "tex": "$r^{20} P(0) = 2 P(0) \\implies r^{20} = 2$",
+            "vi_sao": "Nhân $r$ liên tiếp $20$ lần thì được hệ số gấp $2$."
+          },
+          {
+            "lam": "Khai căn bậc $20$ của $2$ (tức bấm $2^{1/20}$).",
+            "tex": "$r = 2^{1/20} \\approx 1{,}03526 \\approx 1{,}0353$",
+            "vi_sao": "Đúng với mô hình rời rạc, chọn B (tránh bẫy A là $1+\\ln(2)/20$)."
+          }
+        ],
+        "chot": "Hệ số rời rạc là $r = e^k = 2^{1/T}$, không phải $1+k$.",
+        "may_tinh": "MENU 1: 2^(1/20) = 1.03526"
+      }
     },
     {
       "de": "Quần thể $X$ có $2000$ con, gấp ba mỗi $3$ giờ. Quần thể $Y$ có $6750$ con, gấp đôi mỗi $3$ giờ. Hai quần thể bằng nhau lúc nào?",
@@ -324,7 +549,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Hai quần thể cùng chu kỳ $3$ giờ → đặt $2000\\cdot3^m=6750\\cdot2^m$, giải $(3/2)^m$ rồi nhân $3$."
+      "doc_de": "Hai quần thể cùng chu kỳ $3$ giờ → đặt $2000\\cdot3^m=6750\\cdot2^m$, giải $(3/2)^m$ rồi nhân $3$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $X$ có $2000$ gấp $3$ mỗi $3$ giờ; $Y$ có $6750$ gấp $2$ mỗi $3$ giờ.",
+            "tex": "$X(t) = 2000 \\cdot 3^m,\\quad Y(t) = 6750 \\cdot 2^m,\\quad m = \\dfrac{t}{3}$",
+            "vi_sao": "Đặt $m=t/3$ là số chu kỳ để dễ giải phương trình."
+          },
+          {
+            "lam": "Cho hai quần thể bằng nhau và dồn lũy thừa về một bên.",
+            "tex": "$2000 \\cdot 3^m = 6750 \\cdot 2^m \\implies \\left(\\dfrac{3}{2}\\right)^m = \\dfrac{6750}{2000} = 3{,}375$",
+            "vi_sao": "Nhóm $(3/2)^m = 1{,}5^m$ cho gọn."
+          },
+          {
+            "lam": "Tìm $m$ rồi nhân lại cho chu kỳ $3$ giờ để ra $t$.",
+            "tex": "$1{,}5^m = 1{,}5^3 \\implies m = 3 \\implies t = 3 \\times 3 = 9$",
+            "vi_sao": "Cẩn thận: $m=3$ là $3$ chu kỳ, nhân $3$ giờ ra $9$ giờ, chọn B."
+          }
+        ],
+        "chot": "Giải xong số chu kỳ $m$ nhớ nhân lại độ dài chu kỳ $T$ trước khi chọn đáp án.",
+        "may_tinh": "MENU 1: 3 * ln(6750/2000) / ln(1.5) = 9"
+      }
     }
   ],
   "the_on": {
@@ -368,5 +614,33 @@
       "Kiểm $r$: $1{,}0353^{20}=2{,}0014$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như tế bào cứ sau một khoảng thời gian lại nhân đôi, hoặc chất phóng xạ cứ sau một mốc lại mất đi một phần cố định.",
+    "phai_nho": [
+      {
+        "ct": "$P(t) = P_0 e^{kt}$",
+        "doc": "$P_0$ là lượng lúc đầu, $k$ là tốc độ liên tục ($k>0$ là tăng, $k<0$ là giảm).",
+        "meo_nho": "Tăng giảm liên tục theo tỉ lệ thì cứ $P_0$ nhân $e$ mũ $kt$.",
+        "khi_nao": "Thấy $dy/dt = ky$ hoặc đề ghi phương trình $e^{kt}$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$P(t) = P_0 \\cdot m^{t/T}$",
+        "doc": "Nếu sau mỗi chu kỳ $T$ mà lượng tăng $m$ lần (như gấp đôi $m=2$), viết thẳng $m^{t/T}$.",
+        "meo_nho": "Đếm xem có bao nhiêu chu kỳ $T$ rồi mũ $m$ lên, khỏi cần tìm $k$.",
+        "khi_nao": "Đề nói 'gấp đôi sau $T$ năm' hoặc 'gấp ba mỗi $T$ giờ'.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Chu kỳ bán rã hay gấp đôi: $T_2 = \\ln(2)/|k|$, chỉ là giải $e^{kT}=2$ (hoặc $e^{-kT}=1/2$) thôi.",
+      "Đổi sang rời rạc $P_{n+1} = rP_n$: đặt $r = e^k$ (hoặc $r^T = m$), không phải $1+k$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Nhìn đề: nếu cho 'gấp $m$ lần mỗi $T$', dùng $P(t)=P_0 m^{t/T}$; nếu cho $dy/dt=ky$, dùng $P_0 e^{kt}$.",
+      "Bước 2: Nếu hỏi thời gian $t$ đạt mức $M$: giải $m^{t/T} = M/P_0$ hoặc $e^{kt}=M/P_0$ bằng $\\ln$.",
+      "Bước 3: Chú ý đổi cùng đơn vị thời gian (năm/tháng/giờ) và câu hỏi có đòi làm tròn lên ('đạt') không."
+    ]
   }
 }

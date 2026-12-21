@@ -27,7 +27,42 @@
       "B": "$q_0$ đọc $aa$, sang $q_1\\leftrightarrow q_2$ lặp $b$ hai lần, qua $q_3$ đọc $a$",
       "D": "lặp $q_1\\xrightarrow{b}q_2\\xrightarrow{\\varepsilon}q_1$ ba lần rồi sang $q_3$ đọc $aa$"
     },
-    "doc_de": "$\\varepsilon$-NFA hỏi chuỗi KHÔNG thuộc $L(N)$ → nhớ đóng $\\varepsilon$ trước và sau mỗi chữ cái."
+    "doc_de": "$\\varepsilon$-NFA hỏi chuỗi KHÔNG thuộc $L(N)$ → nhớ đóng $\\varepsilon$ trước và sau mỗi chữ cái.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: trạng thái đầu là $q_0$, ô đích $F = \\{q_3\\}$.",
+          "tex": "$q_0 \\xrightarrow{\\varepsilon} q_1,\\ q_0 \\xrightarrow{a} q_0,\\ q_1 \\xrightarrow{b} q_2,\\ q_2 \\xrightarrow{\\varepsilon} q_1, q_3,\\ q_3 \\xrightarrow{a} q_3$",
+          "vi_sao": "Liệt kê hết đường đi để khỏi sót nhánh khi chạy từng chuỗi."
+        },
+        {
+          "lam": "Đứng ở $q_0$, đi hết mũi tên $\\varepsilon$ để mở tập đầu $S_0$.",
+          "tex": "$S_0 = \\mathrm{ECLOSE}(q_0) = \\{q_0, q_1\\}$",
+          "vi_sao": "Cổng $\\varepsilon$ cho đi miễn phí từ $q_0$ sang $q_1$ trước khi đọc chữ."
+        },
+        {
+          "lam": "Chạy thử chuỗi $abab$ (đáp án C): đứng ở $\\{q_0, q_1\\}$, đọc chữ đầu '$a$'.",
+          "tex": "$q_0 \\xrightarrow{a} q_0,\\ q_1 \\xrightarrow{a} \\emptyset \\implies S_1 = \\mathrm{ECLOSE}(\\{q_0\\}) = \\{q_0, q_1\\}$",
+          "vi_sao": "Chỉ $q_0$ có đường $a$ về chính nó, rồi đóng $\\varepsilon$ kéo theo $q_1$."
+        },
+        {
+          "lam": "Từ $\\{q_0, q_1\\}$, đọc chữ thứ hai '$b$' rồi bung $\\varepsilon$.",
+          "tex": "$q_0 \\xrightarrow{b} \\emptyset,\\ q_1 \\xrightarrow{b} q_2 \\implies S_2 = \\mathrm{ECLOSE}(\\{q_2\\}) = \\{q_1, q_2, q_3\\}$",
+          "vi_sao": "Từ $q_2$ có đường $\\varepsilon$ đi ngược về $q_1$ và đi thẳng tới $q_3$."
+        },
+        {
+          "lam": "Từ $\\{q_1, q_2, q_3\\}$, đọc chữ thứ ba '$a$'.",
+          "tex": "$q_1, q_2 \\xrightarrow{a} \\emptyset,\\ q_3 \\xrightarrow{a} q_3 \\implies S_3 = \\mathrm{ECLOSE}(\\{q_3\\}) = \\{q_3\\}$",
+          "vi_sao": "Chỉ mỗi $q_3$ đi được chữ $a$ và $q_3$ không có đường $\\varepsilon$ nào."
+        },
+        {
+          "lam": "Từ $\\{q_3\\}$, đọc chữ cuối '$b$'. Tập trạng thái thành rỗng $\\emptyset$.",
+          "tex": "$S_4 = \\delta(q_3, b) = \\emptyset,\\quad \\emptyset \\cap \\{q_3\\} = \\emptyset$",
+          "vi_sao": "$q_3$ không có mũi tên $b$ nên chuỗi $abab$ bị kẹt. Ba chuỗi A, B, D đều về được $q_3$."
+        }
+      ],
+      "chot": "Gặp $\\varepsilon$-NFA luôn đóng $\\varepsilon$ trước lúc đọc và sau mỗi chữ, tập ra $\\emptyset$ là loại ngay."
+    }
   },
   "nhan_dang": [
     "Cho danh sách cung (có $\\varepsilon$), hỏi chuỗi nào KHÔNG thuộc $L(N)$.",
@@ -138,7 +173,32 @@
         "B": "từ $\\{q_0,q_1\\}$ đọc $1$ không quay lại $q_1$ vì $\\delta(q_0,1)=\\{q_0\\}$",
         "C": "bỏ sót nhánh $q_0\\xrightarrow{0}q_1\\xrightarrow{1}q_2$"
       },
-      "doc_de": "NFA tính $\\delta^*(\\{q_0\\},001)$ → đi từng ký tự và luôn giữ hợp mọi trạng thái đích."
+      "doc_de": "NFA tính $\\delta^*(\\{q_0\\},001)$ → đi từng ký tự và luôn giữ hợp mọi trạng thái đích.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: NFA không có $\\varepsilon$, chuỗi cần chạy là $001$, bắt đầu từ $\\{q_0\\}$.",
+            "tex": "$q_0 \\xrightarrow{0} \\{q_0, q_1\\},\\ q_0 \\xrightarrow{1} q_0,\\ q_1 \\xrightarrow{1} q_2$",
+            "vi_sao": "Gom đúng luật chuyển để đi từng bit từ trái sang phải."
+          },
+          {
+            "lam": "Đang ở $\\{q_0\\}$, đọc bit '$0$' đầu tiên.",
+            "tex": "$S_1 = \\delta(q_0, 0) = \\{q_0, q_1\\}$",
+            "vi_sao": "Từ $q_0$ đọc $0$ tách làm hai quân ở $q_0$ và $q_1$."
+          },
+          {
+            "lam": "Đang ở $\\{q_0, q_1\\}$, đọc bit '$0$' thứ hai.",
+            "tex": "$\\delta(q_0, 0) = \\{q_0, q_1\\},\\ \\delta(q_1, 0) = \\emptyset \\implies S_2 = \\{q_0, q_1\\}$",
+            "vi_sao": "Quân ở $q_1$ kẹt với $0$, nhưng quân ở $q_0$ vẫn sinh lại cả $q_0$ và $q_1$."
+          },
+          {
+            "lam": "Đang ở $\\{q_0, q_1\\}$, đọc bit '$1$' cuối cùng.",
+            "tex": "$\\delta(q_0, 1) = \\{q_0\\},\\ \\delta(q_1, 1) = \\{q_2\\} \\implies S_3 = \\{q_0, q_2\\}$",
+            "vi_sao": "Gộp kết quả từ $q_0$ và $q_1$ được tập $\\{q_0, q_2\\}$, khớp đáp án D."
+          }
+        ],
+        "chot": "NFA không $\\varepsilon$ thì mỗi bước cứ lấy hợp đường đi của tất cả các ô đang đứng."
+      }
     },
     {
       "de": "DFA $M = (\\{r_0,r_1,r_2\\},\\{0,1\\},\\delta,r_0,\\{r_1\\})$, $\\delta(r_0,0)=r_0$, $\\delta(r_0,1)=r_1$, $\\delta(r_1,0)=r_2$, $\\delta(r_1,1)=r_0$, $\\delta(r_2,0)=r_1$, $\\delta(r_2,1)=r_2$. Chuỗi nhị phân $w \\neq \\varepsilon$ đọc từ bit cao. $L(M)$ là tập nào?",
@@ -158,7 +218,32 @@
         "C": "trạng thái nhận là $r_1$ (dư $1$), không phải $r_2$ (dư $2$)",
         "D": "trạng thái nhận là $r_1$ (dư $1$), không phải $r_0$ (chia hết $3$)"
       },
-      "doc_de": "DFA $r_0,r_1,r_2$ đọc nhị phân từ bit cao → kiểm quy luật $\\delta(r_k,b)=r_{(2k+b)\\bmod 3}$."
+      "doc_de": "DFA $r_0,r_1,r_2$ đọc nhị phân từ bit cao → kiểm quy luật $\\delta(r_k,b)=r_{(2k+b)\\bmod 3}$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: DFA có 3 ô $r_0, r_1, r_2$, bắt đầu tại $r_0$, nhận tại $r_1$.",
+            "tex": "$\\delta(r_0,0)=r_0,\\ \\delta(r_0,1)=r_1,\\ \\delta(r_1,0)=r_2,\\ \\delta(r_1,1)=r_0,\\ \\delta(r_2,0)=r_1,\\ \\delta(r_2,1)=r_2$",
+            "vi_sao": "Chuỗi nhị phân đọc từ bit cao nghĩa là mỗi bit mới sẽ nhân đôi giá trị cũ rồi cộng thêm bit đó."
+          },
+          {
+            "lam": "Thử đọc bit '1' (số $1$): từ $r_0$ nhảy sang $r_1$.",
+            "tex": "$r_0 \\xrightarrow{1} r_1 \\quad (1 \\bmod 3 = 1)$",
+            "vi_sao": "Số $1$ chia $3$ dư $1$, đang đứng đúng ô nhận $r_1$."
+          },
+          {
+            "lam": "Thử đọc '10' (số $2$) và '100' (số $4$) để kiểm tra quy luật.",
+            "tex": "$r_0 \\xrightarrow{1} r_1 \\xrightarrow{0} r_2 \\xrightarrow{0} r_1 \\quad (2 \\bmod 3 = 2,\\ 4 \\bmod 3 = 1)$",
+            "vi_sao": "Số $2$ vào $r_2$ (từ chối), số $4$ về $r_1$ (nhận)."
+          },
+          {
+            "lam": "Kiểm tra công thức tổng quát cho chỉ số $k \\in \\{0, 1, 2\\}$ và bit $b \\in \\{0, 1\\}$.",
+            "tex": "$\\delta(r_k, b) = r_{(2k + b) \\bmod 3}$",
+            "vi_sao": "Thêm bit $b$ vào cuối là nhân $2$ cộng $b$, nên $r_k$ chính là số dư khi chia $3$. Nhận ở $r_1$ tức chia $3$ dư $1$ (chọn B)."
+          }
+        ],
+        "chot": "DFA đọc nhị phân từ bit cao hay ẩn phép chia lấy dư theo quy luật $2k + b$."
+      }
     }
   ],
   "the_on": {
@@ -190,5 +275,41 @@
       ],
       "khi_sai": "$\\varepsilon$-NFA khác phải đọc lại hình, đừng áp công thức này."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Coi bàn cờ có nhiều quân cùng chạy. Gặp cổng $\\varepsilon$ thì tự tách thêm quân miễn phí.",
+    "phai_nho": [
+      {
+        "ct": "$S_0 = \\mathrm{ECLOSE}(q_0)$",
+        "doc": "$S_0$ là tập trạng thái lúc đầu. $\\mathrm{ECLOSE}(q_0)$ là gom $q_0$ và mọi ô đi được bằng đường $\\varepsilon$ (đường không tốn chữ).",
+        "meo_nho": "Chưa đọc chữ nào đã phải đi hết đường miễn phí $\\varepsilon$ rồi.",
+        "khi_nao": "Đề cho máy có mũi tên $\\varepsilon$ và bắt đầu ở $q_0$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$S_i = \\mathrm{ECLOSE}\\!\\left(\\bigcup_{p \\in S_{i-1}} \\delta(p, a_i)\\right)$",
+        "doc": "$S_i$ là tập trạng thái sau khi đọc chữ $a_i$. $\\delta(p, a_i)$ là các ô đi từ $p$ bằng chữ $a_i$. Dấu $\\bigcup$ là gom chung hết lại.",
+        "meo_nho": "Hai bước cố định: đi một chữ, rồi bung hết $\\varepsilon$.",
+        "khi_nao": "Mỗi lần đọc thêm một ký tự trong chuỗi.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$w \\in L \\iff S_{|w|} \\cap F \\neq \\emptyset$",
+        "doc": "$w$ là chuỗi đầu vào. $F$ là tập trạng thái nhận (ô đích). Giao khác rỗng $\\neq \\emptyset$ nghĩa là có ít nhất một ô đích.",
+        "meo_nho": "Hết chữ mà còn dính một ô đích là đậu.",
+        "khi_nao": "Đọc xong hết chuỗi và muốn chốt nhận hay loại.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "NFA thường (không có $\\varepsilon$): khỏi nhớ công thức $\\mathrm{ECLOSE}$, cứ đi một chữ rồi gom tất cả các ô đến được.",
+      "DFA (chỉ có đúng 1 đường cho mỗi chữ): khỏi nhớ tập hợp $S$, mỗi bước chỉ đứng ở đúng 1 ô."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đứng ở trạng thái đầu $q_0$, đi hết mọi mũi tên $\\varepsilon$ để lấy tập $S_0$.",
+      "Bước 2: Đọc từng chữ cái, cho mọi ô trong tập hiện tại bước theo chữ đó.",
+      "Bước 3: Từ các ô vừa tới, đi tiếp hết mọi mũi tên $\\varepsilon$. Nếu rỗng $\\emptyset$ thì kẹt luôn.",
+      "Bước 4: Hết chuỗi thì soi tập cuối với $F$. Có chung ít nhất một ô là nhận."
+    ]
+  }
 }

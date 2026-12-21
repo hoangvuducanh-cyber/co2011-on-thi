@@ -27,7 +27,33 @@
       "B": "số nhiễu, không theo cách tính nào",
       "D": "giữ nguyên giá trị đầu $K(1)=25$, quên cộng tích phân từ $1$ đến $4$"
     },
-    "doc_de": "Cho $dK/dt=f(t)$ và $K(1)$ → lấy nguyên hàm $2t^{3/2}+2t+C$, tìm $C$ từ $K(1)=25$."
+    "doc_de": "Cho $dK/dt=f(t)$ và $K(1)$ → lấy nguyên hàm $2t^{3/2}+2t+C$, tìm $C$ từ $K(1)=25$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: tốc độ $dK/dt = 3\\sqrt{t}+2$, lúc $t_1=1$ có $K(1)=25$, hỏi lúc $t_2=4$.",
+          "tex": "$f(t) = 3t^{1/2} + 2,\\quad K(1) = 25,\\quad t_2 = 4$",
+          "vi_sao": "Đổi $\\sqrt{t}$ thành $t^{1/2}$ để dễ lấy nguyên hàm."
+        },
+        {
+          "lam": "Lấy nguyên hàm từng số hạng theo công thức $\\int t^p\\,dt = t^{p+1}/(p+1)$.",
+          "tex": "$F(t) = 3 \\cdot \\dfrac{t^{3/2}}{3/2} + 2t = 2t^{3/2} + 2t$",
+          "vi_sao": "Chia cho $3/2$ tức là nhân $2/3$, nên $3 \\cdot (2/3) = 2$."
+        },
+        {
+          "lam": "Tính phần vốn tăng thêm từ $t=1$ đến $t=4$ bằng $F(4) - F(1)$.",
+          "tex": "$F(4) - F(1) = (2 \\cdot 4^{3/2} + 2 \\cdot 4) - (2 \\cdot 1 + 2 \\cdot 1) = (16 + 8) - 4 = 20$",
+          "vi_sao": "Chú ý $4^{3/2} = (\\sqrt{4})^3 = 2^3 = 8$."
+        },
+        {
+          "lam": "Cộng phần tăng thêm $20$ vào vốn ban đầu $K(1)=25$.",
+          "tex": "$K(4) = 25 + 20 = 45$",
+          "vi_sao": "Vốn cuối bằng vốn đầu cộng phần tích lũy thêm, chọn C."
+        }
+      ],
+      "chot": "Dùng $K(t_2) = K(t_1) + \\int_{t_1}^{t_2} f(t)\\,dt$ đỡ quên $C$ khi $t_1 \\ne 0$.",
+      "may_tinh": "MENU 1: tich phan tu 1 den 4 cua (3*sqrt(X)+2), roi + 25 = 45"
+    }
   },
   "nhan_dang": [
     "Vế phải chỉ phụ thuộc $t$: $\\dfrac{dK}{dt}=f(t)$",
@@ -141,7 +167,28 @@
         "B": "quên cộng hằng số $C=6$, chỉ tính $2(5)^2+3(5)=65$",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "ODE tách biến $dP/dt=4t+3$, biết $P(2)=20$ → tính $P(5)=20+\\int_2^5(4t+3)\\,dt$."
+      "doc_de": "ODE tách biến $dP/dt=4t+3$, biết $P(2)=20$ → tính $P(5)=20+\\int_2^5(4t+3)\\,dt$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: tốc độ $4t+3$, tại $t_1=2$ có $P(2)=20$, cần tìm $P(5)$.",
+            "tex": "$f(t) = 4t + 3,\\quad P(2) = 20,\\quad t_2 = 5$",
+            "vi_sao": "Vế phải chỉ có $t$ nên lấy tích phân trực tiếp."
+          },
+          {
+            "lam": "Tìm nguyên hàm $F(t)$ của $4t+3$.",
+            "tex": "$F(t) = 4 \\cdot \\dfrac{t^2}{2} + 3t = 2t^2 + 3t$",
+            "vi_sao": "Nâng mũ $t^1$ lên $t^2$ rồi chia $2$."
+          },
+          {
+            "lam": "Tính phần tăng từ $t=2$ đến $t=5$ rồi cộng với $P(2)=20$.",
+            "tex": "$P(5) = 20 + (2 \\cdot 25 + 15) - (2 \\cdot 4 + 6) = 20 + 65 - 14 = 71$",
+            "vi_sao": "Tính đúng trừ cận dưới $14$, chọn đáp án C."
+          }
+        ],
+        "chot": "Đừng lấy thẳng $F(5)=65$ mà quên trừ $F(2)$ rồi cộng $P(2)$.",
+        "may_tinh": "MENU 1: tich phan tu 2 den 5 cua (4X+3) roi + 20 = 71"
+      }
     },
     {
       "de": "Với $\\dfrac{dK}{dt}=3\\sqrt{t}+2$, vốn tăng thêm bao nhiêu từ $t=1$ đến $t=4$?",
@@ -161,7 +208,28 @@
         "C": "tính tổng vốn $K(4)=45$ chứ không phải phần tăng thêm $K(4)-K(1)$",
         "D": "thế thẳng $t=4$ vào đạo hàm $3\\sqrt{4}+2=8$ thay vì lấy tích phân"
       },
-      "doc_de": "Hỏi vốn TĂNG THÊM từ $t=1$ đến $t=4$ → lấy tích phân xác định $\\int_1^4(3\\sqrt{t}+2)\\,dt$."
+      "doc_de": "Hỏi vốn TĂNG THÊM từ $t=1$ đến $t=4$ → lấy tích phân xác định $\\int_1^4(3\\sqrt{t}+2)\\,dt$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: tốc độ $3\\sqrt{t}+2$, hỏi phần TĂNG THÊM từ $t=1$ đến $t=4$.",
+            "tex": "$\\Delta K = K(4) - K(1) = \\int_1^4 (3\\sqrt{t} + 2)\\,dt$",
+            "vi_sao": "Hỏi phần tăng thêm chứ không hỏi tổng vốn nên không cần biết $K(1)$."
+          },
+          {
+            "lam": "Tìm nguyên hàm $F(t) = 2t^{3/2} + 2t$.",
+            "tex": "$F(4) = 2 \\cdot 8 + 8 = 24,\\quad F(1) = 2 \\cdot 1 + 2 = 4$",
+            "vi_sao": "Thay hai cận $4$ và $1$ vào nguyên hàm."
+          },
+          {
+            "lam": "Trừ hai cận $F(4) - F(1)$.",
+            "tex": "$\\Delta K = 24 - 4 = 20$",
+            "vi_sao": "Chỉ lấy phần tăng thêm là $20$, chọn đáp án A."
+          }
+        ],
+        "chot": "Đọc kỹ đề hỏi 'vốn lúc $t=4$' hay 'vốn tăng thêm', hai con số khác nhau.",
+        "may_tinh": "MENU 1: tich phan tu 1 den 4 cua (3*sqrt(X)+2) = 20"
+      }
     }
   ],
   "the_on": {
@@ -202,5 +270,32 @@
       "Cộng $K(1)$: bấm $+25=\\to45$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như vòi nước chảy vào bể với tốc độ đổi từng giờ. Biết sẵn nước lúc đầu rồi cộng thêm lượng chảy vào.",
+    "phai_nho": [
+      {
+        "ct": "$K(t_2) = K(t_1) + \\int_{t_1}^{t_2} f(t)\\,dt$",
+        "doc": "Giá trị sau bằng giá trị đầu cộng tích phân tốc độ $f(t)$ từ $t_1$ đến $t_2$.",
+        "meo_nho": "Đứng ở mốc cũ, lấy tích phân đoạn giữa cộng vào là xong, khỏi tìm $C$.",
+        "khi_nao": "Thấy $dK/dt = f(t)$ chỉ có $t$, cho sẵn $K(t_1)$, hỏi $K(t_2)$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\int t^p\\,dt = \\dfrac{t^{p+1}}{p+1}$",
+        "doc": "Nguyên hàm lũy thừa: tăng số mũ lên $1$ rồi chia cho số mũ mới đó.",
+        "meo_nho": "Nâng mũ lên một, rồi chia đúng cái mũ mới đó. Nhớ $\\sqrt{t}=t^{1/2}$.",
+        "khi_nao": "Khi phải tính tay nguyên hàm các đa thức hoặc căn thức $\\sqrt{t}$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu tìm hằng số $C$: thay $t_1$ vào $F(t)+C = K(t_1)$ để tìm $C$, làm lâu hơn công thức cận một chút."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc đề xem có phải vế phải chỉ chứa biến $t$ không, lấy $t_1, K(t_1)$ và $t_2$.",
+      "Bước 2: Đổi căn $\\sqrt{t}$ thành $t^{1/2}$ nếu có, lấy nguyên hàm $F(t)$.",
+      "Bước 3: Tính $K(t_2) = K(t_1) + F(t_2) - F(t_1)$ (hoặc bấm phím tích phân trên Casio)."
+    ]
   }
 }

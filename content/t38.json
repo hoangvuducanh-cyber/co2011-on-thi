@@ -27,7 +27,27 @@
       "B": "phép hiệu để lọt chuỗi như '$ba$' ($ba\\in L$ và $ba\\notin a^*b^*$)",
       "D": "chỉ cần giao với $a^*b^*$ (chính quy) để lọc bỏ chuỗi sai thứ tự"
     },
-    "doc_de": "Chứng minh $L$ không chính quy bằng tính chất đóng → giao $L$ với $a^*b^*$ để thu về $L_0=\\{a^n b^n\\}$."
+    "doc_de": "Chứng minh $L$ không chính quy bằng tính chất đóng → giao $L$ với $a^*b^*$ để thu về $L_0=\\{a^n b^n\\}$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: biết $L_0 = \\{a^n b^n\\}$ không chính quy, cần chứng minh $L = \\{w : \\#_a(w) = \\#_b(w)\\}$ không chính quy.",
+          "tex": "$L_0 = \\{a^n b^n \\mid n \\ge 0\\},\\qquad L = \\{w \\in \\{a, b\\}^* : \\#_a(w) = \\#_b(w)\\}$",
+          "vi_sao": "Nhận thấy $L_0$ chính là các chuỗi trong $L$ có thêm điều kiện $a$ đứng trước $b$."
+        },
+        {
+          "lam": "Thử phép hợp (A) và phép hiệu (B) với $a^*b^*$ để loại phương án sai.",
+          "tex": "$a \\in L \\cup a^*b^* \\implies \\neq L_0;\\qquad ba \\in L \\setminus a^*b^* \\implies \\neq L_0$",
+          "vi_sao": "Hợp chứa cả chuỗi lệch ($a$), hiệu chứa chuỗi sai thứ tự ($ba$) nên không ra $L_0$."
+        },
+        {
+          "lam": "Dùng phép giao (C): lấy $L \\cap L(a^*b^*)$ và áp dụng tính chất đóng.",
+          "tex": "$L \\cap L(a^*b^*) = \\{a^n b^n\\} = L_0$",
+          "vi_sao": "Nếu $L$ chính quy, vì $a^*b^*$ chính quy nên giao $L_0$ cũng phải chính quy, mâu thuẫn (chọn C)."
+        }
+      ],
+      "chot": "Muốn lọc thứ tự các ký tự trong $L$ để quy về $a^n b^n$, dùng phép GIAO $\\cap$ với $a^*b^*$."
+    }
   },
   "nhan_dang": [
     "Cho $1$ ngôn ngữ không chính quy đã biết, hỏi ngôn ngữ khác.",
@@ -145,7 +165,27 @@
         "C": "hợp $L'\\cup a^*b^*$ chứa cả chuỗi $a\\ne b$ lẫn $a^nb^n$, không bằng $L$",
         "D": "$L'\\setminus a^*b^*$ chỉ chứa chuỗi không có dạng $a^*b^*$, không bằng $L$"
       },
-      "doc_de": "Thấy $L'$ là phần bù của ngôn ngữ không chính quy $L$ → dùng ngay tính đóng dưới phép BÙ."
+      "doc_de": "Thấy $L'$ là phần bù của ngôn ngữ không chính quy $L$ → dùng ngay tính đóng dưới phép BÙ.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: biết $L = \\{\\#_a = \\#_b\\}$ không chính quy, xét ngôn ngữ $L' = \\{\\#_a \\neq \\#_b\\}$.",
+            "tex": "$L' = \\Sigma^* \\setminus L = \\overline{L}$",
+            "vi_sao": "Mỗi chuỗi chỉ có thể có số $a$ bằng số $b$ hoặc khác số $b$, nên $L'$ là phần bù của $L$."
+          },
+          {
+            "lam": "Loại thử phép giao (A) để tránh bẫy: $L' \\cap a^*b^*$ ra $\\{a^m b^n \\mid m \\neq n\\}$ chứ không phải $a^n b^n$.",
+            "tex": "$L' \\cap a^*b^* = \\{a^m b^n \\mid m \\neq n\\} \\neq L_0$",
+            "vi_sao": "Giao $L'$ với $a^*b^*$ không thu được ngay $L_0$."
+          },
+          {
+            "lam": "Áp dụng tính đóng dưới phép bù (B) để suy ra mâu thuẫn.",
+            "tex": "$L'\\text{ chính quy} \\implies \\overline{L'} = L\\text{ chính quy (mâu thuẫn)}$",
+            "vi_sao": "Vì ngôn ngữ chính quy đóng dưới phép bù nên $L'$ không thể chính quy (chọn B)."
+          }
+        ],
+        "chot": "Gặp cặp ngôn ngữ trái ngược hoàn toàn (như $=$ và $\\neq$), dùng luôn phép BÙ."
+      }
     },
     {
       "de": "Biết $\\{a^n b^n\\}$ không chính quy. Để chứng minh $L = \\{a^n b^m c^{n+m} \\mid n, m \\ge 0\\}$ không chính quy bằng tính chất đóng, giao $L$ với ngôn ngữ chính quy nào?",
@@ -167,7 +207,27 @@
         "C": "$L\\cap c^*$ ép $n=m=0$ nên chỉ còn $\\{\\varepsilon\\}$ (chính quy)",
         "D": "phép hợp không lọc bỏ các biến thừa để quy về $\\{a^n c^n\\}$"
       },
-      "doc_de": "Chứng minh $a^n b^m c^{n+m}$ không chính quy → giao với $a^*c^*$ để ép $m=0$, thu về $a^n c^n$."
+      "doc_de": "Chứng minh $a^n b^m c^{n+m}$ không chính quy → giao với $a^*c^*$ để ép $m=0$, thu về $a^n c^n$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $L = \\{a^n b^m c^{n+m} \\mid n, m \\ge 0\\}$, cần chọn ngôn ngữ chính quy $R$ để giao ra tập không chính quy.",
+            "tex": "$L = \\{a^n b^m c^{n+m} \\mid n, m \\ge 0\\}$",
+            "vi_sao": "Muốn đơn giản hóa $L$ về dạng quen $a^n c^n$ thì ta cần triệt tiêu hoàn toàn chữ $b$ (ép $m = 0$)."
+          },
+          {
+            "lam": "Thử giao $L$ với đáp án A ($a^*b^*$) và C ($c^*$).",
+            "tex": "$L \\cap a^*b^* = \\{\\varepsilon\\};\\qquad L \\cap c^* = \\{\\varepsilon\\}$",
+            "vi_sao": "Nếu ép thiếu $c$ hoặc thiếu $a$, phần giao thu hẹp còn mỗi $\\{\\varepsilon\\}$ (chính quy), không gây mâu thuẫn."
+          },
+          {
+            "lam": "Thử giao $L$ với đáp án B ($a^*c^*$).",
+            "tex": "$L \\cap a^*c^* = \\{a^n c^n \\mid n \\ge 0\\}$",
+            "vi_sao": "Không có $b$ nên ép $m = 0$, thu được $\\{a^n c^n\\}$ không chính quy giống $\\{a^n b^n\\}$ (chọn B)."
+          }
+        ],
+        "chot": "Ngôn ngữ có $3$ chữ $a, b, c$ muốn bỏ chữ nào thì giao với regex chỉ chứa $2$ chữ còn lại."
+      }
     }
   ],
   "the_on": {
@@ -209,5 +269,32 @@
       ],
       "khi_sai": "$R$ chứa $b$ thì giao chưa ra ngay ngôn ngữ quen thuộc."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Coi phép giao như cái rây lọc. Ta lấy ngôn ngữ lạ $L$ rây qua một tập chính quy quen thuộc $R$ để lòi ra đúng $a^n b^n$.",
+    "phai_nho": [
+      {
+        "ct": "$L\\text{ và }R\\text{ chính quy} \\implies L \\cap R\\text{ chính quy}$",
+        "doc": "Chính quy đóng dưới $\\cap, \\cup, \\overline{L}, \\setminus$. Nếu $L\\cap R$ không chính quy mà $R$ chính quy thì $L$ cũng không.",
+        "meo_nho": "Muốn chứng minh $L$ KHÔNG chính quy mà lười bơm: ghép $L$ với $R$ quen để ra $a^nb^n$.",
+        "khi_nao": "Đề bảo chứng minh ngôn ngữ không chính quy bằng tính chất đóng (không bơm).",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "Đóng: $\\cup,\\ \\cap,\\ \\overline{L},\\ \\setminus,\\ L_1L_2,\\ L^*,\\ L^R$ | Không đóng: hợp vô hạn, tập con",
+        "doc": "Mọi phép toán hữu hạn giữ tính chính quy. Gom vô hạn ngôn ngữ hoặc lấy tập con tùy ý thì có thể làm mất tính chính quy.",
+        "meo_nho": "Chính quy đóng gần hết các phép cơ bản, chỉ sợ 'vô hạn' và 'tập con'.",
+        "khi_nao": "Câu hỏi lý thuyết chọn phép toán giữ hoặc không giữ tính chính quy.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Chọn $R$ để giao $L$: khỏi mò mẫm, dùng $a^*b^*$ hay $a^*c^*$ để ép thứ tự chữ cái hoặc xóa bớt một chữ ở giữa."
+    ],
+    "quy_trinh": [
+      "Bước 1: Giả sử phản chứng $L$ là ngôn ngữ chính quy.",
+      "Bước 2: Nếu $L$ là phần bù của ngôn ngữ đã biết không chính quy, dùng ngay phép bù $\\overline{L}$.",
+      "Bước 3: Nếu $L$ bị trộn thứ tự hay dư biến, giao $L$ với $a^*b^*$ (hoặc $a^*c^*$) để lọc về đúng $a^n b^n$."
+    ]
+  }
 }

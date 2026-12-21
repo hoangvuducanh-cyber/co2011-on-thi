@@ -27,7 +27,33 @@
       "C": "số nhiễu, không theo cách tính nào",
       "D": "bỏ qua di cư $-0{,}1P$, lấy luôn sức chứa $K=100$"
     },
-    "doc_de": "Logistic có thêm $-mP$ hỏi cân bằng → giải $r(1-P/K)-m=0$ tức $P^*=K(1-m/r)$."
+    "doc_de": "Logistic có thêm $-mP$ hỏi cân bằng → giải $r(1-P/K)-m=0$ tức $P^*=K(1-m/r)$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: $r=0{,}5$, $K=100$, tỉ lệ di cư $m=0{,}1$; hiện tại $P_0=50$ chỉ là nhiễu.",
+          "tex": "$r = 0{,}5,\\quad K = 100,\\quad m = 0{,}1$",
+          "vi_sao": "Điểm cân bằng không phụ thuộc số hươu hiện tại ($50$)."
+        },
+        {
+          "lam": "Đặt đạo hàm $dP/dt = 0$ để tìm nơi quần thể đứng yên.",
+          "tex": "$0{,}5P\\left(1 - \\dfrac{P}{100}\\right) - 0{,}1P = 0$",
+          "vi_sao": "Cân bằng nghĩa là tốc độ thay đổi bằng $0$."
+        },
+        {
+          "lam": "Chia hai vế cho $P$ (với $P > 0$) để giải phương trình bậc nhất.",
+          "tex": "$0{,}5\\left(1 - \\dfrac{P}{100}\\right) = 0{,}1 \\implies 1 - \\dfrac{P}{100} = \\dfrac{0{,}1}{0{,}5} = 0{,}2$",
+          "vi_sao": "Nhớ chia $0{,}1$ cho $0{,}5$, không chia là ra nhầm $90$."
+        },
+        {
+          "lam": "Tính ra $P^*$ rồi chọn đáp án gần $P^*$ nhất theo yêu cầu đề.",
+          "tex": "$\\dfrac{P^*}{100} = 0{,}8 \\implies P^* = 80 \\approx 75$",
+          "vi_sao": "Nghiệm đúng là $80$, đề yêu cầu chọn gần đúng nhất trong $\\{75,50,150,100\\}$ nên chọn A ($75$)."
+        }
+      ],
+      "chot": "Gặp câu Everwood tính ra $P^*=80$, đừng hoảng khi không thấy $80$, đề cố tình bảo chọn gần nhất là $75$ (A).",
+      "may_tinh": "MENU 1: 100 * (1 - 0.1/0.5) = 80"
+    }
   },
   "nhan_dang": [
     "$\\dfrac{dP}{dt}=rP\\left(1-\\dfrac{P}{K}\\right)$ trừ thêm $mP$ hoặc hằng số $H$",
@@ -136,7 +162,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "bỏ qua di cư $-0{,}06P$, lấy luôn sức chứa $K=200$"
       },
-      "doc_de": "Cho $rP(1-P/K)-mP$ hỏi cân bằng dương → chia bỏ $P$, giải $P^*=K(1-m/r)$."
+      "doc_de": "Cho $rP(1-P/K)-mP$ hỏi cân bằng dương → chia bỏ $P$, giải $P^*=K(1-m/r)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $r=0{,}3$, $K=200$, tỉ lệ di cư $m=0{,}06$.",
+            "tex": "$r = 0{,}3,\\quad K = 200,\\quad m = 0{,}06$",
+            "vi_sao": "Đều khớp dạng chuẩn $rP(1-P/K)-mP$."
+          },
+          {
+            "lam": "Tính tỉ lệ giảm sức chứa $m/r$ do di cư gây ra.",
+            "tex": "$\\dfrac{m}{r} = \\dfrac{0{,}06}{0{,}3} = 0{,}2$",
+            "vi_sao": "Phải chia $m$ cho $r$ trước khi trừ vào $1$."
+          },
+          {
+            "lam": "Thay vào công thức $P^* = K(1 - m/r)$ để tìm điểm cân bằng dương.",
+            "tex": "$P^* = 200(1 - 0{,}2) = 200 \\cdot 0{,}8 = 160$",
+            "vi_sao": "Sức chứa hiệu dụng còn $80\\%$ tức $160$, chọn B."
+          }
+        ],
+        "chot": "Nhớ lấy $m$ chia $r$ trước khi trừ từ $1$, đừng lấy luôn $K=200$.",
+        "may_tinh": "MENU 1: 200 * (1 - 0.06/0.3) = 160"
+      }
     },
     {
       "de": "Thu hoạch cố định mỗi năm: $\\dfrac{dP}{dt}=0{,}4P\\left(1-\\dfrac{P}{100}\\right)-6$. Điểm cân bằng ổn định (lớn hơn) gần nhất là",
@@ -157,7 +204,28 @@
         "B": "nhầm đỉnh parabol $K/2=50$ (tăng trưởng cực đại) làm điểm cân bằng",
         "D": "bỏ qua thu hoạch $-6$, lấy sức chứa $K=100$"
       },
-      "doc_de": "Logistic trừ hằng số thu hoạch $H$ → giải phương trình bậc $2$, chọn nghiệm lớn ổn định."
+      "doc_de": "Logistic trừ hằng số thu hoạch $H$ → giải phương trình bậc $2$, chọn nghiệm lớn ổn định.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $r=0{,}4$, $K=100$, thu hoạch hằng số $H=6$ (không nhân $P$).",
+            "tex": "$\\dfrac{dP}{dt} = 0{,}4P\\left(1 - \\dfrac{P}{100}\\right) - 6 = 0$",
+            "vi_sao": "Không có $P$ ở số $6$ nên phải giải phương trình bậc hai."
+          },
+          {
+            "lam": "Nhân bung ngoặc và nhân cả hai vế cho $-250$ cho đẹp hệ số.",
+            "tex": "$0{,}4P - 0{,}004P^2 - 6 = 0 \\implies P^2 - 100P + 1500 = 0$",
+            "vi_sao": "Đưa về phương trình bậc hai chuẩn $ax^2+bx+c=0$."
+          },
+          {
+            "lam": "Bấm giải hai nghiệm rồi chọn nghiệm lớn làm điểm ổn định.",
+            "tex": "$P = 50 \\pm \\sqrt{1000} \\implies P_1 \\approx 18{,}4,\\quad P_2 \\approx 81{,}6$",
+            "vi_sao": "Giữa hai nghiệm, đạo hàm dương nên mọi điểm đẩy lên nghiệm lớn $81{,}6$, chọn C."
+          }
+        ],
+        "chot": "Thu hoạch hằng số có $2$ nghiệm dương: nghiệm nhỏ là ngưỡng sập, nghiệm lớn là cân bằng ổn định.",
+        "may_tinh": "MENU 9 2 2: nhap -0.004, 0.4, -6 -> 81.62 va 18.38"
+      }
     }
   ],
   "the_on": {
@@ -201,5 +269,26 @@
       "Nếu SOLVE ra $0$, thử giá trị đầu $50$ hoặc $100$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như hồ cá tự đẻ theo sức chứa nhưng mỗi ngày bị câu bớt đi. Điểm cân bằng là lúc số cá đẻ bằng đúng số cá mất.",
+    "phai_nho": [
+      {
+        "ct": "$P^* = K\\left(1 - \\dfrac{m}{r}\\right)$",
+        "doc": "Nếu di cư/đánh bắt theo tỉ lệ $mP$, điểm cân bằng dương tụt xuống còn $K(1-m/r)$.",
+        "meo_nho": "Đánh bắt bớt phần $m$, thì sức chứa tụt đi đúng tỉ lệ $m$ chia $r$.",
+        "khi_nao": "Thấy $dP/dt = rP(1-P/K) - mP$ hỏi điểm cân bằng.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Không nhớ công thức cũng được: cứ đặt $dP/dt = 0$, bỏ $P$ chung rồi giải bậc nhất là ra ngay $P^*$.",
+      "Nếu trừ hằng số $H$ (không nhân $P$): đặt $dP/dt=0$ ra phương trình bậc $2$, nghiệm ổn định là nghiệm lớn."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đặt $dP/dt = 0$.",
+      "Bước 2: Nếu trừ $mP$: kiểm $m<r$ rồi tính $P^* = K(1-m/r)$ (nếu $m\\ge r$ thì chỉ còn $P^*=0$).",
+      "Bước 3: Nếu đề hỏi 'gần đúng nhất' mà không có số khớp y, chọn đáp án sát $P^*$ nhất."
+    ]
   }
 }

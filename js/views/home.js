@@ -109,6 +109,7 @@
       '<div class="cta-grid">' +
       '<a class="cta-big pri" href="#thithu">Thi thử 25 câu · 80 phút<small>60% Hệ ĐL · 40% Automata</small></a>' +
       '<a class="cta-big" href="#luyen">Luyện tốc độ<small>Nhận dạng nhanh + bấm đáp án</small></a>' +
+      '<a class="cta-big" href="#nho" id="home-nho-cta">🧠 Thẻ nhớ: <span id="home-nho-count">…</span><small>Lật thẻ công thức phải nhớ</small></a>' +
       '<a class="cta-big" href="#solo">Ôn lỗi (' + mistakes.length + ' câu)<small>Chỉ làm lại câu hay sai</small></a>' +
       '</div>' +
       '</div>' +
@@ -154,6 +155,21 @@
 
     container.innerHTML = html;
     RENDER.wireFolds(container);
+
+    RENDER.loadAllTopics().then(function (allData) {
+      if (ctx.isCancelled && ctx.isCancelled()) return;
+      var cntEl = container.querySelector('#home-nho-count');
+      if (!cntEl) return;
+      var cardIds = [];
+      (allData.topics || []).forEach(function (t) {
+        var list = t && t.de_hieu && Array.isArray(t.de_hieu.phai_nho) ? t.de_hieu.phai_nho : [];
+        list.forEach(function (item, idx) {
+          if (item && item.ct) cardIds.push(RENDER.formulaCardId(t.id, idx));
+        });
+      });
+      var mastered = STORE.countNhoMastered(cardIds);
+      cntEl.textContent = mastered + '/' + cardIds.length + ' đã thuộc';
+    });
 
     var btnExam = container.querySelector('#btn-edit-exam');
     if (btnExam) {

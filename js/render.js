@@ -447,7 +447,8 @@
       ghi_chu: raw.ghi_chu || '',
       loi_giai: Array.isArray(raw.loi_giai) ? raw.loi_giai : [],
       sai: (raw.sai && typeof raw.sai === 'object') ? raw.sai : null,
-      doc_de: raw.doc_de || ''
+      doc_de: raw.doc_de || '',
+      giai_de: (raw.giai_de && typeof raw.giai_de === 'object') ? raw.giai_de : null
     };
   }
 
@@ -974,6 +975,131 @@
     containerEl.appendChild(wrap);
   }
 
+  function renderMathBlock(str, extraCls) {
+    var s = String(str == null ? '' : str).trim();
+    if (!s) return '';
+    var cls = 'formula-card dh-formula-big' + (extraCls ? ' ' + extraCls : '');
+    if (s.slice(0, 2) === '$$' && s.slice(-2) === '$$' && s.length > 4 && s.slice(2, -2).indexOf('$') < 0) {
+      return '<div class="' + cls + '"><div class="formula-scroll">' + tex(s.slice(2, -2), true) + '</div></div>';
+    }
+    if (s.charAt(0) === '$' && s.charAt(s.length - 1) === '$' && s.length > 2 && s.slice(1, -1).indexOf('$') < 0) {
+      return '<div class="' + cls + '"><div class="formula-scroll">' + tex(s.slice(1, -1), true) + '</div></div>';
+    }
+    if (s.indexOf('$') >= 0) {
+      return '<div class="' + cls + ' is-mixed"><div class="formula-scroll">' + rich(s) + '</div></div>';
+    }
+    return '<div class="' + cls + '"><div class="formula-scroll">' + tex(s, true) + '</div></div>';
+  }
+
+  function formulaCardId(tid, idx) {
+    return String(tid || '') + ':' + String(idx);
+  }
+
+  function renderPhaiNhoCard(item, opts) {
+    opts = opts || {};
+    if (!item || typeof item !== 'object') return '';
+    var isThuoc = String(item.muc || '').toLowerCase() === 'thuoc';
+    var badgeHTML = isThuoc
+      ? '<span class="dh-muc-badge is-thuoc">THUỘC</span>'
+      : '<span class="dh-muc-badge is-hieu">HIỂU</span>';
+    var cardId = (opts.tid !== undefined && opts.idx !== undefined) ? formulaCardId(opts.tid, opts.idx) : '';
+    var added = cardId && window.STORE && typeof STORE.isNhoAdded === 'function' ? STORE.isNhoAdded(cardId) : false;
+    var addBtn = (opts.showAddBtn !== false && cardId)
+      ? '<button type="button" class="pill-btn dh-add-nho-btn" data-nho-add="' + esc(cardId) + '" aria-pressed="' + String(added) + '">' +
+        (added ? '✓ Đã trong thẻ nhớ' : '+ Thêm vào thẻ nhớ') + '</button>'
+      : '';
+
+    return (
+      '<article class="dh-nho-card ' + (isThuoc ? 'is-thuoc' : 'is-hieu') + '">' +
+      '<div class="dh-nho-head">' +
+      '<div class="dh-nho-tags">' + badgeHTML + (opts.titlePrefix ? '<span class="badge">' + esc(opts.titlePrefix) + '</span>' : '') + '</div>' +
+      addBtn +
+      '</div>' +
+      (item.ct ? renderMathBlock(item.ct) : '') +
+      (item.doc ? '<div class="dh-nho-line dh-doc"><span class="dh-lbl">Đọc là:</span> <span>' + rich(item.doc) + '</span></div>' : '') +
+      (item.meo_nho ? '<div class="dh-nho-line dh-meo"><span class="dh-lbl">💡 Mẹo nhớ:</span> <span>' + rich(item.meo_nho) + '</span></div>' : '') +
+      (item.khi_nao ? '<div class="dh-nho-line dh-khinao"><span class="dh-lbl">🔎 Khi nào dùng:</span> <span>' + rich(item.khi_nao) + '</span></div>' : '') +
+      '</article>'
+    );
+  }
+
+  function renderDeHieuBikip(t, opts) {
+    opts = opts || {};
+    var dh = t && t.de_hieu && typeof t.de_hieu === 'object' ? t.de_hieu : null;
+    if (!dh) return '';
+    var parts = [];
+
+    if (dh.hinh_dung) {
+      parts.push(
+        '<div class="dh-section dh-hinhdung">' +
+        '<div class="dh-sec-title"><span aria-hidden="true">🖼️</span> <span>Hình dung</span></div>' +
+        '<div class="dh-hinhdung-text">' + rich(dh.hinh_dung) + '</div>' +
+        '</div>'
+      );
+    }
+
+    if (Array.isArray(dh.phai_nho) && dh.phai_nho.length) {
+      parts.push(
+        '<div class="dh-section">' +
+        '<div class="dh-sec-title"><span aria-hidden="true">🧠</span> <span>Công thức phải nhớ</span></div>' +
+        '<div class="dh-nho-list">' +
+        dh.phai_nho.map(function (item, idx) {
+          return renderPhaiNhoCard(item, { tid: t.id, idx: idx, showAddBtn: opts.showAddBtn !== false });
+        }).join('') +
+        '</div>' +
+        '</div>'
+      );
+    }
+
+    if (Array.isArray(dh.khoi_nho) && dh.khoi_nho.length) {
+      parts.push(
+        '<div class="dh-section dh-khoinho">' +
+        '<div class="dh-sec-title"><span aria-hidden="true">🧘</span> <span>Khỏi nhớ (suy ra được)</span></div>' +
+        '<ul class="dh-khoinho-list">' +
+        dh.khoi_nho.map(function (k) {
+          return '<li>' + rich(k) + '</li>';
+        }).join('') +
+        '</ul>' +
+        '</div>'
+      );
+    }
+
+    if (Array.isArray(dh.quy_trinh) && dh.quy_trinh.length) {
+      parts.push(
+        '<div class="dh-section dh-quytrinh">' +
+        '<div class="dh-sec-title"><span aria-hidden="true">🪜</span> <span>Quy trình giải</span></div>' +
+        '<ol class="dh-flow-steps">' +
+        dh.quy_trinh.map(function (step, idx) {
+          var cleanStep = String(step || '').replace(/^Bước\s*\d+\s*[:.]\s*/i, '');
+          return '<li class="dh-flow-item">' +
+            '<span class="dh-flow-num">' + (idx + 1) + '</span>' +
+            '<span class="dh-flow-txt">' + rich(cleanStep) + '</span>' +
+            '</li>';
+        }).join('') +
+        '</ol>' +
+        '</div>'
+      );
+    }
+
+    if (!parts.length) return '';
+    return '<div class="dh-bikip-wrap">' + parts.join('') + '</div>';
+  }
+
+  function wireNhoButtons() {
+    if (document._nhoWired) return;
+    document._nhoWired = true;
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-nho-add]') : null;
+      if (!btn || !window.STORE || typeof STORE.toggleNhoAdded !== 'function') return;
+      var cardId = btn.getAttribute('data-nho-add');
+      var added = STORE.toggleNhoAdded(cardId);
+      document.querySelectorAll('[data-nho-add="' + cardId + '"]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(added));
+        b.textContent = added ? '✓ Đã trong thẻ nhớ' : '+ Thêm vào thẻ nhớ';
+      });
+    });
+  }
+
   window.RENDER = {
     esc: esc,
     tex: tex,
@@ -1008,6 +1134,11 @@
     formatSecClock: formatSecClock,
     createVideoSegmentEl: createVideoSegmentEl,
     renderVideoBlock: renderVideoBlock,
-    renderVideoToggle: renderVideoToggle
+    renderVideoToggle: renderVideoToggle,
+    renderMathBlock: renderMathBlock,
+    formulaCardId: formulaCardId,
+    renderPhaiNhoCard: renderPhaiNhoCard,
+    renderDeHieuBikip: renderDeHieuBikip,
+    wireNhoButtons: wireNhoButtons
   };
 })();

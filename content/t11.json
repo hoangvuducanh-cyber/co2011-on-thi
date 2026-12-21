@@ -27,7 +27,33 @@
       "B": "nhầm điểm cân bằng $x^*=-2$ thành $-4$ (lấy luôn $-b$)",
       "C": "đáp án đúng đã là $4\\cdot3^{100}-2$ ở D (khớp $u_0=2, u_1=10$)"
     },
-    "doc_de": "Cho $u_n=3u_{n-1}+4$ hỏi $u_{100}$ → tìm $x^*=4/(1-3)=-2$, dùng $u_n=x^*+(u_0-x^*)r^n$."
+    "doc_de": "Cho $u_n=3u_{n-1}+4$ hỏi $u_{100}$ → tìm $x^*=4/(1-3)=-2$, dùng $u_n=x^*+(u_0-x^*)r^n$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: hệ $u_n = 3u_{n-1} + 4$, số đầu $u_0 = 2$, hỏi $u_{100}$.",
+          "tex": "$r = 3,\\quad b = 4,\\quad u_0 = 2,\\quad n = 100$",
+          "vi_sao": "Số hạng $n=100$ quá lớn nên phải tìm công thức đóng."
+        },
+        {
+          "lam": "Tìm điểm cân bằng $x^* = b/(1-r)$.",
+          "tex": "$x^* = \\dfrac{4}{1 - 3} = \\dfrac{4}{-2} = -2$",
+          "vi_sao": "Lấy $1-3=-2$ ở mẫu, nhớ giữ đúng dấu trừ."
+        },
+        {
+          "lam": "Tính độ lệch ban đầu $d_0 = u_0 - x^*$.",
+          "tex": "$d_0 = 2 - (-2) = 4$",
+          "vi_sao": "Trừ cho $-2$ thành cộng $2$; đừng lấy $u_0=2$ làm $d_0$ kẻo dính bẫy A."
+        },
+        {
+          "lam": "Lắp vào công thức tổng quát $u_n = x^* + d_0 r^n$ và thay $n=100$.",
+          "tex": "$u_n = -2 + 4 \\cdot 3^n \\implies u_{100} = 4 \\cdot 3^{100} - 2$",
+          "vi_sao": "Thử nhanh $n=0 \\to 4-2=2$, $n=1 \\to 12-2=10$ (khớp $3\\cdot 2+4$), chọn D."
+        }
+      ],
+      "chot": "Nhớ trừ đúng dấu $u_0 - x^*$ và luôn thử lại $n=0, n=1$ vào đáp án trước khi chốt.",
+      "may_tinh": "MENU 1: 2 = , roi 3*Ans+4 = (ra 10, 34). Thu 4*3^1 - 2 = 10"
+    }
   },
   "nhan_dang": [
     "Cho $u_n$ theo $u_{n-1}$ và hỏi số hạng rất lớn như $u_{100}$",
@@ -135,7 +161,33 @@
         "C": "tính sai dấu cân bằng thành $x^*=+3$ (thay $u_0=1$ ra $7\\ne1$)",
         "D": "nhân $2^{10}$ với $u_0=1$ và cộng thẳng $b=3$"
       },
-      "doc_de": "Cho $u_n=2u_{n-1}+3$, $u_0=1$ → tính $x^*=-3$ trước, kiểm $u_0, u_1=5$ để loại đáp án."
+      "doc_de": "Cho $u_n=2u_{n-1}+3$, $u_0=1$ → tính $x^*=-3$ trước, kiểm $u_0, u_1=5$ để loại đáp án.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $u_n = 2u_{n-1} + 3$, $u_0 = 1$, hỏi $u_{10}$.",
+            "tex": "$r = 2,\\quad b = 3,\\quad u_0 = 1,\\quad n = 10$",
+            "vi_sao": "Xác định đủ các tham số của dãy."
+          },
+          {
+            "lam": "Tính điểm cân bằng $x^* = b/(1-r)$.",
+            "tex": "$x^* = \\dfrac{3}{1 - 2} = -3$",
+            "vi_sao": "Mẫu $1-2 = -1$ nên $x^*=-3$."
+          },
+          {
+            "lam": "Tính độ lệch đầu $d_0 = u_0 - x^*$.",
+            "tex": "$d_0 = 1 - (-3) = 4$",
+            "vi_sao": "Cẩn thận: $d_0 = 4$, không phải $3$ hay $1$."
+          },
+          {
+            "lam": "Viết công thức $u_{10}$ và kiểm tra với $u_1 = 2(1)+3 = 5$.",
+            "tex": "$u_{10} = 4 \\cdot 2^{10} - 3,\\quad u_1 = 4 \\cdot 2 - 3 = 5$",
+            "vi_sao": "Khớp $u_0=1$ và $u_1=5$, chọn đáp án A."
+          }
+        ],
+        "chot": "Độ lệch đứng trước $r^n$ là $u_0 - x^*$, tuyệt đối không bốc $b$ hay $u_0$ gắn vào.",
+        "may_tinh": "MENU 1: 4 * 2^10 - 3 = 4093"
+      }
     },
     {
       "de": "Cho $u_n=0{,}5u_{n-1}+4$ với $u_0=2$. Khi $n$ rất lớn, $u_n$ tiến tới:",
@@ -156,7 +208,28 @@
         "C": "tưởng dãy tăng mãi nhưng thực ra $|r|=0{,}5<1$ nên hội tụ",
         "D": "chỉ thấy $0{,}5^n\\to0$ mà quên phần điểm cân bằng $x^*=8$"
       },
-      "doc_de": "Cho $u_n=0{,}5u_{n-1}+4$ hỏi $n\\to\\infty$ → vì $|0{,}5|<1$ nên $u_n\\to x^*=4/(1-0{,}5)$."
+      "doc_de": "Cho $u_n=0{,}5u_{n-1}+4$ hỏi $n\\to\\infty$ → vì $|0{,}5|<1$ nên $u_n\\to x^*=4/(1-0{,}5)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $u_n = 0{,}5u_{n-1} + 4$, $u_0 = 2$, hỏi giới hạn khi $n$ rất lớn.",
+            "tex": "$r = 0{,}5,\\quad b = 4,\\quad u_0 = 2$",
+            "vi_sao": "Vì $|r|=0{,}5 < 1$ nên $r^n$ sẽ biến mất khi $n$ lớn."
+          },
+          {
+            "lam": "Kiểm điều kiện $|r|<1$ rồi viết $u_n = x^* + r^n(u_0 - x^*)$.",
+            "tex": "$|0{,}5| < 1 \\implies 0{,}5^n \\to 0 \\implies u_n \\to x^*$",
+            "vi_sao": "Phần độ lệch co về $0$, chỉ còn lại điểm cân bằng $x^*$."
+          },
+          {
+            "lam": "Tính $x^* = b/(1-r)$.",
+            "tex": "$x^* = \\dfrac{4}{1 - 0{,}5} = \\dfrac{4}{0{,}5} = 8$",
+            "vi_sao": "Dãy tiến dần về $8$, chọn đáp án B."
+          }
+        ],
+        "chot": "Khi $|r|<1$, $r^n \\to 0$ nên dài hạn $u_n$ tiến thẳng về $x^* = b/(1-r)$.",
+        "may_tinh": "MENU 1: 4 / (1 - 0.5) = 8"
+      }
     }
   ],
   "the_on": {
@@ -197,5 +270,26 @@
       "$u_{100}$ quá lớn → chỉ kiểm với $n$ nhỏ"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như leo cầu thang mà mỗi bậc cao gấp $r$ lần trước. Muốn tính nhanh bậc thứ $100$, phải đứng từ mặt sàn chuẩn $x^*$ mà đo.",
+    "phai_nho": [
+      {
+        "ct": "$u_n = x^* + r^n(u_0 - x^*)$",
+        "doc": "Giá trị bước $n$ bằng điểm cân bằng $x^*$ cộng $r^n$ nhân độ lệch ban đầu $(u_0 - x^*)$.",
+        "meo_nho": "Đứng yên cộng $r$ mũ $n$ nhân độ lệch đầu. Thử lại $n=0$ và $n=1$ là chắc ăn.",
+        "khi_nao": "Cho $u_n = r\\,u_{n-1} + b$ và $u_0$, hỏi công thức $u_n$ hoặc $u_{100}$ khi $n$ quá lớn.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "$x^* = b/(1-r)$: chính là điểm đứng yên ở dạng 1, thay $u_n=u_{n-1}=x^*$ là ra.",
+      "Mẹo thi trắc nghiệm: thế $n=0$ và $n=1$ vào $4$ đáp án xem cái nào khớp $u_0, u_1$ là chọn ngay."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc hệ $u_n = r\\,u_{n-1}+b$ lấy đúng $r, b$ và $u_0$.",
+      "Bước 2: Tính $x^* = b/(1-r)$, rồi tính độ lệch ban đầu $d_0 = u_0 - x^*$.",
+      "Bước 3: Viết $u_n = x^* + d_0 r^n$, rồi kiểm tra bằng cách thay $n=0$ và $n=1$."
+    ]
   }
 }

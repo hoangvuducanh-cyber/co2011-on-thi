@@ -27,7 +27,33 @@
       "C": "vì $\\lambda_1=1{,}3>1$ nên $X_n$ tăng vô hạn, không hội tụ hữu hạn",
       "D": "lấy nhầm phần tử đường chéo $1{,}1$ làm trị riêng trội"
     },
-    "doc_de": "Hệ $X_{n+1}=AX_n$ hỏi dài hạn → giải $\\det(A-\\lambda I)=0$ tìm $\\lambda_1$ trội và véc-tơ riêng $v_1$."
+    "doc_de": "Hệ $X_{n+1}=AX_n$ hỏi dài hạn → giải $\\det(A-\\lambda I)=0$ tìm $\\lambda_1$ trội và véc-tơ riêng $v_1$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: ma trận chuyển $A$ ($2\\times 2$) và trạng thái đầu $X_0$. Tính vết và định thức.",
+          "tex": "$A = \\begin{bmatrix} 1{,}1 & 0{,}4 \\\\ 0{,}2 & 0{,}9 \\end{bmatrix},\\ X_0 = \\begin{bmatrix} 30 \\\\ 0 \\end{bmatrix};\\quad \\mathrm{tr}(A) = 2{,}0,\\ \\det(A) = 0{,}91$",
+          "vi_sao": "Tính nhanh vết và định thức để lập phương trình đặc trưng."
+        },
+        {
+          "lam": "Giải phương trình đặc trưng tìm hai trị riêng $\\lambda_1, \\lambda_2$.",
+          "tex": "$\\lambda^2 - 2\\lambda + 0{,}91 = 0 \\implies \\lambda_1 = 1{,}3,\\quad \\lambda_2 = 0{,}7$",
+          "vi_sao": "Vì $|1{,}3| > |0{,}7|$ nên tốc độ tăng dài hạn là nhân $1{,}3$, tức tăng $30\\%$ mỗi kỳ."
+        },
+        {
+          "lam": "Thay $\\lambda_1 = 1{,}3$ vào dòng $1$ của $(A - 1{,}3 I)v_1 = 0$.",
+          "tex": "$(1{,}1 - 1{,}3)x + 0{,}4y = 0 \\iff -0{,}2x + 0{,}4y = 0 \\iff x = 2y$",
+          "vi_sao": "Từ một phương trình là suy thẳng ra tỉ lệ véc-tơ riêng $x : y = 2 : 1$."
+        },
+        {
+          "lam": "Kiểm tra thành phần theo $v_1$ có khác $0$ hay không rồi chốt đáp án.",
+          "tex": "$X_0 = 10\\begin{bmatrix}2\\\\1\\end{bmatrix} + 10\\begin{bmatrix}1\\\\-1\\end{bmatrix} \\implies c_1 = 10 \\neq 0$",
+          "vi_sao": "Vì $c_1 \\neq 0$ nên $X_n$ tăng $30\\%$ mỗi kỳ theo tỉ lệ $2 : 1$ (chọn A)."
+        }
+      ],
+      "chot": "Tốc độ dài hạn là trị riêng trội $\\lambda_1$, còn tỉ lệ $x:y$ lấy ngay từ $(A-\\lambda_1 I)v=0$.",
+      "may_tinh": "MENU 9 2 2 nhập 1, -2, 0.91 ra 1.3 và 0.7."
+    }
   },
   "nhan_dang": [
     "Hệ $X_{n+1} = A X_n$ với ma trận $2\\times 2$ (tổng cột có thể khác $1$).",
@@ -140,7 +166,28 @@
         "C": "tỉ lệ chuyển $30\\%$ và $20\\%$ không bằng nhau nên không chia đều $500:500$",
         "D": "lấy nhầm phần trăm ở lại $70\\%, 80\\%$ rồi đoán $700:300$"
       },
-      "doc_de": "Hệ Markov bảo toàn $1000$ xe → tìm cân bằng $0{,}3A=0{,}2B$ rồi chia tổng $1000$ theo tỉ lệ $2:3$."
+      "doc_de": "Hệ Markov bảo toàn $1000$ xe → tìm cân bằng $0{,}3A=0{,}2B$ rồi chia tổng $1000$ theo tỉ lệ $2:3$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: mỗi kỳ $70\\%$ ở lại $A$ ($30\\%$ qua $B$), $80\\%$ ở lại $B$ ($20\\%$ qua $A$), tổng $1000$ xe.",
+            "tex": "$A = \\begin{bmatrix} 0{,}7 & 0{,}2 \\\\ 0{,}3 & 0{,}8 \\end{bmatrix},\\qquad x + y = 1000$",
+            "vi_sao": "Tổng mỗi cột đều bằng $1$ (bảo toàn số xe), nên chắc chắn trị riêng trội $\\lambda_1 = 1$."
+          },
+          {
+            "lam": "Tìm cân bằng dài hạn bằng cách giải $(A - I)v = 0$.",
+            "tex": "$(0{,}7 - 1)x + 0{,}2y = 0 \\iff 0{,}3x = 0{,}2y \\iff \\dfrac{x}{y} = \\dfrac{2}{3}$",
+            "vi_sao": "Lượng xe rời $A$ ($0{,}3x$) phải bằng đúng lượng xe rời $B$ ($0{,}2y$)."
+          },
+          {
+            "lam": "Chia tổng $1000$ xe theo tỉ lệ $2 : 3$.",
+            "tex": "$x = 1000\\cdot\\dfrac{2}{2+3} = 400,\\qquad y = 1000 - 400 = 600$",
+            "vi_sao": "Lâu dài có $400$ xe ở $A$ và $600$ xe ở $B$ (chọn A)."
+          }
+        ],
+        "chot": "Bài Markov bảo toàn tổng chỉ cần cho lượng đi khỏi $A$ bằng lượng đi khỏi $B$.",
+        "may_tinh": "0.3x = 0.2y -> x = 2/3 y; 1000 / (2 + 3) * 2 = 400."
+      }
     },
     {
       "de": "Hệ $X_{n+1} = \\begin{bmatrix}0{,}6 & 0{,}2\\\\ 0{,}1 & 0{,}5\\end{bmatrix}X_n$, $X_0 = (100; 50)^T$. Hành vi khi $n \\to \\infty$ là:",
@@ -161,7 +208,28 @@
         "C": "chỉ giữ nguyên khi trị riêng trội bằng $1$; ở đây $|\\lambda_1|=0{,}7<1$",
         "D": "hai trị riêng đều dương ($0{,}7$ và $0{,}4$) nên tiến đơn điệu về $0$"
       },
-      "doc_de": "Hệ $X_{n+1}=AX_n$ hỏi $n\\to\\infty$ → tìm trị riêng của $A$: mọi $|\\lambda|<1$ thì $X_n\\to(0;0)^T$."
+      "doc_de": "Hệ $X_{n+1}=AX_n$ hỏi $n\\to\\infty$ → tìm trị riêng của $A$: mọi $|\\lambda|<1$ thì $X_n\\to(0;0)^T$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: ma trận $A = \\begin{bmatrix} 0{,}6 & 0{,}2 \\\\ 0{,}1 & 0{,}5 \\end{bmatrix}$, tìm hành vi khi $n \\to \\infty$.",
+            "tex": "$\\mathrm{tr}(A) = 0{,}6 + 0{,}5 = 1{,}1;\\qquad \\det(A) = 0{,}6\\cdot 0{,}5 - 0{,}2\\cdot 0{,}1 = 0{,}28$",
+            "vi_sao": "Tính vết và định thức để tìm hai trị riêng xem lớn hơn hay nhỏ hơn $1$."
+          },
+          {
+            "lam": "Giải phương trình đặc trưng của $A$.",
+            "tex": "$\\lambda^2 - 1{,}1\\lambda + 0{,}28 = 0 \\implies \\lambda_1 = 0{,}7,\\quad \\lambda_2 = 0{,}4$",
+            "vi_sao": "Thử lại tổng $0{,}7+0{,}4=1{,}1$ và tích $0{,}28$ đều khớp."
+          },
+          {
+            "lam": "So sánh độ lớn hai trị riêng với $1$.",
+            "tex": "$|\\lambda_1| = 0{,}7 < 1 \\quad \\text{và} \\quad |\\lambda_2| = 0{,}4 < 1 \\implies X_n \\to \\begin{bmatrix}0\\\\0\\end{bmatrix}$",
+            "vi_sao": "Cả hai lũy thừa $0{,}7^n$ và $0{,}4^n$ đều tiến về $0$, nên $X_n$ hội tụ về $(0; 0)^T$ (chọn A)."
+          }
+        ],
+        "chot": "Cả hai trị riêng có độ lớn nhỏ hơn $1$ thì hệ luôn co hết về $(0; 0)^T$.",
+        "may_tinh": "MENU 9 2 2 nhập 1, -1.1, 0.28 ra 0.7 và 0.4."
+      }
     }
   ],
   "the_on": {
@@ -191,5 +259,33 @@
       ],
       "khi_sai": "Phải kiểm $\\det(A) = \\lambda_1\\lambda_2$ xem $\\lambda_1$ thử có đúng không."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Hệ $2$ chiều như hai làn đường riêng. Làn nào có tốc độ nhân $\\lambda$ lớn nhất thì càng chạy lâu càng chiếm hết toàn bộ.",
+    "phai_nho": [
+      {
+        "ct": "$\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = 0$",
+        "doc": "$\\mathrm{tr}(A)$ là tổng đường chéo chính, $\\det(A)$ là định thức của ma trận $A$. Nghiệm $\\lambda$ là tốc độ nhân mỗi kỳ.",
+        "meo_nho": "Lam-đa bình TRỪ vết nhân lam-đa CỘNG định thức bằng không.",
+        "khi_nao": "Đề cho hệ $X_{n+1} = A X_n$ và hỏi tốc độ tăng hoặc hành vi dài hạn.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$(A - \\lambda_1 I)v_1 = 0$",
+        "doc": "$\\lambda_1$ là trị riêng có $|\\lambda_1|$ lớn nhất (trội). $v_1$ là hướng riêng ứng với $\\lambda_1$, cho biết tỉ lệ $x_n : y_n$.",
+        "meo_nho": "Lấy đường chéo trừ $\\lambda_1$, giải một dòng là ra tỉ lệ $x : y$.",
+        "khi_nao": "Đề hỏi tỉ lệ $x_n : y_n$ hoặc phân bố xe dài hạn khi $n \\to \\infty$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Hỏi về $(0,0)$ hay vô cùng: khỏi tìm $v_1$, chỉ cần coi cả hai $|\\lambda_i| < 1$ (về $0$) hay có cái $> 1$ (vô cùng).",
+      "Bài Markov (mỗi cột cộng lại bằng $1$): khỏi giải phương trình bậc $2$, trị riêng trội luôn là $\\lambda_1 = 1$, chỉ cần giải $(A - I)v = 0$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Tính tổng đường chéo $\\mathrm{tr}(A)$ và định thức $\\det(A)$, lập phương trình $\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = 0$.",
+      "Bước 2: Bấm máy tìm $\\lambda_1, \\lambda_2$; chọn $\\lambda_1$ có $|\\lambda_1|$ lớn nhất làm tốc độ dài hạn.",
+      "Bước 3: Thay $\\lambda_1$ vào một dòng của $(A - \\lambda_1 I)v_1 = 0$ để tìm tỉ lệ $x : y$."
+    ]
+  }
 }

@@ -27,7 +27,38 @@
       "C": "công thức đúng đã là A (thay $t=0\\to500$ và $t=1\\to1500$ đều khớp)",
       "D": "số nhiễu, không theo cách tính nào"
     },
-    "doc_de": "Logistic rời rạc hỏi $x(t)$ biết $x(0), x(1)$ → thế thử $t=1$ vào từng đáp án xem có ra $1500$ không."
+    "doc_de": "Logistic rời rạc hỏi $x(t)$ biết $x(0), x(1)$ → thế thử $t=1$ vào từng đáp án xem có ra $1500$ không.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: tối đa $K=5000$, thả $x_0=500$, sau $1$ năm gấp ba nên $x_1=1500$.",
+          "tex": "$K = 5000,\\quad x_0 = 500,\\quad x_1 = 3 \\times 500 = 1500$",
+          "vi_sao": "Đừng nhầm $3$ là hệ số mãi mãi, chỉ riêng năm $1$ mới gấp ba."
+        },
+        {
+          "lam": "Tính tỉ số chỗ trống trên số cá ở năm $0$ (tức hằng số $A$).",
+          "tex": "$A = \\dfrac{5000 - 500}{500} = \\dfrac{4500}{500} = 9$",
+          "vi_sao": "Lúc đầu chỗ trống nhiều gấp $9$ lần số cá."
+        },
+        {
+          "lam": "Tính tỉ số chỗ trống trên số cá ở năm $1$.",
+          "tex": "$\\text{odds}_1 = \\dfrac{5000 - 1500}{1500} = \\dfrac{3500}{1500} = \\dfrac{7}{3}$",
+          "vi_sao": "Sau $1$ năm chỗ trống giảm xuống chỉ còn $7/3$ lần số cá."
+        },
+        {
+          "lam": "Chia hai tỉ số để tìm hệ số co $q$ mỗi năm.",
+          "tex": "$q = \\dfrac{7/3}{9} = \\dfrac{7}{27}$",
+          "vi_sao": "Mỗi năm tỉ số chỗ trống co lại nhân $7/27$."
+        },
+        {
+          "lam": "Viết $x(t) = K/(1+Aq^t)$ rồi nhân tử và mẫu với $500$ để khớp đề.",
+          "tex": "$x(t) = \\dfrac{5000}{1 + 9(7/27)^t} = \\dfrac{2500000}{4500(7/27)^t + 500}$",
+          "vi_sao": "Thử lại $t=0\\to 500$, $t=1\\to 1500$ khớp y đề, chọn A."
+        }
+      ],
+      "chot": "Nhìn $4$ đáp án dài ngoằng thì chỉ việc bấm thử $t=1$ xem công thức nào ra $1500$ là ăn ngay.",
+      "may_tinh": "MENU 1: 2500000 / (4500*(7/27)^1 + 500) = 1500"
+    }
   },
   "nhan_dang": [
     "\"logistic\" kèm mốc từng năm ($t=1$, \"năm $t$\")",
@@ -127,7 +158,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Logistic rời rạc cho $K=1000, x_0=100, x_1=250$ → tính odds $(K-x)/x$: từ $9$ xuống $3$ ($q=1/3$)."
+      "doc_de": "Logistic rời rạc cho $K=1000, x_0=100, x_1=250$ → tính odds $(K-x)/x$: từ $9$ xuống $3$ ($q=1/3$).",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: tối đa $K=1000$, $x_0=100$, năm $1$ có $x_1=250$, hỏi năm $2$.",
+            "tex": "$K = 1000,\\quad x_0 = 100,\\quad x_1 = 250$",
+            "vi_sao": "Cần tính tỉ số trống/cá ở năm $0$ và năm $1$."
+          },
+          {
+            "lam": "Tính $\\text{odds}_0$ và $\\text{odds}_1$ rồi chia nhau ra $q$.",
+            "tex": "$\\text{odds}_0 = \\dfrac{900}{100} = 9,\\quad \\text{odds}_1 = \\dfrac{750}{250} = 3 \\implies q = \\dfrac{3}{9} = \\dfrac{1}{3}$",
+            "vi_sao": "Mỗi năm tỉ số chỗ trống giảm đi $3$ lần."
+          },
+          {
+            "lam": "Tính $\\text{odds}_2 = 9 \\cdot (1/3)^2 = 1$ rồi suy ra số cá $x(2)$.",
+            "tex": "$x(2) = \\dfrac{1000}{1 + 1} = 500$",
+            "vi_sao": "Khi trống bằng cá ($\\text{odds}=1$) thì cá bằng một nửa sức chứa ($500$), chọn B."
+          }
+        ],
+        "chot": "Tính odds từng năm nhân với $q$ rất nhanh, đỡ phải viết cả phân số lớn.",
+        "may_tinh": "MENU 1: 1000 / (1 + 9*(1/3)^2) = 500"
+      }
     },
     {
       "de": "Cùng hồ trên, sau mấy năm số cá đạt $900$?",
@@ -147,7 +199,28 @@
         "C": "tại $t=5$ odds là $1/27$, đã vượt qua mốc $900$ con",
         "D": "tại $t=6$ odds là $1/81$, đã vượt xa mốc $900$ con"
       },
-      "doc_de": "Hỏi lúc đạt $900$ con → tính odds đích $(1000-900)/900=1/9$, giải $9\\cdot(1/3)^t=1/9$."
+      "doc_de": "Hỏi lúc đạt $900$ con → tính odds đích $(1000-900)/900=1/9$, giải $9\\cdot(1/3)^t=1/9$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: dùng hồ trên ($A=9, q=1/3$), hỏi sau mấy năm cá đạt $900$.",
+            "tex": "$K = 1000,\\quad A = 9,\\quad q = \\dfrac{1}{3},\\quad x(t) = 900$",
+            "vi_sao": "Giữ nguyên $A$ và $q$ vừa tìm được ở câu trên."
+          },
+          {
+            "lam": "Tính odds cần đạt tại mức $x(t)=900$ con.",
+            "tex": "$\\text{odds}_t = \\dfrac{1000 - 900}{900} = \\dfrac{100}{900} = \\dfrac{1}{9}$",
+            "vi_sao": "Đưa bài toán về phương trình mũ đơn giản."
+          },
+          {
+            "lam": "Giải phương trình $9 \\cdot (1/3)^t = 1/9$ để tìm $t$.",
+            "tex": "$\\left(\\dfrac{1}{3}\\right)^t = \\dfrac{1}{81} = \\left(\\dfrac{1}{3}\\right)^4 \\implies t = 4$",
+            "vi_sao": "Sau đúng $4$ năm thì cá đạt $900$ con, chọn đáp án B."
+          }
+        ],
+        "chot": "Dùng tỉ số $(K-x)/x$ giúp giải ngược tìm $t$ siêu gọn chỉ trong $2$ dòng.",
+        "may_tinh": "MENU 1: 1000 / (1 + 9*(1/3)^4) = 900"
+      }
     }
   ],
   "the_on": {
@@ -190,5 +263,25 @@
       "Bấm CALC lần nữa để đổi $X$ ($X$ là ALPHA ))"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Thay vì nhìn số cá $x_t$, ta nhìn tỉ số chỗ trống chia số cá. Mỗi năm tỉ số này co lại theo hệ số $q$.",
+    "phai_nho": [
+      {
+        "ct": "$\\text{odds}_t = \\dfrac{K - x_t}{x_t} = A\\,q^t$",
+        "doc": "Tỉ số chỗ trống chia cá lúc $t$ giảm theo cấp số nhân $A\\,q^t$, với $A=\\text{odds}_0$ và $q=\\text{odds}_1/\\text{odds}_0$.",
+        "meo_nho": "Lấy trống chia cá ở năm $0$ và năm $1$, chia nhau ra hệ số co $q$.",
+        "khi_nao": "Bài logistic rời rạc cho $K$, $x_0$, $x_1$, hỏi công thức $x(t)$ hoặc $x(2), t$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "$x_t = K / (1 + A q^t)$: khỏi học thuộc riêng, nó giống hệt logistic liên tục chỉ thay $e^{-rt}$ bằng $q^t$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc đề lấy sức chứa $K$, năm đầu $x_0$ và năm kế tiếp $x_1$.",
+      "Bước 2: Tính $\\text{odds}_0 = (K-x_0)/x_0$ (đây là $A$) và $\\text{odds}_1 = (K-x_1)/x_1$.",
+      "Bước 3: Lấy $q = \\text{odds}_1 / \\text{odds}_0$, rồi viết $x_t = K / (1 + A q^t)$ (hoặc thử thẳng $t=1$ vào đáp án)."
+    ]
   }
 }

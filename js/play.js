@@ -557,56 +557,216 @@
 
       var tipMeo = t && Array.isArray(t.ta_dao) && t.ta_dao[0] && t.ta_dao[0].meo ? t.ta_dao[0].meo : '';
 
+      var deHieu = t && t.de_hieu && typeof t.de_hieu === 'object' ? t.de_hieu : null;
+      var phaiNhoList = deHieu && Array.isArray(deHieu.phai_nho) ? deHieu.phai_nho : [];
+      var phaiNhoHTML = phaiNhoList.length ? (
+        '<section class="panel dh-section dh-play-nho">' +
+        '<div class="dh-sec-title"><span aria-hidden="true">🧠</span> <span>Công thức phải nhớ</span></div>' +
+        '<div class="dh-nho-list">' +
+        phaiNhoList.map(function (item, idx) {
+          return RENDER.renderPhaiNhoCard(item, { tid: q.tid, idx: idx, showAddBtn: true });
+        }).join('') +
+        '</div>' +
+        '</section>'
+      ) : '';
+
+      var giaiDe = (q.giai_de && typeof q.giai_de === 'object' && Array.isArray(q.giai_de.steps) && q.giai_de.steps.length)
+        ? q.giai_de
+        : null;
+
       var solEl = container.querySelector('#play-sol');
       if (solEl) {
-        solEl.innerHTML =
+        var verdictHTML =
           '<div class="play-verdict ' + (correct ? 'is-good anim-pop' : 'is-bad anim-shake') + '">' +
           '<div class="play-verdict-msg">' + (correct ? '✔ ' : '✘ ') + RENDER.esc(msg) + '</div>' +
           '<div class="play-verdict-meta">' +
           (correct ? ('+' + gain + ' XP · ') : ('Đáp án: ' + RENDER.esc(ans) + ' · ')) +
           elapsedSec.toFixed(1) + 's' +
           '</div>' +
-          '</div>' +
-          '' + // ghi_chu là ghi chú nội bộ khi soạn, không hiện cho người học
+          '</div>';
 
-          (proHTML ? (
-            '<div class="panel play-pro-box">' +
-            '<div class="play-box-title">👁 Pro đọc đề thế này</div>' +
-            proHTML +
-            '</div>'
-          ) : '') +
-          stepsHTML +
-          '<div id="play-vid-slot"></div>' +
-          (!correct ? (
-            '<div class="panel play-cause-box">' +
-            '<div style="font-weight:800;margin-bottom:8px">Sai vì… <span class="muted" style="font-weight:600">(lưu vào Sổ lỗi)</span></div>' +
-            '<div class="btn-row" id="play-causes">' +
-            STORE.CAUSES.map(function (c) {
-              return '<button type="button" class="pill-btn" data-cause="' + RENDER.esc(c) + '">' + RENDER.esc(c) + '</button>';
-            }).join('') +
-            '</div>' +
-            '<div class="badge ok" id="play-cause-ok" hidden style="margin-top:8px">✓ Đã ghi vào sổ lỗi</div>' +
-            '</div>'
-          ) : '') +
-          (tipMeo ? (
-            '<div class="play-tip">💡 <b>Mẹo:</b> ' + RENDER.rich(tipMeo) + '</div>'
-          ) : '') +
+        var causeBoxHTML = !correct ? (
+          '<div class="panel play-cause-box">' +
+          '<div style="font-weight:800;margin-bottom:8px">Sai vì… <span class="muted" style="font-weight:600">(lưu vào Sổ lỗi)</span></div>' +
+          '<div class="btn-row" id="play-causes">' +
+          STORE.CAUSES.map(function (c) {
+            return '<button type="button" class="pill-btn" data-cause="' + RENDER.esc(c) + '">' + RENDER.esc(c) + '</button>';
+          }).join('') +
+          '</div>' +
+          '<div class="badge ok" id="play-cause-ok" hidden style="margin-top:8px">✓ Đã ghi vào sổ lỗi</div>' +
+          '</div>'
+        ) : '';
+
+        var nextRowHTML =
           '<div class="play-next-row">' +
           '<button type="button" class="pill-btn pri play-next-btn" id="play-next">' +
           (isLast ? (isDead ? 'Xem kết quả (hết mạng) →' : 'Xem kết quả →') : 'Câu tiếp →') +
           ' <small>(Enter)</small></button>' +
           '</div>';
 
-        solEl.removeAttribute('hidden');
-        RENDER.wireFolds(solEl);
-        RENDER.wireHL(solEl);
+        if (giaiDe) {
+          var slowTotal = giaiDe.steps.length;
+          var slowHTML =
+            '<section class="panel dh-slow-wrap" id="dh-slow-wrap">' +
+            '<div class="dh-slow-head">' +
+            '<div class="dh-sec-title" style="margin-bottom:0"><span aria-hidden="true">🪜</span> <span>Giải kiểu chậm mà chắc</span></div>' +
+            '<span class="badge real" id="dh-step-badge">Bước 1/' + slowTotal + '</span>' +
+            '</div>' +
+            '<div class="dh-step-prog" role="progressbar" aria-valuemin="1" aria-valuemax="' + slowTotal + '" aria-valuenow="1"><i id="dh-step-bar" style="width:' + Math.round(100 / slowTotal) + '%"></i></div>' +
+            '<ol class="dh-slow-list" id="dh-slow-list"></ol>' +
+            (slowTotal > 1 ? (
+              '<div class="btn-row dh-slow-actions" id="dh-slow-actions">' +
+              '<button type="button" class="pill-btn pri dh-step-next-btn" id="dh-step-next">Bước tiếp ▶</button>' +
+              '<button type="button" class="pill-btn" id="dh-step-all">Hiện hết (' + slowTotal + ' bước)</button>' +
+              '</div>'
+            ) : '') +
+            (giaiDe.may_tinh ? (
+              '<div class="dh-casio-box">' +
+              '<div class="dh-casio-lbl"><span aria-hidden="true">🔢</span> <span>Bấm Casio câu này</span></div>' +
+              '<div class="dh-casio-keys">' + RENDER.casioLine(giaiDe.may_tinh) + '</div>' +
+              '</div>'
+            ) : '') +
+            '</section>';
 
-        if (hasMainStepper) {
-          activeStepper = mountStepper(solEl, t, {
-            idPrefix: 'play',
-            autoPlay: !correct,
-            isCancelled: function () { return destroyed; }
-          });
+          var chotHTML = giaiDe.chot ? (
+            '<section class="dh-chot-card">' +
+            '<div class="dh-chot-head"><span aria-hidden="true">📌</span> <span>Chốt để nhớ cho lần sau</span></div>' +
+            '<div class="dh-chot-text">' + RENDER.rich(giaiDe.chot) + '</div>' +
+            '</section>'
+          ) : '';
+
+          var otherWaysParts = [];
+          if (proHTML) {
+            otherWaysParts.push(
+              '<div class="panel play-pro-box">' +
+              '<div class="play-box-title">👁 Pro đọc đề thế này</div>' +
+              proHTML +
+              '</div>'
+            );
+          }
+          if (stepsHTML) otherWaysParts.push(stepsHTML);
+          if (causeBoxHTML) otherWaysParts.push(causeBoxHTML);
+          if (tipMeo) {
+            otherWaysParts.push('<div class="play-tip">💡 <b>Mẹo:</b> ' + RENDER.rich(tipMeo) + '</div>');
+          }
+
+          var moreFoldHTML = otherWaysParts.length ? (
+            '<details class="bikip-fold dh-more-fold" id="play-more-fold">' +
+            '<summary>Xem thêm cách khác ▾</summary>' +
+            '<div class="bikip-body dh-more-body">' + otherWaysParts.join('') + '</div>' +
+            '</details>'
+          ) : '';
+
+          solEl.innerHTML =
+            verdictHTML +
+            phaiNhoHTML +
+            slowHTML +
+            chotHTML +
+            '<div id="play-vid-slot"></div>' +
+            moreFoldHTML +
+            nextRowHTML;
+
+          solEl.removeAttribute('hidden');
+          RENDER.wireFolds(solEl);
+          RENDER.wireHL(solEl);
+          RENDER.wireNhoButtons(solEl);
+
+          var revealedSteps = 1;
+          var slowListEl = solEl.querySelector('#dh-slow-list');
+          var badgeEl = solEl.querySelector('#dh-step-badge');
+          var barEl = solEl.querySelector('#dh-step-bar');
+          var progWrap = solEl.querySelector('.dh-step-prog');
+          var actionsRow = solEl.querySelector('#dh-slow-actions');
+          var btnNextStep = solEl.querySelector('#dh-step-next');
+          var btnAllSteps = solEl.querySelector('#dh-step-all');
+
+          function renderSlowSteps() {
+            if (!slowListEl) return;
+            var shown = giaiDe.steps.slice(0, revealedSteps);
+            slowListEl.innerHTML = shown.map(function (st, si) {
+              var lamText = (st && st.lam) ? st.lam : ('Bước ' + (si + 1));
+              var texStr = (st && st.tex) ? st.tex : '';
+              var viSao = (st && st.vi_sao) ? st.vi_sao : '';
+              return (
+                '<li class="dh-slow-step">' +
+                '<div class="dh-slow-step-top">' +
+                '<span class="dh-step-num">' + (si + 1) + '</span>' +
+                '<div class="dh-step-lam">' + RENDER.rich(lamText) + '</div>' +
+                '</div>' +
+                (texStr ? RENDER.renderMathBlock(texStr, 'is-step') : '') +
+                (viSao ? '<div class="dh-step-visao"><b>vì:</b> ' + RENDER.rich(viSao) + '</div>' : '') +
+                '</li>'
+              );
+            }).join('');
+
+            if (badgeEl) badgeEl.textContent = 'Bước ' + revealedSteps + '/' + slowTotal;
+            if (barEl) barEl.style.width = Math.round((revealedSteps * 100) / slowTotal) + '%';
+            if (progWrap) progWrap.setAttribute('aria-valuenow', String(revealedSteps));
+            if (actionsRow) actionsRow.hidden = revealedSteps >= slowTotal;
+          }
+
+          renderSlowSteps();
+          if (btnNextStep) {
+            btnNextStep.onclick = function () {
+              if (revealedSteps < slowTotal) {
+                revealedSteps += 1;
+                renderSlowSteps();
+              }
+            };
+          }
+          if (btnAllSteps) {
+            btnAllSteps.onclick = function () {
+              revealedSteps = slowTotal;
+              renderSlowSteps();
+            };
+          }
+
+          var moreFoldEl = solEl.querySelector('#play-more-fold');
+          if (hasMainStepper && moreFoldEl) {
+            moreFoldEl.addEventListener('toggle', function () {
+              if (moreFoldEl.open) {
+                if (!activeStepper) {
+                  activeStepper = mountStepper(solEl, t, {
+                    idPrefix: 'play',
+                    autoPlay: false,
+                    isCancelled: function () { return destroyed; }
+                  });
+                } else {
+                  activeStepper.remount();
+                }
+              }
+            });
+          }
+        } else {
+          solEl.innerHTML =
+            verdictHTML +
+            phaiNhoHTML +
+            (proHTML ? (
+              '<div class="panel play-pro-box">' +
+              '<div class="play-box-title">👁 Pro đọc đề thế này</div>' +
+              proHTML +
+              '</div>'
+            ) : '') +
+            stepsHTML +
+            '<div id="play-vid-slot"></div>' +
+            causeBoxHTML +
+            (tipMeo ? (
+              '<div class="play-tip">💡 <b>Mẹo:</b> ' + RENDER.rich(tipMeo) + '</div>'
+            ) : '') +
+            nextRowHTML;
+
+          solEl.removeAttribute('hidden');
+          RENDER.wireFolds(solEl);
+          RENDER.wireHL(solEl);
+          RENDER.wireNhoButtons(solEl);
+
+          if (hasMainStepper) {
+            activeStepper = mountStepper(solEl, t, {
+              idPrefix: 'play',
+              autoPlay: !correct,
+              isCancelled: function () { return destroyed; }
+            });
+          }
         }
 
         var vidSlot = solEl.querySelector('#play-vid-slot');

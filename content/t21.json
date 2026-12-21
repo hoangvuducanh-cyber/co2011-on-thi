@@ -27,7 +27,42 @@
       "B": "quên đếm trạng thái chết $\\emptyset=\\delta(\\{q_0\\},b)$ nên chỉ ra $5$",
       "C": "$2^3=8$ là tổng số tập con, không phải số tập đạt được từ $\\{q_0\\}$"
     },
-    "doc_de": "NFA sang DFA bằng subset construction → liệt kê dần từ $\\{q_0\\}$ bằng BFS, tính cả $\\emptyset$."
+    "doc_de": "NFA sang DFA bằng subset construction → liệt kê dần từ $\\{q_0\\}$ bằng BFS, tính cả $\\emptyset$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: NFA có $3$ trạng thái, bắt đầu từ $\\{q_0\\}$, bảng chuyển theo $a, b$, tính cả $\\emptyset$.",
+          "tex": "$q_0:(a\\to\\{q_1,q_2\\},\\ b\\to\\emptyset),\\ q_1:(a\\to\\emptyset,\\ b\\to\\{q_1\\}),\\ q_2:(a\\to\\{q_2\\},\\ b\\to\\{q_0\\})$",
+          "vi_sao": "Chép gọn luật chuyển để tra nhanh khi hợp tập."
+        },
+        {
+          "lam": "Xét dòng 1 là tập đầu $A = \\{q_0\\}$: đọc $a$ và $b$.",
+          "tex": "$A=\\{q_0\\}:\\ a\\to\\{q_1,q_2\\}=B,\\quad b\\to\\emptyset=C$",
+          "vi_sao": "Xuất hiện hai tập mới là $B = \\{q_1, q_2\\}$ và trạng thái chết $C = \\emptyset$."
+        },
+        {
+          "lam": "Xét dòng 2 là $B = \\{q_1, q_2\\}$: hợp đường đi của $q_1$ và $q_2$.",
+          "tex": "$B:\\ a\\to \\emptyset \\cup \\{q_2\\} = \\{q_2\\}=D,\\quad b\\to \\{q_1\\} \\cup \\{q_0\\} = \\{q_0,q_1\\}=E$",
+          "vi_sao": "Sinh thêm hai tập mới là $D = \\{q_2\\}$ và $E = \\{q_0, q_1\\}$."
+        },
+        {
+          "lam": "Xét dòng 3 là $C = \\emptyset$ và dòng 4 là $D = \\{q_2\\}$.",
+          "tex": "$C:\\ a\\to\\emptyset,\\ b\\to\\emptyset;\\qquad D:\\ a\\to\\{q_2\\}=D,\\ b\\to\\{q_0\\}=A$",
+          "vi_sao": "Tập rỗng luôn đứng yên tại $\\emptyset$; tập $D$ không sinh tập nào mới."
+        },
+        {
+          "lam": "Xét dòng 5 là $E = \\{q_0, q_1\\}$.",
+          "tex": "$E:\\ a\\to\\{q_1,q_2\\}\\cup\\emptyset=B,\\quad b\\to\\emptyset\\cup\\{q_1\\}=\\{q_1\\}=F$",
+          "vi_sao": "Sinh ra tập mới cuối cùng là $F = \\{q_1\\}$."
+        },
+        {
+          "lam": "Xét dòng 6 là $F = \\{q_1\\}$ và chốt tổng số trạng thái.",
+          "tex": "$F:\\ a\\to\\emptyset=C,\\ b\\to\\{q_1\\}=F \\implies |Q_D| = 6$",
+          "vi_sao": "Hết tập mới. Đếm từ $A$ đến $F$ được đúng $6$ trạng thái (chọn D)."
+        }
+      ],
+      "chot": "Cứ mở bảng từng dòng từ $\\{q_0\\}$ theo kiểu hàng chờ, thấy $\\emptyset$ nhớ đếm thành 1 trạng thái."
+    }
   },
   "nhan_dang": [
     "Cho NFA, hỏi số trạng thái, số trạng thái nhận hoặc ô của DFA.",
@@ -131,7 +166,32 @@
         "C": "$8$ và $4$ đếm cả $2^3$ tập con, gồm tập không đạt được",
         "D": "bỏ sót một tập đạt được khi mở từ $\\{q_0,q_1\\}$"
       },
-      "doc_de": "Subset construction hỏi số nút và nút nhận → mở BFS từ $\\{q_0\\}$ rồi đếm tập có giao $F\\ne\\emptyset$."
+      "doc_de": "Subset construction hỏi số nút và nút nhận → mở BFS từ $\\{q_0\\}$ rồi đếm tập có giao $F\\ne\\emptyset$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: NFA có $3$ nút, ô nhận cũ $F = \\{q_2\\}$. Mở bảng từ $\\{q_0\\}$.",
+            "tex": "$\\{q_0\\}:\\ 0\\to\\{q_0,q_1\\},\\ 1\\to\\{q_0\\}$",
+            "vi_sao": "Sinh tập mới đầu tiên là $\\{q_0, q_1\\}$, không sinh tập rỗng."
+          },
+          {
+            "lam": "Xét tập $\\{q_0, q_1\\}$: hợp đường đi của $q_0$ và $q_1$.",
+            "tex": "$\\{q_0,q_1\\}:\\ 0\\to\\{q_0,q_1,q_2\\},\\ 1\\to\\{q_0,q_2\\}$",
+            "vi_sao": "Sinh thêm hai tập mới là $\\{q_0, q_1, q_2\\}$ và $\\{q_0, q_2\\}$."
+          },
+          {
+            "lam": "Xét nốt hai tập mới vừa sinh (lưu ý $q_2$ không đi đâu nữa).",
+            "tex": "$\\{q_0,q_1,q_2\\}:\\ 0\\to\\{q_0,q_1,q_2\\},\\ 1\\to\\{q_0,q_2\\};\\quad \\{q_0,q_2\\}:\\ 0\\to\\{q_0,q_1\\},\\ 1\\to\\{q_0\\}$",
+            "vi_sao": "Không còn tập nào mới sinh ra nữa nên dừng bảng."
+          },
+          {
+            "lam": "Đếm tổng số tập và số tập có chứa $q_2$.",
+            "tex": "$|Q_D| = 4,\\quad F_D = \\{\\{q_0,q_1,q_2\\},\\ \\{q_0,q_2\\}\\} \\implies 2\\text{ nhận}$",
+            "vi_sao": "Đạt được $4$ trạng thái, trong đó $2$ tập chứa $q_2$ nên chọn A."
+          }
+        ],
+        "chot": "Tập nào có mặt ô nhận gốc thì tập đó thành ô nhận của DFA."
+      }
     },
     {
       "de": "NFA $N = (\\{q_0,q_1,q_2\\},\\{0,1\\},\\delta,q_0,\\{q_1,q_2\\})$: $\\delta(q_0,0)=\\{q_0,q_1\\}$, $\\delta(q_0,1)=\\{q_0\\}$, $\\delta(q_1,0)=\\{q_1,q_2\\}$, $\\delta(q_1,1)=\\{q_0\\}$, $\\delta(q_2,0)=\\{q_2\\}$, $\\delta(q_2,1)=\\{q_0\\}$. Gọi $s_{\\mathrm{sub}}$ là số nút DFA từ tập con, $s_{\\min}$ là số nút DFA tối tiểu. $(s_{\\mathrm{sub}}, s_{\\min})$ là?",
@@ -151,7 +211,27 @@
         "B": "từ $\\{q_0\\}$ chỉ đạt được $3$ tập, không tới $4$ tập",
         "D": "từ $\\{q_0\\}$ tới được $3$ tập phân biệt $\\{q_0\\}, \\{q_0,q_1\\}, \\{q_0,q_1,q_2\\}$"
       },
-      "doc_de": "Hỏi cặp $(s_{\\mathrm{sub}}, s_{\\min})$ → tạo các tập đạt được trước, rồi kiểm xem hai tập nhận có chuyển giống nhau."
+      "doc_de": "Hỏi cặp $(s_{\\mathrm{sub}}, s_{\\min})$ → tạo các tập đạt được trước, rồi kiểm xem hai tập nhận có chuyển giống nhau.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: NFA $3$ nút, ô nhận $F = \\{q_1, q_2\\}$, tìm cặp $(s_{\\mathrm{sub}}, s_{\\min})$.",
+            "tex": "$\\{q_0\\}:\\ 0\\to\\{q_0,q_1\\},\\ 1\\to\\{q_0\\}$",
+            "vi_sao": "Tính $s_{\\mathrm{sub}}$ trước bằng cách mở bảng tập con từ $\\{q_0\\}$."
+          },
+          {
+            "lam": "Xét tiếp $\\{q_0, q_1\\}$ và $\\{q_0, q_1, q_2\\}$.",
+            "tex": "$\\{q_0,q_1\\}:\\ 0\\to\\{q_0,q_1,q_2\\},\\ 1\\to\\{q_0\\};\\quad \\{q_0,q_1,q_2\\}:\\ 0\\to\\{q_0,q_1,q_2\\},\\ 1\\to\\{q_0\\}$",
+            "vi_sao": "Bảng dừng lại với đúng $3$ tập đạt được nên $s_{\\mathrm{sub}} = 3$."
+          },
+          {
+            "lam": "So sánh hai tập nhận $\\{q_0, q_1\\}$ và $\\{q_0, q_1, q_2\\}$ để tối thiểu hóa.",
+            "tex": "$\\{q_0,q_1\\},\\ \\{q_0,q_1,q_2\\} \\in F_D,\\ \\text{cùng } 0\\to\\{q_0,q_1,q_2\\},\\ 1\\to\\{q_0\\}$",
+            "vi_sao": "Cả hai đều nhận và chuyển giống hệt nhau nên gộp làm một, còn $s_{\\min} = 2$ (chọn C)."
+          }
+        ],
+        "chot": "Hai dòng đều là ô nhận mà đi về cùng một chỗ thì gộp thành một."
+      }
     }
   ],
   "the_on": {
@@ -184,5 +264,40 @@
       ],
       "khi_sai": "Đề hỏi tổng số tập con lý thuyết thì mới lấy $2^n$."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Mỗi bước đi sinh ra một nhóm quân cờ đang đứng. Coi cả nhóm đó như một ô lớn duy nhất của máy DFA.",
+    "phai_nho": [
+      {
+        "ct": "$\\delta_D(S, a) = \\bigcup_{p \\in S} \\delta(p, a)$",
+        "doc": "$S$ là tập trạng thái đang xét. $\\delta_D(S, a)$ gom mọi ô đi tới từ từng ô $p$ trong $S$ khi đọc chữ $a$.",
+        "meo_nho": "Đi hết cả đám rồi gom vào một rổ.",
+        "khi_nao": "Muốn tính một ô trong bảng chuyển DFA từ tập $S$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$S \\in F_D \\iff S \\cap F \\neq \\emptyset$",
+        "doc": "$F_D$ là tập ô nhận của DFA mới. $F$ là tập ô nhận của NFA cũ. Giao khác rỗng nghĩa là trong nhóm $S$ có mặt ít nhất một ô nhận cũ.",
+        "meo_nho": "Trong nhóm có một người đậu thì cả nhóm được đậu.",
+        "khi_nao": "Đề hỏi DFA mới có bao nhiêu trạng thái nhận.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$|Q_D| \\le 2^{|Q|}$",
+        "doc": "$|Q|$ là số trạng thái của NFA gốc. $|Q_D|$ là số trạng thái tối đa của DFA.",
+        "meo_nho": "$2^n$ chỉ là mức trần, đừng khoanh bừa nó.",
+        "khi_nao": "Đề hỏi số trạng thái đạt được, giúp loại đáp án lớn hơn $2^n$.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "Trạng thái chết $\\emptyset$: khỏi nhớ tên, hễ hợp không ra ô nào thì ghi $\\emptyset$ thành dòng mới tự lặp về chính nó."
+    ],
+    "quy_trinh": [
+      "Bước 1: Ghi dòng đầu tiên là tập xuất phát $\\{q_0\\}$ vào bảng.",
+      "Bước 2: Với từng chữ cái, gom các ô đi tới từ mọi thành viên trong tập đó.",
+      "Bước 3: Thấy tập nào mới (kể cả $\\emptyset$ nếu đề bảo tính) thì chép thêm thành dòng mới.",
+      "Bước 4: Lặp tới khi không sinh thêm tập mới. Đếm số dòng và đếm dòng chứa ô trong $F$."
+    ]
+  }
 }

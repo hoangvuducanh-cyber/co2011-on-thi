@@ -27,7 +27,33 @@
       "C": "quên lượng muối chảy ra, tính thẳng $20+0{,}75\\cdot30=42{,}5$ kg",
       "D": "$150$ kg là giới hạn khi $t\\to\\infty$ ($5000\\cdot0{,}03$), không phải tại $30$ phút"
     },
-    "doc_de": "Bể pha trộn chảy vào=ra → lập $dy/dt=\\text{vào}-\\frac{q}{V}y$, đưa về $y^*+(y_0-y^*)e^{-qt/V}$."
+    "doc_de": "Bể pha trộn chảy vào=ra → lập $dy/dt=\\text{vào}-\\frac{q}{V}y$, đưa về $y^*+(y_0-y^*)e^{-qt/V}$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: $y_0 = 20$ kg, bể $V = 5000$ L, vào $c_{\\text{in}} = 0{,}03$ kg/L với tốc độ $q = 25$ L/phút, $t = 30$.",
+          "tex": "$y_0 = 20,\\quad V = 5000,\\quad c_{\\text{in}} = 0{,}03,\\quad q = 25,\\quad t = 30$",
+          "vi_sao": "Đổi 'nửa giờ' sang $t = 30$ phút cho khớp đơn vị L/phút."
+        },
+        {
+          "lam": "Lập tốc độ muối vào và tốc độ muối ra mỗi phút.",
+          "tex": "$\\text{vào} = 0{,}03\\cdot 25 = 0{,}75,\\qquad \\text{ra} = \\dfrac{25}{5000} y = \\dfrac{y}{200}$",
+          "vi_sao": "Từ đây biết ngay hằng số thời gian $\\tau = 200$ phút."
+        },
+        {
+          "lam": "Tìm mức cân bằng $y^*$ khi lượng vào bằng lượng ra.",
+          "tex": "$0{,}75 = \\dfrac{y^*}{200} \\implies y^* = 150\\text{ kg}$",
+          "vi_sao": "Hoặc tính thẳng $y^* = c_{\\text{in}} V = 0{,}03 \\times 5000 = 150$ kg."
+        },
+        {
+          "lam": "Thế $t = 30$ vào công thức $y(t)$ và làm tròn $1$ số lẻ.",
+          "tex": "$y(30) = 150 + (20 - 150)e^{-30/200} = 150 - 130e^{-0{,}15} \\approx 38{,}11 \\implies 38{,}1\\text{ kg}$",
+          "vi_sao": "Bấm máy ra $38{,}108$ kg, làm tròn thành $38{,}1$ kg (chọn B)."
+        }
+      ],
+      "chot": "Nhớ đúng hai số: mức đích $y^* = c_{\\text{in}}V$ và thời gian thay bể $\\tau = V/q$, rồi lắp công thức mũ.",
+      "may_tinh": "Bấm: 150 - 130 * e^(-0.15) = ra 38.1080 -> 38.1."
+    }
   },
   "nhan_dang": [
     "\"Bể\", \"nồng độ\", \"chảy vào, chảy ra cùng tốc độ\".",
@@ -131,7 +157,28 @@
         "C": "tính nhầm phần $100e^{-1}\\approx36{,}8$ thay vì $50(1-e^{-1})$",
         "D": "$50$ kg là giới hạn dài hạn khi $t\\to\\infty$, chưa đạt tại $t=50$ phút"
       },
-      "doc_de": "Bể $100$ L nước sạch, vào $2$ L/phút $\\times 0{,}5$ kg/L → giải $y(t)=50(1-e^{-t/50})$ tại $t=50$."
+      "doc_de": "Bể $100$ L nước sạch, vào $2$ L/phút $\\times 0{,}5$ kg/L → giải $y(t)=50(1-e^{-t/50})$ tại $t=50$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $V = 100$ L nước sạch ($y_0 = 0$), vào $c_{\\text{in}} = 0{,}5$ kg/L với $q = 2$ L/phút, hỏi tại $t = 50$.",
+            "tex": "$y_0 = 0,\\quad V = 100,\\quad c_{\\text{in}} = 0{,}5,\\quad q = 2,\\quad t = 50$",
+            "vi_sao": "Nước nguyên chất ban đầu nghĩa là $y_0 = 0$."
+          },
+          {
+            "lam": "Tính mức cân bằng $y^*$ và hằng số thời gian $\\tau = V/q$.",
+            "tex": "$y^* = c_{\\text{in}} V = 0{,}5\\cdot 100 = 50\\text{ kg},\\qquad \\tau = \\dfrac{100}{2} = 50\\text{ phút}$",
+            "vi_sao": "Cả mức đích và hằng số thời gian đều đẹp bằng $50$."
+          },
+          {
+            "lam": "Thế $t = 50$ vào công thức $y(t)$ và làm tròn $1$ số lẻ.",
+            "tex": "$y(50) = 50(1 - e^{-50/50}) = 50(1 - e^{-1}) \\approx 31{,}61 \\implies 31{,}6\\text{ kg}$",
+            "vi_sao": "Đừng quên $1 - e^{-1} \\approx 0{,}632$, nhân $50$ ra $31{,}6$ kg (chọn B)."
+          }
+        ],
+        "chot": "Bể ban đầu nước sạch thì $y(t) = y^*(1 - e^{-t/\\tau})$, tại $t = \\tau$ luôn đạt $63{,}2\\%$ mức bão hòa.",
+        "may_tinh": "Bấm: 50 * (1 - e^(-1)) = ra 31.6060 -> 31.6."
+      }
     },
     {
       "de": "Cùng bể trên, sau bao lâu thì có $25$ kg muối?",
@@ -151,7 +198,28 @@
         "B": "chỉ lấy hằng số thời gian $V/q=50$ phút, quên nhân $\\ln 2$",
         "D": "quên chia cho tốc độ chảy $2$ L/phút: tính $100\\ln 2\\approx69{,}3$ phút"
       },
-      "doc_de": "Hỏi lúc đạt $25$ kg (nửa mức bão hòa $50$ kg) → giải $1-e^{-t/50}=0{,}5\\Rightarrow t=50\\ln 2$."
+      "doc_de": "Hỏi lúc đạt $25$ kg (nửa mức bão hòa $50$ kg) → giải $1-e^{-t/50}=0{,}5\\Rightarrow t=50\\ln 2$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: dùng công thức bể trên $y(t) = 50(1 - e^{-t/50})$, cần đạt $y(t) = 25$ kg.",
+            "tex": "$50(1 - e^{-t/50}) = 25$",
+            "vi_sao": "Đề hỏi thời điểm đạt một nửa mức cân bằng $50$ kg."
+          },
+          {
+            "lam": "Chia hai vế cho $50$ để cô lập $e^{-t/50}$.",
+            "tex": "$1 - e^{-t/50} = 0{,}5 \\implies e^{-t/50} = 0{,}5$",
+            "vi_sao": "Phải chuyển $e^{-t/50}$ sang vế kia trước khi bấm $\\ln$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế giải $t$ và làm tròn $1$ số lẻ.",
+            "tex": "$-\\dfrac{t}{50} = \\ln(0{,}5) = -\\ln 2 \\implies t = 50\\ln 2 \\approx 34{,}66 \\implies 34{,}7\\text{ phút}$",
+            "vi_sao": "Làm tròn $1$ số lẻ được $34{,}7$ phút (chọn C)."
+          }
+        ],
+        "chot": "Muốn đạt nửa mức bão hòa luôn tốn thời gian $t = \\tau \\ln 2 \\approx 0{,}693\\tau$.",
+        "may_tinh": "Bấm: 50 * ln(2) = ra 34.6574 -> 34.7."
+      }
     }
   ],
   "the_on": {
@@ -194,5 +262,33 @@
       "Biến thể $100$ L: $50 \\times (1 - e^{-50 \\div 50}) = \\to 31.6060$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Coi bể nước muối có một vòi đổ mặn vào và một vòi xả ra đều đặn. Càng nhiều muối trong bể thì vòi xả càng trôi nhiều muối.",
+    "phai_nho": [
+      {
+        "ct": "$\\dfrac{dy}{dt} = \\text{vào} - \\text{ra} = c_{\\text{in}} q - \\dfrac{q}{V} y$",
+        "doc": "$y(t)$ là số kg muối trong bể. $c_{\\text{in}}$ là nồng độ nước chảy vào. $q$ là tốc độ dòng chảy. $V$ là thể tích nước trong bể.",
+        "meo_nho": "Vào lấy nồng độ nhân lưu lượng; ra lấy lượng muối chia thể tích nhân lưu lượng.",
+        "khi_nao": "Bài bể pha trộn có nước chảy vào và chảy ra cùng tốc độ $q$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$y(t) = y^* + (y_0 - y^*)e^{-t/\\tau},\\quad y^* = c_{\\text{in}} V,\\quad \\tau = \\dfrac{V}{q}$",
+        "doc": "$y^*$ là lượng muối khi cân bằng (vào bằng ra). $y_0$ là muối lúc đầu. $\\tau = V/q$ là thời gian thay hết một lượt bể.",
+        "meo_nho": "Cân bằng bằng nồng độ vào nhân thể tích bể; số mũ là $-t$ chia $\\tau$.",
+        "khi_nao": "Cần tính nhanh lượng muối $y(t)$ ở thời điểm $t$ hoặc tìm $t$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Mức cân bằng $y^*$: khỏi nhớ công thức, cứ cho vế phải $\\text{vào} - \\text{ra} = 0$ rồi giải tìm $y^*$ trong một nốt nhạc.",
+      "Nước sạch chảy vào ($c_{\\text{in}} = 0$): khỏi lập công thức mới, $y^* = 0$ nên $y(t) = y_0 e^{-t/\\tau}$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Tính lượng muối vào mỗi phút ($c_{\\text{in}} \\times q$) và lượng muối ra ($\\frac{q}{V} y$).",
+      "Bước 2: Tìm cân bằng $y^*$ khi vào bằng ra, và hằng số thời gian $\\tau = V / q$.",
+      "Bước 3: Thế $y_0, y^*, \\tau$ vào công thức $y(t) = y^* + (y_0 - y^*)e^{-t/\\tau}$ để tính kết quả."
+    ]
   }
 }

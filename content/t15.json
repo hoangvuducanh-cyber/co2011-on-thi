@@ -27,7 +27,33 @@
       "C": "lấy trung bình hai trị riêng $(2-1)/2=0{,}5<1$ là vô nghĩa",
       "D": "trị riêng trội bằng $2>1$ nên tăng gấp đôi, không đứng yên"
     },
-    "doc_de": "Ma trận Leslie hỏi dài hạn → tính trị riêng $\\det(L-\\lambda I)=0$, lấy $\\lambda$ có $|\\lambda|$ lớn nhất."
+    "doc_de": "Ma trận Leslie hỏi dài hạn → tính trị riêng $\\det(L-\\lambda I)=0$, lấy $\\lambda$ có $|\\lambda|$ lớn nhất.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số từ ma trận Leslie $L$: $a=1, b=4, c=0{,}5, d=0$.",
+          "tex": "$a = 1,\\quad b = 4,\\quad c = 0{,}5,\\quad d = 0$",
+          "vi_sao": "Nhận đúng bốn phần tử để lập phương trình đặc trưng."
+        },
+        {
+          "lam": "Tính tổng đường chéo $(a+d)$ và định thức $(ad-bc)$.",
+          "tex": "$a+d = 1 + 0 = 1,\\quad ad - bc = 1\\cdot 0 - 4\\cdot 0{,}5 = -2$",
+          "vi_sao": "Nhớ trừ $bc$, đừng cộng nhầm $+bc$."
+        },
+        {
+          "lam": "Lập phương trình $\\lambda^2 - (a+d)\\lambda + (ad-bc) = 0$ và giải nghiệm.",
+          "tex": "$\\lambda^2 - \\lambda - 2 = 0 \\implies (\\lambda - 2)(\\lambda + 1) = 0 \\implies \\lambda = 2,\\; -1$",
+          "vi_sao": "Tìm ra hai trị riêng $2$ và $-1$."
+        },
+        {
+          "lam": "So trị tuyệt đối chọn nghiệm trội rồi đổi ra tỉ lệ tăng mỗi chu kỳ.",
+          "tex": "$|2| > |-1| \\implies \\lambda_{\\max} = 2 \\implies +100\\%$",
+          "vi_sao": "Nhân $2$ mỗi chu kỳ tức là tăng gấp đôi (tăng $100\\%$), chọn B."
+        }
+      ],
+      "chot": "Nhớ trừ $bc$ khi tính định thức, lấy $|\\lambda|$ lớn nhất (đừng lấy trung bình hai nghiệm).",
+      "may_tinh": "MENU 9 2 2: nhap 1, -1, -2 -> nghiem 2 va -1"
+    }
   },
   "nhan_dang": [
     "Ma trận vuông $2\\times2$: hàng $1$ sinh sản, hàng $2$ sống sót (hoặc chữ \"Leslie\")",
@@ -134,7 +160,28 @@
         "B": "chỉ nhìn phần tử góc trên trái $2$ làm trị riêng trội",
         "D": "chỉ khi trị riêng trội $<1$ mới suy giảm; ở đây $\\lambda=3$"
       },
-      "doc_de": "Ma trận Leslie $2\\times2$ hỏi xu hướng dài hạn → giải $\\lambda^2-2\\lambda-3=0$ tìm nghiệm dương lớn nhất."
+      "doc_de": "Ma trận Leslie $2\\times2$ hỏi xu hướng dài hạn → giải $\\lambda^2-2\\lambda-3=0$ tìm nghiệm dương lớn nhất.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số từ ma trận Leslie $L$: $a=2, b=3, c=1, d=0$.",
+            "tex": "$a = 2,\\quad b = 3,\\quad c = 1,\\quad d = 0$",
+            "vi_sao": "Xác định các phần tử $2\\times 2$ của ma trận."
+          },
+          {
+            "lam": "Lập phương trình đặc trưng $\\lambda^2 - (a+d)\\lambda + (ad-bc) = 0$.",
+            "tex": "$\\lambda^2 - 2\\lambda - 3 = 0$",
+            "vi_sao": "Tổng đường chéo là $2+0=2$, định thức $0 - 3\\cdot 1 = -3$."
+          },
+          {
+            "lam": "Giải phương trình tìm nghiệm và chọn $|\\lambda|$ lớn nhất.",
+            "tex": "$(\\lambda - 3)(\\lambda + 1) = 0 \\implies \\lambda = 3,\\; -1 \\implies |\\lambda_{\\max}| = 3$",
+            "vi_sao": "Nghiệm trội là $3$, tức mỗi chu kỳ tăng gấp ba, chọn C."
+          }
+        ],
+        "chot": "Đừng nhìn góc trên trái $a=2$ mà đoán tăng gấp đôi; cả ma trận mới quyết định $\\lambda=3$.",
+        "may_tinh": "MENU 9 2 2: nhap 1, -2, -3 -> nghiem 3 va -1"
+      }
     },
     {
       "de": "Ma trận Leslie $L=\\begin{pmatrix}0{,}5&0{,}5\\\\1&0\\end{pmatrix}$. Về dài hạn, tổng số cá thể thay đổi thế nào?",
@@ -155,7 +202,28 @@
         "B": "lấy nhầm tổng cột $1$ ($0{,}5+1=1{,}5$) làm trị riêng trội",
         "D": "quên dấu trừ trước $0{,}5$ khi khai triển định thức nên tưởng $\\lambda<1$"
       },
-      "doc_de": "Ma trận Leslie hỏi dài hạn → giải $\\lambda^2-0{,}5\\lambda-0{,}5=0$, kiểm $\\lambda=1$."
+      "doc_de": "Ma trận Leslie hỏi dài hạn → giải $\\lambda^2-0{,}5\\lambda-0{,}5=0$, kiểm $\\lambda=1$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số từ ma trận $L$: $a=0{,}5, b=0{,}5, c=1, d=0$.",
+            "tex": "$a = 0{,}5,\\quad b = 0{,}5,\\quad c = 1,\\quad d = 0$",
+            "vi_sao": "Lấy đủ bốn số của ma trận Leslie."
+          },
+          {
+            "lam": "Lập phương trình đặc trưng $\\lambda^2 - 0{,}5\\lambda - 0{,}5 = 0$.",
+            "tex": "$\\lambda^2 - 0{,}5\\lambda - 0{,}5 = 0$",
+            "vi_sao": "Tổng đường chéo $0{,}5$, định thức $0 - 0{,}5\\cdot 1 = -0{,}5$."
+          },
+          {
+            "lam": "Giải nghiệm và so trị tuyệt đối.",
+            "tex": "$(\\lambda - 1)(\\lambda + 0{,}5) = 0 \\implies \\lambda = 1,\\; -0{,}5 \\implies \\lambda_{\\max} = 1$",
+            "vi_sao": "Trị riêng trội đúng bằng $1$ nên tổng số cá thể giữ nguyên, chọn C."
+          }
+        ],
+        "chot": "Khi $\\lambda_{\\max} = 1$, đàn không tăng cũng không giảm mà giữ nguyên kích thước về dài hạn.",
+        "may_tinh": "MENU 9 2 2: nhap 1, -0.5, -0.5 -> nghiem 1 va -0.5"
+      }
     }
   ],
   "the_on": {
@@ -197,5 +265,32 @@
       "Ghi nhớ: $b=-(a+d)$, $c=ad-bc$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Chia đàn làm nhóm trẻ và lớn. Lâu dài tỉ lệ nhóm tự ổn định, cả đàn nhân đúng bằng trị riêng trội $\\lambda$.",
+    "phai_nho": [
+      {
+        "ct": "$\\lambda^2 - (a+d)\\lambda + (ad-bc) = 0$",
+        "doc": "Với ma trận Leslie $2\\times 2$ có $a,b$ hàng $1$ và $c,d$ hàng $2$, giải phương trình bậc $2$ tìm $\\lambda$.",
+        "meo_nho": "Bình phương trừ tổng đường chéo nhân $\\lambda$ cộng định thức $(ad-bc)$ bằng $0$.",
+        "khi_nao": "Thấy ma trận Leslie $2\\times 2$ hỏi dài hạn tăng mấy phần trăm hoặc gấp mấy lần.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$|\\lambda_{\\max}|$",
+        "doc": "Nếu trị riêng có trị tuyệt đối lớn nhất $>1$ thì tăng, $=1$ thì đứng yên, $<1$ thì tuyệt chủng.",
+        "meo_nho": "Lớn hơn $1$ là tăng, đúng bằng $1$ giữ nguyên, nhỏ hơn $1$ tuyệt chủng.",
+        "khi_nao": "Sau khi bấm ra $2$ nghiệm $\\lambda$, cần chốt xu hướng dài hạn của đàn.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu viết theo định thức $\\det(L - \\lambda I) = 0$ rồi nhân chéo $(a-\\lambda)(d-\\lambda)-bc=0$ thì khỏi thuộc sẵn $a+d$ và $ad-bc$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc ma trận $L = [[a,b],[c,d]]$, nhớ hàng $1$ là sinh sản, hàng $2$ là sống sót.",
+      "Bước 2: Lập $\\lambda^2 - (a+d)\\lambda + (ad-bc) = 0$ rồi bấm Casio (MENU 9 2 2) tìm $2$ nghiệm.",
+      "Bước 3: Lấy trị tuyệt đối lớn nhất $|\\lambda_{\\max}|$: nếu ra $2$ thì tăng gấp đôi ($100\\%$), ra $3$ gấp ba, ra $1$ giữ nguyên."
+    ]
   }
 }

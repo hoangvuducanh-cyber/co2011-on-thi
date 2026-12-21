@@ -28,7 +28,38 @@
       "B": "tính nhầm sang tỉ lệ người khỏe $H^* = 1 - P^* \\approx 55{,}56\\%$",
       "D": "số nhiễu, không theo cách tính nào"
     },
-    "doc_de": "Thấy 'trong dài hạn' ($n\\to\\infty$) với $P_{n+1}=0{,}2+0{,}55P_n$ → dạng 1; giải $x^*=b/(1-r)$ sau khi kiểm $|r|<1$."
+    "doc_de": "Thấy 'trong dài hạn' ($n\\to\\infty$) với $P_{n+1}=0{,}2+0{,}55P_n$ → dạng 1; giải $x^*=b/(1-r)$ sau khi kiểm $|r|<1$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: phần giữ lại $r=0{,}55$, phần thêm $b=0{,}2$.",
+          "tex": "$P_{n+1} = 0{,}2 + 0{,}55\\,P_n \\implies r = 0{,}55,\\; b = 0{,}2$",
+          "vi_sao": "Số đứng một mình là $b$, số nhân với $P_n$ là $r$."
+        },
+        {
+          "lam": "Kiểm điều kiện hội tụ $|r|<1$.",
+          "tex": "$|r| = |0{,}55| = 0{,}55 < 1$",
+          "vi_sao": "Phải nhỏ hơn $1$ thì $P_n$ mới chịu chạy về một số cố định."
+        },
+        {
+          "lam": "Đứng yên nghĩa là tháng sau bằng tháng trước: $P_{n+1}=P_n=x^*$.",
+          "tex": "$x^* = 0{,}2 + 0{,}55\\,x^*$",
+          "vi_sao": "Dài hạn thì tỉ lệ nhiễm không đổi nữa."
+        },
+        {
+          "lam": "Chuyển $0{,}55x^*$ sang trái, tính $1-r$.",
+          "tex": "$(1 - 0{,}55)\\,x^* = 0{,}2 \\implies 0{,}45\\,x^* = 0{,}2$",
+          "vi_sao": "Gom $x^*$ về một bên để tìm giá trị của nó."
+        },
+        {
+          "lam": "Chia $0{,}2$ cho $0{,}45$ rồi đổi ra phần trăm.",
+          "tex": "$x^* = \\dfrac{0{,}2}{0{,}45} = \\dfrac{4}{9} \\approx 0{,}4444 = 44{,}44\\%$",
+          "vi_sao": "Nhân $100$ để khớp bốn đáp án phần trăm, chọn C."
+        }
+      ],
+      "chot": "Nhớ kiểm $|r|<1$ trước rồi lấy $b/(1-r)$, đừng chia nhầm cho $r$.",
+      "may_tinh": "MENU 1: 0.2 / (1 - 0.55) = 0.4444"
+    }
   },
   "nhan_dang": [
     "Hỏi 'trong dài hạn' hay $n\\to\\infty$ của tỉ lệ, số lượng",
@@ -148,7 +179,33 @@
         "B": "lấy nhầm hệ số $r=0{,}6$ làm điểm cân bằng",
         "D": "lấy $0{,}3/(1-0{,}1)$ hoặc $0{,}1/0{,}3=33{,}33\\%$"
       },
-      "doc_de": "Hai nhóm đổi qua lại, hỏi 'trong dài hạn' → lập $P_{n+1}=0{,}3+0{,}6P_n$ rồi tính $x^*=b/(1-r)$."
+      "doc_de": "Hai nhóm đổi qua lại, hỏi 'trong dài hạn' → lập $P_{n+1}=0{,}3+0{,}6P_n$ rồi tính $x^*=b/(1-r)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $10\\%$ nhiễm hồi phục và $30\\%$ khỏe bị nhiễm.",
+            "tex": "$v = 0{,}10,\\quad u = 0{,}30$",
+            "vi_sao": "Xác định tỉ lệ đi ra khỏi nhóm nhiễm ($v$) và đi vào ($u$)."
+          },
+          {
+            "lam": "Tính phần nhiễm còn giữ lại sau một tháng.",
+            "tex": "$1 - v = 1 - 0{,}10 = 0{,}90$",
+            "vi_sao": "Hồi phục $10\\%$ nghĩa là còn $90\\%$ vẫn nhiễm."
+          },
+          {
+            "lam": "Lập phương trình cho tỉ lệ nhiễm $P_{n+1}$ (dân số khỏe là $1-P_n$).",
+            "tex": "$P_{n+1} = 0{,}9\\,P_n + 0{,}3\\,(1 - P_n) = 0{,}3 + 0{,}6\\,P_n$",
+            "vi_sao": "Gom lại để thấy rõ $b=0{,}3$ và $r=0{,}6$."
+          },
+          {
+            "lam": "Kiểm $|r|=0{,}6<1$ rồi thay vào $x^*=b/(1-r)$.",
+            "tex": "$x^* = \\dfrac{0{,}3}{1 - 0{,}6} = \\dfrac{0{,}3}{0{,}4} = 0{,}75 = 75\\%$",
+            "vi_sao": "Hội tụ về $75\\%$, khớp đáp án C."
+          }
+        ],
+        "chot": "Hai nhóm đổi qua lại thì tỉ lệ cân bằng luôn bằng vào chia (vào cộng ra).",
+        "may_tinh": "MENU 1: 0.3 / (0.3 + 0.1) = 0.75"
+      }
     },
     {
       "de": "Cho $a_{n+1}=-a_n+3$ và $a_0=0$. Khi $n\\to\\infty$ thì $a_n$",
@@ -169,7 +226,28 @@
         "B": "chỉ tính $a_1=3$ rồi ngộ nhận dãy dừng ở $3$",
         "C": "chỉ nhìn $a_0=a_2=0$ mà bỏ qua số hạng lẻ bằng $3$"
       },
-      "doc_de": "Cho $a_{n+1}=ra_n+b$ hỏi $n\\to\\infty$ → kiểm $|r|<1$ trước khi dùng $x^*=b/(1-r)$."
+      "doc_de": "Cho $a_{n+1}=ra_n+b$ hỏi $n\\to\\infty$ → kiểm $|r|<1$ trước khi dùng $x^*=b/(1-r)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: dãy $a_{n+1}=-a_n+3$ có $r=-1$, $b=3$, đầu $a_0=0$.",
+            "tex": "$r = -1,\\quad b = 3,\\quad a_0 = 0$",
+            "vi_sao": "Nhìn hệ số đứng trước $a_n$ là dấu trừ nên $r=-1$."
+          },
+          {
+            "lam": "Kiểm tra điều kiện hội tụ $|r|<1$.",
+            "tex": "$|r| = |-1| = 1 \\not< 1$",
+            "vi_sao": "$|r|$ chạm đúng $1$ thì dãy không tự co về một điểm được."
+          },
+          {
+            "lam": "Thử tính vài bước đầu để thấy nó chạy đi đâu.",
+            "tex": "$a_1 = -0+3 = 3;\\; a_2 = -3+3 = 0;\\; a_3 = -0+3 = 3$",
+            "vi_sao": "Số hạng cứ nhảy qua nhảy lại mãi giữa $0$ và $3$, chọn D."
+          }
+        ],
+        "chot": "Thấy $|r|\\ge 1$ là dừng, đừng bấm $x^*=b/(1-r)$ kẻo dính bẫy.",
+        "may_tinh": "0 = , roi -Ans + 3 = lien tuc: ra 3, 0, 3, 0"
+      }
     }
   ],
   "the_on": {
@@ -212,5 +290,33 @@
       "SOLVE: nhập $X=0{,}2+0{,}55X$ (= là ALPHA CALC) → SHIFT CALC → $0 = \\to 0{,}4444444444$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như bể nước vừa có lỗ rò vừa có vòi bơm. Nước tự dừng ở mực bơm bằng rò.",
+    "phai_nho": [
+      {
+        "ct": "$x^* = \\dfrac{b}{1-r}$",
+        "doc": "$x^*$ là mực đứng yên, $b$ là phần bơm thêm mỗi bước, $r$ là phần giữ lại.",
+        "meo_nho": "Thêm chia một trừ giữ. Đừng chia cho mỗi $r$ kẻo toang.",
+        "khi_nao": "Thấy dãy $x_{n+1}=rx_n+b$ hỏi dài hạn hay $n\\to\\infty$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$|r| < 1$",
+        "doc": "Độ lớn $r$ nhỏ hơn $1$ thì dãy mới chạy về $x^*$.",
+        "meo_nho": "Giữ lại dưới một trăm phần trăm thì sai lệch mới tắt dần.",
+        "khi_nao": "Trước khi chốt $x^*$, liếc ngay con số $r$ đứng cạnh $x_n$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "$x^* = rx^* + b$: khỏi thuộc công thức chia, thay $x_{n+1}=x_n=x^*$ rồi chuyển vế.",
+      "Hai nhóm đổi qua lại: $P^* = \\text{vào} / (\\text{vào} + \\text{ra})$, suy ra từ $x^*$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Nhìn đề viết ra dạng $x_{n+1}=r\\,x_n+b$, ghi rõ $r$ và $b$.",
+      "Bước 2: Kiểm tra $|r|<1$. Nếu $|r|\\ge 1$ thì kết luận không hội tụ.",
+      "Bước 3: Thay vào $x^*=b/(1-r)$ rồi đổi sang phần trăm nếu đề hỏi."
+    ]
   }
 }

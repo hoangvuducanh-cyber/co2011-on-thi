@@ -27,7 +27,27 @@
       "C": "thừa $1$ trạng thái; chỉ cần: chưa thấy $1$, vừa thấy $1$, và nút chết",
       "D": "đếm dư quá nhiều trạng thái không cần thiết"
     },
-    "doc_de": "Thiết kế DFA đầy đủ cấm '$11$' → đếm số ký tự $1$ cuối ($0$, $1$) cộng thêm $1$ trạng thái chết."
+    "doc_de": "Thiết kế DFA đầy đủ cấm '$11$' → đếm số ký tự $1$ cuối ($0$, $1$) cộng thêm $1$ trạng thái chết.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: DFA đầy đủ trên $\\{0, 1\\}$, cấm chuỗi con '$11$', chấp nhận chuỗi rỗng $\\varepsilon$.",
+          "tex": "$L = \\{w \\in \\{0, 1\\}^* : w \\text{ không chứa } 11\\}$",
+          "vi_sao": "Nhìn chuỗi mẫu dài $2$ ký tự ('$11$') và cần 'hàm chuyển đầy đủ'."
+        },
+        {
+          "lam": "Xác định các trạng thái cần nhớ ở đuôi chuỗi đang đọc.",
+          "tex": "$q_0:\\text{ chưa gặp }1\\text{ (đầu, nhận)};\\quad q_1:\\text{ vừa gặp }1\\text{ (nhận)};\\quad q_d:\\text{ đã gặp }11\\text{ (chết)}$",
+          "vi_sao": "Đọc thêm '$1$' ở $q_1$ là phạm luật ngay, phải nhốt vào nút chết $q_d$ không cho thoát."
+        },
+        {
+          "lam": "Kiểm tra đủ chuyển cho $0, 1$ ở cả $3$ nút rồi đếm tổng số nút.",
+          "tex": "$q_0\\xrightarrow{0}q_0,\\ q_0\\xrightarrow{1}q_1,\\ q_1\\xrightarrow{0}q_0,\\ q_1\\xrightarrow{1}q_d,\\ q_d\\xrightarrow{0,1}q_d \\implies |Q| = 3$",
+          "vi_sao": "Không thể gộp cặp nào trong $3$ nút nên tối thiểu cần đúng $3$ trạng thái (chọn B)."
+        }
+      ],
+      "chot": "DFA đầy đủ cấm mẫu độ dài $k$ (như '$11$') luôn cần $k+1$ nút tính cả nút chết."
+    }
   },
   "nhan_dang": [
     "Cho ngôn ngữ bằng lời (mod, chứa, không chứa, kết thúc), hỏi DFA hoặc số nút.",
@@ -129,7 +149,27 @@
         "B": "đếm dư trạng thái cho mẫu dài $2$ ký tự '$ab$'",
         "D": "$2$ nút không đủ nhớ $3$ mức: nền, vừa đọc '$a$', vừa xong '$ab$'"
       },
-      "doc_de": "DFA đầy đủ nhận chuỗi kết thúc bằng '$ab$' → nhớ $3$ mức khớp hậu tố của '$ab$': $\\varepsilon, a, ab$."
+      "doc_de": "DFA đầy đủ nhận chuỗi kết thúc bằng '$ab$' → nhớ $3$ mức khớp hậu tố của '$ab$': $\\varepsilon, a, ab$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: ngôn ngữ trên $\\{a, b\\}$ gồm mọi chuỗi kết thúc bằng '$ab$'.",
+            "tex": "$u = ab,\\quad |u| = 2$",
+            "vi_sao": "Cần theo dõi chuỗi vừa đọc đang khớp được tới đâu của mẫu '$ab$'."
+          },
+          {
+            "lam": "Liệt kê các mức khớp hậu tố cần nhớ.",
+            "tex": "$q_0\\text{ (chưa khớp)},\\quad q_1\\text{ (vừa đọc }a\\text{)},\\quad q_2\\text{ (vừa xong }ab\\text{, nhận)}$",
+            "vi_sao": "Không cần nút chết vì lỡ đọc sai sau '$ab$' vẫn có thể chờ cụm '$ab$' khác ở cuối."
+          },
+          {
+            "lam": "Đếm số nút tối thiểu đã liệt kê.",
+            "tex": "$|Q| = |ab| + 1 = 2 + 1 = 3$",
+            "vi_sao": "Cả $3$ nút đều cần thiết và phân biệt nhau rõ ràng (chọn C)."
+          }
+        ],
+        "chot": "Nhận chuỗi kết thúc bằng mẫu dài $|u|$ thì luôn cần đúng $|u| + 1$ trạng thái."
+      }
     },
     {
       "de": "$L = \\{w \\in \\{0,1\\}^* : \\text{số } 0 \\text{ chẵn và số } 1 \\text{ chia hết cho } 3\\}$. DFA tối thiểu có bao nhiêu trạng thái?",
@@ -149,7 +189,27 @@
         "C": "nhầm số dư theo modulo thành $2\\times4$ hoặc $2^3=8$",
         "D": "chỉ đếm theo $\\#1\\bmod 3$ mà quên theo dõi tính chẵn lẻ của số $0$"
       },
-      "doc_de": "Nhận đồng thời $\\#0$ chẵn và $\\#1\\equiv0\\pmod 3$ → tích hai DFA độc lập nên cần $2\\times3$ nút."
+      "doc_de": "Nhận đồng thời $\\#0$ chẵn và $\\#1\\equiv0\\pmod 3$ → tích hai DFA độc lập nên cần $2\\times3$ nút.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: cần ĐỒNG THỜI số '$0$' chẵn và số '$1$' chia hết cho $3$.",
+            "tex": "$\\#0 \\equiv 0 \\pmod 2,\\qquad \\#1 \\equiv 0 \\pmod 3$",
+            "vi_sao": "Hai điều kiện đếm hai chữ khác nhau nên chạy độc lập."
+          },
+          {
+            "lam": "Tính số trạng thái riêng cho từng điều kiện.",
+            "tex": "$M_1\\ (\\#0\\text{ chẵn}):\\ 2\\text{ nút};\\qquad M_2\\ (\\#1 \\bmod 3):\\ 3\\text{ nút}$",
+            "vi_sao": "Mỗi bộ đếm chia dư $k$ cần đúng $k$ nút."
+          },
+          {
+            "lam": "Nhân số nút của hai máy bằng phép tích DFA.",
+            "tex": "$|Q| = 2 \\times 3 = 6\\text{ trạng thái}$",
+            "vi_sao": "Mọi cặp $(r_2, r_3)$ đều đạt được và khác nhau, nên tối thiểu là $6$ (chọn A)."
+          }
+        ],
+        "chot": "Hai điều kiện đếm hai ký tự khác nhau nối bằng 'VÀ' thì nhân hai số nút lại."
+      }
     }
   ],
   "the_on": {
@@ -180,5 +240,32 @@
       ],
       "khi_sai": "Hai điều kiện đếm cùng một ký tự thì ít hơn tích."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Coi DFA là anh bảo vệ trí nhớ kém. Mỗi trạng thái là một mẩu ghi chú anh ta cần nhớ để phân biệt chuỗi đúng hay sai.",
+    "phai_nho": [
+      {
+        "ct": "$\\text{Kết thúc/chứa/cấm } u \\implies |u| + 1\\text{ trạng thái}$",
+        "doc": "$u$ là mẫu cần tìm (độ dài $|u|$). Máy cần $|u|+1$ trạng thái để nhớ đã khớp được $0, 1, \\dots, |u|$ chữ đầu của $u$.",
+        "meo_nho": "Đếm độ dài mẫu $u$ rồi cộng thêm $1$ là ra số nút tối thiểu.",
+        "khi_nao": "Đề hỏi số nút DFA tối thiểu cho mẫu kết thúc, chứa, hoặc cấm $u$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\text{Đếm dư }\\bmod k:\\ k\\text{ trạng thái};\\qquad \\text{Hai luật VÀ độc lập: } k_1 \\times k_2$",
+        "doc": "Kiểm chia hết $k$ cần $k$ trạng thái dư ($0..k-1$). Ghép hai điều kiện độc lập bằng 'VÀ' thì nhân số trạng thái của hai máy lại.",
+        "meo_nho": "Chia hết $k$ cần $k$ nút; ghép hai luật độc lập thì lấy tích.",
+        "khi_nao": "Đề đòi đếm số ký tự theo modulo hoặc kết hợp hai điều kiện 'và'.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Trạng thái chết trong bài 'cấm $u$': khỏi tính thêm nút mới, nút cuối trong $|u|+1$ nút chính là nút chết tự lặp mãi."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc xem bài toán cần nhớ gì (khớp được mấy chữ cuối của mẫu $u$, hay số dư modulo).",
+      "Bước 2: Liệt kê các mẩu ghi chú khác nhau từ lúc chưa đọc gì tới khi vi phạm/đạt đích.",
+      "Bước 3: Nếu đề nói 'DFA đầy đủ', kiểm tra xem đã có trạng thái chết khi vi phạm luật chưa."
+    ]
+  }
 }

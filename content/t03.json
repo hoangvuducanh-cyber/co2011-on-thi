@@ -27,7 +27,38 @@
       "C": "chỉ thử $t=1$ thấy sát nhất ($1{,}63$), nhưng $\\sum|d_t|=48{,}99$",
       "D": "làm tròn $e^{0{,}2}\\approx1{,}2$, thực tế $e^{0{,}2}\\approx1{,}2214$ cho $\\sum|d_t|=20{,}27$"
     },
-    "doc_de": "Cho bảng $(t,y_t)$ và $4$ hàm mũ → đổi $e^{kt}$ sang $r^t$ rồi tính tổng $|\\hat{y}_t-y_t|$."
+    "doc_de": "Cho bảng $(t,y_t)$ và $4$ hàm mũ → đổi $e^{kt}$ sang $r^t$ rồi tính tổng $|\\hat{y}_t-y_t|$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: số hoa thật $5$ năm là $125, 150, 180, 220, 260$, gốc $100$.",
+          "tex": "$y = (125,\\; 150,\\; 180,\\; 220,\\; 260)$",
+          "vi_sao": "Đây là các số thật để so sai lệch với $4$ công thức."
+        },
+        {
+          "lam": "Đổi hai hàm $e^{kt}$ ở C, D sang dạng $100\\cdot r^t$ để nhìn cơ số.",
+          "tex": "$r_A=1{,}22;\\; r_B=1{,}21;\\; r_C=e^{0{,}21}\\approx1{,}2337;\\; r_D=e^{0{,}20}\\approx1{,}2214$",
+          "vi_sao": "Đưa về cùng dạng $r^t$ giúp ước lượng và bấm máy dễ hơn."
+        },
+        {
+          "lam": "Tính $5$ giá trị của mô hình A ($r=1{,}22$) rồi lấy $|P_A(t)-y_t|$.",
+          "tex": "$|122-125|+|148{,}84-150|+|181{,}58-180|+|221{,}53-220|+|270{,}27-260| = 17{,}55$",
+          "vi_sao": "Nhớ lấy trị tuyệt đối từng năm rồi mới cộng."
+        },
+        {
+          "lam": "Làm y vậy với mô hình B ($r=1{,}21$).",
+          "tex": "$|121-125|+|146{,}41-150|+|177{,}16-180|+|214{,}36-220|+|259{,}37-260| = 16{,}70$",
+          "vi_sao": "Tổng sai số của B bé hơn A."
+        },
+        {
+          "lam": "Kiểm nhanh C và D tại các năm cuối để thấy đều vọt lớn hơn.",
+          "tex": "$E_C = 48{,}99,\\quad E_D = 20{,}27 \\implies E_B = 16{,}70$ min",
+          "vi_sao": "B có tổng sai số tuyệt đối nhỏ nhất ($16{,}70$), chọn B."
+        }
+      ],
+      "chot": "Phải lấy trị tuyệt đối từng năm rồi cộng hết, đừng làm tròn $e^{0{,}2}\\approx 1{,}2$.",
+      "may_tinh": "MENU 9: f(X) = 100 * 1.21^X, Start 1, End 5, Step 1"
+    }
   },
   "nhan_dang": [
     "Cho bảng $(t,y_t)$ và $4$ công thức, hỏi tổng sai số tuyệt đối nhỏ nhất.",
@@ -132,7 +163,33 @@
         "B": "tăng $15\\%$/năm quá nhanh, tổng $|d_t|=19{,}34$ lớn hơn $6{,}54$",
         "D": "cơ số $e^{0{,}15}\\approx1{,}1618$ quá lớn, tổng $|d_t|=28{,}00$"
       },
-      "doc_de": "Bảng $3$ mốc cùng $4$ mô hình → đổi $e^k$ sang cơ số rồi cộng $|\\hat{y}_t-y_t|$."
+      "doc_de": "Bảng $3$ mốc cùng $4$ mô hình → đổi $e^k$ sang cơ số rồi cộng $|\\hat{y}_t-y_t|$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $3$ mốc $t=1:110$, $t=2:125$, $t=3:145$.",
+            "tex": "$y = (110,\\; 125,\\; 145)$",
+            "vi_sao": "Lấy dữ liệu chuẩn ở từng năm để tính độ lệch."
+          },
+          {
+            "lam": "Đổi $e^{kt}$ sang $r^t$: A là $1{,}10$, B là $1{,}15$, C là $e^{0{,}12}$, D là $e^{0{,}15}$.",
+            "tex": "$r_C = e^{0{,}12} \\approx 1{,}1275,\\quad r_D = e^{0{,}15} \\approx 1{,}1618$",
+            "vi_sao": "Bấm chính xác $e^k$ để không xếp sai thứ tự."
+          },
+          {
+            "lam": "Tính $3$ giá trị của mô hình C ($100e^{0{,}12t}$) và cộng sai số.",
+            "tex": "$|112{,}75-110|+|127{,}12-125|+|143{,}33-145| = 2{,}75+2{,}12+1{,}67 = 6{,}54$",
+            "vi_sao": "Mỗi năm chỉ lệch khoảng $2$ đơn vị."
+          },
+          {
+            "lam": "So nhanh tổng sai số của A, B, D với C.",
+            "tex": "$E_A = 15{,}90,\\quad E_B = 19{,}34,\\quad E_D = 28{,}00 > E_C = 6{,}54$",
+            "vi_sao": "C nhỏ nhất rõ rệt ($6{,}54$), chọn C."
+          }
+        ],
+        "chot": "Dù $t=1$ của A khớp y $110$, sang năm $2$ và $3$ nó tụt lại nên vẫn thua C.",
+        "may_tinh": "MENU 9: f(X) = 100 * e^(0.12X), Start 1, End 3, Step 1"
+      }
     },
     {
       "de": "Viết $P(t)=100e^{0.2t}$ thành dạng $100\\cdot r^t$. Cơ số $r$ gần nhất là:",
@@ -153,7 +210,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Đổi $e^{0{,}2t}$ thành $r^t$ → bấm $r=e^{0{,}2}$ hoặc khai triển $1+0{,}2+0{,}2^2/2+\\dots$"
+      "doc_de": "Đổi $e^{0{,}2t}$ thành $r^t$ → bấm $r=e^{0{,}2}$ hoặc khai triển $1+0{,}2+0{,}2^2/2+\\dots$",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: hàm $P(t)=100e^{0{,}2t}$, cần đổi sang dạng $100\\cdot r^t$.",
+            "tex": "$P(t) = 100\\,e^{0{,}2t} = 100\\,r^t$",
+            "vi_sao": "Nhận ra $0{,}2$ đang nằm trên số mũ cùng biến $t$."
+          },
+          {
+            "lam": "Tách số mũ theo quy tắc $(e^k)^t$ để tìm công thức của $r$.",
+            "tex": "$e^{0{,}2t} = (e^{0{,}2})^t \\implies r = e^{0{,}2}$",
+            "vi_sao": "Cơ số mới mỗi năm chính là $e^{0{,}2}$."
+          },
+          {
+            "lam": "Bấm máy tính $e^{0{,}2}$ và chốt đáp án.",
+            "tex": "$r = e^{0{,}2} \\approx 1{,}2214027 \\approx 1{,}2214$",
+            "vi_sao": "Luôn lớn hơn $1+0{,}2=1{,}2$ một chút do phần đuôi mũ, chọn B."
+          }
+        ],
+        "chot": "Nhớ $e^x > 1+x$ với $x\\ne 0$, đừng làm tròn $e^{0{,}2}$ thành $1{,}2$.",
+        "may_tinh": "MENU 1: SHIFT ln(0.2) = 1.2214"
+      }
     }
   ],
   "the_on": {
@@ -196,5 +274,32 @@
       "Đáp án $e^x$: nhập $f(X)=100\\times e^{0{,}21X}$ bằng SHIFT ln"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như thợ may thử $4$ mẫu áo lên $5$ người khách. Áo nào ít chỗ rộng chỗ chật nhất là vừa nhất.",
+    "phai_nho": [
+      {
+        "ct": "$E = \\sum |P(t) - y_t|$",
+        "doc": "$E$ là tổng sai số, $P(t)$ là số công thức tính ra, $y_t$ là số liệu thật ở mốc $t$.",
+        "meo_nho": "Đo từng năm, lấy trị tuyệt đối cho khỏi triệt tiêu, rồi cộng hết.",
+        "khi_nao": "Đề cho bảng số liệu và $4$ hàm, hỏi mô hình khớp nhất (tổng sai số bé nhất).",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$e^{kt} = (e^k)^t$",
+        "doc": "Đổi hàm mũ cơ số $e$ sang cơ số thường $r = e^k$ để so trực tiếp.",
+        "meo_nho": "Muốn so nhanh bốn hàm mũ, bấm $e^k$ đưa hết về $r^t$.",
+        "khi_nao": "Thấy đáp án trộn lẫn $(1+r)^t$ và $e^{kt}$.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "Không nhớ gì thêm: đừng quên dấu trị tuyệt đối $|\\cdot|$, nếu cộng có dấu sẽ bị âm dương bù nhau."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đổi các công thức $e^{kt}$ sang $r^t$ bằng cách bấm $r=e^k$.",
+      "Bước 2: Với từng mô hình, tính $P(t)$ tại các mốc $t$ rồi lấy $|P(t)-y_t|$.",
+      "Bước 3: Cộng các $|P(t)-y_t|$ lại, tổng nào bé nhất thì chọn."
+    ]
   }
 }

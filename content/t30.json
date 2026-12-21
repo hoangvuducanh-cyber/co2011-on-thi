@@ -27,7 +27,33 @@
       "B": "quên trừ nhiệt độ phòng $T_a=44$: tính $72\\cdot(61/72)^2=51{,}7^\\circ\\text{F}$",
       "D": "lấy tỉ số $61/72$ thay vì $17/28$: $44+28(61/72)^2=64{,}1^\\circ\\text{F}$"
     },
-    "doc_de": "Làm nguội Newton → lấy chênh lệch $\\Delta T = T - T_a$ rồi nhân cùng tỉ số sau mỗi khoảng thời gian bằng nhau."
+    "doc_de": "Làm nguội Newton → lấy chênh lệch $\\Delta T = T - T_a$ rồi nhân cùng tỉ số sau mỗi khoảng thời gian bằng nhau.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: tủ lạnh $T_a = 44^\\circ\\text{F}$, lúc đầu $T_0 = 72^\\circ\\text{F}$, sau $0{,}5$ giờ còn $61^\\circ\\text{F}$.",
+          "tex": "$T_a = 44,\\quad T_0 = 72,\\quad T(0{,}5) = 61,\\quad t = 1$",
+          "vi_sao": "Phải trừ $T_a$ ra trước vì định luật Newton chỉ làm giảm phần chênh lệch."
+        },
+        {
+          "lam": "Tính chênh lệch nhiệt độ lúc đầu $\\Delta T_0$ và sau nửa giờ $\\Delta T_1$.",
+          "tex": "$\\Delta T_0 = 72 - 44 = 28,\\qquad \\Delta T_1 = 61 - 44 = 17$",
+          "vi_sao": "Sau mỗi $0{,}5$ giờ, phần chênh lệch giảm từ $28$ xuống $17$."
+        },
+        {
+          "lam": "Tìm tỉ lệ giữ lại của chênh lệch sau mỗi nửa giờ.",
+          "tex": "$e^{-0{,}5k} = \\dfrac{17}{28}$",
+          "vi_sao": "Sau $1$ giờ (tức $2$ lần nửa giờ), phần chênh lệch sẽ nhân hai lần tỉ lệ này."
+        },
+        {
+          "lam": "Tính chênh lệch sau $1$ giờ rồi cộng lại $T_a = 44$ (làm tròn $1$ số lẻ).",
+          "tex": "$T(1) = 44 + 28\\left(\\dfrac{17}{28}\\right)^2 = 44 + \\dfrac{289}{28} \\approx 54{,}32 \\implies 54{,}3^\\circ\\text{F}$",
+          "vi_sao": "Không được quên cộng $44$, làm tròn $1$ chữ số thập phân ra $54{,}3^\\circ\\text{F}$ (chọn C)."
+        }
+      ],
+      "chot": "Luôn trừ $T_a$ để lập tỉ số chênh lệch, nhân xong nhớ cộng trả lại $T_a$.",
+      "may_tinh": "Bấm: 44 + (61 - 44)^2 ÷ (72 - 44) = S<=>D ra 54.3214 -> 54.3."
+    }
   },
   "nhan_dang": [
     "\"Làm nguội\", \"tốc độ đổi nhiệt tỉ lệ chênh lệch với môi trường\".",
@@ -128,7 +154,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Cà phê $90^\\circ\\text{C}$, phòng $20^\\circ\\text{C}$, sau $10$ phút còn $70^\\circ\\text{C}$ → chênh lệch nhân $5/7$ mỗi $10$ phút."
+      "doc_de": "Cà phê $90^\\circ\\text{C}$, phòng $20^\\circ\\text{C}$, sau $10$ phút còn $70^\\circ\\text{C}$ → chênh lệch nhân $5/7$ mỗi $10$ phút.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: phòng $T_a = 20^\\circ\\text{C}$, lúc đầu $T_0 = 90^\\circ\\text{C}$, sau $10$ phút còn $70^\\circ\\text{C}$.",
+            "tex": "$T_a = 20,\\quad T_0 = 90,\\quad T(10) = 70,\\quad t = 20$",
+            "vi_sao": "Hai mốc $10$ phút và $20$ phút cách đều nhau nên dùng thẳng tỉ số chênh lệch."
+          },
+          {
+            "lam": "Tính chênh lệch lúc đầu và sau $10$ phút.",
+            "tex": "$\\Delta T_0 = 90 - 20 = 70,\\qquad \\Delta T_1 = 70 - 20 = 50$",
+            "vi_sao": "Mỗi $10$ phút, phần chênh lệch chỉ còn lại $\\frac{50}{70} = \\frac{5}{7}$."
+          },
+          {
+            "lam": "Tính nhiệt độ lúc $20$ phút và làm tròn $1$ chữ số thập phân.",
+            "tex": "$T(20) = 20 + 70\\left(\\dfrac{5}{7}\\right)^2 = 20 + \\dfrac{250}{7} \\approx 55{,}71 \\implies 55{,}7^\\circ\\text{C}$",
+            "vi_sao": "Làm tròn $1$ số lẻ được $55{,}7^\\circ\\text{C}$ (chọn B)."
+          }
+        ],
+        "chot": "Hai khoảng thời gian bằng nhau thì lấy chênh lệch mới bình phương chia chênh lệch đầu, cộng $T_a$.",
+        "may_tinh": "Bấm: 20 + 50^2 ÷ 70 = S<=>D ra 55.714 -> 55.7."
+      }
     },
     {
       "de": "Cùng cà phê trên, sau bao lâu thì nhiệt độ còn $40^\\circ\\text{C}$?",
@@ -148,7 +195,28 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Hỏi lúc nhiệt độ còn $40^\\circ\\text{C}$ → giải chênh lệch $70\\cdot(5/7)^{t/10}=40-20=20$."
+      "doc_de": "Hỏi lúc nhiệt độ còn $40^\\circ\\text{C}$ → giải chênh lệch $70\\cdot(5/7)^{t/10}=40-20=20$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: từ câu trước có $\\Delta T_0 = 70$, sau $10$ phút còn $50$; cần tìm $t$ để $T = 40^\\circ\\text{C}$.",
+            "tex": "$\\Delta T(t) = 40 - 20 = 20,\\qquad \\Delta T(t) = 70\\left(\\dfrac{5}{7}\\right)^{t/10}$",
+            "vi_sao": "Đưa nhiệt độ mục tiêu $40$ về chênh lệch $20$ so với phòng $20^\\circ\\text{C}$."
+          },
+          {
+            "lam": "Lập phương trình tìm số mũ $t/10$.",
+            "tex": "$70\\left(\\dfrac{5}{7}\\right)^{t/10} = 20 \\implies \\left(\\dfrac{5}{7}\\right)^{t/10} = \\dfrac{2}{7}$",
+            "vi_sao": "Chia hai vế cho $70$ để cô lập lũy thừa chứa $t$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế để hạ $t/10$ xuống và làm tròn $1$ số lẻ.",
+            "tex": "$t = 10\\cdot\\dfrac{\\ln(7/2)}{\\ln(7/5)} \\approx 37{,}23 \\implies 37{,}2\\text{ phút}$",
+            "vi_sao": "Đổi dấu phân số trong $\\ln$ cho dương rồi bấm máy ra $37{,}2$ phút (chọn C)."
+          }
+        ],
+        "chot": "Tìm thời gian $t$ thì giữ nguyên cơ số $(\\Delta T_1 / \\Delta T_0)^{t/t_1}$ rồi bấm $\\ln$.",
+        "may_tinh": "Bấm: 10 * ln(7 ÷ 2) ÷ ln(7 ÷ 5) = ra 37.2323 -> 37.2."
+      }
     }
   ],
   "the_on": {
@@ -189,5 +257,33 @@
       "Thời gian còn $40^\\circ\\text{C}$: $10 \\times \\ln(70 \\div 20) \\div \\ln(70 \\div 50) = \\to 37.2323$ phút"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Coi ly trà nóng đặt trong phòng mát. Trà càng nóng thì nguội càng nhanh; chênh lệch nhiệt độ giảm theo tỉ lệ đều.",
+    "phai_nho": [
+      {
+        "ct": "$T(t) = T_a + (T_0 - T_a)e^{-kt}$",
+        "doc": "$T_a$ là nhiệt độ môi trường xung quanh. $T_0$ là nhiệt độ ban đầu. $k > 0$ là hệ số nguội nhanh hay chậm.",
+        "meo_nho": "Nhiệt độ bằng MÔI TRƯỜNG cộng CHÊNH LỆCH giảm dần theo mũ.",
+        "khi_nao": "Đề bài làm nguội Newton cho nhiệt độ môi trường $T_a$ và mốc thời gian.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\Delta T_2 = \\dfrac{\\Delta T_1^2}{\\Delta T_0}$",
+        "doc": "$\\Delta T = T - T_a$ là độ chênh so với môi trường. Nếu các mốc thời gian cách đều nhau thì chênh lệch lập thành cấp số nhân.",
+        "meo_nho": "Khoảng thời gian bằng nhau thì độ chênh nhân cùng một phân số.",
+        "khi_nao": "Đề cho hai mốc thời gian cách đều (như $0{,}5$ giờ rồi $1$ giờ, hoặc $10$ phút rồi $20$ phút).",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "Tìm $k$: khỏi nhớ công thức $\\ln$, cứ lấy $\\Delta T(t_1) / \\Delta T_0 = e^{-k t_1}$ là ra hệ số co ngay.",
+      "Nhiệt độ cuối phải luôn nằm giữa $T_0$ và $T_a$: nguội thì không thể thấp hơn nhiệt độ phòng $T_a$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc nhiệt độ phòng $T_a$ và nhiệt độ ban đầu $T_0$, lấy hiệu $\\Delta T_0 = T_0 - T_a$.",
+      "Bước 2: Lấy hiệu ở mốc biết trước $\\Delta T_1 = T_1 - T_a$ rồi tìm hệ số co $e^{-k t_1} = \\Delta T_1 / \\Delta T_0$.",
+      "Bước 3: Nhân lũy thừa tương ứng để ra $\\Delta T(t)$, cuối cùng cộng ngược lại $T_a$."
+    ]
   }
 }

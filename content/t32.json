@@ -27,7 +27,28 @@
       "C": "chỉ đi $1$ bước dài $h=1$: $y(1)\\approx2+1\\cdot(2-0)=4{,}00$",
       "D": "quên tăng $t=0{,}5$ ở bước thứ $2$: tính $3+0{,}5(3-0)=4{,}5$"
     },
-    "doc_de": "Phương pháp Euler giải số ODE → lặp $y_{k+1}=y_k+h\\cdot f(t_k,y_k)$, nhớ tăng $t_k$ mỗi bước."
+    "doc_de": "Phương pháp Euler giải số ODE → lặp $y_{k+1}=y_k+h\\cdot f(t_k,y_k)$, nhớ tăng $t_k$ mỗi bước.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: $f(t, y) = y - t$, điểm đầu $t_0 = 0, y_0 = 2$, bước $h = 0{,}5$, cần tính $y(1)$.",
+          "tex": "$t_0 = 0,\\quad y_0 = 2,\\quad h = 0{,}5,\\quad N = \\dfrac{1 - 0}{0{,}5} = 2\\text{ bước}$",
+          "vi_sao": "Từ $0$ đến $1$ với bước $0{,}5$ cần chạy đúng $2$ bước."
+        },
+        {
+          "lam": "Bước 1 (tại $t_0 = 0, y_0 = 2$): tính độ dốc rồi bước sang $t_1 = 0{,}5$.",
+          "tex": "$f(0, 2) = 2 - 0 = 2 \\implies y_1 = 2 + 0{,}5\\cdot 2 = 3$",
+          "vi_sao": "Sau bước $1$ đứng tại điểm mới $(t_1, y_1) = (0{,}5; 3)$."
+        },
+        {
+          "lam": "Bước 2 (tại $t_1 = 0{,}5, y_1 = 3$): tính dốc mới rồi bước sang $t_2 = 1$.",
+          "tex": "$f(0{,}5; 3) = 3 - 0{,}5 = 2{,}5 \\implies y_2 = 3 + 0{,}5\\cdot 2{,}5 = 4{,}25$",
+          "vi_sao": "Phải dùng $t_1 = 0{,}5$ mới không bị dính bẫy $4{,}5$. Kết quả $y(1) \\approx 4{,}25$ (chọn A)."
+        }
+      ],
+      "chot": "Nhớ tăng $t_k$ lên $t_k + h$ sau mỗi bước, và đừng chọn nhầm đáp án là nghiệm giải tích đúng.",
+      "may_tinh": "Bấm: 2 + 0.5*(2 - 0) = ra 3; bấm tiếp 3 + 0.5*(3 - 0.5) = ra 4.25."
+    }
   },
   "nhan_dang": [
     "Cho $\\frac{dy}{dt} = f(t, y)$, điều kiện đầu và bước $h$.",
@@ -141,7 +162,28 @@
         "C": "$0{,}80$ mới là giá trị sau bước $1$ tại $t=0{,}1$, chưa đi tới $0{,}2$",
         "D": "đi $1$ bước dài $h=0{,}2$ từ $t=0$: $1+0{,}2(-2)=0{,}60$"
       },
-      "doc_de": "Euler $h=0{,}1$ tới $t=0{,}2$ → chạy đúng $2$ bước $y_{k+1}=y_k+0{,}1(-2y_k)=0{,}8y_k$."
+      "doc_de": "Euler $h=0{,}1$ tới $t=0{,}2$ → chạy đúng $2$ bước $y_{k+1}=y_k+0{,}1(-2y_k)=0{,}8y_k$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $f(t, y) = -2y$, $t_0 = 0, y_0 = 1$, bước $h = 0{,}1$, cần tính $y(0{,}2)$.",
+            "tex": "$t_0 = 0,\\quad y_0 = 1,\\quad h = 0{,}1,\\quad N = \\dfrac{0{,}2}{0{,}1} = 2\\text{ bước}$",
+            "vi_sao": "Cần đi $2$ bước từ $0$ tới $0{,}1$ rồi tới $0{,}2$."
+          },
+          {
+            "lam": "Bước 1 (tại $y_0 = 1$): đi sang $t_1 = 0{,}1$.",
+            "tex": "$y_1 = 1 + 0{,}1\\cdot(-2\\cdot 1) = 0{,}8$",
+            "vi_sao": "Đây mới là giá trị ở $t = 0{,}1$, chưa phải đáp án."
+          },
+          {
+            "lam": "Bước 2 (tại $y_1 = 0{,}8$): đi tiếp sang $t_2 = 0{,}2$.",
+            "tex": "$y_2 = 0{,}8 + 0{,}1\\cdot(-2\\cdot 0{,}8) = 0{,}64$",
+            "vi_sao": "Giá trị xấp xỉ $y(0{,}2)$ là $0{,}64$ (chọn A). Nghiệm đúng $0{,}67$ là bẫy."
+          }
+        ],
+        "chot": "Với $y' = \\lambda y$, $2$ bước Euler chỉ là nhân $(1 + h\\lambda)^2$.",
+        "may_tinh": "Bấm: 1 * (1 - 0.1 * 2)^2 = ra 0.64."
+      }
     },
     {
       "de": "$\\frac{dy}{dt} = t + y$, $y(0) = 1$, Euler với $h = 0{,}2$. Giá trị xấp xỉ $y(0{,}4)$ là:",
@@ -162,7 +204,27 @@
         "C": "$1{,}58$ là nghiệm giải tích đúng $2e^{0{,}4}-0{,}4-1$, không phải Euler",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Euler cho $dy/dt=t+y$, $h=0{,}2$ tới $0{,}4$ → bước $1$ dùng $(0;1)$, bước $2$ dùng $(0{,}2;1{,}2)$."
+      "doc_de": "Euler cho $dy/dt=t+y$, $h=0{,}2$ tới $0{,}4$ → bước $1$ dùng $(0;1)$, bước $2$ dùng $(0{,}2;1{,}2)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $f(t, y) = t + y$, $t_0 = 0, y_0 = 1$, bước $h = 0{,}2$, cần tính $y(0{,}4)$.",
+            "tex": "$t_0 = 0,\\quad y_0 = 1,\\quad h = 0{,}2,\\quad N = \\dfrac{0{,}4}{0{,}2} = 2\\text{ bước}$",
+            "vi_sao": "Chạy $2$ bước: $t = 0 \\to 0{,}2 \\to 0{,}4$."
+          },
+          {
+            "lam": "Bước 1 (tại $t_0 = 0, y_0 = 1$): tính $y_1$ ở $t_1 = 0{,}2$.",
+            "tex": "$y_1 = 1 + 0{,}2\\cdot(0 + 1) = 1{,}2$",
+            "vi_sao": "Xong bước $1$, cặp tọa độ mới là $(0{,}2; 1{,}2)$."
+          },
+          {
+            "lam": "Bước 2 (tại $t_1 = 0{,}2, y_1 = 1{,}2$): tính $y_2$ ở $t_2 = 0{,}4$.",
+            "tex": "$y_2 = 1{,}2 + 0{,}2\\cdot(0{,}2 + 1{,}2) = 1{,}2 + 0{,}28 = 1{,}48$",
+            "vi_sao": "Nhớ cộng cả $t_1 = 0{,}2$ vào vế phải để ra $1{,}48$ (chọn B)."
+          }
+        ],
+        "chot": "Luôn ghi rõ cặp $(t_k, y_k)$ trước khi tính bước tiếp theo để khỏi sót biến $t$."
+      }
     }
   ],
   "the_on": {
@@ -203,5 +265,32 @@
       "Biến thể $y' = -2y$: $1 \\times 0.8^2 = \\to 0.64$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Đi trong sương mù, mỗi lần đi một đoạn ngắn $h$ theo đúng hướng dốc hiện tại, hết đoạn đó lại ngó dốc mới.",
+    "phai_nho": [
+      {
+        "ct": "$y_{k+1} = y_k + h\\,f(t_k, y_k),\\qquad t_{k+1} = t_k + h$",
+        "doc": "$(t_k, y_k)$ là điểm đang đứng. $h$ là độ dài mỗi bước. $f(t_k, y_k)$ là vế phải của phương trình $dy/dt$.",
+        "meo_nho": "Giá trị MỚI bằng CŨ cộng BƯỚC NHÂN DỐC, xong nhớ tăng $t$ thêm $h$.",
+        "khi_nao": "Đề cho $dy/dt = f(t, y)$, điểm đầu và bảo tính xấp xỉ Euler với bước $h$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$N = \\dfrac{t_{\\text{cuối}} - t_0}{h}$",
+        "doc": "$N$ là tổng số bước cần chạy để đi từ $t_0$ đến $t_{\\text{cuối}}$.",
+        "meo_nho": "Chia quãng đường thời gian cho độ dài bước $h$ để biết lặp mấy lần.",
+        "khi_nao": "Trước khi tính tay để biết mình cần chạy đúng mấy bước.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu vế phải không có $t$, chỉ có $y' = \\lambda y$: khỏi lặp từng bước rườm rà, mỗi bước cứ nhân $(1 + h\\lambda)$ là xong."
+    ],
+    "quy_trinh": [
+      "Bước 1: Tính số bước $N = (t_{\\text{cuối}} - t_0) / h$ để khỏi tính thiếu hoặc dư.",
+      "Bước 2: Ở mỗi bước, thay đúng $(t_k, y_k)$ hiện tại vào vế phải để ra độ dốc.",
+      "Bước 3: Cộng $h \\times \\text{dốc}$ vào $y_k$ thành $y_{k+1}$, đồng thời cộng $h$ vào $t_k$."
+    ]
   }
 }

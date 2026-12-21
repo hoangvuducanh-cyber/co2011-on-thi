@@ -27,7 +27,33 @@
       "B": "số nhiễu, không theo cách tính nào",
       "D": "kết quả đúng đã là $66{,}67\\%$ và $33{,}33\\%$ ở C"
     },
-    "doc_de": "Markov $2$ hãng không khách mới, hỏi 'về lâu dài' → tính $\\text{vào}/(\\text{vào}+\\text{ra})=0{,}4/(0{,}2+0{,}4)$."
+    "doc_de": "Markov $2$ hãng không khách mới, hỏi 'về lâu dài' → tính $\\text{vào}/(\\text{vào}+\\text{ra})=0{,}4/(0{,}2+0{,}4)$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: VNA đi VietJet là $20\\%$ (RA), VietJet về VNA là $40\\%$ (VÀO).",
+          "tex": "$\\text{ra} = 0{,}20,\\quad \\text{vao} = 0{,}40$",
+          "vi_sao": "Chọn VNA làm nhóm chính, đừng nhầm với $80\\%$ và $60\\%$ ở lại."
+        },
+        {
+          "lam": "Kiểm tra số ở lại của từng hãng: VNA giữ $80\\%$, VietJet giữ $60\\%$.",
+          "tex": "$v' = 0{,}8\\,v + 0{,}4\\,(1 - v) = 0{,}4 + 0{,}4\\,v$",
+          "vi_sao": "Tổng không khách mới nên khách VietJet chiếm $1-v$."
+        },
+        {
+          "lam": "Tính tỉ lệ dài hạn của VNA bằng công thức vào chia (vào cộng ra).",
+          "tex": "$v^* = \\dfrac{0{,}4}{0{,}4 + 0{,}2} = \\dfrac{2}{3} \\approx 66{,}67\\%$",
+          "vi_sao": "Khi lượng vào bằng lượng ra thì tỉ lệ VNA dừng ở $66{,}67\\%$."
+        },
+        {
+          "lam": "Tìm tỉ lệ của VietJet bằng phần bù $1 - v^*$.",
+          "tex": "$w^* = 1 - 66{,}67\\% = 33{,}33\\%$",
+          "vi_sao": "Tổng hai hãng luôn là $100\\%$, khớp đáp án C."
+        }
+      ],
+      "chot": "Tỉ lệ dài hạn của hãng nào thì lấy phần khách từ hãng kia chạy VÀO nó đặt lên tử số.",
+      "may_tinh": "MENU 1: 0.4 / (0.4 + 0.2) = 0.6667"
+    }
   },
   "nhan_dang": [
     "Hai nhóm đổi qua lại, cho $\\%$ ở lại hoặc chuyển, hỏi \"về lâu dài\".",
@@ -136,7 +162,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "kết quả đúng đã là $75\\%$ và $25\\%$ ở B"
       },
-      "doc_de": "Markov $2$ hãng giữ nguyên tổng khách → lấy tỉ lệ vào chia tổng (vào $+$ ra): $0{,}3/(0{,}1+0{,}3)$."
+      "doc_de": "Markov $2$ hãng giữ nguyên tổng khách → lấy tỉ lệ vào chia tổng (vào $+$ ra): $0{,}3/(0{,}1+0{,}3)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: VNA sang VietJet $10\\%$ (RA), VietJet sang VNA $30\\%$ (VÀO).",
+            "tex": "$\\text{ra} = 0{,}10,\\quad \\text{vao} = 0{,}30$",
+            "vi_sao": "Lấy hai con số chuyển hãng, bỏ qua $90\\%$ và $70\\%$ giữ lại."
+          },
+          {
+            "lam": "Áp dụng nhanh tỉ lệ vào chia tổng hai luồng chuyển cho VNA.",
+            "tex": "$v^* = \\dfrac{0{,}3}{0{,}3 + 0{,}1} = \\dfrac{0{,}3}{0{,}4} = 75\\%$",
+            "vi_sao": "VietJet đẩy qua gấp $3$ lần VNA đẩy đi nên VNA chiếm $3/4$."
+          },
+          {
+            "lam": "Lấy $100\\%$ trừ đi để ra tỉ lệ VietJet.",
+            "tex": "$w^* = 100\\% - 75\\% = 25\\%$",
+            "vi_sao": "Lần lượt là $75\\%$ và $25\\%$, chọn đáp án B."
+          }
+        ],
+        "chot": "Hãng nào mất ít khách hơn thì dài hạn chiếm phần lớn hơn.",
+        "may_tinh": "MENU 1: 0.3 / (0.1 + 0.3) = 0.75"
+      }
     },
     {
       "de": "$25\\%$ số người nhiễm bệnh hồi phục mỗi tháng, $20\\%$ số người khỏe mạnh trở nên nhiễm bệnh, dân số không đổi. Trong dài hạn tỉ lệ dân số nhiễm bệnh là:",
@@ -157,7 +204,28 @@
         "B": "tính nhầm sang tỉ lệ người khỏe $H^*=0{,}25/(0{,}2+0{,}25)$",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Hai nhóm đổi qua lại, hỏi tỉ lệ nhiễm dài hạn → tính $0{,}2/(0{,}2+0{,}25)$."
+      "doc_de": "Hai nhóm đổi qua lại, hỏi tỉ lệ nhiễm dài hạn → tính $0{,}2/(0{,}2+0{,}25)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $25\\%$ nhiễm hồi phục (RA), $20\\%$ khỏe bị nhiễm (VÀO).",
+            "tex": "$\\text{ra} = 0{,}25,\\quad \\text{vao} = 0{,}20$",
+            "vi_sao": "Đề hỏi tỉ lệ nhiễm bệnh nên 'vào' là từ khỏe sang nhiễm."
+          },
+          {
+            "lam": "Lắp hai số vào công thức tỉ lệ dài hạn vào chia (vào cộng ra).",
+            "tex": "$P^* = \\dfrac{0{,}20}{0{,}20 + 0{,}25} = \\dfrac{0{,}20}{0{,}45}$",
+            "vi_sao": "Tại cân bằng, lượng mới nhiễm bằng đúng lượng khỏi bệnh."
+          },
+          {
+            "lam": "Rút gọn phân số và đổi sang phần trăm.",
+            "tex": "$P^* = \\dfrac{4}{9} \\approx 0{,}4444 = 44{,}44\\%$",
+            "vi_sao": "Khớp đúng lựa chọn C ($44.44\\%$)."
+          }
+        ],
+        "chot": "Đọc kỹ đề hỏi nhóm nào (nhiễm hay khỏe) để đặt đúng số VÀO nhóm đó lên tử.",
+        "may_tinh": "MENU 1: 0.2 / (0.2 + 0.25) = 0.4444"
+      }
     },
     {
       "de": "Cùng dữ kiện bệnh ($25\\%$ hồi phục, $20\\%$ nhiễm, dân số cố định). Với $P_n=\\dfrac{I_n}{H_n+I_n}$, ta có:",
@@ -179,7 +247,28 @@
         "B": "lấy nhầm $25\\%$ hồi phục làm phần cộng thêm vào tỉ lệ nhiễm",
         "D": "quên trừ $0{,}2P_n$ khi thế $H=1-P$ nên giữ $r=0{,}75$"
       },
-      "doc_de": "Hỏi $P_{n+1}$ từ dữ kiện $2$ nhóm → thay $H=1-P$ vào $P_{n+1}=0{,}75P_n+0{,}2H$."
+      "doc_de": "Hỏi $P_{n+1}$ từ dữ kiện $2$ nhóm → thay $H=1-P$ vào $P_{n+1}=0{,}75P_n+0{,}2H$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $25\\%$ nhiễm khỏi (còn $75\\%$ ở lại), $20\\%$ khỏe bị nhiễm.",
+            "tex": "$1 - v = 0{,}75,\\quad u = 0{,}20$",
+            "vi_sao": "Cần lập công thức $P_{n+1}$ chứ không phải tính dài hạn."
+          },
+          {
+            "lam": "Viết tỉ lệ nhiễm tháng sau gồm nhiễm cũ ở lại cộng khỏe mới nhiễm.",
+            "tex": "$P_{n+1} = 0{,}75\\,P_n + 0{,}2\\,(1 - P_n)$",
+            "vi_sao": "Người khỏe chiếm tỉ lệ $1-P_n$."
+          },
+          {
+            "lam": "Nhân bung ngoặc rồi trừ để gom $P_n$.",
+            "tex": "$P_{n+1} = 0{,}2 + (0{,}75 - 0{,}2)\\,P_n = 0{,}2 + 0{,}55\\,P_n$",
+            "vi_sao": "Thử $P_n=0 \\to 0{,}2$, $P_n=1 \\to 0{,}75$, chọn C."
+          }
+        ],
+        "chot": "Lập $P_{n+1}$ phải đổi '25% khỏi' thành '75% ở lại' và trừ $0{,}2P_n$ khi bung ngoặc.",
+        "may_tinh": "MENU 1: 0.75 - 0.2 = 0.55"
+      }
     }
   ],
   "the_on": {
@@ -220,5 +309,26 @@
       "Kết quả: $0{,}4000\\to0{,}5600\\to0{,}6240\\to0{,}6496\\to0{,}6598\\dots\\to0{,}6667$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Hai quán trà sữa giữ chân khách quen. Lâu dài mỗi quán giữ một phần khách cố định, khi lượng chạy qua bằng lượng chạy lại.",
+    "phai_nho": [
+      {
+        "ct": "$v^* = \\dfrac{\\text{vào}}{\\text{vào} + \\text{ra}}$",
+        "doc": "Tỉ lệ dài hạn của nhóm $A$ bằng tỉ lệ từ $B$ chuyển VÀO $A$, chia tổng hai luồng chuyển.",
+        "meo_nho": "Muốn tính phần mình lâu dài: lấy dòng chảy VÀO chia tổng VÀO cộng RA.",
+        "khi_nao": "Hai nhóm đổi qua lại, tổng giữ nguyên, hỏi tỉ lệ về lâu dài.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu phải viết ma trận: mỗi CỘT là một nhóm xuất phát nên tổng mỗi cột phải bằng $1$.",
+      "Công thức $v^* = \\text{vào}/(\\text{vào}+\\text{ra})$ chính là điểm cân bằng $b/(1-r)$ của dạng 1."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc đúng hai tỉ lệ chuyển đi: 'từ nhóm kia sang ta' (VÀO) và 'từ ta sang nhóm kia' (RA).",
+      "Bước 2: Kiểm tra giữ lại $+$ chuyển đi $= 100\\%$ ở cả hai nhóm.",
+      "Bước 3: Lấy $\\text{vào} / (\\text{vào} + \\text{ra})$ cho nhóm đầu, nhóm còn lại là $1 - v^*$."
+    ]
   }
 }

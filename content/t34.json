@@ -27,7 +27,28 @@
       "C": "đảo ngược hai tọa độ $x^*$ và $y^*$ ($x^*=2$, còn $y^*=6$)",
       "D": "$(3;4)$ chỉ thỏa $2x+y=10$, không thỏa $x+y=8$"
     },
-    "doc_de": "Hệ hai loài cạnh tranh hỏi cùng tồn tại ($x>0, y>0$) → giải hệ $10-2x-y=0$ và $8-x-y=0$."
+    "doc_de": "Hệ hai loài cạnh tranh hỏi cùng tồn tại ($x>0, y>0$) → giải hệ $10-2x-y=0$ và $8-x-y=0$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: hệ hai loài cạnh tranh, tìm điểm cân bằng cùng tồn tại ($x > 0, y > 0$).",
+          "tex": "$\\dfrac{dx}{dt} = x(10 - 2x - y) = 0,\\qquad \\dfrac{dy}{dt} = y(8 - x - y) = 0$",
+          "vi_sao": "Vì cần $x > 0$ và $y > 0$ nên ta cho cả hai ngoặc bằng $0$."
+        },
+        {
+          "lam": "Giải hệ hai phương trình tuyến tính từ hai ngoặc.",
+          "tex": "$\\begin{cases} 2x + y = 10 \\\\ x + y = 8 \\end{cases}$",
+          "vi_sao": "Lấy phương trình trên trừ phương trình dưới là ra ngay $x$."
+        },
+        {
+          "lam": "Tính ra $x^*$ rồi thế ngược lại tìm $y^*$.",
+          "tex": "$x^* = 10 - 8 = 2,\\qquad y^* = 8 - 2 = 6 \\implies (2; 6)$",
+          "vi_sao": "Cả $2 > 0$ và $6 > 0$ nên $(2; 6)$ là điểm cùng tồn tại duy nhất (chọn A)."
+        }
+      ],
+      "chot": "Tìm điểm cùng tồn tại chỉ việc cho hai biểu thức trong ngoặc bằng $0$ rồi giải hệ $2$ ẩn.",
+      "may_tinh": "MENU A -> 1 -> 2, nhập (2, 1, 10) và (1, 1, 8) ra x = 2, y = 6."
+    }
   },
   "nhan_dang": [
     "Hệ $\\frac{dx}{dt}, \\frac{dy}{dt}$ có cả $-x$ và $-y$ trong ngoặc.",
@@ -143,7 +164,27 @@
         "C": "hai đường cân bằng cắt tại $y=-2<0$, không có điểm cùng tồn tại dương",
         "D": "mọi quỹ đạo dương đều tiến về $(0;4)$ bất kể xuất phát ở đâu"
       },
-      "doc_de": "Hệ cạnh tranh hỏi loài thắng dài hạn → kiểm xem có nghiệm dương không và xét ổn định ở $(3;0), (0;4)$."
+      "doc_de": "Hệ cạnh tranh hỏi loài thắng dài hạn → kiểm xem có nghiệm dương không và xét ổn định ở $(3;0), (0;4)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $dx/dt = x(6 - 2x - 3y)$, $dy/dt = y(8 - 2x - 2y)$, xét hành vi khi $x, y > 0$.",
+            "tex": "$2x + 3y = 6 \\text{ (cắt tại } x=3, y=2\\text{)};\\qquad 2x + 2y = 8 \\text{ (cắt tại } x=4, y=4\\text{)}$",
+            "vi_sao": "Tìm giao điểm với hai trục giúp biết đường nào nằm bao trùm ở ngoài."
+          },
+          {
+            "lam": "Kiểm tra xem hai đường có cắt nhau trong góc dương $x>0, y>0$ không.",
+            "tex": "$2x + 3y = 6,\\ x + y = 4 \\implies y = -2 < 0$",
+            "vi_sao": "Hai đường không cắt nhau ở góc dương nên không thể cùng tồn tại (loại C)."
+          },
+          {
+            "lam": "Kiểm tra cân bằng biên $(3; 0)$ xem loài $Y$ có xâm nhập được không.",
+            "tex": "$\\text{Tại } (3; 0):\\ 8 - 2(3) - 2(0) = 2 > 0 \\implies \\dfrac{dy}{dt} > 0$",
+            "vi_sao": "Đường của $Y$ nằm ngoài hẳn $(4 > 3$ và $4 > 2)$ nên $Y$ luôn thắng, $X$ tuyệt chủng (chọn B)."
+          }
+        ],
+        "chot": "Hai đường cân bằng không cắt ở góc dương thì loài có đường nằm ngoài cùng sẽ thắng tuyệt đối."
+      }
     },
     {
       "de": "$\\frac{dx}{dt} = x(9 - x - 2y)$, $\\frac{dy}{dt} = y(6 - x - y)$. Điểm cân bằng $(3; 3)$ thuộc loại nào?",
@@ -164,7 +205,27 @@
         "C": "nút nguồn cần $\\det J>0$, còn $\\det J=-9<0$ là yên ngựa",
         "D": "xoắn ốc bền đòi hỏi $\\det J>0$, ở đây $\\det J=-9<0$"
       },
-      "doc_de": "Hỏi loại cân bằng $(3;3)$ của hệ $2$ loài → tính ma trận Jacobi $J$ tại $(3;3)$ và kiểm dấu $\\det J$."
+      "doc_de": "Hỏi loại cân bằng $(3;3)$ của hệ $2$ loài → tính ma trận Jacobi $J$ tại $(3;3)$ và kiểm dấu $\\det J$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $f_1 = x(9 - x - 2y)$, $f_2 = y(6 - x - y)$, xét loại cân bằng tại $(3; 3)$.",
+            "tex": "$\\dfrac{\\partial f_1}{\\partial x} = 9 - 2x - 2y,\\quad \\dfrac{\\partial f_1}{\\partial y} = -2x,\\quad \\dfrac{\\partial f_2}{\\partial x} = -y,\\quad \\dfrac{\\partial f_2}{\\partial y} = 6 - x - 2y$",
+            "vi_sao": "Tính đạo hàm riêng để lập ma trận Jacobi $J$ tại điểm $(3; 3)$."
+          },
+          {
+            "lam": "Thế $x = 3, y = 3$ vào các đạo hàm riêng để viết ma trận $J$.",
+            "tex": "$J(3; 3) = \\begin{pmatrix} -3 & -6 \\\\ -3 & -3 \\end{pmatrix}$",
+            "vi_sao": "Mẹo nhanh: tại điểm trong góc dương, $J_{ij} = x_i^*\\cdot(-a_{ij})$."
+          },
+          {
+            "lam": "Tính định thức $\\det J$ để kết luận ổn định.",
+            "tex": "$\\det J = (-3)(-3) - (-6)(-3) = 9 - 18 = -9 < 0$",
+            "vi_sao": "Vì $\\det J < 0$ nên hai trị riêng trái dấu, đây là điểm yên ngựa không bền (chọn B)."
+          }
+        ],
+        "chot": "Thấy $\\det J < 0$ là chốt ngay điểm yên ngựa (không bền); hoặc kiểm $a_{11}a_{22} < a_{12}a_{21}$."
+      }
     }
   ],
   "the_on": {
@@ -213,5 +274,33 @@
       "Biến thể: $x + 2y = 9$ và $x + y = 6 \\to x=3, y=3$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Hai quán cà phê tranh khách trên cùng con phố. Mỗi quán vừa bị giới hạn bởi sức chứa của chính mình, vừa bị quán kia kéo mất khách.",
+    "phai_nho": [
+      {
+        "ct": "$\\dfrac{dx}{dt}=x(r_1 - a_{11}x - a_{12}y)=0,\\quad \\dfrac{dy}{dt}=y(r_2 - a_{21}x - a_{22}y)=0$",
+        "doc": "$x, y$ là số lượng hai loài. Để cả hai cùng sống ($x > 0, y > 0$) thì hai biểu thức trong ngoặc phải đồng thời bằng $0$.",
+        "meo_nho": "Tìm điểm cùng sống thì bỏ $x, y$ ngoài ngoặc đi, giải hệ $2$ đường thẳng bên trong.",
+        "khi_nao": "Đề hỏi điểm cân bằng cùng tồn tại ($x > 0, y > 0$).",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\det J > 0\\text{ và }\\mathrm{tr}\\,J < 0 \\implies \\text{bền};\\qquad \\det J < 0 \\implies \\text{yên ngựa (bất ổn)}$",
+        "doc": "$J$ là ma trận đạo hàm riêng tại điểm cân bằng. $\\det J$ là định thức, $\\mathrm{tr}\\,J$ là tổng đường chéo chính.",
+        "meo_nho": "Định thức âm là yên ngựa (không bền); định thức dương và tổng chéo âm là bền.",
+        "khi_nao": "Đề hỏi phân loại điểm cân bằng hoặc loài nào thắng thế.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Xét bền điểm cùng tồn tại: khỏi viết ma trận $J$, chỉ coi tích tự kìm $a_{11}a_{22}$ có lớn hơn tích kìm nhau $a_{12}a_{21}$ không.",
+      "Hai đường không cắt nhau ở góc dương: khỏi xét phức tạp, đường nào nằm ngoài hẳn trên cả hai trục thì loài đó thắng."
+    ],
+    "quy_trinh": [
+      "Bước 1: Giải hệ hai phương trình trong ngoặc bằng $0$ để tìm giao điểm $(x^*, y^*)$.",
+      "Bước 2: Nếu $x^* > 0, y^* > 0$, so sánh $a_{11}a_{22}$ với $a_{12}a_{21}$ (hoặc tính $\\det J$) để biết bền hay không.",
+      "Bước 3: Nếu giao điểm âm (không cắt ở góc I), xét đường nằm ngoài hẳn hoặc kiểm dấu ở hai trục biên."
+    ]
   }
 }

@@ -44,7 +44,8 @@
         ghi_chu: de.ghi_chu || '',
         loi_giai: Array.isArray(de.loi_giai) ? de.loi_giai : [],
         sai: (de.sai && typeof de.sai === 'object') ? de.sai : null,
-        doc_de: de.doc_de || ''
+        doc_de: de.doc_de || '',
+        giai_de: (de.giai_de && typeof de.giai_de === 'object') ? de.giai_de : null
       }));
     }
     (t.de_khac || []).forEach(function (dk, i) {
@@ -64,7 +65,8 @@
         ghi_chu: dk.ghi_chu || '',
         loi_giai: Array.isArray(dk.loi_giai) ? dk.loi_giai : [],
         sai: (dk.sai && typeof dk.sai === 'object') ? dk.sai : null,
-        doc_de: dk.doc_de || ''
+        doc_de: dk.doc_de || '',
+        giai_de: (dk.giai_de && typeof dk.giai_de === 'object') ? dk.giai_de : null
       }));
     });
     (t.bien_the || []).forEach(function (bt, j) {
@@ -84,7 +86,8 @@
         ghi_chu: bt.ghi_chu || '',
         loi_giai: Array.isArray(bt.loi_giai) ? bt.loi_giai : [],
         sai: (bt.sai && typeof bt.sai === 'object') ? bt.sai : null,
-        doc_de: bt.doc_de || ''
+        doc_de: bt.doc_de || '',
+        giai_de: (bt.giai_de && typeof bt.giai_de === 'object') ? bt.giai_de : null
       }));
     });
     return list;
@@ -274,12 +277,15 @@
       }
     }
 
+    var deHieuDrawerHTML = RENDER.renderDeHieuBikip(t, { showAddBtn: true });
     var texList = (t.the_on && Array.isArray(t.the_on.tex) && t.the_on.tex.length)
       ? t.the_on.tex
       : ((t.hieu_sau && Array.isArray(t.hieu_sau.cong_thuc)) ? t.hieu_sau.cong_thuc : []);
 
     var bodyHTML = '';
-    if (texList.length) {
+    if (deHieuDrawerHTML) {
+      bodyHTML += '<div style="margin-bottom:14px">' + deHieuDrawerHTML + '</div>';
+    } else if (texList.length) {
       bodyHTML += '<div style="margin-bottom:12px">' +
         '<div style="font-weight:800;margin-bottom:6px">📐 Công thức chính</div>' +
         texList.slice(0, 3).map(function (c) { return RENDER.formulaCard(c, true); }).join('') +
@@ -287,7 +293,7 @@
     }
     bodyHTML += buildFullBikipInnerHTML(t, isPinned, {
       keySuffix: 'drawer',
-      openFirst: true,
+      openFirst: !deHieuDrawerHTML,
       skipStepper: true,
       skipTrapFig: true,
       skipVideo: true,
@@ -306,6 +312,7 @@
 
     RENDER.wireFolds(root);
     RENDER.wireHL(root);
+    RENDER.wireNhoButtons(root);
     root.querySelector('#drawer-close').onclick = close;
     root.querySelector('.bikip-drawer-backdrop').addEventListener('click', function (e) {
       if (e.target === e.currentTarget) close();
@@ -681,6 +688,22 @@
           '</div></div></div>';
       }
 
+      var deHieuHTML = RENDER.renderDeHieuBikip(t, { showAddBtn: true });
+      var briefSectionHTML = '';
+      if (deHieuHTML) {
+        briefSectionHTML =
+          '<section class="panel sanh-brief" style="margin-top:14px">' +
+          '<h2 class="section-title">🧠 Bí kíp dễ hiểu</h2>' +
+          deHieuHTML +
+          '</section>';
+      } else if (briefCardsHTML) {
+        briefSectionHTML =
+          '<section class="panel sanh-brief" style="margin-top:14px">' +
+          '<h2 class="section-title">⚡ Bí kíp trước ải</h2>' +
+          '<div class="essence-grid">' + briefCardsHTML + '</div>' +
+          '</section>';
+      }
+
       var hasVideo = !!(vmap && vmap.dang && Array.isArray(vmap.dang[t.id]) && vmap.dang[t.id].length);
       var fullBikipHTML = buildFullBikipInnerHTML(t, isPinned, {
         keySuffix: 'sanh',
@@ -712,12 +735,7 @@
         '</div>' +
         '</div>' +
 
-        (briefCardsHTML ? (
-          '<section class="panel sanh-brief" style="margin-top:14px">' +
-          '<h2 class="section-title">⚡ Bí kíp trước ải</h2>' +
-          '<div class="essence-grid">' + briefCardsHTML + '</div>' +
-          '</section>'
-        ) : '') +
+        briefSectionHTML +
 
         '<section class="panel sanh-cta-panel" style="margin-top:14px">' +
         '<div class="sanh-cta-row">' +
@@ -739,6 +757,7 @@
 
       RENDER.wireFolds(container);
       RENDER.wireHL(container);
+      RENDER.wireNhoButtons(container);
 
       function updatePinBtns() {
         var pinned = (STORE.getState().a4Pinned || []).indexOf(t.id) >= 0;

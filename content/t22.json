@@ -27,7 +27,32 @@
       "C": "xóa $q_1$ mà mất đường $ab$ về $q_0$, nên thiếu chuỗi $abaa$",
       "D": "thiếu $(a+b)^*$ ở đuôi vì $q_2$ có vòng tự lặp $a, b$"
     },
-    "doc_de": "Khử trạng thái $q_1$ trong DFA → nối mọi cặp vào-ra qua $q_1$, nhớ đường vòng $q_0\\to q_1\\to q_0$."
+    "doc_de": "Khử trạng thái $q_1$ trong DFA → nối mọi cặp vào-ra qua $q_1$, nhớ đường vòng $q_0\\to q_1\\to q_0$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: DFA có $3$ nút $q_0$ (đầu), $q_1$, $q_2$ (nhận); yêu cầu khử $q_1$ trước.",
+          "tex": "$q_0\\xrightarrow{a}q_1,\\ q_0\\xrightarrow{b}q_0;\\quad q_1\\xrightarrow{a}q_2,\\ q_1\\xrightarrow{b}q_0;\\quad q_2\\xrightarrow{a,b}q_2$",
+          "vi_sao": "Nhìn rõ các đường vào $q_1$ và ra khỏi $q_1$ để nối tắt không bị thiếu."
+        },
+        {
+          "lam": "Khử $q_1$: tìm đường từ $q_0$ qua $q_1$ rồi quay lại $q_0$.",
+          "tex": "$q_0 \\xrightarrow{a} q_1 \\xrightarrow{b} q_0 \\implies ab$",
+          "vi_sao": "Cộng thêm đường tự lặp $b$ có sẵn tại $q_0$, vòng tự lặp ở $q_0$ trở thành $b + ab$."
+        },
+        {
+          "lam": "Khử $q_1$: tìm đường từ $q_0$ qua $q_1$ rồi đi thẳng sang $q_2$.",
+          "tex": "$q_0 \\xrightarrow{a} q_1 \\xrightarrow{a} q_2 \\implies aa$",
+          "vi_sao": "Đây là đường đi thẳng từ $q_0$ sang $q_2$ sau khi mất ga $q_1$."
+        },
+        {
+          "lam": "Gom vòng lặp tại $q_0$, bước nhảy $aa$, và vòng lặp tại $q_2$.",
+          "tex": "$L(M) = (b + ab)^* \\, aa \\, (a + b)^*$",
+          "vi_sao": "Tại $q_0$ lặp $(b+ab)^*$, đi $aa$ sang $q_2$, rồi tự lặp $a$ hoặc $b$ tùy ý ở $q_2$ (chọn A)."
+        }
+      ],
+      "chot": "Khử một nút nhớ giữ cả đường đi thẳng lẫn đường vòng quay ngược lại nút cũ."
+    }
   },
   "nhan_dang": [
     "Cho automata tìm regex; hoặc hỏi cặp regex nào KHÔNG tương đương.",
@@ -127,7 +152,27 @@
         "B": "cả hai đều mô tả chuỗi chứa ít nhất một ký tự $0$",
         "C": "cả hai đều sinh chuỗi $0(10)^*$: xen kẽ $0,1$ và đầu cuối là $0$"
       },
-      "doc_de": "Hỏi cặp regex KHÔNG tương đương → thử nhanh các chuỗi ngắn $0, 1, 01, 10$ xem hai vế có khác nhau."
+      "doc_de": "Hỏi cặp regex KHÔNG tương đương → thử nhanh các chuỗi ngắn $0, 1, 01, 10$ xem hai vế có khác nhau.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: tìm cặp biểu thức KHÔNG tương đương trên $\\{0, 1\\}$.",
+            "tex": "$\\text{Thử các chuỗi ngắn: } \\varepsilon,\\ 0,\\ 1,\\ 01,\\ 10$",
+            "vi_sao": "Chỉ cần tìm được đúng một chuỗi mà một bên nhận, một bên từ chối là chốt."
+          },
+          {
+            "lam": "Kiểm cặp A, B, C với các chuỗi ngắn.",
+            "tex": "$A:\\text{ rỗng hoặc kết thúc }1;\\quad B:\\text{ có ít nhất một }0;\\quad C:\\text{ xen kẽ }010\\dots0$",
+            "vi_sao": "Cả ba cặp A, B, C đều diễn đạt cùng một tập chuỗi nên tương đương."
+          },
+          {
+            "lam": "Thử chuỗi '$10$' vào cặp D: $(0^*1^*)^*$ và $0^*1^*$.",
+            "tex": "$10 \\in (0^*1^*)^* \\quad \\text{nhưng} \\quad 10 \\notin 0^*1^*$",
+            "vi_sao": "Biểu thức $0^*1^*$ bắt $0$ đứng trước $1$ nên không nhận $10$, còn $(0^*1^*)^*$ lặp $2$ lần ($1$ rồi $0$) thì nhận (chọn D)."
+          }
+        ],
+        "chot": "So hai regex không cần biến đổi phức tạp, cứ thử $01$ và $10$ trước."
+      }
     },
     {
       "de": "Đồng nhất thức nào sau đây SAI ($\\emptyset$ rỗng, $\\varepsilon$ chuỗi rỗng)?",
@@ -147,7 +192,27 @@
         "B": "đúng vì nối bất kỳ ngôn ngữ nào với tập rỗng $\\emptyset$ đều ra $\\emptyset$",
         "C": "đúng vì hợp của ngôn ngữ $R$ với tập rỗng $\\emptyset$ vẫn là $R$"
       },
-      "doc_de": "Phân biệt $\\emptyset$ (tập rỗng) và $\\varepsilon$ (chuỗi rỗng) → thử thay $R=a$ vào từng đồng nhất thức."
+      "doc_de": "Phân biệt $\\emptyset$ (tập rỗng) và $\\varepsilon$ (chuỗi rỗng) → thử thay $R=a$ vào từng đồng nhất thức.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: tìm đồng nhất thức SAI với $\\emptyset$ là tập rỗng và $\\varepsilon$ là chuỗi rỗng.",
+            "tex": "$\\text{Thử chọn cụ thể } R = \\{a\\}$",
+            "vi_sao": "Thế một ngôn ngữ đơn giản $R=a$ vào từng đáp án để kiểm trực tiếp."
+          },
+          {
+            "lam": "Kiểm A, B, C với định nghĩa phép toán ngôn ngữ.",
+            "tex": "$\\emptyset^*=\\{\\varepsilon\\},\\quad R\\cdot\\emptyset=\\emptyset,\\quad R+\\emptyset=R$",
+            "vi_sao": "Lặp $0$ lần tập rỗng ra $\\{\\varepsilon\\}$; nối tập rỗng ra rỗng; hợp tập rỗng giữ nguyên $R$."
+          },
+          {
+            "lam": "Kiểm D với $R = \\{a\\}$.",
+            "tex": "$R\\cdot\\varepsilon = \\{a\\}\\cdot\\{\\varepsilon\\} = \\{a\\} \\neq \\varepsilon$",
+            "vi_sao": "Nối thêm chuỗi rỗng không làm mất $R$, phải bằng $R$ mới đúng nên D sai."
+          }
+        ],
+        "chot": "Nhớ $\\varepsilon$ là số $1$ của phép nối, còn $\\emptyset$ mới là số $0$ làm mất sạch."
+      }
     }
   ],
   "the_on": {
@@ -179,5 +244,33 @@
       ],
       "khi_sai": "Chuỗi ngắn đều khớp vẫn chưa chắc tương đương."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Coi biểu đồ là mạng ga tàu. Bỏ một ga ở giữa đi, ta nối tắt mọi đường đi xuyên qua ga đó thành đường trực tiếp.",
+    "phai_nho": [
+      {
+        "ct": "$R_{pq}^{\\text{mới}} = R_{pq} + R_{pk} R_{kk}^* R_{kq}$",
+        "doc": "Xóa ga $k$: đường mới từ $p$ sang $q$ bằng đường cũ $R_{pq}$ cộng đường qua $k$ (vào $k$, lặp $k$ tùy ý, ra $q$).",
+        "meo_nho": "Vào $k$, quay vòng $k^*$, rồi ra $q$; cộng thêm đường thẳng cũ.",
+        "khi_nao": "Đề bảo khử một trạng thái $k$ để biến DFA/NFA thành biểu thức chính quy.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$R\\varepsilon = R,\\quad R\\emptyset = \\emptyset,\\quad \\emptyset^* = \\varepsilon$",
+        "doc": "$\\varepsilon$ là chuỗi rỗng, $\\emptyset$ là tập rỗng. Nối $\\varepsilon$ giữ nguyên, nối $\\emptyset$ mất sạch, $\\emptyset^*=\\{\\varepsilon\\}$.",
+        "meo_nho": "Nối $\\varepsilon$ như nhân $1$; nối $\\emptyset$ như nhân $0$; cái gì mũ $0$ cũng ra $\\varepsilon$.",
+        "khi_nao": "Gặp câu kiểm tra đồng nhất thức regex đúng hay sai.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Kiểm hai regex giống nhau: khỏi biến đổi dài dòng, thử vài chuỗi ngắn $\\varepsilon, 0, 1, 01, 10$ là lộ ngay."
+    ],
+    "quy_trinh": [
+      "Bước 1: Ghi đủ mọi mũi tên từ trạng thái đầu tới trạng thái nhận, gộp hai nhãn song song bằng dấu $+$.",
+      "Bước 2: Chọn nút trung gian cần xóa, nối mọi cặp (đầu vào, đầu ra) đi xuyên qua nút đó.",
+      "Bước 3: Nếu có vòng lặp tại chỗ trên một nút, bọc thêm dấu $*$ ở phía trước đường đi ra.",
+      "Bước 4: Thử nhanh một hai chuỗi đặc trưng để kiểm tra lại đáp án trắc nghiệm."
+    ]
+  }
 }

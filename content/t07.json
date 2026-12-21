@@ -27,7 +27,43 @@
       "B": "làm tròn lên phần nguyên từ $15{,}15$ năm thành $16$ năm",
       "D": "số nhiễu, không theo cách tính nào"
     },
-    "doc_de": "Thấy 'sức chứa' $K=25000$ + hỏi thời điểm → logistic đóng; tính $A=(K-P_0)/P_0$ rồi tìm $r$ trước."
+    "doc_de": "Thấy 'sức chứa' $K=25000$ + hỏi thời điểm → logistic đóng; tính $A=(K-P_0)/P_0$ rồi tìm $r$ trước.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: trần $K=25000$, lúc đầu $P_0=1500$, năm $5$ là $5000$, mục tiêu $20000$.",
+          "tex": "$K = 25000,\\quad P_0 = 1500,\\quad P(5) = 5000,\\quad P(t) = 20000$",
+          "vi_sao": "Liệt kê đủ để biết còn thiếu mỗi tốc độ $r$."
+        },
+        {
+          "lam": "Tính $A$ bằng cách lấy phần còn trống $(K-P_0)$ chia cho $P_0$.",
+          "tex": "$A = \\dfrac{25000 - 1500}{1500} = \\dfrac{23500}{1500} = \\dfrac{47}{3}$",
+          "vi_sao": "Do tại $t=0$, $P_0 = K/(1+A)$ nên $1+A = K/P_0$."
+        },
+        {
+          "lam": "Thay $t=5$, $P(5)=5000$ vào công thức để rút $e^{-5r}$.",
+          "tex": "$1 + \\dfrac{47}{3}e^{-5r} = \\dfrac{25000}{5000} = 5 \\implies e^{-5r} = \\dfrac{4}{47/3} = \\dfrac{12}{47}$",
+          "vi_sao": "Phải trừ $1$ trước rồi mới chia $47/3$."
+        },
+        {
+          "lam": "Lấy $\\ln$ hai vế để tìm giá trị chính xác của $r$.",
+          "tex": "$-5r = \\ln\\left(\\dfrac{12}{47}\\right) \\implies r = \\dfrac{\\ln(47/12)}{5} \\approx 0{,}27305$",
+          "vi_sao": "Giữ nhiều chữ số lẻ cho $r$ để bước sau không bị lệch số."
+        },
+        {
+          "lam": "Thay $P(t)=20000$ vào công thức $1 + Ae^{-rt} = K/P$ để rút $e^{-rt}$.",
+          "tex": "$1 + \\dfrac{47}{3}e^{-rt} = \\dfrac{25000}{20000} = 1{,}25 \\implies e^{-rt} = \\dfrac{0{,}25}{47/3} = \\dfrac{3}{188}$",
+          "vi_sao": "Tìm giá trị mũ cần đạt tại mục tiêu $20000$."
+        },
+        {
+          "lam": "Lấy $\\ln$ hai vế rồi chia cho $r \\approx 0{,}27305$ để ra số năm.",
+          "tex": "$t = \\dfrac{\\ln(188/3)}{0{,}27305} \\approx 15{,}154 \\approx 15{,}2$",
+          "vi_sao": "Dùng $r$ chính xác $0{,}27305$ ra $15{,}15$ năm nên chọn C ($15.2$ năm)."
+        }
+      ],
+      "chot": "Phải giữ $r \\approx 0{,}27305$ (không làm tròn $0{,}27$) thì mới ra $15{,}15$ để chọn đúng C ($15.2$).",
+      "may_tinh": "MENU 1: ln(188/3) / (ln(47/12)/5) = 15.154"
+    }
   },
   "de_khac": [
     {
@@ -49,7 +85,33 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Hỏi tốc độ $r$ từ $P_0, P(5), K$ → thế vào $1+Ae^{-5r}=K/P(5)$ rồi lấy $\\ln$."
+      "doc_de": "Hỏi tốc độ $r$ từ $P_0, P(5), K$ → thế vào $1+Ae^{-5r}=K/P(5)$ rồi lấy $\\ln$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $K=25000$, $P_0=1500$, tại $t=5$ có $P(5)=5000$, hỏi tốc độ $r$.",
+            "tex": "$K = 25000,\\quad P_0 = 1500,\\quad P(5) = 5000$",
+            "vi_sao": "Dùng lại bộ số đề trước nhưng chỉ hỏi $r$."
+          },
+          {
+            "lam": "Tính $A = (K - P_0)/P_0$.",
+            "tex": "$A = \\dfrac{25000 - 1500}{1500} = \\dfrac{47}{3}$",
+            "vi_sao": "Hằng số $A$ luôn tính từ $P_0$ và $K$."
+          },
+          {
+            "lam": "Thế $P(5)=5000$ vào $1+Ae^{-5r}=K/P(5)$ rồi rút $e^{-5r}$.",
+            "tex": "$1 + \\dfrac{47}{3}e^{-5r} = 5 \\implies e^{-5r} = \\dfrac{12}{47}$",
+            "vi_sao": "Tách riêng $e^{-5r}$ ra một vế trước khi lấy $\\ln$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế rồi chia $5$.",
+            "tex": "$r = \\dfrac{\\ln(47/12)}{5} \\approx 0{,}273 \\approx 0{,}27$",
+            "vi_sao": "Khớp đáp án C ($0.27$)."
+          }
+        ],
+        "chot": "Nhớ dùng phím $\\ln$ tự nhiên, bấm $\\log_{10}$ là ra sai ngay.",
+        "may_tinh": "MENU 1: ln(47/12) / 5 = 0.273"
+      }
     },
     {
       "text": "Giả sử số lượng cá thể $P(t)$ của một loài tăng theo mô hình logistic $\\dfrac{dP}{dt}=P\\left(3-\\dfrac{P}{1000}\\right)$, trong đó $P(0)=1000$ và $t$ chỉ số năm. Khi đó giá trị giới hạn $\\lim_{t\\to+\\infty} P(t)$ là",
@@ -70,7 +132,28 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "nhầm sang tăng trưởng mũ không giới hạn"
       },
-      "doc_de": "Thấy $\\frac{dP}{dt}=P(3-P/1000)$ và hỏi $t\\to+\\infty$ → rút $3$ ra để đọc đúng sức chứa $K$."
+      "doc_de": "Thấy $\\frac{dP}{dt}=P(3-P/1000)$ và hỏi $t\\to+\\infty$ → rút $3$ ra để đọc đúng sức chứa $K$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dP/dt = P(3 - P/1000)$, hỏi giới hạn khi $t \\to +\\infty$.",
+            "tex": "$\\dfrac{dP}{dt} = P\\left(3 - \\dfrac{P}{1000}\\right)$",
+            "vi_sao": "Đừng nhìn nhầm $1000$ là $K$ vì trước dấu trừ là số $3$ chứ chưa phải số $1$."
+          },
+          {
+            "lam": "Đặt nhân tử chung $3$ ra ngoài để trong ngoặc thành dạng $1 - P/K$.",
+            "tex": "$P\\left(3 - \\dfrac{P}{1000}\\right) = 3P\\left(1 - \\dfrac{P}{3000}\\right)$",
+            "vi_sao": "So với chuẩn $rP(1-P/K)$ thì thấy ngay $r=3$ và $K=3000$."
+          },
+          {
+            "lam": "Chốt giới hạn dài hạn chính là sức chứa $K$ (bỏ qua $P_0=1000$).",
+            "tex": "$\\lim_{t\\to+\\infty} P(t) = K = 3000$",
+            "vi_sao": "Dù bắt đầu từ đâu (miễn $>0$), đường logistic luôn bò về $K$, chọn C."
+          }
+        ],
+        "chot": "Thấy $P(a - P/b)$ thì sức chứa luôn là $a \\cdot b$, không phải $b$.",
+        "may_tinh": "MENU 1: 3 * 1000 = 3000"
+      }
     },
     {
       "text": "Giả sử một quần thể cá trong một cái hồ có mô hình $\\dfrac{dN}{dt}=0.25N\\left(1-\\dfrac{N}{100}\\right)$, $N(0)=30$ con, $t$ tính theo tháng. Trong bao nhiêu tháng thì quần thể đạt xấp xỉ $65.76$ con?",
@@ -91,7 +174,33 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Cho sẵn $r=0{,}25, K=100, N_0=30$ → tính $A=7/3$ rồi giải $1+Ae^{-0{,}25t}=100/65{,}76$."
+      "doc_de": "Cho sẵn $r=0{,}25, K=100, N_0=30$ → tính $A=7/3$ rồi giải $1+Ae^{-0{,}25t}=100/65{,}76$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $r=0{,}25$, trần $K=100$, đầu $N_0=30$, mục tiêu $N(t)=65{,}76$.",
+            "tex": "$r = 0{,}25,\\quad K = 100,\\quad N_0 = 30,\\quad N(t) = 65{,}76$",
+            "vi_sao": "Bài này đã cho sẵn $r$, chỉ cần tính $A$ rồi tìm $t$."
+          },
+          {
+            "lam": "Tính $A = (K - N_0)/N_0$.",
+            "tex": "$A = \\dfrac{100 - 30}{30} = \\dfrac{7}{3}$",
+            "vi_sao": "Tỉ số phần còn trống chia cho số cá ban đầu."
+          },
+          {
+            "lam": "Thế $N(t)=65{,}76$ vào $1 + Ae^{-0{,}25t} = K/N(t)$ rồi tách $e^{-0{,}25t}$.",
+            "tex": "$1 + \\dfrac{7}{3}e^{-0{,}25t} = \\dfrac{100}{65{,}76} \\implies e^{-0{,}25t} = \\dfrac{3}{7}\\left(\\dfrac{100}{65{,}76}-1\\right) \\approx 0{,}22316$",
+            "vi_sao": "Cô lập hàm mũ trước khi lấy $\\ln$."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế rồi chia cho $-0{,}25$.",
+            "tex": "$t = \\dfrac{\\ln(0{,}22316)}{-0{,}25} \\approx 6{,}000 \\approx 6$",
+            "vi_sao": "Ra xấp xỉ $6$ tháng, chọn đáp án A."
+          }
+        ],
+        "chot": "Tách đúng $e^{-rt} = (K/P - 1)/A$ rồi mới lấy $\\ln$, đừng quên trừ số $1$.",
+        "may_tinh": "MENU 1: ln((100/65.76 - 1)*3/7) / (-0.25) = 6.000"
+      }
     }
   ],
   "nhan_dang": [
@@ -236,7 +345,28 @@
         "C": "lấy nhầm tốc độ tăng trưởng $r=2$ làm giới hạn sức chứa",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Cho $\\frac{dP}{dt}=P(2-P/500)$ hỏi $\\lim P(t)$ → đưa về $rP(1-P/K)$ bằng cách đặt $2$ ra ngoài."
+      "doc_de": "Cho $\\frac{dP}{dt}=P(2-P/500)$ hỏi $\\lim P(t)$ → đưa về $rP(1-P/K)$ bằng cách đặt $2$ ra ngoài.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dP/dt = P(2 - P/500)$, hỏi giới hạn khi $t\\to+\\infty$.",
+            "tex": "$\\dfrac{dP}{dt} = P\\left(2 - \\dfrac{P}{500}\\right)$",
+            "vi_sao": "Cần đưa ngoặc về dạng $(1 - P/K)$."
+          },
+          {
+            "lam": "Đặt số $2$ ra ngoài làm nhân tử chung.",
+            "tex": "$P\\left(2 - \\dfrac{P}{500}\\right) = 2P\\left(1 - \\dfrac{P}{1000}\\right)$",
+            "vi_sao": "Chia $P/500$ cho $2$ được $P/1000$, suy ra $K=1000$."
+          },
+          {
+            "lam": "Chốt giới hạn dài hạn của quần thể là $K$.",
+            "tex": "$\\lim_{t\\to+\\infty} P(t) = K = 1000$",
+            "vi_sao": "Bỏ qua $P(0)=100$, logistic luôn tiến về $K=1000$, chọn B."
+          }
+        ],
+        "chot": "Gặp $P(a - P/b)$ thì cứ lấy $a \\times b$ là ra sức chứa $K$.",
+        "may_tinh": "MENU 1: 2 * 500 = 1000"
+      }
     },
     {
       "de": "Quần thể logistic có $K=10000$, $P_0=1000$, sau $2$ năm có $2500$. Sau bao lâu đạt $9000$?",
@@ -257,7 +387,33 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Logistic cho $K, P_0, P(2)$ hỏi lúc đạt $9000$ → tính $A=9$, giải $e^{-2r}=1/3$ rồi tìm $t$."
+      "doc_de": "Logistic cho $K, P_0, P(2)$ hỏi lúc đạt $9000$ → tính $A=9$, giải $e^{-2r}=1/3$ rồi tìm $t$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $K=10000$, $P_0=1000$, lúc $t=2$ có $2500$, cần đạt $9000$.",
+            "tex": "$K = 10000,\\quad P_0 = 1000,\\quad P(2) = 2500,\\quad P(t) = 9000$",
+            "vi_sao": "Dữ liệu sạch, có thể giải ra hệ số đẹp."
+          },
+          {
+            "lam": "Tính $A = (K - P_0)/P_0$.",
+            "tex": "$A = \\dfrac{10000 - 1000}{1000} = 9$",
+            "vi_sao": "Tìm được $A=9$ rất gọn."
+          },
+          {
+            "lam": "Thế $t=2, P(2)=2500$ để tìm $e^{-2r}$ và $r$.",
+            "tex": "$1 + 9e^{-2r} = \\dfrac{10000}{2500} = 4 \\implies e^{-2r} = \\dfrac{1}{3} \\implies r = \\dfrac{\\ln 3}{2}$",
+            "vi_sao": "Mỗi $2$ năm thì cụm $e^{-rt}$ giảm đi $3$ lần."
+          },
+          {
+            "lam": "Thế $P(t)=9000$ rồi tìm $t$.",
+            "tex": "$1 + 9e^{-rt} = \\dfrac{10}{9} \\implies e^{-rt} = \\dfrac{1}{81} = \\left(\\dfrac{1}{3}\\right)^4 \\implies t = 4 \\times 2 = 8$",
+            "vi_sao": "Cần $4$ chu kỳ $2$ năm, tức $8$ năm, chọn C."
+          }
+        ],
+        "chot": "Nhìn số đẹp $1/81 = (1/3)^4$ thì nhân chu kỳ lên luôn, khỏi cần bấm lẻ.",
+        "may_tinh": "MENU 1: 2 * ln(81) / ln(3) = 8"
+      }
     }
   ],
   "the_on": {
@@ -300,5 +456,32 @@
       "Dùng phím $\\ln$, đừng nhầm sang phím $\\log$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như tin đồn lan trong lớp $K$ người. Ban đầu chậm, giữa bùng nổ, gần hết lớp thì chững lại tại $K$.",
+    "phai_nho": [
+      {
+        "ct": "$P(t) = \\dfrac{K}{1 + A e^{-rt}}$",
+        "doc": "$P(t)$ là số lượng lúc $t$, $K$ là trần sức chứa tối đa, $r$ là tốc độ tăng trưởng.",
+        "meo_nho": "Trần $K$ nằm trên, dưới là $1$ cộng $A$ nhân $e$ mũ trừ $rt$.",
+        "khi_nao": "Thấy 'logistic', 'sức chứa' $K$, hoặc phương trình $dP/dt=rP(1-P/K)$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\dfrac{dP}{dt} = P\\left(a - \\dfrac{P}{b}\\right) \\implies K = ab$",
+        "doc": "Khi $r$ chưa được đặt làm nhân tử chung, phải rút $a$ ra để thấy $K = a \\cdot b$.",
+        "meo_nho": "Nhân chéo hai số trong ngoặc $(a$ với $b)$ ra ngay sức chứa $K$.",
+        "khi_nao": "Hỏi giới hạn $t\\to\\infty$ của dạng $P(a - P/b)$.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "$A = (K - P_0)/P_0$: khỏi học thuộc, cứ thay $t=0$ vào $P(0)=K/(1+A)$ là rút ra ngay $A$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc đề lấy sức chứa $K$, số ban đầu $P_0$, rồi thay $t=0$ tính $A=(K-P_0)/P_0$.",
+      "Bước 2: Nếu thiếu $r$, thay mốc đã biết $P(t_1)$ vào $1 + Ae^{-rt_1} = K/P(t_1)$ để giải $r$ bằng $\\ln$.",
+      "Bước 3: Thay $P$ mục tiêu vào $1 + Ae^{-rt} = K/P$ để giải $t$ (nhớ dùng phím $\\ln$, không dùng $\\log$)."
+    ]
   }
 }

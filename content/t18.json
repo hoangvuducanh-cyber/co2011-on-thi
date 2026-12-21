@@ -27,7 +27,28 @@
       "C": "$N-\\beta/\\alpha$ là tổng số đã nhiễm $I+R$ tại đỉnh, không phải $S_{\\text{peak}}$",
       "D": "giải $\\alpha SI-\\beta I=0$ không hề chứa tổng dân số $N$"
     },
-    "doc_de": "SIR hỏi $S_{\\text{peak}}$ tại đỉnh dịch → đặt $dI/dt=0$ rồi rút gọn $I$ để tìm $S$."
+    "doc_de": "SIR hỏi $S_{\\text{peak}}$ tại đỉnh dịch → đặt $dI/dt=0$ rồi rút gọn $I$ để tìm $S$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy phương trình: $dI/dt = \\alpha SI - \\beta I$, đỉnh dịch xảy ra khi $dI/dt = 0$.",
+          "tex": "$\\dfrac{dI}{dt} = \\alpha S I - \\beta I = 0$",
+          "vi_sao": "Số ca nhiễm cao nhất ngay tại lúc tốc độ tăng chuyển từ dương sang âm ($=0$)."
+        },
+        {
+          "lam": "Đặt $I$ làm nhân tử chung (vì đang có dịch nên $I > 0$).",
+          "tex": "$I(\\alpha S - \\beta) = 0 \\implies \\alpha S - \\beta = 0$",
+          "vi_sao": "Chia hai vế cho $I$ khác $0$."
+        },
+        {
+          "lam": "Chuyển $-\\beta$ sang phải và chia cho $\\alpha$ để tìm $S_{\\text{peak}}$.",
+          "tex": "$\\alpha S = \\beta \\implies S_{\\text{peak}} = \\dfrac{\\beta}{\\alpha}$",
+          "vi_sao": "Cẩn thận đừng đảo ngược thành $\\alpha/\\beta$ (bẫy A), chọn đáp án B."
+        }
+      ],
+      "chot": "Nhớ viết lại một dòng $\\alpha S - \\beta = 0$ rồi mới chia $\\alpha$, tuyệt đối không bị lộn thành $\\alpha/\\beta$.",
+      "may_tinh": "Giai nhanh: alpha*S - beta = 0 suy ra S = beta/alpha"
+    }
   },
   "nhan_dang": [
     "Có $\\dfrac{dS}{dt}=-\\alpha SI$ và $\\dfrac{dI}{dt}=\\alpha SI-\\beta I$ ($\\alpha$: lây, $\\beta$: khỏi)",
@@ -153,7 +174,28 @@
         "C": "rút gọn sai $\\alpha SI/(-\\alpha SI)$ thành $-S$ và sai mẫu số",
         "D": "đảo ngược tỷ số $dS/dI$ và sai dấu khi tách phân thức"
       },
-      "doc_de": "Hỏi phương trình quỹ đạo pha $dI/dS$ của SIR → lấy $(dI/dt)/(dS/dt)$ rồi rút gọn $I$."
+      "doc_de": "Hỏi phương trình quỹ đạo pha $dI/dS$ của SIR → lấy $(dI/dt)/(dS/dt)$ rồi rút gọn $I$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy hai phương trình $dS/dt = -\\alpha SI$ và $dI/dt = \\alpha SI - \\beta I$.",
+            "tex": "$\\dfrac{dI}{dS} = \\dfrac{dI/dt}{dS/dt} = \\dfrac{\\alpha S I - \\beta I}{-\\alpha S I}$",
+            "vi_sao": "Dùng quy tắc chia đạo hàm để khử biến thời gian $t$."
+          },
+          {
+            "lam": "Rút gọn $I$ ở cả tử và mẫu.",
+            "tex": "$\\dfrac{dI}{dS} = \\dfrac{\\alpha S - \\beta}{-\\alpha S}$",
+            "vi_sao": "Vì $I$ xuất hiện ở mọi số hạng trên tử và dưới mẫu."
+          },
+          {
+            "lam": "Tách tử số thành hai phân thức chia cho $-\\alpha S$.",
+            "tex": "$\\dfrac{dI}{dS} = \\dfrac{\\alpha S}{-\\alpha S} - \\dfrac{\\beta}{-\\alpha S} = -1 + \\dfrac{\\beta}{\\alpha S}$",
+            "vi_sao": "Nhớ chia đủ cho cả $\\alpha S$ (không phải chỉ rút $I$), chọn đáp án B."
+          }
+        ],
+        "chot": "Quỹ đạo pha luôn bắt đầu bằng số $-1$ vì $\\alpha S / (-\\alpha S) = -1$, cộng thêm $\\beta/(\\alpha S)$.",
+        "may_tinh": "Thay thu alpha=1, beta=2, S=2 -> -1 + 2/2 = 0 (dung tai dinh dich)"
+      }
     },
     {
       "de": "Thêm tỉ lệ sinh $=$ tử vong $\\mu$ ($N$ không đổi), và tỉ lệ $p$ trẻ sinh ra được tiêm vắc-xin vào thẳng $R$. Phương trình của $S$ là:",
@@ -174,7 +216,28 @@
         "B": "quên số hạng tử vong $-\\mu S$ làm tổng dân số không bảo toàn",
         "D": "thiếu số hạng sinh nở $+\\mu N(1-p)$ làm dân số giảm dần"
       },
-      "doc_de": "SIR thêm sinh tử $\\mu$ và tiêm vắc-xin $p$ → vào $S$ là $\\mu N(1-p)$, ra khỏi $S$ là $\\alpha SI+\\mu S$."
+      "doc_de": "SIR thêm sinh tử $\\mu$ và tiêm vắc-xin $p$ → vào $S$ là $\\mu N(1-p)$, ra khỏi $S$ là $\\alpha SI+\\mu S$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy thông số: tỉ lệ sinh bằng tử $\\mu$, phần $p$ trẻ sinh tiêm vắc-xin vào thẳng $R$.",
+            "tex": "$\\mu N$ sinh mới $\\to p\\mu N$ tiêm (vào $R$), $(1-p)\\mu N$ chưa tiêm (vào $S$)",
+            "vi_sao": "Chỉ những trẻ chưa tiêm vắc-xin mới gia nhập nhóm dễ nhiễm $S$."
+          },
+          {
+            "lam": "Liệt kê luồng đi ra khỏi nhóm $S$: lây bệnh ($\\alpha SI$) và tử vong tự nhiên ($\\mu S$).",
+            "tex": "$\\text{ra} = -\\alpha S I - \\mu S$",
+            "vi_sao": "Mỗi nhóm $S, I, R$ đều có tỉ lệ chết $\\mu$."
+          },
+          {
+            "lam": "Ghép luồng vào trừ luồng ra để viết phương trình $dS/dt$.",
+            "tex": "$\\dfrac{dS}{dt} = \\mu N(1 - p) - \\alpha S I - \\mu S$",
+            "vi_sao": "Phải có đủ cả $\\mu N(1-p)$ lẫn $-\\mu S$, không trừ nhầm $pS$, chọn C."
+          }
+        ],
+        "chot": "Vắc-xin lúc mới sinh chỉ lọc trên trẻ sơ sinh $\\mu N(1-p)$, không trừ $-pS$ lên toàn bộ dân số.",
+        "may_tinh": "Kiem bao toan: dS + dI + dR = 0"
+      }
     },
     {
       "de": "$\\alpha=0{,}002$; $\\beta=0{,}5$; $N=1000$; ban đầu $S=900$, $I=100$. Số người nhiễm cao nhất gần nhất với:",
@@ -195,7 +258,33 @@
         "C": "$570\\approx250(1+\\ln 3{,}6)$ là tổng $S+R$ tại đỉnh, quên lấy $N$ trừ đi",
         "D": "lấy luôn tổng dân số $N=1000$, vô lý vì chưa chắc mọi người cùng nhiễm"
       },
-      "doc_de": "SIR hỏi $I_{\\max}$ → tính $S^*=\\beta/\\alpha$, áp dụng $I_{\\max}=N-S^*(1+\\ln(S_0/S^*))$."
+      "doc_de": "SIR hỏi $I_{\\max}$ → tính $S^*=\\beta/\\alpha$, áp dụng $I_{\\max}=N-S^*(1+\\ln(S_0/S^*))$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $\\alpha=0{,}002, \\beta=0{,}5, N=1000, S_0=900, I_0=100$.",
+            "tex": "$\\alpha = 0{,}002,\\quad \\beta = 0{,}5,\\quad N = 1000,\\quad S_0 = 900$",
+            "vi_sao": "Kiểm $R_0 = N - S_0 - I_0 = 0$ nên $S_0 + I_0 = 1000$."
+          },
+          {
+            "lam": "Tính số người chưa nhiễm tại đỉnh dịch $S_{\\text{peak}} = \\beta/\\alpha$.",
+            "tex": "$S_{\\text{peak}} = \\dfrac{0{,}5}{0{,}002} = 250$",
+            "vi_sao": "Đây là $S$ tại đỉnh dịch, chưa phải $I_{\\max}$ (đừng dừng lại chọn bẫy B)."
+          },
+          {
+            "lam": "Tính tỉ số $S_0 / S_{\\text{peak}}$ rồi lấy $\\ln$.",
+            "tex": "$\\dfrac{S_0}{S_{\\text{peak}}} = \\dfrac{900}{250} = 3{,}6 \\implies \\ln(3{,}6) \\approx 1{,}2809$",
+            "vi_sao": "Chuẩn bị sẵn giá trị để thay vào công thức $I_{\\max}$."
+          },
+          {
+            "lam": "Thay vào công thức $I_{\\max} = N - S_{\\text{peak}}(1 + \\ln(S_0/S_{\\text{peak}}))$.",
+            "tex": "$I_{\\max} = 1000 - 250(1 + 1{,}2809) = 1000 - 570{,}23 \\approx 429{,}77 \\approx 430$",
+            "vi_sao": "Gần nhất với $430$, chọn đáp án A."
+          }
+        ],
+        "chot": "Nhớ trừ từ $N$: $570$ mới là $S+R$ tại đỉnh, $I_{\\max}$ phải là $1000 - 570 = 430$.",
+        "may_tinh": "MENU 1: 1000 - 250 * (1 + ln(900/250)) = 429.77"
+      }
     }
   ],
   "the_on": {
@@ -237,5 +326,33 @@
       "Nếu $S_0<S_{\\text{peak}}$ thì dịch không bùng, $I$ chỉ giảm"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như cháy rừng: cây chưa cháy $S$, đang cháy $I$. Lửa đạt đỉnh rồi tắt khi cây chưa cháy giảm còn $\\beta/\\alpha$.",
+    "phai_nho": [
+      {
+        "ct": "$S_{\\text{peak}} = \\dfrac{\\beta}{\\alpha}$",
+        "doc": "Tại đỉnh dịch ($dI/dt=0$), số người chưa nhiễm $S$ bằng tốc độ hồi phục $\\beta$ chia tốc độ lây $\\alpha$.",
+        "meo_nho": "Đỉnh dịch thì $\\beta$ trên đầu $\\alpha$ dưới chân: $\\alpha S = \\beta$ nên chia $\\alpha$ xuống.",
+        "khi_nao": "Hệ SIR hỏi số người chưa nhiễm tại đỉnh dịch $S_{\\text{peak}}$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$I_{\\max} = N - S_{\\text{peak}}\\left(1 + \\ln\\dfrac{S_0}{S_{\\text{peak}}}\\right)$",
+        "doc": "Số người nhiễm tối đa tại đỉnh dịch (khi $R_0 = 0$, $N = S_0 + I_0$).",
+        "meo_nho": "Tính $S^*$ trước rồi lấy $N$ trừ cho $S^*$ nhân $(1 + \\ln(S_0/S^*))$.",
+        "khi_nao": "Cho số liệu $\\alpha, \\beta, S_0, I_0, N$, hỏi số ca nhiễm cao nhất $I_{\\max}$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Quỹ đạo pha $dI/dS$: khỏi nhớ, cứ lấy biểu thức $dI/dt$ chia cho $dS/dt$ rồi rút gọn $I$ đi là ra ngay.",
+      "Thêm sinh tử $\\mu$ và vắc-xin $p$: trẻ tiêm $p$ vào thẳng $R$, phần $(1-p)$ chưa tiêm mới chảy vào $S$ là $+\\mu N(1-p)$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc hệ SIR xác định đúng $\\alpha$ (gắn với $SI$) và $\\beta$ (gắn với $I$).",
+      "Bước 2: Nếu hỏi đỉnh dịch $S_{\\text{peak}}$: đặt $dI/dt=0$, rút $I$ ra còn $\\alpha S - \\beta = 0 \\implies S = \\beta/\\alpha$.",
+      "Bước 3: Nếu hỏi $dI/dS$: chia $(dI/dt)/(dS/dt)$ rồi tách phân số; nếu hỏi $I_{\\max}$: thay $S_{\\text{peak}}$ vào công thức $I_{\\max}$."
+    ]
   }
 }

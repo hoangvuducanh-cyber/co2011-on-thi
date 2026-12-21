@@ -27,7 +27,28 @@
       "C": "đó là ý nghĩa của $a$ trong $+ax$ ở phương trình con mồi $x$",
       "D": "đó là ý nghĩa của $b$ trong $-bxy$ (tương tác giữa $x$ và $y$)"
     },
-    "doc_de": "Lotka-Volterra $x'=ax-bxy, y'=-cy+dxy$ hỏi ý nghĩa $c$ → nhìn dấu trừ ở $-cy$: tỉ lệ chết của thú."
+    "doc_de": "Lotka-Volterra $x'=ax-bxy, y'=-cy+dxy$ hỏi ý nghĩa $c$ → nhìn dấu trừ ở $-cy$: tỉ lệ chết của thú.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề xác định vai trò: $x$ là con mồi, $y$ là thú săn mồi, hỏi hệ số $c$.",
+          "tex": "$\\dfrac{dx}{dt} = ax - bxy,\\quad \\dfrac{dy}{dt} = -cy + dxy$",
+          "vi_sao": "Nhìn xem $c$ nằm ở phương trình nào và đi kèm với biến gì."
+        },
+        {
+          "lam": "Quan sát cụm $-cy$: chỉ có $y$, không có $x$, và mang dấu trừ.",
+          "tex": "$x = 0 \\implies \\dfrac{dy}{dt} = -cy$",
+          "vi_sao": "Khi không có con mồi ($x=0$), số thú săn mồi giảm với tỉ lệ $c$."
+        },
+        {
+          "lam": "Chốt nghĩa của $c$ và phân biệt với $a, b, d$.",
+          "tex": "$-cy \\implies$ tử vong tự nhiên của thú săn mồi",
+          "vi_sao": "Khớp đúng câu A (tỷ lệ tử vong tự nhiên của thú săn mồi khi không có con mồi)."
+        }
+      ],
+      "chot": "Nhìn nhanh dấu và biến: $+ax$ mồi sinh, $-bxy$ mồi bị ăn, $-cy$ thú chết đói, $+dxy$ thú sinh thêm.",
+      "may_tinh": "Khong can may tinh: nhin dau tru o -cy la biet ty le chet cua thu y"
+    }
   },
   "nhan_dang": [
     "Hai phương trình $\\dfrac{dx}{dt}, \\dfrac{dy}{dt}$ đều chứa tích $xy$",
@@ -145,7 +166,28 @@
         "C": "số nhiễu, không theo cách tính nào",
         "D": "$(0;0)$ là điểm cân bằng tầm thường khi cả hai loài tuyệt chủng"
       },
-      "doc_de": "Hỏi cân bằng dương Lotka-Volterra → giải $3-1{,}5y=0$ ra $y^*$, giải $-2+0{,}5x=0$ ra $x^*$."
+      "doc_de": "Hỏi cân bằng dương Lotka-Volterra → giải $3-1{,}5y=0$ ra $y^*$, giải $-2+0{,}5x=0$ ra $x^*$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dx/dt = 3x - 1{,}5xy$ và $dy/dt = -2y + 0{,}5xy$.",
+            "tex": "$a = 3,\\quad b = 1{,}5,\\quad c = 2,\\quad d = 0{,}5$",
+            "vi_sao": "Hỏi cân bằng cả hai loài khác $0$ nên $x \\ne 0$ và $y \\ne 0$."
+          },
+          {
+            "lam": "Cho $dx/dt = 0$ (chia bỏ $x$) để giải ra tọa độ $y^*$.",
+            "tex": "$3 - 1{,}5y^* = 0 \\implies y^* = \\dfrac{3}{1{,}5} = 2$",
+            "vi_sao": "Phương trình của $x$ lại dùng để giải ra $y^*$."
+          },
+          {
+            "lam": "Cho $dy/dt = 0$ (chia bỏ $y$) để giải ra tọa độ $x^*$.",
+            "tex": "$-2 + 0{,}5x^* = 0 \\implies x^* = \\dfrac{2}{0{,}5} = 4$",
+            "vi_sao": "Ghép theo thứ tự $(x^*; y^*) = (4; 2)$, cẩn thận đừng đảo thành $(2; 4)$, chọn A."
+          }
+        ],
+        "chot": "Viết tọa độ $(x^*; y^*)$ nhớ $x^*$ đứng trước lấy từ phương trình của $y$.",
+        "may_tinh": "MENU 1: x* = 2/0.5 = 4, y* = 3/1.5 = 2"
+      }
     },
     {
       "de": "Ở ví dụ $a=1$, $b=0{,}5$, $c=0{,}75$, $d=0{,}25$, cho $a$ tăng gấp đôi. Điểm cân bằng (khác $0$) đổi thế nào?",
@@ -166,7 +208,28 @@
         "C": "$x^*=c/d$ không phụ thuộc vào $a$ nên giữ nguyên",
         "D": "khi $a$ tăng gấp đôi thì $y^*=a/b$ tăng gấp đôi theo"
       },
-      "doc_de": "Hỏi điểm cân bằng đổi thế nào khi $a$ gấp đôi → nhớ $x^*=c/d$ và $y^*=a/b$."
+      "doc_de": "Hỏi điểm cân bằng đổi thế nào khi $a$ gấp đôi → nhớ $x^*=c/d$ và $y^*=a/b$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $a=1, b=0{,}5, c=0{,}75, d=0{,}25$, tăng $a$ lên gấp đôi.",
+            "tex": "$a_{new} = 2a = 2$",
+            "vi_sao": "Kiểm tra xem $x^*$ và $y^*$ phụ thuộc vào những chữ cái nào."
+          },
+          {
+            "lam": "Kiểm tra công thức $x^* = c/d$: không hề có mặt $a$.",
+            "tex": "$x^* = \\dfrac{c}{d} = \\dfrac{0{,}75}{0{,}25} = 3$",
+            "vi_sao": "$a$ thay đổi thì $x^*$ vẫn giữ nguyên bằng $3$."
+          },
+          {
+            "lam": "Kiểm tra công thức $y^* = a/b$: tỉ lệ thuận với $a$.",
+            "tex": "$y^*_{old} = \\dfrac{1}{0{,}5} = 2 \\implies y^*_{new} = \\dfrac{2}{0{,}5} = 4$",
+            "vi_sao": "$a$ gấp đôi nên $y^*$ cũng gấp đôi (từ $2$ lên $4$), chọn B."
+          }
+        ],
+        "chot": "Mồi đẻ nhanh hơn ($a$ tăng) thì lạ là số mồi cân bằng giữ nguyên, chỉ có số thú ăn thịt tăng theo.",
+        "may_tinh": "MENU 1: y* = 2 / 0.5 = 4"
+      }
     }
   ],
   "the_on": {
@@ -198,5 +261,32 @@
       ],
       "khi_sai": "Hệ có thêm số hạng logistic thì cân bằng không còn lấy chéo đơn giản."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Thỏ ($x$) tự đẻ ($+ax$), cáo ($y$) chết đói ($-cy$). Gặp nhau ($xy$) thì thỏ mất ($-bxy$), cáo đẻ ($+dxy$).",
+    "phai_nho": [
+      {
+        "ct": "$x^* = \\dfrac{c}{d},\\quad y^* = \\dfrac{a}{b}$",
+        "doc": "Điểm cân bằng khác $0$: giải phương trình của $y$ để ra $x^*$, giải phương trình của $x$ để ra $y^*$.",
+        "meo_nho": "Lấy chéo nhau: $x$ giải từ dòng của $y$ ($c/d$), $y$ giải từ dòng của $x$ ($a/b$).",
+        "khi_nao": "Cho hệ Lotka-Volterra $dx/dt = ax-bxy$, $dy/dt = -cy+dxy$ hỏi cân bằng dương.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\dot x = ax - bxy,\\; \\dot y = -cy + dxy$",
+        "doc": "Số đứng một biến ($ax, -cy$) là sinh/chết tự nhiên; số đứng với tích $xy$ ($-bxy, +dxy$) là săn mồi.",
+        "meo_nho": "Một mình là tự sinh tự diệt, dính $xy$ là chuyện gặp nhau ăn thịt.",
+        "khi_nao": "Hỏi ý nghĩa của các hệ số $a, b, c, d$ trong hệ thú săn và con mồi.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "Không nhớ công thức $c/d, a/b$ cũng được: cứ cho $dx/dt=0$ rút $x$ ra là thấy $a-by=0$, tương tự cho $dy/dt=0$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc đúng vai: biến đứng với $+ax$ là con mồi ($x$), biến đứng với $-cy$ là thú săn mồi ($y$).",
+      "Bước 2: Nếu hỏi ý nghĩa $c$: nhìn $-cy$ không có $x$, tức là lúc vắng con mồi nên là tỉ lệ chết tự nhiên của thú.",
+      "Bước 3: Nếu hỏi $(x^*, y^*)$ khác $0$: giải $a-by=0$ ra $y^*$, giải $-c+dx=0$ ra $x^*$."
+    ]
+  }
 }

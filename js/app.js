@@ -174,12 +174,17 @@
     if (!d || e.pointerId !== d.id || d.el.disabled) return;
     var b = e.target.closest && e.target.closest('button');
     if (b !== d.el || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || performance.now() - d.t > 800) return;
-    lastFire = { el: b, ts: performance.now() };
+    lastFire = { el: b, ts: performance.now(), x: e.clientX, y: e.clientY };
     b.click();
   }, true);
   document.addEventListener('click', function (e) {
     if (!e.isTrusted) return;
     var b = e.target.closest && e.target.closest('button');
-    if (b && b === lastFire.el && performance.now() - lastFire.ts < 900) { e.stopImmediatePropagation(); e.preventDefault(); }
+    var sameBtn = b && b === lastFire.el;
+    var removedAtSameSpot = !document.contains(lastFire.el) && Math.hypot((e.clientX || 0) - lastFire.x, (e.clientY || 0) - lastFire.y) <= 16;
+    if ((sameBtn || removedAtSameSpot) && performance.now() - lastFire.ts < 900) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
   }, true);
 })();

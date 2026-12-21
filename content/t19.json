@@ -27,7 +27,33 @@
       "C": "đảo ngược kết quả: $|f'(1)|=2/3<1$ ổn định, $|f'(2)|=4/3>1$ bất ổn",
       "D": "tại $x=1$ có $|f'(1)|=2/3<1$ nên ổn định"
     },
-    "doc_de": "Sai phân phi tuyến hỏi ổn định → giải $x=f(x)$ tìm điểm cố định rồi kiểm $|f'(x^*)|<1$."
+    "doc_de": "Sai phân phi tuyến hỏi ổn định → giải $x=f(x)$ tìm điểm cố định rồi kiểm $|f'(x^*)|<1$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy hàm lặp $f(x) = (x^2 + 2)/3$.",
+          "tex": "$f(x) = \\dfrac{x^2 + 2}{3}$",
+          "vi_sao": "Xác định đúng hàm $f(x)$ để tìm cân bằng và đạo hàm."
+        },
+        {
+          "lam": "Giải phương trình $x = f(x)$ để tìm các điểm cân bằng.",
+          "tex": "$x = \\dfrac{x^2 + 2}{3} \\implies x^2 - 3x + 2 = 0 \\implies x^* = 1,\\; x^* = 2$",
+          "vi_sao": "Tìm ra hai điểm đứng yên là $1$ và $2$."
+        },
+        {
+          "lam": "Tính đạo hàm $f'(x)$ theo $x$.",
+          "tex": "$f'(x) = \\dfrac{2x}{3}$",
+          "vi_sao": "Đạo hàm của $x^2$ là $2x$, hằng số $2$ đạo hàm bằng $0$."
+        },
+        {
+          "lam": "Thay lần lượt $x=1$ và $x=2$ vào $|f'(x)|$ rồi so với $1$.",
+          "tex": "$|f'(1)| = \\dfrac{2}{3} < 1;\\qquad |f'(2)| = \\dfrac{4}{3} > 1$",
+          "vi_sao": "Tại $x=1$ nhỏ hơn $1$ nên ổn định, tại $x=2$ lớn hơn $1$ nên không ổn định, chọn B."
+        }
+      ],
+      "chot": "Nhớ hai bước rõ ràng: giải $x=f(x)$ tìm điểm, rồi xét $|f'(x^*)|<1$ (có trị tuyệt đối).",
+      "may_tinh": "1.5 = , roi (Ans^2 + 2)/3 = (tut ve 1); 2.05 = (tang xa khoi 2)"
+    }
   },
   "nhan_dang": [
     "Hàm phi tuyến $x_{n+1}=f(x_n)$, hỏi điểm cân bằng nào ổn định",
@@ -132,7 +158,33 @@
         "C": "tại $x=0$ có $|f'(0)|=2>1$ nên không ổn định",
         "D": "$f'(1)=2-2(1)=0<1$ nên $x=1$ ổn định"
       },
-      "doc_de": "Cho $x_{n+1}=2x_n-x_n^2$ hỏi ổn định → giải $x=2x-x^2$, tính $f'(x)=2-2x$ và xét $|f'(x^*)|<1$."
+      "doc_de": "Cho $x_{n+1}=2x_n-x_n^2$ hỏi ổn định → giải $x=2x-x^2$, tính $f'(x)=2-2x$ và xét $|f'(x^*)|<1$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy hàm lặp $f(x) = 2x - x^2$.",
+            "tex": "$f(x) = 2x - x^2$",
+            "vi_sao": "Chuẩn bị tìm điểm cố định và đạo hàm."
+          },
+          {
+            "lam": "Giải $x = 2x - x^2$ tìm điểm cân bằng.",
+            "tex": "$x^2 - x = 0 \\implies x(x - 1) = 0 \\implies x^* = 0,\\; x^* = 1$",
+            "vi_sao": "Có hai điểm cân bằng $0$ và $1$."
+          },
+          {
+            "lam": "Tính đạo hàm $f'(x)$.",
+            "tex": "$f'(x) = 2 - 2x$",
+            "vi_sao": "Đạo hàm bậc hai thành hàm bậc nhất."
+          },
+          {
+            "lam": "Xét $|f'(0)|$ và $|f'(1)|$ so với $1$.",
+            "tex": "$|f'(0)| = |2| = 2 > 1;\\qquad |f'(1)| = |0| = 0 < 1$",
+            "vi_sao": "Chỉ tại $x=1$ thỏa $<1$ nên chỉ $x=1$ ổn định, chọn B."
+          }
+        ],
+        "chot": "Thấy $|f'(1)|=0$ là siêu ổn định (hút cực nhanh về $1$), còn $|f'(0)|=2>1$ là đẩy ra.",
+        "may_tinh": "MENU 1: 0.9 = , roi 2*Ans - Ans^2 = (ra ngay 0.99, 0.9999 ve 1)"
+      }
     },
     {
       "de": "Cho $x_{n+1}=x_n^3$. Điểm cân bằng nào ổn định?",
@@ -153,7 +205,28 @@
         "C": "$|f'(1)|=3>1$ nên loại $x=1$",
         "D": "tại $\\pm1$ có $|f'(\\pm1)|=3>1$ nên đều không ổn định"
       },
-      "doc_de": "Cho $x_{n+1}=x_n^3$ hỏi ổn định → giải $x=x^3$ ra $0, \\pm1$ rồi tính $|f'(x)|=3x^2$."
+      "doc_de": "Cho $x_{n+1}=x_n^3$ hỏi ổn định → giải $x=x^3$ ra $0, \\pm1$ rồi tính $|f'(x)|=3x^2$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy hàm lặp $f(x) = x^3$.",
+            "tex": "$f(x) = x^3$",
+            "vi_sao": "Nhìn hàm đơn giản nhưng chú ý dấu nghiệm âm."
+          },
+          {
+            "lam": "Giải $x = x^3$ để tìm đủ mọi điểm cân bằng.",
+            "tex": "$x^3 - x = 0 \\implies x(x^2 - 1) = 0 \\implies x^* = 0,\\; 1,\\; -1$",
+            "vi_sao": "Có tận ba điểm đứng yên: $0, 1$ và $-1$."
+          },
+          {
+            "lam": "Tính đạo hàm $f'(x) = 3x^2$ và thay cả $3$ điểm vào.",
+            "tex": "$|f'(0)| = 0 < 1;\\qquad |f'(1)| = 3 > 1;\\qquad |f'(-1)| = 3 > 1$",
+            "vi_sao": "Chỉ mình $x=0$ có $|f'|<1$, hai điểm $\\pm 1$ đều văng ra, chọn A."
+          }
+        ],
+        "chot": "Số $<1$ mũ $3$ thì càng nhỏ về $0$, số $>1$ mũ $3$ thì vọt xa khỏi $1$: chỉ $x=0$ ổn định.",
+        "may_tinh": "MENU 1: 0.9^3 = 0.729 -> 0.387 -> 0.058 (ve 0)"
+      }
     }
   ],
   "the_on": {
@@ -195,5 +268,32 @@
       "Thử từ $2{,}05$: $2{,}0675\\to2{,}0915\\to2{,}1248\\dots$ (rời xa $2$)"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như bi đặt ở thung lũng hay đỉnh đồi. Thoai thoải ($|f'|<1$) thì đẩy nhẹ tự lăn về; dốc ($|f'|>1$) thì bay mất.",
+    "phai_nho": [
+      {
+        "ct": "$x^* = f(x^*)$",
+        "doc": "Điểm cân bằng là nơi giá trị bước sau bằng đúng giá trị bước trước.",
+        "meo_nho": "Đứng yên nghĩa là $x_{n+1} = x_n = x^*$. Thay $x^*$ vào giải phương trình.",
+        "khi_nao": "Khi đề chưa cho sẵn điểm cân bằng, phải tự tìm từ $x_{n+1}=f(x_n)$.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$|f'(x^*)| < 1$",
+        "doc": "Tính đạo hàm $f'(x)$ rồi thay từng điểm $x^*$ vào: trị tuyệt đối nhỏ hơn $1$ mới ổn định.",
+        "meo_nho": "Độ dốc dưới $1$ thì hút về (ổn định), trên $1$ thì đá văng ra (bất ổn).",
+        "khi_nao": "Hỏi điểm cân bằng nào ổn định, không ổn định của hệ phi tuyến $x_{n+1}=f(x_n)$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu không tự tin tính đạo hàm, cứ bấm máy thử một số thật sát $x^*$ (ví dụ $x^* + 0{,}01$) rồi lặp vài lần xem nó chạy về hay chạy xa $x^*$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Giải $x = f(x)$ để tìm tất cả các điểm cân bằng $x^*$.",
+      "Bước 2: Lấy đạo hàm $f'(x)$ theo biến $x$.",
+      "Bước 3: Thay từng $x^*$ vào $|f'(x^*)|$: nhỏ hơn $1$ là ổn định, lớn hơn $1$ là không ổn định."
+    ]
   }
 }

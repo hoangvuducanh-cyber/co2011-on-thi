@@ -27,7 +27,38 @@
       "B": "chỉ gửi $1$ lần $100$ USD ban đầu rồi lấy lãi $12$ tháng: $100\\cdot1{,}01^{12}$",
       "D": "cộng $1200$ vốn với $100\\cdot1{,}01^{12}$ ($1200+112{,}68$)"
     },
-    "doc_de": "Gửi đều ĐẦU mỗi tháng, lãi năm gộp tháng → dùng $r=1+0{,}12/12=1{,}01$, nhớ nhân thêm $r$."
+    "doc_de": "Gửi đều ĐẦU mỗi tháng, lãi năm gộp tháng → dùng $r=1+0{,}12/12=1{,}01$, nhớ nhân thêm $r$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: gửi $P=100$ đầu mỗi tháng, lãi $12\\%$/năm gộp tháng, $n=12$.",
+          "tex": "$P = 100,\\quad a_0 = 0,\\quad n = 12$",
+          "vi_sao": "Chú ý chữ 'đầu mỗi tháng' và 'gộp hàng tháng'."
+        },
+        {
+          "lam": "Đổi lãi năm $12\\%$ ra lãi mỗi tháng.",
+          "tex": "$i = \\dfrac{0{,}12}{12} = 0{,}01 \\implies r = 1{,}01$",
+          "vi_sao": "Một năm có $12$ tháng, không chia $12$ là sai ngay."
+        },
+        {
+          "lam": "Tính $b$ khi gửi đầu tháng: $100$ vừa gửi vào cũng ăn $1\\%$ lãi ngay.",
+          "tex": "$a_{n+1} = 1{,}01(a_n + 100) = 1{,}01\\,a_n + 101 \\implies b = 101$",
+          "vi_sao": "Khác gửi cuối tháng ($b=100$) ở đúng chỗ nhân thêm $1{,}01$ này."
+        },
+        {
+          "lam": "Tính điểm cân bằng $x^* = b/(1-r)$.",
+          "tex": "$x^* = \\dfrac{101}{1 - 1{,}01} = -10100$",
+          "vi_sao": "Số âm chỉ là mốc phụ trợ để ghép vào công thức nghiệm."
+        },
+        {
+          "lam": "Thay $a_0=0$ và $n=12$ vào công thức $a_n = x^* + r^n(a_0 - x^*)$.",
+          "tex": "$a_{12} = -10100 + 1{,}01^{12}\\,(0 - (-10100)) = 10100(1{,}01^{12} - 1) \\approx 1280{,}93$",
+          "vi_sao": "Tính ra $1280{,}93$ USD, chọn đáp án C."
+        }
+      ],
+      "chot": "Gửi đầu kỳ thì $b=r\\cdot P$, khác gửi cuối kỳ ($b=P$) đúng một lần nhân $r$.",
+      "may_tinh": "0 = , roi 1.01 * (Ans + 100) = dung 12 lan -> 1280.93"
+    }
   },
   "nhan_dang": [
     "Gửi/rút định kỳ cộng lãi $\\%$: $a_{n+1}=r\\,a_n\\pm b$.",
@@ -147,7 +178,28 @@
         "C": "chỉ nhân $100\\times12=1200$, quên cộng lãi kép",
         "D": "cộng $1200$ vốn với $100\\cdot1{,}01^{12}$ ($1200+112{,}68$)"
       },
-      "doc_de": "Gửi đều CUỐI mỗi tháng → kỳ cuối không có lãi, lập $a_{n+1}=1{,}01a_n+100$."
+      "doc_de": "Gửi đều CUỐI mỗi tháng → kỳ cuối không có lãi, lập $a_{n+1}=1{,}01a_n+100$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: gửi $P=100$ cuối mỗi tháng, lãi $12\\%$/năm gộp tháng, $n=12$.",
+            "tex": "$P = 100,\\quad a_0 = 0,\\quad n = 12,\\quad r = 1 + \\dfrac{0{,}12}{12} = 1{,}01$",
+            "vi_sao": "Lãi tháng vẫn là $1\\%$ giống câu trên."
+          },
+          {
+            "lam": "Xác định $b$: gửi cuối tháng nên $100$ mới nộp chưa ăn lãi tháng đó.",
+            "tex": "$a_{n+1} = 1{,}01\\,a_n + 100 \\implies b = 100$",
+            "vi_sao": "Khác câu đầu kỳ ở chỗ không nhân $1{,}01$ cho $100$."
+          },
+          {
+            "lam": "Tính $x^* = b/(1-r)$ rồi thế vào $a_{12}$.",
+            "tex": "$x^* = \\dfrac{100}{-0{,}01} = -10000 \\implies a_{12} = 10000(1{,}01^{12}-1) \\approx 1268{,}25$",
+            "vi_sao": "Ra $1268{,}25$, chọn đáp án A."
+          }
+        ],
+        "chot": "Đọc kỹ 'đầu' hay 'cuối' kỳ để chọn $b=rP$ hay $b=P$.",
+        "may_tinh": "MENU 1: 100 * (1.01^12 - 1) / 0.01 = 1268.25"
+      }
     },
     {
       "de": "Một người hàng tháng rút $1000$ USD, lãi tiết kiệm $1\\%$/tháng: $a_{n+1}=1{,}01a_n-1000$. Vốn ban đầu cần có để sau $20$ năm tiền về $0$? Chọn gần đúng nhất.",
@@ -169,7 +221,33 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Rút $1000$/tháng về $0$ sau $20$ năm → đổi $n=240$ tháng, giải $a_0=100000(1-1{,}01^{-240})$."
+      "doc_de": "Rút $1000$/tháng về $0$ sau $20$ năm → đổi $n=240$ tháng, giải $a_0=100000(1-1{,}01^{-240})$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: rút $1000$/tháng, lãi $1\\%$/tháng, sau $20$ năm tiền về $0$.",
+            "tex": "$r = 1{,}01,\\quad b = -1000,\\quad n = 20 \\times 12 = 240,\\quad a_{240} = 0$",
+            "vi_sao": "Phải đổi $20$ năm sang $240$ tháng vì rút hàng tháng."
+          },
+          {
+            "lam": "Tìm mốc cân bằng $x^* = b/(1-r)$.",
+            "tex": "$x^* = \\dfrac{-1000}{1 - 1{,}01} = 100000$",
+            "vi_sao": "Số $100000$ USD là mức gửi vào thì tiền lãi vừa đủ rút mãi."
+          },
+          {
+            "lam": "Thế $a_{240}=0$ vào công thức $a_n = x^* + r^n(a_0 - x^*)$.",
+            "tex": "$0 = 100000 + 1{,}01^{240}(a_0 - 100000)$",
+            "vi_sao": "Lập phương trình ẩn $a_0$ là số vốn ban đầu cần tìm."
+          },
+          {
+            "lam": "Chuyển vế và chia cho $1{,}01^{240}$ để giải $a_0$.",
+            "tex": "$a_0 = 100000(1 - 1{,}01^{-240}) \\approx 90819{,}42$",
+            "vi_sao": "Làm tròn gần nhất là $90819$ USD, chọn C."
+          }
+        ],
+        "chot": "Nhớ đổi năm ra tháng ($n=240$), rút hàng tháng thì không thể để $n=20$.",
+        "may_tinh": "MENU 1: 1000 * (1 - 1.01^(-240)) / 0.01 = 90819.42"
+      }
     },
     {
       "de": "Nam gửi một lần với lãi $6{,}23\\%$/năm để có $120$ triệu VND sau $18$ năm. Số tiền gửi gần nhất (triệu VND)?",
@@ -191,7 +269,28 @@
         "B": "số nhiễu, không theo cách tính nào",
         "C": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Gửi $1$ lần để sau $18$ năm có $120$ triệu → chia ngược $a_0=120/1{,}0623^{18}$."
+      "doc_de": "Gửi $1$ lần để sau $18$ năm có $120$ triệu → chia ngược $a_0=120/1{,}0623^{18}$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: gửi một lần $a_0$, lãi $6{,}23\\%$/năm, sau $n=18$ năm có $120$.",
+            "tex": "$r = 1{,}0623,\\quad b = 0,\\quad n = 18,\\quad a_{18} = 120$",
+            "vi_sao": "Không gửi thêm hàng năm nên $b=0$."
+          },
+          {
+            "lam": "Viết công thức tăng trưởng lãi kép sau $18$ năm.",
+            "tex": "$120 = a_0 \\cdot 1{,}0623^{18}$",
+            "vi_sao": "Khi $b=0$ thì $x^*=0$, công thức rút gọn thành $a_n=r^n a_0$."
+          },
+          {
+            "lam": "Tính lũy thừa rồi chia ngược tìm $a_0$.",
+            "tex": "$1{,}0623^{18} \\approx 2{,}9679 \\implies a_0 = \\dfrac{120}{2{,}9679} \\approx 40{,}43$",
+            "vi_sao": "Giá trị gần nhất trong lựa chọn là $40.44$ (D)."
+          }
+        ],
+        "chot": "Tìm vốn đầu từ số tiền tương lai thì cứ lấy mục tiêu chia cho $r^n$.",
+        "may_tinh": "MENU 1: 120 / 1.0623^18 = 40.43"
+      }
     },
     {
       "de": "Doanh thu $230\\text{M}$, chi phí $370\\text{M}$ năm $2020$. Mỗi năm doanh thu tăng $30\\%$, chi phí tăng $10\\%$. Lợi nhuận ròng của doanh nghiệp khi kết thúc năm $2025$ (cộng dồn từ $2020$) là?",
@@ -213,7 +312,33 @@
         "C": "chỉ tính lãi riêng năm $2025$ ($230\\cdot1{,}3^5-370\\cdot1{,}1^5$), quên cộng dồn",
         "D": "chỉ tính doanh thu riêng năm $2025$ ($230\\cdot1{,}3^5$), quên trừ chi phí"
       },
-      "doc_de": "Hỏi lợi nhuận cộng dồn từ $2020$ đến $2025$ → tính tổng cấp số nhân $n=0\\dots5$ rồi trừ nhau."
+      "doc_de": "Hỏi lợi nhuận cộng dồn từ $2020$ đến $2025$ → tính tổng cấp số nhân $n=0\\dots5$ rồi trừ nhau.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: năm $2020$ ($n=0$) thu $230$, chi $370$; tăng $30\\%$ và $10\\%$, tới $2025$ ($n=5$).",
+            "tex": "$R_n = 230\\cdot 1{,}3^n,\\quad C_n = 370\\cdot 1{,}1^n,\\quad n = 0,1,2,3,4,5$",
+            "vi_sao": "Chú ý câu 'cộng dồn từ $2020$', tức tính tổng $6$ năm từ $n=0$ tới $n=5$."
+          },
+          {
+            "lam": "Tính tổng doanh thu $6$ năm theo công thức cấp số nhân.",
+            "tex": "$\\sum_{n=0}^{5} R_n = 230 \\cdot \\dfrac{1{,}3^6 - 1}{1{,}3 - 1} \\approx 2933{,}89$",
+            "vi_sao": "Có $6$ số hạng nên số mũ trên tử là $6$."
+          },
+          {
+            "lam": "Tính tổng chi phí $6$ năm tương tự.",
+            "tex": "$\\sum_{n=0}^{5} C_n = 370 \\cdot \\dfrac{1{,}1^6 - 1}{1{,}1 - 1} \\approx 2854{,}78$",
+            "vi_sao": "Cùng cộng từ $n=0$ đến $n=5$."
+          },
+          {
+            "lam": "Lấy tổng doanh thu trừ tổng chi phí ra lợi nhuận cộng dồn.",
+            "tex": "$2933{,}89 - 2854{,}78 = 79{,}11\\;\\text{M}$",
+            "vi_sao": "Khớp đáp án A ($79.1112\\text{M}$)."
+          }
+        ],
+        "chot": "Thấy chữ 'cộng dồn từ năm A đến B' là phải cộng hết các năm, không chỉ tính năm cuối.",
+        "may_tinh": "MENU 1: dung phim Sigma (SHIFT x) cho n tu 0 den 5"
+      }
     },
     {
       "de": "Ngân hàng: dưới $5000$ USD lãi $6\\%$/năm; từ $5000$ USD lãi $7\\%$; từ $20000$ USD lãi $8\\%$ (gộp năm). Gửi $4000$ USD vào đầu mỗi năm trong $25$ năm, tài khoản được nâng hạng khi đủ tiền. Tổng sau $25$ năm?",
@@ -235,7 +360,33 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Lãi bậc thang đầu mỗi năm → cộng $4000$ trước, xét ngưỡng $5000$/$20000$ rồi nhân $(1+r)$."
+      "doc_de": "Lãi bậc thang đầu mỗi năm → cộng $4000$ trước, xét ngưỡng $5000$/$20000$ rồi nhân $(1+r)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: đầu năm gửi $4000$, $25$ năm, mốc lãi $6\\%$ ($<5000$), $7\\%$ ($\\ge 5000$), $8\\%$ ($\\ge 20000$).",
+            "tex": "$a_0 = 0,\\quad P = 4000,\\quad n = 25$",
+            "vi_sao": "Mỗi năm phải cộng $4000$ trước, xét ngưỡng rồi mới nhân $(1+\\text{lãi})$."
+          },
+          {
+            "lam": "Tính năm $1$: số dư $4000 < 5000$ nên hưởng lãi $6\\%$.",
+            "tex": "$a_1 = 4000 \\times 1{,}06 = 4240$",
+            "vi_sao": "Chưa chạm mốc $5000$ để lên hạng."
+          },
+          {
+            "lam": "Tính các năm $2, 3, 4$: vừa cộng $4000$ là vượt $5000$ nhưng dưới $20000$, hưởng $7\\%$.",
+            "tex": "$a_2=(4240+4000)\\cdot1{,}07=8816{,}8;\\; a_3=13714;\\; a_4=18954$",
+            "vi_sao": "Cứ cuối năm $4$ tài khoản đạt $18954$ vẫn nằm trong bậc $7\\%$."
+          },
+          {
+            "lam": "Từ năm $5$ ($18954+4000=22954\\ge 20000$) trở đi hưởng cố định $8\\%$ trong $21$ năm còn lại.",
+            "tex": "$a_5 = 22954 \\cdot 1{,}08 = 24790{,}3 \\implies a_{25} \\approx 313238$",
+            "vi_sao": "Dùng công thức đều cho $21$ năm cuối ở bậc $8\\%$, chọn C."
+          }
+        ],
+        "chot": "Lãi bậc thang thì mô phỏng từng năm đầu bằng tay tới khi ổn định ở bậc cao nhất.",
+        "may_tinh": "Sau a4=18953.95, tinh 21 nam lai 8% dau ky: 18953.95*1.08^21 + 4000*1.08*(1.08^21-1)/0.08"
+      }
     },
     {
       "de": "An: gửi $1000$ USD, lãi $55\\%$ năm gộp quý, thêm $80$ USD cuối mỗi năm. Chí: gửi $1000$ USD, lãi $55\\%$ năm gộp tháng. Cuối năm nào tổng tiền lãi của Chí lần đầu vượt An?",
@@ -257,7 +408,33 @@
         "B": "số nhiễu, không theo cách tính nào",
         "C": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "So tổng TIỀN LÃI (trừ vốn góp $80$/năm của An) → kiểm ngay cuối năm $1$ trước."
+      "doc_de": "So tổng TIỀN LÃI (trừ vốn góp $80$/năm của An) → kiểm ngay cuối năm $1$ trước.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: An $1000$, $55\\%$ gộp quý cộng $80$ cuối năm; Chí $1000$, $55\\%$ gộp tháng.",
+            "tex": "$i_{An} = \\dfrac{0{,}55}{4} = 0{,}1375;\\quad i_{Chi} = \\dfrac{0{,}55}{12}$",
+            "vi_sao": "Đề hỏi TỔNG TIỀN LÃI (phải trừ tiền vốn $80$/năm của An, không tính nó là lãi)."
+          },
+          {
+            "lam": "Tính tiền lãi của An cuối năm $1$ (tiền $80$ nộp cuối năm chưa có lãi).",
+            "tex": "$L_{An,1} = 1000 \\cdot 1{,}1375^4 - 1000 \\approx 674{,}19$",
+            "vi_sao": "Chỉ lấy phần tăng thêm từ lãi quý."
+          },
+          {
+            "lam": "Tính tiền lãi của Chí cuối năm $1$ (gộp $12$ tháng).",
+            "tex": "$L_{Chi,1} = 1000\\left(1 + \\dfrac{0{,}55}{12}\\right)^{12} - 1000 \\approx 712{,}18$",
+            "vi_sao": "Gộp càng nhiều lần một năm thì lãi thực càng cao."
+          },
+          {
+            "lam": "So hai con số ngay cuối năm $1$.",
+            "tex": "$712{,}18 > 674{,}19$",
+            "vi_sao": "Chí vượt ngay năm $1$, không có số $1$ trong A, B, C nên chọn D (Đáp án khác)."
+          }
+        ],
+        "chot": "Luôn kiểm ngay năm $1$ trước và nhớ: tiền tự nộp thêm không phải là tiền lãi.",
+        "may_tinh": "MENU 1: 1000*(1+0.55/12)^12 - 1000 = 712.18"
+      }
     }
   ],
   "the_on": {
@@ -309,5 +486,33 @@
       "Bài rút tiền: $1000 \\times (1 - 1{,}01^{-240}) \\div 0{,}01 = 90819{,}4$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Nuôi heo đất có lãi: mỗi kỳ tiền cũ phình thêm vài phần trăm rồi nhét hoặc rút thêm tiền mới.",
+    "phai_nho": [
+      {
+        "ct": "$a_n = x^* + r^n(a_0 - x^*)$",
+        "doc": "$a_n$ là tiền sau $n$ kỳ, $a_0$ là vốn đầu, $r=1+\\text{lãi kỳ}$, $x^*=b/(1-r)$.",
+        "meo_nho": "Đứng yên cộng $r$ mũ $n$ nhân độ lệch ban đầu.",
+        "khi_nao": "Bài gửi đều, rút đều (trả góp), hỏi tổng tiền hoặc vốn đầu sau nhiều kỳ.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$r = 1 + \\dfrac{\\text{lãi năm}}{k}$",
+        "doc": "Nếu lãi năm mà gộp theo tháng thì $k=12$, gộp theo quý thì $k=4$.",
+        "meo_nho": "Gộp bao nhiêu lần một năm thì chia lãi năm cho bấy nhiêu.",
+        "khi_nao": "Đề nói lãi suất năm nhưng gộp hàng tháng hoặc hàng quý.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Gửi đầu kỳ: tiền mới vừa bỏ vào đã ăn lãi ngay nên $b = r\\cdot P$. Cuối kỳ: $b = P$.",
+      "Rút đều: chỉ là gửi số âm, $b = -P$. Khỏi nhớ công thức vay trả góp riêng."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đổi đúng đơn vị kỳ: tính lãi kỳ $i = \\text{lãi năm}/k$, $r=1+i$, và tổng số kỳ $n$.",
+      "Bước 2: Xác định $b$: gửi đầu kỳ $b=rP$, gửi cuối kỳ $b=P$, rút đều $b=-P$.",
+      "Bước 3: Tính $x^*=b/(1-r)$ rồi thay vào $a_n = x^* + r^n(a_0 - x^*)$."
+    ]
   }
 }

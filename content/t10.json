@@ -27,7 +27,28 @@
       "B": "lấy dấu âm của tỉ lệ mất đi làm $r$, làm dãy đổi dấu",
       "C": "bê nguyên $12\\%$ (phần mất đi) thay vì phần còn lại $1-0{,}12$"
     },
-    "doc_de": "Cho $a_{n+1}=ra_n+b$ và 'loại bỏ $12\\%$' → tính phần giữ lại $r=1-0{,}12$."
+    "doc_de": "Cho $a_{n+1}=ra_n+b$ và 'loại bỏ $12\\%$' → tính phần giữ lại $r=1-0{,}12$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: loại bỏ $12\\%$ mỗi giờ, thêm cố định $b$, hỏi $r$.",
+          "tex": "$k = -12\\% = -0{,}12$",
+          "vi_sao": "Chữ 'loại bỏ' nghĩa là mất đi nên mang dấu trừ."
+        },
+        {
+          "lam": "Tính phần chất thải còn giữ lại sau mỗi giờ bằng $r = 1 + k$.",
+          "tex": "$r = 1 + (-0{,}12) = 0{,}88$",
+          "vi_sao": "Bắt đầu với $100\\%$, mất $12\\%$ thì còn giữ lại $88\\%$."
+        },
+        {
+          "lam": "Kiểm vai trò của $b$: phần bổ sung $b$ đứng tách riêng, không làm đổi $r$.",
+          "tex": "$a_{n+1} = 0{,}88\\,a_n + b \\implies r = 0{,}88$",
+          "vi_sao": "Khớp đúng vị trí của $r$, chọn đáp án D."
+        }
+      ],
+      "chot": "Thấy 'loại bỏ $12\\%$' đừng khoanh $0{,}12$ hay $1{,}12$; phải lấy $1 - 0{,}12 = 0{,}88$.",
+      "may_tinh": "MENU 1: 1 - 0.12 = 0.88"
+    }
   },
   "nhan_dang": [
     "Cho $a_{n+1}=r\\,a_n+b$, hỏi $r$ từ mô tả chữ",
@@ -133,7 +154,28 @@
         "C": "tính nhầm $1-0{,}07$ như giảm $7\\%$ thay vì tăng $7\\%$",
         "D": "nhầm hằng số đánh bắt $b=-30$ thành hệ số nhân $r$"
       },
-      "doc_de": "Hỏi hệ số $r$ với 'tăng $7\\%$' và đánh bắt $30$ → $r=1+0{,}07$, bỏ qua $b=-30$."
+      "doc_de": "Hỏi hệ số $r$ với 'tăng $7\\%$' và đánh bắt $30$ → $r=1+0{,}07$, bỏ qua $b=-30$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: hồ cá tăng $7\\%$ mỗi tháng, đánh bắt cố định $30$ con/tháng.",
+            "tex": "$k = +7\\% = +0{,}07,\\quad b = -30$",
+            "vi_sao": "Chữ 'tăng $7\\%$' mang dấu cộng, còn $-30$ là hằng số $b$."
+          },
+          {
+            "lam": "Tính hệ số nhân $r = 1 + k$ (bỏ qua $b=-30$).",
+            "tex": "$r = 1 + 0{,}07 = 1{,}07$",
+            "vi_sao": "Gốc $100\\%$ cộng thêm $7\\%$ tăng trưởng là $107\\%$."
+          },
+          {
+            "lam": "Viết lại phương trình đầy đủ để kiểm đúng vị trí $r$.",
+            "tex": "$a_{n+1} = 1{,}07\\,a_n - 30 \\implies r = 1{,}07$",
+            "vi_sao": "Số đứng cạnh $a_n$ là $1{,}07$, chọn đáp án A."
+          }
+        ],
+        "chot": "Đề hỏi hệ số $r$ thì tập trung vào phần trăm thay đổi, đừng bị $b=-30$ đánh lạc hướng.",
+        "may_tinh": "MENU 1: 1 + 0.07 = 1.07"
+      }
     },
     {
       "de": "Gửi tiết kiệm lãi $12\\%$/năm, gộp lãi hàng tháng, $a_n$ là số tiền sau $n$ tháng (không gửi thêm). Hệ số $r$ mỗi tháng bằng:",
@@ -154,7 +196,28 @@
         "C": "chỉ lấy lãi suất tháng $1\\%$, quên cộng $1$ phần gốc",
         "D": "chia nhầm $1\\%$ thêm $100$ thành $0{,}01\\%$"
       },
-      "doc_de": "Lãi $12\\%$/năm gộp HÀNG THÁNG, hỏi $r$ mỗi tháng → chia $12$ trước: $r=1+0{,}12/12$."
+      "doc_de": "Lãi $12\\%$/năm gộp HÀNG THÁNG, hỏi $r$ mỗi tháng → chia $12$ trước: $r=1+0{,}12/12$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: lãi $12\\%$/năm gộp hàng tháng, hỏi $r$ mỗi tháng.",
+            "tex": "$i_{yr} = 12\\% = 0{,}12,\\quad k = 12$",
+            "vi_sao": "Mỗi kỳ là $1$ tháng nên phải chia lãi năm cho $12$."
+          },
+          {
+            "lam": "Tính lãi suất một tháng.",
+            "tex": "$i = \\dfrac{0{,}12}{12} = 0{,}01$",
+            "vi_sao": "Mỗi tháng tiền chỉ sinh lãi $1\\%$, không phải $12\\%$."
+          },
+          {
+            "lam": "Cộng vào vốn gốc $1$ để ra hệ số nhân $r$ mỗi tháng.",
+            "tex": "$r = 1 + 0{,}01 = 1{,}01$",
+            "vi_sao": "Sau $1$ tháng, $1$ đồng thành $1{,}01$ đồng, chọn B."
+          }
+        ],
+        "chot": "Gặp lãi năm mà gộp hàng tháng thì luôn chia $12$ trước rồi mới cộng $1$.",
+        "may_tinh": "MENU 1: 1 + 0.12 / 12 = 1.01"
+      }
     }
   ],
   "the_on": {
@@ -177,5 +240,26 @@
       ],
       "khi_sai": "Đề ghi 'còn lại $p\\%$' thì $r=p$, không lấy $1-p$."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Như cái xô mỗi giờ múc bớt $12\\%$ nước rồi đổ thêm một ca nước mới $b$. Hệ số $r$ chỉ đếm phần còn lại của nước cũ.",
+    "phai_nho": [
+      {
+        "ct": "$r = 1 + k$",
+        "doc": "Nếu mỗi bước tăng $p\\%$ thì $k = +p/100$; nếu giảm hoặc loại bỏ $p\\%$ thì $k = -p/100$.",
+        "meo_nho": "Gốc là $100\\%$. Tăng thì cộng thêm, mất thì trừ đi. Ra đúng phần còn lại.",
+        "khi_nao": "Đề cho $a_{n+1}=ra_n+b$ và mô tả bằng chữ 'tăng/giảm/loại bỏ $p\\%$ mỗi kỳ'.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu đề nói thẳng 'còn lại $p\\%$' thì $r = p/100$ luôn, khỏi lấy $1 - p$.",
+      "Lãi năm gộp tháng: chia lãi năm cho $12$ trước rồi mới cộng vào $1$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Tìm câu nói về tỉ lệ phần trăm thay đổi của chính lượng cũ $a_n$ (bỏ qua phần cộng thêm $b$).",
+      "Bước 2: Đổi lời đề sang dấu: tăng thì $+$, giảm/loại bỏ thì $-$, còn 'còn lại' thì giữ nguyên.",
+      "Bước 3: Nếu lãi cho theo năm nhưng kỳ là tháng, nhớ chia cho $12$ trước khi cộng $1$."
+    ]
+  }
 }

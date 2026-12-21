@@ -30,6 +30,10 @@
       stars: {},
       xp: 0,
       askConf: true,
+      nho: {
+        cards: {},
+        added: {}
+      },
       session: {
         route: 'home',
         hotData: {}
@@ -50,6 +54,9 @@
         }
       }
     } catch (e) {}
+    if (!base.nho || typeof base.nho !== 'object') base.nho = { cards: {}, added: {} };
+    if (!base.nho.cards || typeof base.nho.cards !== 'object') base.nho.cards = {};
+    if (!base.nho.added || typeof base.nho.added !== 'object') base.nho.added = {};
     return base;
   }
 
@@ -255,6 +262,72 @@
     save();
   }
 
+  function ensureNho() {
+    if (!state.nho || typeof state.nho !== 'object') state.nho = { cards: {}, added: {} };
+    if (!state.nho.cards || typeof state.nho.cards !== 'object') state.nho.cards = {};
+    if (!state.nho.added || typeof state.nho.added !== 'object') state.nho.added = {};
+    return state.nho;
+  }
+
+  function getNhoCard(cardId) {
+    var nho = ensureNho();
+    var c = nho.cards[cardId];
+    if (!c || typeof c !== 'object') {
+      return { dates: [], remembers: 0, forgets: 0, lastTs: 0 };
+    }
+    return {
+      dates: Array.isArray(c.dates) ? c.dates.slice() : [],
+      remembers: Number(c.remembers) || 0,
+      forgets: Number(c.forgets) || 0,
+      lastTs: Number(c.lastTs) || 0
+    };
+  }
+
+  function isNhoMastered(cardId) {
+    var c = getNhoCard(cardId);
+    return c.dates.length >= 3;
+  }
+
+  function markNhoResult(cardId, remembered) {
+    if (!cardId) return null;
+    var nho = ensureNho();
+    var c = getNhoCard(cardId);
+    if (remembered) {
+      var td = todayStr();
+      if (c.dates.indexOf(td) < 0) c.dates.push(td);
+      c.remembers += 1;
+    } else {
+      c.forgets += 1;
+    }
+    c.lastTs = Date.now();
+    nho.cards[cardId] = c;
+    save();
+    return c;
+  }
+
+  function isNhoAdded(cardId) {
+    var nho = ensureNho();
+    return !!nho.added[cardId];
+  }
+
+  function toggleNhoAdded(cardId) {
+    if (!cardId) return false;
+    var nho = ensureNho();
+    var next = !nho.added[cardId];
+    if (next) nho.added[cardId] = true;
+    else delete nho.added[cardId];
+    save();
+    return next;
+  }
+
+  function countNhoMastered(cardIds) {
+    var count = 0;
+    (cardIds || []).forEach(function (id) {
+      if (isNhoMastered(id)) count += 1;
+    });
+    return count;
+  }
+
   function exportCode() {
     var payload = {
       v: 1,
@@ -266,7 +339,8 @@
       mocks: state.mocks,
       stars: state.stars || {},
       xp: Number(state.xp || 0),
-      askConf: state.askConf !== false
+      askConf: state.askConf !== false,
+      nho: ensureNho()
     };
     var json = JSON.stringify(payload);
     return btoa(unescape(encodeURIComponent(json)));
@@ -294,6 +368,12 @@
     if (parsed.stars && typeof parsed.stars === 'object') state.stars = parsed.stars;
     if (typeof parsed.xp === 'number') state.xp = parsed.xp;
     if (typeof parsed.askConf === 'boolean') state.askConf = parsed.askConf;
+    if (parsed.nho && typeof parsed.nho === 'object') {
+      state.nho = {
+        cards: (parsed.nho.cards && typeof parsed.nho.cards === 'object') ? parsed.nho.cards : {},
+        added: (parsed.nho.added && typeof parsed.nho.added === 'object') ? parsed.nho.added : {}
+      };
+    }
     save();
     return state;
   }
@@ -327,6 +407,12 @@
     addXp: addXp,
     getAskConf: getAskConf,
     setAskConf: setAskConf,
+    getNhoCard: getNhoCard,
+    isNhoMastered: isNhoMastered,
+    markNhoResult: markNhoResult,
+    isNhoAdded: isNhoAdded,
+    toggleNhoAdded: toggleNhoAdded,
+    countNhoMastered: countNhoMastered,
     exportCode: exportCode,
     importCode: importCode
   };

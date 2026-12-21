@@ -27,7 +27,38 @@
       "B": "$|f'(x^*)|=1{,}2>1$ nên đẩy ra khỏi $x^*$, không xoáy tắt dần",
       "D": "$f'(0)=3{,}2>1$ nên điểm $0$ đẩy ra ngoài, không hút về $0$"
     },
-    "doc_de": "Logistic rời rạc $x_{n+1}=rx_n(1-x_n)$ với $r=3{,}2>3$ → $x^*$ bất ổn, rẽ nhánh sang chu kỳ $2$."
+    "doc_de": "Logistic rời rạc $x_{n+1}=rx_n(1-x_n)$ với $r=3{,}2>3$ → $x^*$ bất ổn, rẽ nhánh sang chu kỳ $2$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: phương trình $x_{n+1} = 3{,}2\\,x_n(1 - x_n)$, hệ số $r = 3{,}2$, giá trị đầu $x_0 = 0{,}5$.",
+          "tex": "$r = 3{,}2,\\quad x_0 = 0{,}5$",
+          "vi_sao": "Biết $r$ để kiểm tra xem điểm cân bằng dương hút hay đẩy."
+        },
+        {
+          "lam": "Tìm điểm cân bằng dương $x^*$ khi $x_{n+1} = x_n = x^*$.",
+          "tex": "$x^* = 1 - \\dfrac{1}{3{,}2} = 0{,}6875$",
+          "vi_sao": "Nếu dãy hội tụ thì chỉ có thể hội tụ về $0$ hoặc $0{,}6875$."
+        },
+        {
+          "lam": "Kiểm tra độ dốc $f'(x^*) = 2 - r$ tại $x^*$.",
+          "tex": "$f'(x^*) = 2 - 3{,}2 = -1{,}2,\\quad |-1{,}2| = 1{,}2 > 1$",
+          "vi_sao": "Vì trị tuyệt đối độ dốc lớn hơn $1$ nên $x^*$ đẩy ra ngoài, loại ngay A và B."
+        },
+        {
+          "lam": "Tính thử $3$ bước đầu từ $x_0 = 0{,}5$ để thấy xu hướng nhảy qua lại.",
+          "tex": "$x_1 = 0{,}8,\\quad x_2 = 0{,}512,\\quad x_3 \\approx 0{,}7995$",
+          "vi_sao": "Dãy không tiến về $0$ (loại D) mà kẹt vào hai mức lặp lại."
+        },
+        {
+          "lam": "Giải hai điểm chu kỳ $2$ và làm tròn $3$ chữ số thập phân.",
+          "tex": "$p_{1,2} = \\dfrac{4{,}2 \\pm \\sqrt{4{,}2\\cdot 0{,}2}}{6{,}4} \\approx 0{,}5130;\\ 0{,}7995 \\implies 0{,}513\\text{ và }0{,}799$",
+          "vi_sao": "Làm tròn $3$ chữ số thập phân khớp đúng đáp án C."
+        }
+      ],
+      "chot": "Nhớ lấy trị tuyệt đối $|f'(x^*)| = |2 - r|$: vượt $1$ (tức $r > 3$) là bỏ điểm cân bằng, nhảy chu kỳ $2$.",
+      "may_tinh": "Bấm 0.5 = ; nhập 3.2 * Ans * (1 - Ans) rồi bấm = 10 lần thấy luân phiên 0.513 và 0.799."
+    }
   },
   "nhan_dang": [
     "Phương trình $x_{n+1} = r\\,x_n(1 - x_n)$ có tham số $r$.",
@@ -135,7 +166,27 @@
         "B": "thiếu khoảng $2\\le r<3$ (vẫn ổn định kiểu xoáy tắt dần)",
         "D": "khi $r>3$ thì $|2-r|>1$ nên $x^*$ mất ổn định, rẽ nhánh"
       },
-      "doc_de": "Hỏi điều kiện ổn định của $x^*=1-1/r$ → tính $f'(x^*)=2-r$ rồi giải $|2-r|<1$."
+      "doc_de": "Hỏi điều kiện ổn định của $x^*=1-1/r$ → tính $f'(x^*)=2-r$ rồi giải $|2-r|<1$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: phương trình $x_{n+1} = r\\,x_n(1 - x_n)$, điểm cân bằng $x^* = 1 - \\frac{1}{r}$.",
+            "tex": "$f(x) = r x(1 - x) = rx - rx^2$",
+            "vi_sao": "Muốn biết ổn định cục bộ thì phải tính đạo hàm $f'(x^*)$."
+          },
+          {
+            "lam": "Tính đạo hàm $f'(x)$ rồi thay $x = x^* = 1 - \\frac{1}{r}$ vào.",
+            "tex": "$f'(x) = r - 2rx \\implies f'(x^*) = r - 2r\\left(1 - \\dfrac{1}{r}\\right) = 2 - r$",
+            "vi_sao": "Công thức rút gọn rất đẹp chỉ phụ thuộc $r$."
+          },
+          {
+            "lam": "Áp dụng điều kiện ổn định $|f'(x^*)| < 1$.",
+            "tex": "$|2 - r| < 1 \\iff -1 < 2 - r < 1 \\iff 1 < r < 3$",
+            "vi_sao": "Giải bất phương trình ra đúng khoảng $1 < r < 3$ (chọn C)."
+          }
+        ],
+        "chot": "Ổn định của điểm cân bằng $1$ chiều là $|f'(x^*)| < 1$, giải ra $1 < r < 3$."
+      }
     },
     {
       "de": "Cho $x_{n+1} = 2{,}8\\,x_n(1 - x_n)$ với $x_0 = 0{,}3$. Giới hạn $\\lim_{n\\to\\infty} x_n$ là bao nhiêu?",
@@ -156,7 +207,28 @@
         "C": "chu kỳ $2$ chỉ xuất hiện khi $r>3$; ở đây $r=2{,}8<3$",
         "D": "với $x_0\\in(0,1)$ và $r\\le 4$ thì $x_n$ luôn bị chặn trong $[0,1]$"
       },
-      "doc_de": "Logistic $r=2{,}8$ hỏi giới hạn → thấy $1<2{,}8<3$ nên hội tụ về $x^*=1-1/2{,}8$."
+      "doc_de": "Logistic $r=2{,}8$ hỏi giới hạn → thấy $1<2{,}8<3$ nên hội tụ về $x^*=1-1/2{,}8$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $r = 2{,}8$, điểm đầu $x_0 = 0{,}3$, hỏi giới hạn khi $n \\to \\infty$.",
+            "tex": "$r = 2{,}8,\\quad x_0 = 0{,}3$",
+            "vi_sao": "Kiểm tra ngay xem $r = 2{,}8$ nằm trong vùng ổn định nào."
+          },
+          {
+            "lam": "So sánh $r = 2{,}8$ với khoảng ổn định $1 < r < 3$.",
+            "tex": "$1 < 2{,}8 < 3 \\implies |f'(x^*)| = |2 - 2{,}8| = 0{,}8 < 1$",
+            "vi_sao": "Vì $|f'(x^*)| < 1$ nên dãy chắc chắn hội tụ về $x^*$."
+          },
+          {
+            "lam": "Tính $x^* = 1 - \\frac{1}{r}$ và làm tròn $3$ chữ số thập phân.",
+            "tex": "$x^* = 1 - \\dfrac{1}{2{,}8} = \\dfrac{9}{14} \\approx 0{,}64286 \\implies 0{,}643$",
+            "vi_sao": "Làm tròn lên $0{,}643$ khớp đúng đáp án B."
+          }
+        ],
+        "chot": "Thấy $1 < r < 3$ thì dãy luôn hội tụ về $1 - 1/r$ bất chấp $x_0 \\in (0, 1)$.",
+        "may_tinh": "Bấm 1 - 1 ÷ 2.8 = S<=>D ra 0.642857 -> 0.643."
+      }
     }
   ],
   "the_on": {
@@ -186,5 +258,33 @@
       ],
       "khi_sai": "Sai nếu $r > 3{,}45$ (đã tách thành chu kỳ $4$ hoặc hỗn loạn)."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Coi $x_n$ là dân số năm nay (từ $0$ đến $1$). Tỉ lệ sinh $r > 3$ làm dân số năm vọt năm sụt thành nhịp $2$ năm.",
+    "phai_nho": [
+      {
+        "ct": "$x^* = 1 - \\dfrac{1}{r},\\qquad f'(x^*) = 2 - r$",
+        "doc": "$x^*$ là điểm cân bằng dương (năm sau bằng năm nay). $r$ là hệ số sinh sản. $f'(x^*)$ là độ dốc đường cong tại điểm cân bằng.",
+        "meo_nho": "Điểm đậu bằng $1 - 1/r$, độ dốc bằng $2 - r$.",
+        "khi_nao": "Thấy phương trình $x_{n+1} = r\\,x_n(1 - x_n)$ hỏi điểm cân bằng hoặc ổn định.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$|f'(x^*)| < 1 \\iff 1 < r < 3$",
+        "doc": "Trị tuyệt đối độ dốc nhỏ hơn $1$ thì dãy hút vào $x^*$. Vượt $r = 3$ thì đẩy ra thành dao động chu kỳ $2$.",
+        "meo_nho": "Từ $1$ tới $3$ thì đứng yên, qua $3$ là nhảy đôi.",
+        "khi_nao": "Hỏi khoảng giá trị $r$ ổn định hay hành vi dài hạn khi cho $r$ cụ thể.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Công thức $x^* = 1 - 1/r$: khỏi nhớ cũng giải được trong $5$ giây bằng cách cho $x = r x(1-x)$, rút gọn $x > 0$ còn $1 = r(1-x)$.",
+      "Giá trị $p_1, p_2$ của chu kỳ $2$: khỏi học thuộc công thức căn, cứ bấm máy Casio lặp `ANS` vài lần là thấy nhảy giữa hai số."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc hệ số $r$ trong phương trình $x_{n+1} = r\\,x_n(1 - x_n)$.",
+      "Bước 2: So $r$ với hai mốc $1$ và $3$: dưới $1$ về $0$; từ $1$ đến $3$ về $1 - 1/r$; trên $3$ là dao động.",
+      "Bước 3: Nếu đề hỏi số cụ thể khi $r > 3$ (hoặc muốn kiểm chắc), bấm Casio lặp vài nhịp là ra."
+    ]
+  }
 }

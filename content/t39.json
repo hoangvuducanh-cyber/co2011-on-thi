@@ -27,7 +27,32 @@
       "C": "thêm nhầm bit $0$ đầu của Moore (Mealy chỉ xuất đúng $|w|=5$ bit)",
       "D": "xuất sai vị trí '$101$' (chỉ xuất $1$ tại bit thứ $3$ và $5$)"
     },
-    "doc_de": "Máy Mealy xuất trên CUNG → xuất đúng $|w|$ bit; với '$10101$' chú ý chồng lấn tại bit cuối."
+    "doc_de": "Máy Mealy xuất trên CUNG → xuất đúng $|w|$ bit; với '$10101$' chú ý chồng lấn tại bit cuối.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: máy Mealy bắt đầu tại $s_0$, phát hiện '$101$' (cho phép chồng lấn), đầu vào $w = 10101$ dài $5$ bit.",
+          "tex": "$s_0:(0\\to s_0/0,\\ 1\\to s_1/0),\\ s_1:(0\\to s_2/0,\\ 1\\to s_1/0),\\ s_2:(0\\to s_0/0,\\ 1\\to s_1/1)$",
+          "vi_sao": "Máy Mealy nên kết quả phải dài đúng $|w| = 5$ bit (loại ngay C dài $6$ bit)."
+        },
+        {
+          "lam": "Đang ở $s_0$, đọc lần lượt $2$ bit đầu '$1$' và '$0$'.",
+          "tex": "$s_0 \\xrightarrow{1/0} s_1 \\xrightarrow{0/0} s_2 \\quad (\\text{đầu ra: } 00)$",
+          "vi_sao": "Ghi đầu ra trên mũi tên: bit $1$ xuất $0$, bit $2$ xuất $0$."
+        },
+        {
+          "lam": "Đang ở $s_2$, đọc bit thứ $3$ là '$1$'.",
+          "tex": "$s_2 \\xrightarrow{1/1} s_1 \\quad (\\text{đầu ra: } 001)$",
+          "vi_sao": "Khớp '$101$' đầu tiên nên xuất $1$, và nhảy về $s_1$ (giữ lại bit '$1$' cuối để chồng lấn)."
+        },
+        {
+          "lam": "Đang ở $s_1$, đọc tiếp $2$ bit cuối '$0$' và '$1$'.",
+          "tex": "$s_1 \\xrightarrow{0/0} s_2 \\xrightarrow{1/1} s_1 \\quad (\\text{đầu ra: } 00101)$",
+          "vi_sao": "Khớp thêm '$101$' ở đuôi, ra chuỗi $5$ bit $00101$ (chọn A)."
+        }
+      ],
+      "chot": "Mealy xuất đúng $|w|$ bit trên cung; phát hiện chồng lấn thì sau khi nhận xong vẫn giữ lại đuôi '$1$' ở $s_1$."
+    }
   },
   "nhan_dang": [
     "Nhãn cung dạng vào/ra (vd $1/0$) là máy Mealy.",
@@ -134,7 +159,27 @@
         "C": "từ $q_3$ đọc $1$ sang $q_1(0)$ nên bit cuối là $0$, không phải $1$",
         "D": "thiếu bit đầu $q_0$ và xuất dư $1$ dù '$1011$' chỉ chứa một '$101$'"
       },
-      "doc_de": "Máy Moore xuất theo TRẠNG THÁI → luôn ghi bit của $q_0$ trước nên độ dài đầu ra là $|w|+1$."
+      "doc_de": "Máy Moore xuất theo TRẠNG THÁI → luôn ghi bit của $q_0$ trước nên độ dài đầu ra là $|w|+1$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: máy Moore $4$ nút ($q_0/0, q_1/0, q_2/0, q_3/1$) nhận '$101$', đầu vào $w = 1011$ dài $4$ bit.",
+            "tex": "$|w| = 4 \\implies |\\text{out}_{\\text{Moore}}| = 4 + 1 = 5\\text{ bit}$",
+            "vi_sao": "Máy Moore luôn xuất thêm bit của $q_0$ lúc chưa đọc gì nên loại ngay B ($4$ bit)."
+          },
+          {
+            "lam": "Xuất phát tại $q_0/0$: ghi bit đầu tiên là $0$, rồi đọc '$1$', '$0$'.",
+            "tex": "$q_0(0) \\xrightarrow{1} q_1(0) \\xrightarrow{0} q_2(0) \\quad (\\text{đầu ra: } 000)$",
+            "vi_sao": "Mỗi lần tới nút mới là ghi nhãn đầu ra của nút đích đó."
+          },
+          {
+            "lam": "Từ $q_2$, đọc tiếp bit '$1$' thứ ba và bit '$1$' thứ tư.",
+            "tex": "$q_2 \\xrightarrow{1} q_3(1) \\xrightarrow{1} q_1(0) \\quad (\\text{đầu ra: } 00010)$",
+            "vi_sao": "Tại $q_3$ xuất $1$, rồi đọc $1$ về $q_1$ xuất $0$, ghép đủ $5$ bit $00010$ (chọn A)."
+          }
+        ],
+        "chot": "Chạy máy Moore luôn ghi nhãn của $q_0$ trước tiên để kết quả có đủ $|w| + 1$ bit."
+      }
     },
     {
       "de": "Đổi máy Mealy $3$ nút phát hiện $101$ sang máy Moore tương đương cần tối thiểu bao nhiêu trạng thái?",
@@ -155,7 +200,27 @@
         "C": "$s_0, s_2$ chỉ có cung vào xuất $0$ nên không tách thành $5$ nút",
         "D": "nhân máy móc $3\\times2=6$ nút thay vì chỉ tách $s_1$ thành $2$ nút"
       },
-      "doc_de": "Đổi Mealy sang Moore → mỗi trạng thái $s$ tách theo số giá trị đầu ra khác nhau trên các cung VÀO $s$."
+      "doc_de": "Đổi Mealy sang Moore → mỗi trạng thái $s$ tách theo số giá trị đầu ra khác nhau trên các cung VÀO $s$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: đổi máy Mealy $3$ nút ($s_0, s_1, s_2$) sang máy Moore tương đương.",
+            "tex": "$s_0:(0\\to s_0/0,\\ 1\\to s_1/0),\\ s_1:(0\\to s_2/0,\\ 1\\to s_1/0),\\ s_2:(0\\to s_0/0,\\ 1\\to s_1/1)$",
+            "vi_sao": "Cần đếm xem mỗi trạng thái $s_i$ có bao nhiêu giá trị đầu ra khác nhau đi VÀO nó."
+          },
+          {
+            "lam": "Kiểm tra các mũi tên đi vào $s_0$ và $s_2$.",
+            "tex": "$\\text{Vào } s_0:\\text{ chỉ có } /0;\\qquad \\text{Vào } s_2:\\text{ chỉ có } /0$",
+            "vi_sao": "Cả $s_0$ và $s_2$ đều chỉ có một loại đầu ra đi vào ($0$), nên giữ nguyên mỗi nút $1$ bản."
+          },
+          {
+            "lam": "Kiểm tra các mũi tên đi vào $s_1$ rồi cộng tổng số nút Moore.",
+            "tex": "$\\text{Vào } s_1:\\ s_0\\xrightarrow{1/0}s_1,\\ s_1\\xrightarrow{1/0}s_1,\\ s_2\\xrightarrow{1/1}s_1 \\implies 1 + 2 + 1 = 4\\text{ nút}$",
+            "vi_sao": "Riêng $s_1$ vừa nhận đầu ra $0$ vừa nhận đầu ra $1$ nên tách làm $2$ nút, tổng cộng $4$ trạng thái (chọn B)."
+          }
+        ],
+        "chot": "Đổi Mealy sang Moore chỉ tách những nút có từ $2$ đầu ra khác nhau đi vào nó."
+      }
     }
   ],
   "the_on": {
@@ -185,5 +250,32 @@
       ],
       "khi_sai": "Phải biết rõ đề có cho phép chồng lấn hay không."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Mealy như máy bán nước: bấm nút là rớt lon ngay trên đường đi. Moore như đèn thang máy: đứng ở tầng nào thì đèn hiện số tầng đó.",
+    "phai_nho": [
+      {
+        "ct": "$|\\text{out}_{\\text{Mealy}}(w)| = |w|;\\qquad |\\text{out}_{\\text{Moore}}(w)| = |w| + 1$",
+        "doc": "Mealy xuất trên mũi tên nên dài $|w|$. Moore xuất tại mỗi nút (kể cả $q_0$) nên dài $|w|+1$.",
+        "meo_nho": "Mealy bằng đúng $|w|$; Moore cộng thêm $1$ bit đầu của $q_0$.",
+        "khi_nao": "Chạy máy Mealy/Moore trên chuỗi $w$ và loại ngay đáp án sai độ dài.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\text{Mealy} \\to \\text{Moore}$: tách nút $s$ theo các đầu ra khác nhau đi VÀO $s$",
+        "doc": "Nút $s$ của Mealy nhận bao nhiêu đầu ra khác nhau từ các mũi tên chỉ vào nó thì sang Moore tách thành bấy nhiêu nút.",
+        "meo_nho": "Soi mọi mũi tên chỉ VÀO $s$: thấy mấy loại đầu ra thì nhân bản $s$ thành bấy nhiêu nút.",
+        "khi_nao": "Đề hỏi đổi máy Mealy sang Moore cần tối thiểu bao nhiêu trạng thái.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Dò xem đề cho máy nào: nhìn ký hiệu! Thấy $1/0$ nằm trên MŨI TÊN là Mealy; thấy $q_3/1$ ghi trong VÒNG TRÒN nút là Moore."
+    ],
+    "quy_trinh": [
+      "Bước 1: Xác định loại máy (Mealy xuất theo cung, Moore xuất theo nút) để biết trước độ dài đầu ra.",
+      "Bước 2: Nếu là Moore, ghi trước bit đầu ra của nút xuất phát $q_0$. Nếu là Mealy thì không ghi gì lúc đầu.",
+      "Bước 3: Đọc từng bit của $w$, dò đúng hàng-cột chuyển trạng thái và ghi tiếp bit đầu ra tương ứng."
+    ]
+  }
 }

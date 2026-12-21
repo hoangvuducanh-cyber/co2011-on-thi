@@ -27,7 +27,28 @@
       "C": "chia cho $r=0{,}6$ thay vì $1-r=0{,}4$: $100/0{,}6\\approx166{,}7$",
       "D": "chỉ lấy liều uống $100$ mg mà quên thuốc tích lũy từ các liều trước"
     },
-    "doc_de": "Liều thuốc lặp $100$ mg, thải $40\\%$ → giữ lại $r=0{,}6$, mức sau liều dài hạn $a^*=b/(1-r)$."
+    "doc_de": "Liều thuốc lặp $100$ mg, thải $40\\%$ → giữ lại $r=0{,}6$, mức sau liều dài hạn $a^*=b/(1-r)$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: mỗi $6$ giờ uống $b = 100$ mg, cơ thể thải $40\\%$ lượng thuốc.",
+          "tex": "$b = 100,\\quad \\text{thải } 0{,}4 \\implies r = 1 - 0{,}4 = 0{,}6$",
+          "vi_sao": "Phải đổi phần thải $40\\%$ thành phần giữ lại $r = 0{,}6$ để viết hệ thức $a_{n+1} = 0{,}6 a_n + 100$."
+        },
+        {
+          "lam": "Viết phương trình cân bằng ngay sau khi uống khi $a_{n+1} = a_n = a^*$.",
+          "tex": "$a^* = 0{,}6\\,a^* + 100 \\implies 0{,}4\\,a^* = 100$",
+          "vi_sao": "Khi ổn định, lượng thuốc bị thải đi ($0{,}4a^*$) bằng đúng liều mới uống vào ($100$)."
+        },
+        {
+          "lam": "Chia để tính ra mức ổn định ngay sau mỗi lần uống.",
+          "tex": "$a^* = \\dfrac{100}{0{,}4} = 250\\text{ mg}$",
+          "vi_sao": "Đề hỏi lượng thuốc ngay sau khi uống nên đáp án là mức đỉnh $250$ mg (chọn B)."
+        }
+      ],
+      "chot": "Mức đỉnh dài hạn bằng liều uống chia trực tiếp cho tỉ lệ bị thải ($1 - r$).",
+      "may_tinh": "100 ÷ 0.4 = 250; hoặc lặp: 100 = rồi 0.6 * Ans + 100 bấm = nhiều lần tiến về 250."
+    }
   },
   "nhan_dang": [
     "Uống/tiêm cùng liều đều đặn, cơ thể thải phần trăm cố định.",
@@ -139,7 +160,28 @@
         "C": "lấy luôn mức ổn định $a^*=200$ làm liều uống mỗi kỳ",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Muốn ổn định $a^*=200$ mg khi thải $40\\%$ → liều duy trì phải bù đúng phần thải: $b=0{,}4\\cdot a^*$."
+      "doc_de": "Muốn ổn định $a^*=200$ mg khi thải $40\\%$ → liều duy trì phải bù đúng phần thải: $b=0{,}4\\cdot a^*$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: thải $40\\%$, giữ lại $r = 0{,}6$, muốn mức sau liều ổn định là $a^* = 200$ mg.",
+            "tex": "$r = 0{,}6,\\quad 1 - r = 0{,}4,\\quad a^* = 200$",
+            "vi_sao": "Biết $a^*$ và $r$, ta đi tìm ngược lại liều uống $b$."
+          },
+          {
+            "lam": "Rút $b$ từ công thức cân bằng $a^* = \\dfrac{b}{1 - r}$.",
+            "tex": "$b = a^*(1 - r) = 200 \\times 0{,}4 = 80\\text{ mg}$",
+            "vi_sao": "Liều mới uống phải bù đúng $40\\%$ lượng thuốc đã mất đi ở mức $200$ mg."
+          },
+          {
+            "lam": "Kiểm tra ngược lại xem mức $200$ mg có đứng yên không.",
+            "tex": "$0{,}6 \\times 200 + 80 = 120 + 80 = 200$",
+            "vi_sao": "Sau $6$ giờ còn $120$ mg, uống thêm $80$ mg vừa tròn $200$ mg (chọn A)."
+          }
+        ],
+        "chot": "Liều duy trì bằng đúng lượng thuốc mất đi ở trạng thái ổn định: $b = a^*(1 - r)$.",
+        "may_tinh": "200 * 0.4 = 80."
+      }
     },
     {
       "de": "Với $100$ mg mỗi $6$ giờ, thải $40\\%$, $a_1 = 100$. Từ liều nào mức sau liều đạt ít nhất $90\\%$ của $a^*$?",
@@ -160,7 +202,28 @@
         "C": "lấy sai số mũ $n$ thay vì $n-1$ trong $250-150\\cdot0{,}6^{n-1}$ nên bị lệch $1$ liều",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Hỏi từ liều thứ mấy đạt $\\ge90\\%$ của $a^*$ → dùng $a_n=a^*-(a^*-a_1)r^{n-1}$ (lưu ý mũ $n-1$)."
+      "doc_de": "Hỏi từ liều thứ mấy đạt $\\ge90\\%$ của $a^*$ → dùng $a_n=a^*-(a^*-a_1)r^{n-1}$ (lưu ý mũ $n-1$).",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $b = 100$, $r = 0{,}6$, $a_1 = 100$, cần $a_n \\ge 90\\%$ của $a^*$.",
+            "tex": "$a^* = \\dfrac{100}{0{,}4} = 250,\\quad 90\\%\\cdot 250 = 225\\text{ mg}$",
+            "vi_sao": "Xác định rõ ngưỡng mục tiêu cần vượt qua là $225$ mg."
+          },
+          {
+            "lam": "Thay vào công thức $a_n = a^* + (a_1 - a^*)r^{n-1}$ và giải bất phương trình.",
+            "tex": "$250 - 150\\cdot 0{,}6^{n-1} \\ge 225 \\iff 150\\cdot 0{,}6^{n-1} \\le 25 \\iff 0{,}6^{n-1} \\le \\dfrac{1}{6}$",
+            "vi_sao": "Chú ý giữ đúng số mũ $n - 1$ vì sau liều $1$ chưa thải lần nào."
+          },
+          {
+            "lam": "Tìm số nguyên $n$ nhỏ nhất (hoặc bấm lặp từng liều trên máy tính).",
+            "tex": "$a_4 = 217{,}6 < 225;\\qquad a_5 = 230{,}56 \\ge 225 \\implies n = 5$",
+            "vi_sao": "Đến liều thứ $5$ mức thuốc đạt $230{,}56$ mg mới vượt $225$ mg (chọn B)."
+          }
+        ],
+        "chot": "Công thức thuốc theo liều luôn dùng mũ $n - 1$; làm trắc nghiệm bấm lặp vài nhịp là chắc nhất.",
+        "may_tinh": "Bấm 100 = (liều 1); nhập 0.6 * Ans + 100 rồi bấm =: 160 (2), 196 (3), 217.6 (4), 230.56 (5)."
+      }
     }
   ],
   "the_on": {
@@ -201,5 +264,33 @@
       "Công thức: $100 \\div (1 - 0.6) = 250$"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Cơ thể như xô nước thủng đáy rò mất $40\\%$, còn $60\\%$. Đổ thêm ca thuốc đều đặn tới khi lượng rò bằng lượng đổ.",
+    "phai_nho": [
+      {
+        "ct": "$a^* = \\dfrac{b}{1 - r}$",
+        "doc": "$b$ là liều mỗi lần, $r$ là phần thuốc CÒN LẠI ($1 - \\text{tỉ lệ thải}$). $a^*$ là mức ổn định ngay sau khi uống.",
+        "meo_nho": "Mức đỉnh bằng liều uống chia cho phần BỊ THẢI ($1 - r$).",
+        "khi_nao": "Đề hỏi mức thuốc dài hạn, liều duy trì, hoặc liều nạp ban đầu.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$a_n = a^* + (a_1 - a^*)\\,r^{\\,n-1}$",
+        "doc": "$a_n$ là mức thuốc ngay sau lần uống thứ $n$. $a_1$ là mức sau liều đầu tiên (thường $a_1 = b$). Chú ý số mũ là $n - 1$.",
+        "meo_nho": "Uống tới liều $n$ thì mới trải qua $n - 1$ lần thải, nên mũ là $n - 1$.",
+        "khi_nao": "Đề hỏi mức thuốc ở liều thứ $n$ hoặc từ liều mấy đạt $90\\%$ mức ổn định.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Mức ĐÁY ngay trước liều kế tiếp: khỏi nhớ công thức mới, cứ lấy mức đỉnh $a^*$ nhân với phần còn lại $r$ (hoặc lấy $a^* - b$).",
+      "Liều nạp để đạt ổn định ngay lập tức: khỏi tính toán, uống đúng bằng $a^*$ ở liều đầu tiên."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đọc tỉ lệ thải để tính ngay phần còn lại $r = 1 - \\text{phần thải}$ và liều uống $b$.",
+      "Bước 2: Tính mức đỉnh ổn định $a^* = b / (1 - r)$ (chính là liều chia thẳng cho tỉ lệ thải).",
+      "Bước 3: Đọc kỹ đề hỏi ĐỈNH sau liều ($a^*$) hay ĐÁY trước liều ($r\\,a^*$) hay liều thứ $n$."
+    ]
   }
 }

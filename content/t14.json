@@ -27,7 +27,33 @@
       "B": "$|\\lambda|=|-1|=1$ nhỏ hơn trị riêng trội $|\\lambda|=2$",
       "C": "$-2$ không phải nghiệm của $P(\\lambda)$: $P(-2)=-12\\ne0$"
     },
-    "doc_de": "Sai phân bậc $3$ hỏi 'thống trị' dài hạn → giải $P(\\lambda)=0$, chọn nghiệm có $|\\lambda|$ lớn nhất."
+    "doc_de": "Sai phân bậc $3$ hỏi 'thống trị' dài hạn → giải $P(\\lambda)=0$, chọn nghiệm có $|\\lambda|$ lớn nhất.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy đa thức đặc trưng đã cho sẵn (hoặc chuyển vế từ $x_{n+3}$).",
+          "tex": "$P(\\lambda) = \\lambda^3 - 2\\lambda^2 - \\lambda + 2 = 0$",
+          "vi_sao": "Đề đã viết sẵn $P(\\lambda)$, ta chỉ cần giải tìm $3$ nghiệm."
+        },
+        {
+          "lam": "Nhóm nhân tử chung hoặc bấm Casio bậc $3$ để tìm đủ các nghiệm.",
+          "tex": "$\\lambda^2(\\lambda - 2) - (\\lambda - 2) = (\\lambda - 2)(\\lambda^2 - 1) = (\\lambda - 2)(\\lambda - 1)(\\lambda + 1) = 0$",
+          "vi_sao": "Tìm ra đầy đủ $3$ nghiệm thực."
+        },
+        {
+          "lam": "Liệt kê $3$ nghiệm và so sánh trị tuyệt đối $|\\lambda|$.",
+          "tex": "$\\lambda_1 = 2,\\; \\lambda_2 = 1,\\; \\lambda_3 = -1 \\implies |2| > |1| = |-1|$",
+          "vi_sao": "Số $2$ có trị tuyệt đối lớn nhất (còn $-2$ không phải nghiệm)."
+        },
+        {
+          "lam": "Kết luận thành phần $2^n$ thống trị dãy khi $n$ lớn.",
+          "tex": "$x_n \\sim A \\cdot 2^n$",
+          "vi_sao": "Thành phần $2^n$ phình nhanh nhất, chọn đáp án D."
+        }
+      ],
+      "chot": "Nhớ bấm Casio giải $P(\\lambda)=0$ (hoặc thay thẳng các số ở đáp án vào $P(\\lambda)$ xem cái nào bằng $0$).",
+      "may_tinh": "MENU 9 2 3: nhap 1, -2, -1, 2 -> nghiem 2, 1, -1"
+    }
   },
   "nhan_dang": [
     "Phương trình chứa $x_{n+3}, x_{n+2}, x_{n+1}$ (nhiều kỳ trước quyết định kỳ sau)",
@@ -137,7 +163,28 @@
         "B": "$|1|=1$ nhỏ nhất trong ba nghiệm $1, 2, -3$",
         "D": "lấy nhầm hệ số $7$ trong phương trình làm nghiệm đặc trưng"
       },
-      "doc_de": "Sai phân $x_{n+3}=7x_{n+1}-6x_n$ hỏi dài hạn → lập $\\lambda^3-7\\lambda+6=0$, so trị tuyệt đối $3$ nghiệm."
+      "doc_de": "Sai phân $x_{n+3}=7x_{n+1}-6x_n$ hỏi dài hạn → lập $\\lambda^3-7\\lambda+6=0$, so trị tuyệt đối $3$ nghiệm.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: sai phân $x_{n+3} = 7x_{n+1} - 6x_n$ (khuyết $x_{n+2}$).",
+            "tex": "$\\lambda^3 = 7\\lambda - 6 \\implies P(\\lambda) = \\lambda^3 - 7\\lambda + 6 = 0$",
+            "vi_sao": "Nhớ khuyết $x_{n+2}$ thì hệ số của $\\lambda^2$ bằng $0$, và chuyển vế nhớ đổi dấu."
+          },
+          {
+            "lam": "Giải phương trình bậc $3$ bằng cách nhẩm nghiệm $\\lambda=1$ hoặc bấm Casio.",
+            "tex": "$(\\lambda - 1)(\\lambda^2 + \\lambda - 6) = (\\lambda - 1)(\\lambda - 2)(\\lambda + 3) = 0$",
+            "vi_sao": "Tổng hệ số $1 - 7 + 6 = 0$ nên chắc chắn có nghiệm $\\lambda = 1$."
+          },
+          {
+            "lam": "So trị tuyệt đối cả ba nghiệm $1, 2, -3$.",
+            "tex": "$|-3| = 3 > |2| > |1|$",
+            "vi_sao": "Dù mang dấu âm, $|-3|=3$ vẫn lớn nhất nên $(-3)^n$ thống trị, chọn C."
+          }
+        ],
+        "chot": "Đừng nhìn hệ số $7$ trong đề mà khoanh $7^n$ (bẫy D), phải giải nghiệm và so $|\\lambda|$.",
+        "may_tinh": "MENU 9 2 3: nhap 1, 0, -7, 6 -> nghiem -3, 2, 1"
+      }
     },
     {
       "de": "Phương trình $x_{n+3}=2x_{n+2}-x_n$ có đa thức đặc trưng nào?",
@@ -157,7 +204,28 @@
         "C": "chuyển vế sai dấu cả hai hạng tử bên vế phải",
         "D": "nhầm $x_{n+2}$ thành bậc $1$ ($\\lambda$) thay vì $\\lambda^2$"
       },
-      "doc_de": "Hỏi đa thức đặc trưng từ $x_{n+3}=2x_{n+2}-x_n$ → thay $x_{n+k}\\to\\lambda^k$ rồi chuyển hết sang vế trái."
+      "doc_de": "Hỏi đa thức đặc trưng từ $x_{n+3}=2x_{n+2}-x_n$ → thay $x_{n+k}\\to\\lambda^k$ rồi chuyển hết sang vế trái.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: phương trình sai phân $x_{n+3} = 2x_{n+2} - x_n$.",
+            "tex": "$x_{n+3} = 2x_{n+2} - x_n$",
+            "vi_sao": "Chú ý khuyết số hạng $x_{n+1}$ ở giữa."
+          },
+          {
+            "lam": "Thay từng $x_{n+k}$ thành $\\lambda^k$ ($x_n$ thành $\\lambda^0 = 1$).",
+            "tex": "$\\lambda^3 = 2\\lambda^2 - 1$",
+            "vi_sao": "Bậc của $\\lambda$ khớp đúng phần cộng thêm ở chỉ số $n$."
+          },
+          {
+            "lam": "Chuyển hết vế phải sang trái (nhớ đổi dấu) để ra đa thức đặc trưng.",
+            "tex": "$\\lambda^3 - 2\\lambda^2 + 1 = 0$",
+            "vi_sao": "Số $-1$ chuyển sang trái thành $+1$, chọn đáp án B."
+          }
+        ],
+        "chot": "Chuyển vế sang trái phải đổi dấu từng hạng tử và kiểm kỹ bậc của mỗi $\\lambda^k$.",
+        "may_tinh": "Thay x_(n+k) bang lambda^k roi chuyen ve doi dau"
+      }
     }
   ],
   "the_on": {
@@ -199,5 +267,32 @@
       "Nghiệm trội là nghiệm có $|\\lambda|$ lớn nhất"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Dãy số như tổng nhiều luồng tăng trưởng. Lâu dài, luồng có hệ số nhân $|\\lambda|$ lớn nhất sẽ lấn át tất cả.",
+    "phai_nho": [
+      {
+        "ct": "$x_{n+k} \\to \\lambda^k$",
+        "doc": "Biến đổi sai phân thành phương trình đa thức đặc trưng $P(\\lambda)=0$ bằng cách thay $x_{n+k}$ thành $\\lambda^k$.",
+        "meo_nho": "Hạ bậc về $\\lambda$, chuyển hết sang trái bằng $0$ để tìm nghiệm.",
+        "khi_nao": "Cho phương trình sai phân bậc $2$ hoặc bậc $3$ và hỏi đa thức đặc trưng hoặc dài hạn.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\max |\\lambda_i|$",
+        "doc": "Nghiệm thống trị (trội) là nghiệm có trị tuyệt đối $|\\lambda|$ lớn nhất, chứ không phải hệ số lớn nhất.",
+        "meo_nho": "So trị tuyệt đối không kể dấu: $|-3|$ thắng $|2|$. Bấm máy giải phương trình đừng đoán mò.",
+        "khi_nao": "Hỏi thành phần hàm mũ nào chi phối $x_n$ về dài hạn.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Không nhớ công thức ma trận bạn đồng hành cũng được: cứ thay thẳng $x_{n+k} = \\lambda^k$ vào phương trình là ra y chang $P(\\lambda)$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Thay $x_{n+3}\\to\\lambda^3$, $x_{n+2}\\to\\lambda^2$, $x_{n+1}\\to\\lambda$, $x_n\\to 1$, chuyển hết sang một vế.",
+      "Bước 2: Bấm Casio (MENU 9 2 3) hoặc thử nghiệm đẹp để tìm hết các nghiệm $\\lambda_i$.",
+      "Bước 3: Lấy trị tuyệt đối $|\\lambda_i|$ từng nghiệm, nghiệm nào có $|\\lambda|$ lớn nhất là $\\lambda^n$ thống trị."
+    ]
   }
 }

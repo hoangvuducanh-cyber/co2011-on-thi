@@ -27,7 +27,33 @@
       "C": "nhầm hệ số của $3^n$ và $2^n$: thử $n=1$ ra $6-6=0\\ne 4$",
       "D": "dùng nhầm dạng nghiệm kép $(c_1+c_2n)2^n$ dù có hai nghiệm phân biệt $2, 3$"
     },
-    "doc_de": "Sai phân bậc $2$ cho $a_0, a_1$ → giải $\\lambda^2-5\\lambda+6=0$, hoặc thử $n=0,1$ trực tiếp vào đáp án."
+    "doc_de": "Sai phân bậc $2$ cho $a_0, a_1$ → giải $\\lambda^2-5\\lambda+6=0$, hoặc thử $n=0,1$ trực tiếp vào đáp án.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: $a_n = 5a_{n-1} - 6a_{n-2}$, biết $a_0 = 1$ và $a_1 = 4$.",
+          "tex": "$a_n - 5a_{n-1} + 6a_{n-2} = 0,\\quad a_0 = 1,\\quad a_1 = 4$",
+          "vi_sao": "Chuyển hết sang trái để lập phương trình đặc trưng không bị ngược dấu."
+        },
+        {
+          "lam": "Thay $a_n \\to \\lambda^2$, $a_{n-1} \\to \\lambda$, $a_{n-2} \\to 1$ rồi giải tìm $\\lambda$.",
+          "tex": "$\\lambda^2 - 5\\lambda + 6 = 0 \\implies \\lambda_1 = 2,\\quad \\lambda_2 = 3$",
+          "vi_sao": "Hai nghiệm thực phân biệt nên $a_n$ có dạng tổng hai lũy thừa."
+        },
+        {
+          "lam": "Viết dạng tổng quát rồi thay $n = 0$ và $n = 1$ vào.",
+          "tex": "$a_n = c_1\\cdot 2^n + c_2\\cdot 3^n \\implies \\begin{cases} c_1 + c_2 = 1 \\\\ 2c_1 + 3c_2 = 4 \\end{cases}$",
+          "vi_sao": "Lập hệ $2$ ẩn tìm hai hệ số $c_1, c_2$."
+        },
+        {
+          "lam": "Giải hệ tìm được $c_1 = -1$ và $c_2 = 2$.",
+          "tex": "$c_2 = 4 - 2(1) = 2,\\quad c_1 = 1 - 2 = -1 \\implies a_n = 2\\cdot 3^n - 2^n$",
+          "vi_sao": "Kiểm lại $n=2$: $2\\cdot 9 - 4 = 14 = 5(4) - 6(1)$, khớp đáp án A."
+        }
+      ],
+      "chot": "Luôn chuyển hết về một vế trước khi lập phương trình $\\lambda^2$, xong nhớ thử lại $n=2$.",
+      "may_tinh": "MENU 9 2 2 nhập 1, -5, 6 ra 3, 2; rồi MENU 9 1 2 nhập 1, 1, 1 và 2, 3, 4 ra c1=-1, c2=2."
+    }
   },
   "nhan_dang": [
     "Hệ thức có cả $a_{n-1}$ và $a_{n-2}$ (hoặc $a_{n+2}, a_{n+1}, a_n$).",
@@ -140,7 +166,32 @@
         "C": "dùng nhầm dạng nghiệm phân biệt $2, 4$ thay vì nghiệm kép $\\lambda=2$",
         "D": "thay $n=0$ đã ra $2\\ne1$ (nhầm $c_1=2$)"
       },
-      "doc_de": "Sai phân bậc $2$ nghiệm kép $\\lambda=2$ → viết $a_n=(c_1+c_2n)2^n$ rồi thế $a_0, a_1$."
+      "doc_de": "Sai phân bậc $2$ nghiệm kép $\\lambda=2$ → viết $a_n=(c_1+c_2n)2^n$ rồi thế $a_0, a_1$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $a_n = 4a_{n-1} - 4a_{n-2}$, biết $a_0 = 1$ và $a_1 = 6$.",
+            "tex": "$a_n - 4a_{n-1} + 4a_{n-2} = 0,\\quad a_0 = 1,\\quad a_1 = 6$",
+            "vi_sao": "Chuyển vế sang trái để xác định đúng hệ số $p = -4, q = 4$."
+          },
+          {
+            "lam": "Giải phương trình đặc trưng tìm $\\lambda$.",
+            "tex": "$\\lambda^2 - 4\\lambda + 4 = (\\lambda - 2)^2 = 0 \\implies \\lambda = 2 \\text{ (nghiệm kép)}$",
+            "vi_sao": "Vì nghiệm kép nên số hạng thứ hai phải nhân thêm $n$."
+          },
+          {
+            "lam": "Viết dạng nghiệm kép rồi thay $n = 0$ và $n = 1$ tìm $c_1, c_2$.",
+            "tex": "$a_n = (c_1 + c_2 n)\\cdot 2^n \\implies \\begin{cases} c_1 = 1 \\\\ (c_1 + c_2)\\cdot 2 = 6 \\end{cases}$",
+            "vi_sao": "Từ phương trình đầu có ngay $c_1 = 1$."
+          },
+          {
+            "lam": "Giải ra $c_2 = 2$ và kiểm tra lại với $n = 2$.",
+            "tex": "$c_2 = 3 - 1 = 2 \\implies a_n = (1 + 2n)\\cdot 2^n$",
+            "vi_sao": "Thử $n=2$ ra $5\\cdot 4 = 20$, khớp $4(6) - 4(1) = 20$ (chọn A)."
+          }
+        ],
+        "chot": "Gặp nghiệm kép $\\lambda$ nhớ chèn thêm $n$ vào $c_2$: $(c_1 + c_2 n)\\lambda^n$."
+      }
     },
     {
       "de": "Cho $a_n = 2a_{n-1} - 2a_{n-2}$ với $a_0 = 1$, $a_1 = 1$ (nghiệm $\\lambda = 1 \\pm i$). Giá trị $a_4$ bằng:",
@@ -161,7 +212,28 @@
         "C": "nhầm sang $a_2=0$ hoặc sai góc thành $\\cos(n\\pi/2)$",
         "D": "lấy nhầm mô-đun $|\\lambda|=2$ thay vì $\\sqrt{2}$ nên ra $2^4=16$"
       },
-      "doc_de": "Hỏi $a_4$ từ $a_n=2a_{n-1}-2a_{n-2}$ với $a_0=1, a_1=1$ → tính tay trực tiếp $a_2, a_3, a_4$ cho nhanh."
+      "doc_de": "Hỏi $a_4$ từ $a_n=2a_{n-1}-2a_{n-2}$ với $a_0=1, a_1=1$ → tính tay trực tiếp $a_2, a_3, a_4$ cho nhanh.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $a_n = 2a_{n-1} - 2a_{n-2}$, $a_0 = 1$, $a_1 = 1$, hỏi giá trị $a_4$.",
+            "tex": "$a_0 = 1,\\quad a_1 = 1,\\quad a_n = 2a_{n-1} - 2a_{n-2}$",
+            "vi_sao": "Vì chỉ hỏi $a_4$ rất nhỏ nên tính truy hồi trực tiếp nhanh và ít sai hơn công thức lượng giác."
+          },
+          {
+            "lam": "Tính $a_2$ từ $a_1$ và $a_0$.",
+            "tex": "$a_2 = 2a_1 - 2a_0 = 2(1) - 2(1) = 0$",
+            "vi_sao": "Thay đúng $n=2$ vào quy luật đề cho."
+          },
+          {
+            "lam": "Tính $a_3$ rồi tính $a_4$.",
+            "tex": "$a_3 = 2a_2 - 2a_1 = 0 - 2 = -2;\\qquad a_4 = 2a_3 - 2a_2 = 2(-2) - 0 = -4$",
+            "vi_sao": "Ra thẳng $a_4 = -4$ không cần đổi sang dạng góc phức (chọn A)."
+          }
+        ],
+        "chot": "Đề hỏi $a_3, a_4, a_5$ khi nghiệm phức thì cứ tính từng bước bằng tay cho chắc ăn.",
+        "may_tinh": "Tính nhẩm: a2 = 2(1)-2(1)=0; a3 = 2(0)-2(1)=-2; a4 = 2(-2)-2(0)=-4."
+      }
     }
   ],
   "the_on": {
@@ -191,5 +263,34 @@
       ],
       "khi_sai": "Chỉ loại khác cơ số; vẫn cần thế $a_0, a_1$ tách A và C."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Số hạng hôm nay phụ thuộc $2$ ngày trước giống hai nhịp đập chồng lên nhau. Ta đi tìm tỉ lệ nhân $\\lambda$ của từng nhịp.",
+    "phai_nho": [
+      {
+        "ct": "$a_n + p\\,a_{n-1} + q\\,a_{n-2} = 0 \\implies \\lambda^2 + p\\lambda + q = 0$",
+        "doc": "Chuyển hết về một vế bằng $0$. Thay $a_n, a_{n-1}, a_{n-2}$ thành $\\lambda^2, \\lambda, 1$. Nghiệm $\\lambda$ là tỉ lệ tăng.",
+        "meo_nho": "Chuyển hết qua trái cho khỏi lộn dấu, rồi hạ bậc thành $\\lambda^2, \\lambda, 1$.",
+        "khi_nao": "Thấy dãy truy hồi bậc $2$ thuần nhất.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$\\Delta > 0:\\ c_1\\lambda_1^n + c_2\\lambda_2^n\\quad|\\quad \\Delta = 0:\\ (c_1 + c_2 n)\\lambda^n$",
+        "doc": "Có $2$ nghiệm phân biệt $\\lambda_1, \\lambda_2$ thì cộng hai lũy thừa. Nghiệm kép $\\lambda$ thì nhân thêm $n$ vào $c_2$.",
+        "meo_nho": "Nghiệm kép bị trùng hàng nên phải kẹp thêm chữ $n$ cho tách ra.",
+        "khi_nao": "Sau khi bấm máy giải phương trình bậc hai ra $\\lambda$.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu đề cho $4$ công thức sẵn: khỏi giải đặc trưng, tính tay $a_2$ rồi thử $n=0,1,2$ vào đáp án là ra.",
+      "Nếu đề chỉ hỏi $a_4$ hay $a_5$ cụ thể: khỏi giải $\\lambda$ phức hay $\\cos, \\sin$, tính từng bước $a_2, a_3, a_4$ bằng tay mất $10$ giây."
+    ],
+    "quy_trinh": [
+      "Bước 1: Chuyển hết các số hạng sang vế trái, đổi thành phương trình bậc hai theo $\\lambda$.",
+      "Bước 2: Bấm máy giải $\\lambda_1, \\lambda_2$ rồi viết dạng tổng quát tương ứng (phân biệt hay kép).",
+      "Bước 3: Thay hai điều kiện đầu (như $a_0, a_1$) lập hệ $2$ phương trình giải tìm $c_1, c_2$.",
+      "Bước 4: Lắp $c_1, c_2$ vào và thử kiểm lại $n = 2$ xem khớp quy luật đề bài chưa."
+    ]
+  }
 }

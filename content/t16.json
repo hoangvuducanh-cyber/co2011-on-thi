@@ -27,7 +27,28 @@
       "B": "$y_0$ chỉ là giá trị tại $t=0$, về sau giảm dần về $0$",
       "C": "$k$ là tốc độ phân rã, không phải điểm cân bằng của nghiệm"
     },
-    "doc_de": "ODE $dy/dt=-ky$ ($k>0$) hỏi $t\\to\\infty$ → vì $e^{-kt}\\to0$ nên mọi $y_0$ đều về $0$."
+    "doc_de": "ODE $dy/dt=-ky$ ($k>0$) hỏi $t\\to\\infty$ → vì $e^{-kt}\\to0$ nên mọi $y_0$ đều về $0$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy thông tin: $dy/dt = -ky$ ($k>0$), nghiệm $y(t)=y_0 e^{-kt}$, xét $t\\to\\infty$.",
+          "tex": "$y(t) = y_0 \\cdot e^{-kt},\\quad k > 0$",
+          "vi_sao": "Xác định số mũ $-kt$ là số thực âm."
+        },
+        {
+          "lam": "Xét giới hạn của thừa số $e^{-kt}$ khi $t$ tiến ra vô cực.",
+          "tex": "$t \\to +\\infty,\\; k > 0 \\implies -kt \\to -\\infty \\implies e^{-kt} \\to 0$",
+          "vi_sao": "Hàm mũ thực giảm đơn điệu sát về $0$, không hề dao động lên xuống."
+        },
+        {
+          "lam": "Nhân giới hạn $0$ với $y_0$ bất kỳ để chốt đáp án.",
+          "tex": "$y(t) = y_0 \\cdot e^{-kt} \\to y_0 \\cdot 0 = 0$",
+          "vi_sao": "Dù $y_0$ là số nào thì $y(t)$ cũng tiến về $0$, chọn D."
+        }
+      ],
+      "chot": "Nhớ: $y_0$ chỉ là điểm xuất phát, $k$ là tốc độ tụt; điểm dừng của $y'=-ky$ luôn là $0$.",
+      "may_tinh": "MENU 1: thu y0=10, k=1, t=50: 10 * e^(-50) = 1.9e-21 (xap xi 0)"
+    }
   },
   "nhan_dang": [
     "Phương trình $\\dfrac{dy}{dt}=-ky$ với $k>0$",
@@ -135,7 +156,28 @@
         "C": "lấy luôn hệ số $+6$, quên chia cho $3$ khi giải $-3y+6=0$",
         "D": "lấy nhầm giá trị đầu $y(0)=10$ làm giới hạn khi $t\\to\\infty$"
       },
-      "doc_de": "Cho $dy/dt=-3y+6$ hỏi $t\\to\\infty$ → giải $-3y+6=0$ để tìm cân bằng hút $y^*$."
+      "doc_de": "Cho $dy/dt=-3y+6$ hỏi $t\\to\\infty$ → giải $-3y+6=0$ để tìm cân bằng hút $y^*$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dy/dt = -3y + 6$, đầu $y(0)=10$, hỏi $t\\to\\infty$.",
+            "tex": "$k = 3,\\quad c = 6,\\quad y(0) = 10$",
+            "vi_sao": "Khác câu gốc ở chỗ có cộng thêm $+6$ nên không dừng ở $0$."
+          },
+          {
+            "lam": "Cho tốc độ thay đổi $dy/dt = 0$ để tìm điểm cân bằng đứng yên.",
+            "tex": "$-3y + 6 = 0 \\implies 3y = 6 \\implies y^* = 2$",
+            "vi_sao": "Tại $y=2$ thì đạo hàm bằng $0$ nên đồ thị dừng lại ở đây."
+          },
+          {
+            "lam": "Kiểm hệ số trước $y$ là $-3 < 0$ để chắc chắn điểm $2$ hút mọi $y(0)$ về.",
+            "tex": "$-3 < 0 \\implies \\lim_{t\\to\\infty} y(t) = 2$",
+            "vi_sao": "Từ $y(0)=10$ sẽ tụt dần về $2$, chọn đáp án B."
+          }
+        ],
+        "chot": "Thấy $y'=-3y+6$ thì đừng chọn $0$ (bẫy A) hay $6$ (bẫy C), phải giải $-3y+6=0$ ra $2$.",
+        "may_tinh": "MENU 1: 6 / 3 = 2"
+      }
     },
     {
       "de": "Cho $\\dfrac{dy}{dt}=-0{,}5y$, $y(0)=8$. Sau bao lâu thì $y=1$?",
@@ -155,7 +197,28 @@
         "C": "lấy nhầm giá trị đầu $y(0)=8$ hoặc tính $4/0{,}5=8$",
         "D": "quên lấy $\\ln$, chia thẳng $8/0{,}5=16$"
       },
-      "doc_de": "Cho $dy/dt=-0{,}5y$, $y(0)=8$, hỏi lúc $y=1$ → giải $8e^{-0{,}5t}=1\\Rightarrow t=(\\ln 8)/0{,}5$."
+      "doc_de": "Cho $dy/dt=-0{,}5y$, $y(0)=8$, hỏi lúc $y=1$ → giải $8e^{-0{,}5t}=1\\Rightarrow t=(\\ln 8)/0{,}5$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: $dy/dt = -0{,}5y$, $y(0)=8$, cần tìm $t$ lúc $y(t)=1$.",
+            "tex": "$y_0 = 8,\\quad k = 0{,}5,\\quad y(t) = 1$",
+            "vi_sao": "Lấy đủ $3$ số để lắp vào nghiệm $y_0 e^{-kt}$."
+          },
+          {
+            "lam": "Viết phương trình $y(t) = 8e^{-0{,}5t} = 1$ rồi tách $e^{-0{,}5t}$.",
+            "tex": "$8e^{-0{,}5t} = 1 \\implies e^{-0{,}5t} = \\dfrac{1}{8}$",
+            "vi_sao": "Chia hai vế cho $8$ trước khi lấy logarit."
+          },
+          {
+            "lam": "Lấy $\\ln$ hai vế rồi chia cho $-0{,}5$.",
+            "tex": "$-0{,}5t = \\ln\\left(\\dfrac{1}{8}\\right) = -\\ln 8 \\implies t = \\dfrac{\\ln 8}{0{,}5} \\approx 4{,}16$",
+            "vi_sao": "Chia cho $0{,}5$ tức là nhân $2$, chọn đáp án B."
+          }
+        ],
+        "chot": "Nhớ chia cho $0{,}5$ sau khi bấm $\\ln 8$ (quên chia là dính bẫy A ngay).",
+        "may_tinh": "MENU 1: ln(8) / 0.5 = 4.1589"
+      }
     }
   ],
   "the_on": {
@@ -196,5 +259,32 @@
       "Kiểm: $8\\times e^{-0{,}5\\times4{,}1589}=1$ ($e^\\square$ là SHIFT $\\ln$)"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như thuốc tan dần trong máu theo thời gian: lúc nhiều thì tan nhanh, lúc ít thì tan chậm, nhưng kiểu gì cuối cùng cũng về $0$.",
+    "phai_nho": [
+      {
+        "ct": "$y' = -ky \\implies y(t) = y_0 e^{-kt} \\to 0$",
+        "doc": "Với tốc độ phân rã $k > 0$, hàm $e^{-kt}$ giảm đều về $0$, nên mọi $y_0$ đều tiến về $0$.",
+        "meo_nho": "Mũ âm ($k>0$) luôn kéo mọi $y_0$ về $0$, bất chấp lúc đầu âm hay dương.",
+        "khi_nao": "Thấy $dy/dt = -ky$ ($k>0$) hỏi khi $t\\to\\infty$ thì $y(t)$ đi về đâu.",
+        "muc": "thuoc"
+      },
+      {
+        "ct": "$y' = -ky + c \\implies y(t) \\to \\dfrac{c}{k}$",
+        "doc": "Nếu có thêm hằng số cộng $c$, điểm cân bằng dịch sang $y^* = c/k$ (giải $-ky+c=0$).",
+        "meo_nho": "Có thêm số lẻ $c$ thì cho vế phải bằng $0$ để tìm nơi dừng mới.",
+        "khi_nao": "Thấy $dy/dt = -ky + c$ ($k>0$) hỏi $y(t)$ khi $t\\to\\infty$.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "Nếu đề hỏi thời gian từ $y_0$ giảm còn $y$: cứ thay vào $y_0 e^{-kt} = y$ rồi bấm $\\ln(y_0/y)/k$."
+    ],
+    "quy_trinh": [
+      "Bước 1: Kiểm dấu hệ số trước $y$: phải là dấu trừ ($-ky$ với $k>0$) thì mới hội tụ.",
+      "Bước 2: Nếu không có hằng số cộng thêm, mọi $y_0$ (âm, dương, $0$) đều tiến về $0$ không dao động.",
+      "Bước 3: Nếu có dạng $-ky+c$, giải $-ky+c=0$ ra $y^*=c/k$; nếu hỏi thời gian $t$, giải bằng $\\ln$."
+    ]
   }
 }

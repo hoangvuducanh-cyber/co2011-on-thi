@@ -27,7 +27,27 @@
       "B": "$p$ ký tự đầu là $abab\\dots$ nên $y$ có thể lẫn cả $a$ và $b$",
       "D": "chuỗi $a^p b^{p+1}$ không hề thuộc $L=\\{a^n b^n\\}$"
     },
-    "doc_de": "Bổ đề bơm chứng minh $a^n b^n$ không chính quy → chọn $w\\in L$, $|w|\\ge p$ và $p$ chữ đầu toàn $a$."
+    "doc_de": "Bổ đề bơm chứng minh $a^n b^n$ không chính quy → chọn $w\\in L$, $|w|\\ge p$ và $p$ chữ đầu toàn $a$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy dữ kiện: ngôn ngữ $L = \\{a^n b^n \\mid n \\ge 0\\}$, độ dài bơm $p$ bất kỳ. Cần chọn $w$ hợp lệ và $y$ toàn '$a$'.",
+          "tex": "$w \\in L,\\quad |w| \\ge p,\\quad |xy| \\le p \\implies y \\text{ nằm trong } p \\text{ chữ đầu}$",
+          "vi_sao": "Muốn hợp lệ thì $w$ phải thuộc $L$, dài ít nhất $p$ và chứa ký hiệu $p$."
+        },
+        {
+          "lam": "Kiểm tra đáp án A ($a^2b^2$) và D ($a^p b^{p+1}$).",
+          "tex": "$|a^2b^2| = 4 < p \\text{ (nếu } p=5),\\qquad a^p b^{p+1} \\notin L$",
+          "vi_sao": "A cố định độ dài nên thua khi $p$ lớn; D không thuộc $L$ vì số $a$ khác số $b$."
+        },
+        {
+          "lam": "Kiểm tra đáp án B ($(ab)^p$) và C ($a^p b^p$).",
+          "tex": "$(ab)^p \\text{ có } p \\text{ chữ đầu lẫn } a, b;\\qquad a^p b^p \\text{ có } p \\text{ chữ đầu toàn } a$",
+          "vi_sao": "Với $w = a^p b^p$, điều kiện $|xy| \\le p$ ép chặt $y = a^k$ toàn chữ $a$ (chọn C)."
+        }
+      ],
+      "chot": "Chuỗi $w$ chuẩn phải thuộc $L$, phụ thuộc vào $p$, và gom hết $a$ lên $p$ vị trí đầu."
+    }
   },
   "nhan_dang": [
     "Đề ghi 'Bổ đề bơm', 'không chính quy' hoặc 'chọn chuỗi $w$'.",
@@ -149,7 +169,27 @@
         "B": "với $(q,k)=(7,4)$, bơm $i=2$ ra độ dài $11$ vẫn là số nguyên tố",
         "D": "với $(q,k)=(5,2)$, bơm $i=5$ ra độ dài $13$ vẫn là số nguyên tố"
       },
-      "doc_de": "Bơm $L=\\{a^q\\mid q\\text{ nguyên tố}\\}$ → viết độ dài $q+(i-1)k$ rồi chọn $i$ để đặt $q$ làm nhân tử chung."
+      "doc_de": "Bơm $L=\\{a^q\\mid q\\text{ nguyên tố}\\}$ → viết độ dài $q+(i-1)k$ rồi chọn $i$ để đặt $q$ làm nhân tử chung.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $L = \\{a^q \\mid q \\text{ nguyên tố}\\}$, chọn $s = a^q$, $y = a^k$ với $1 \\le k \\le p$.",
+            "tex": "$|s| = q,\\quad |y| = k \\ge 1$",
+            "vi_sao": "Mỗi lần lặp thêm $y$, độ dài chuỗi tăng thêm $k$ ký tự $a$."
+          },
+          {
+            "lam": "Viết công thức độ dài của chuỗi sau khi bơm $i$ lần khúc $y$.",
+            "tex": "$|xy^i z| = q + (i - 1)k$",
+            "vi_sao": "Vì $xyz$ có sẵn $1$ lần $y$ dài $k$, thay bằng $y^i$ là thêm $(i-1)$ lần $k$."
+          },
+          {
+            "lam": "Thử đặt $i = q + 1$ vào công thức độ dài.",
+            "tex": "$|xy^{q+1} z| = q + qk = q(1 + k)$",
+            "vi_sao": "Vì $q \\ge 2$ và $1+k \\ge 2$ nên $q(1+k)$ là tích hai số lớn hơn $1$, chắc chắn là hợp số (chọn C)."
+          }
+        ],
+        "chot": "Bơm ngôn ngữ số nguyên tố luôn chọn $i = q + 1$ để rút $q$ làm nhân tử chung."
+      }
     },
     {
       "de": "Để chứng minh $L = \\{a^{n^2} \\mid n \\ge 1\\}$ không chính quy, chọn $w = a^{p^2}$, bơm $i = 2$. Vì sao $xy^2 z \\notin L$?",
@@ -171,7 +211,27 @@
         "C": "sai công thức độ dài: bơm $i=2$ cộng thêm $k$, không phải $2k$",
         "D": "sai bất đẳng thức: $p^2+k\\le p^2+p\\le 2p^2$ với mọi $p\\ge1$"
       },
-      "doc_de": "Bơm $L=\\{a^{n^2}\\}$ với $w=a^{p^2}, i=2$ → chặn $|xy^2z|=p^2+k$ giữa hai số chính phương $p^2$ và $(p+1)^2$."
+      "doc_de": "Bơm $L=\\{a^{n^2}\\}$ với $w=a^{p^2}, i=2$ → chặn $|xy^2z|=p^2+k$ giữa hai số chính phương $p^2$ và $(p+1)^2$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy dữ kiện: $L = \\{a^{n^2} \\mid n \\ge 1\\}$, chọn $w = a^{p^2}$, bơm $i = 2$.",
+            "tex": "$|w| = p^2 \\ge p,\\quad y = a^k \\text{ với } 1 \\le k \\le p$",
+            "vi_sao": "Khúc $y$ nằm trong $p$ chữ đầu nên dài tối đa $p$ và tối thiểu $1$."
+          },
+          {
+            "lam": "Tính độ dài của chuỗi $xy^2z$ khi bơm $i = 2$.",
+            "tex": "$|xy^2 z| = p^2 + k$",
+            "vi_sao": "Bơm từ $y^1$ lên $y^2$ là cộng thêm đúng $k$ chữ $a$, không phải $2k$."
+          },
+          {
+            "lam": "Chặn độ dài $p^2 + k$ bằng bất đẳng thức với $1 \\le k \\le p$.",
+            "tex": "$p^2 < p^2 + k \\le p^2 + p < p^2 + 2p + 1 = (p + 1)^2$",
+            "vi_sao": "Số $p^2 + k$ kẹp giữa hai số chính phương liên tiếp nên không thể là số chính phương (chọn A)."
+          }
+        ],
+        "chot": "Bơm $a^{n^2}$ lấy $i = 2$ rồi kẹp độ dài giữa $p^2$ và $(p+1)^2$."
+      }
     }
   ],
   "the_on": {
@@ -208,5 +268,27 @@
       ],
       "khi_sai": "Thử $q$ nhỏ chú ý điều kiện $k \\le p \\le q$."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Tuyến xe buýt có $p$ trạm. Nếu đi nhiều hơn $p$ lượt thì kiểu gì cũng phải đi ngang một trạm cũ tạo thành vòng lặp $y$.",
+    "phai_nho": [
+      {
+        "ct": "$s = xyz,\\ |xy| \\le p,\\ y \\neq \\varepsilon,\\ xy^i z \\in L\\ (\\forall i \\ge 0)$",
+        "doc": "$p$ là độ dài bơm, $s$ là chuỗi dài $\\ge p$. Địch cắt $s=xyz$ sao cho $|xy|\\le p$, $y\\ne\\varepsilon$. Bơm $y^i$ vẫn phải nằm trong $L$.",
+        "meo_nho": "Địch chọn $p$ và chỗ cắt $xyz$; mình chọn chuỗi $s$ và số lần bơm $i$ để phá luật.",
+        "khi_nao": "Đề nhắc Bổ đề bơm để chứng minh một ngôn ngữ KHÔNG chính quy.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Chọn $s$ cho $a^n b^n$: khỏi nhớ nhiều mẫu, ép $p$ chữ đầu toàn $a$ (như $a^p b^p$) để khóa cứng $y$ chỉ toàn chữ $a$.",
+      "Cách chọn $i$ để phá: nếu hai bên bằng nhau thì bơm $i=2$ hoặc $i=0$; nếu bên trái lớn hơn ($m > n$) thì bơm xuống $i=0$ cho nó hụt."
+    ],
+    "quy_trinh": [
+      "Bước 1: Giả sử $L$ chính quy nên có độ dài bơm $p$ (ẩn số $p$ do địch giữ).",
+      "Bước 2: Chọn một chuỗi $s$ thuộc $L$, dài $\\ge p$, sao cho $p$ chữ đầu dễ kiểm soát.",
+      "Bước 3: Dùng điều kiện $|xy| \\le p$ và $y \\neq \\varepsilon$ để khóa dạng của khúc $y$.",
+      "Bước 4: Chọn số lần lặp $i$ (thường là $0, 2$ hoặc theo $p, q$) để $xy^i z$ văng khỏi $L$."
+    ]
+  }
 }

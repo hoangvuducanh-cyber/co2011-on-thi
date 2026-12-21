@@ -28,7 +28,38 @@
       "B": "lấy nhầm $25\\%$ hồi phục làm phần cộng thêm vào tỉ lệ nhiễm",
       "D": "quên trừ $0{,}2P_n$ khi thế $H_n=1-P_n$ nên giữ $r=0{,}75$"
     },
-    "doc_de": "Hai nhóm đổi qua lại, tổng cố định, hỏi $P_{n+1}$ theo $P_n$ → thế $H=1-P$ vào $I_{n+1}$."
+    "doc_de": "Hai nhóm đổi qua lại, tổng cố định, hỏi $P_{n+1}$ theo $P_n$ → thế $H=1-P$ vào $I_{n+1}$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: khỏe thành nhiễm $u=20\\%$, nhiễm hồi phục $v=25\\%$.",
+          "tex": "$u = 0{,}20,\\quad v = 0{,}25$",
+          "vi_sao": "Nhớ rõ $P_n$ là tỉ lệ người nhiễm bệnh."
+        },
+        {
+          "lam": "Tính phần người nhiễm vẫn còn nhiễm sang tháng sau.",
+          "tex": "$1 - v = 1 - 0{,}25 = 0{,}75$",
+          "vi_sao": "Có $25\\%$ khỏi bệnh nghĩa là $75\\%$ ở lại nhóm nhiễm."
+        },
+        {
+          "lam": "Thế tỉ lệ người khỏe bằng $1-P_n$ vào công thức $P_{n+1}$.",
+          "tex": "$P_{n+1} = 0{,}75\\,P_n + 0{,}2\\,(1 - P_n)$",
+          "vi_sao": "Dân số không đổi nên tổng hai tỉ lệ luôn là $1$."
+        },
+        {
+          "lam": "Nhân bung ngoặc $0{,}2(1-P_n)$ rồi gom $P_n$.",
+          "tex": "$P_{n+1} = 0{,}2 + (0{,}75 - 0{,}2)\\,P_n = 0{,}2 + 0{,}55\\,P_n$",
+          "vi_sao": "Nhớ trừ $0{,}2P_n$, không trừ là dính bẫy D ngay."
+        },
+        {
+          "lam": "Thử hai đầu $P_n=0$ và $P_n=1$ để chắc cú.",
+          "tex": "$P_n=0 \\implies 0{,}2;\\quad P_n=1 \\implies 0{,}2+0{,}55 = 0{,}75$",
+          "vi_sao": "Cả hai đầu đều khớp ý đề, chọn C."
+        }
+      ],
+      "chot": "Nhân bung $(1-P_n)$ cẩn thận và luôn thử cả hai đầu $P_n=0$ lẫn $P_n=1$.",
+      "may_tinh": "MENU 1: 0.75 - 0.2 = 0.55"
+    }
   },
   "nhan_dang": [
     "Hai nhóm đổi qua lại, tổng dân số giữ nguyên",
@@ -142,7 +173,28 @@
         "C": "lấy nhầm $10\\%$ hồi phục làm hệ số tự do $b=0{,}1$",
         "D": "đảo hai hệ số: $b=0{,}9$ (giữ nhiễm) và $r=0{,}3$ (mới nhiễm)"
       },
-      "doc_de": "Hệ $2$ nhóm dân số cố định hỏi $P_{n+1}$ → viết $P_{n+1}=(1-\\text{ra})P_n+\\text{vào}(1-P_n)$."
+      "doc_de": "Hệ $2$ nhóm dân số cố định hỏi $P_{n+1}$ → viết $P_{n+1}=(1-\\text{ra})P_n+\\text{vào}(1-P_n)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: nhiễm hồi phục $v=10\\%$, khỏe bị nhiễm $u=30\\%$.",
+            "tex": "$v = 0{,}10,\\quad u = 0{,}30$",
+            "vi_sao": "Xác định tỉ lệ đi ra và đi vào nhóm nhiễm."
+          },
+          {
+            "lam": "Tính tỉ lệ người nhiễm còn giữ lại: $1-0{,}1=0{,}9$.",
+            "tex": "$P_{n+1} = 0{,}9\\,P_n + 0{,}3\\,(1 - P_n)$",
+            "vi_sao": "Nhóm khỏe có tỉ lệ là $1-P_n$."
+          },
+          {
+            "lam": "Nhân bung ngoặc rồi trừ để gom $P_n$.",
+            "tex": "$P_{n+1} = 0{,}3 + (0{,}9 - 0{,}3)\\,P_n = 0{,}3 + 0{,}6\\,P_n$",
+            "vi_sao": "Khớp hoàn toàn đáp án A."
+          }
+        ],
+        "chot": "Phần hồi phục chỉ dùng để tính $(1-v)$, tuyệt đối không lấy làm số đứng lẻ $b$.",
+        "may_tinh": "MENU 1: 0.9 - 0.3 = 0.6"
+      }
     },
     {
       "de": "Lớp $60$ em. Mỗi tuần $15\\%$ em học trực tuyến chuyển về lớp, $40\\%$ em học tại lớp chuyển sang trực tuyến. $P_n$: tỉ lệ trực tuyến. Khi đó",
@@ -163,7 +215,28 @@
         "C": "nhầm $15\\%$ chuyển về lớp thành hệ số tự do $b=0{,}15$",
         "D": "tính sai hệ số góc $0{,}85-0{,}4=0{,}45$ thành $0{,}55$"
       },
-      "doc_de": "Cho $60$ em nhưng hỏi tỉ lệ $P_{n+1}$ → tổng $60$ triệt tiêu; dùng $0{,}85P_n+0{,}4(1-P_n)$."
+      "doc_de": "Cho $60$ em nhưng hỏi tỉ lệ $P_{n+1}$ → tổng $60$ triệt tiêu; dùng $0{,}85P_n+0{,}4(1-P_n)$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: lớp $60$ em, trực tuyến về lớp $15\\%$, lớp sang trực tuyến $40\\%$.",
+            "tex": "$N = 60,\\quad v = 0{,}15,\\quad u = 0{,}40$",
+            "vi_sao": "$P_n$ là tỉ lệ trực tuyến nên $v$ là chuyển về lớp, $u$ là chuyển sang trực tuyến."
+          },
+          {
+            "lam": "Tính phần trực tuyến ở lại: $1-0{,}15=0{,}85$.",
+            "tex": "$P_{n+1} = 0{,}85\\,P_n + 0{,}4\\,(1 - P_n)$",
+            "vi_sao": "Chia tổng sĩ số $60$ cho hai vế nên số $60$ triệt tiêu hết."
+          },
+          {
+            "lam": "Bung ngoặc và thu gọn hệ số của $P_n$.",
+            "tex": "$P_{n+1} = 0{,}4 + (0{,}85 - 0{,}4)\\,P_n = 0{,}4 + 0{,}45\\,P_n$",
+            "vi_sao": "Tính $0{,}85-0{,}4=0{,}45$, chọn đáp án A."
+          }
+        ],
+        "chot": "Đề hỏi tỉ lệ $P_{n+1}$ thì sĩ số tổng $N$ cho vào chỉ để hù, chia là mất.",
+        "may_tinh": "MENU 1: 0.85 - 0.4 = 0.45"
+      }
     }
   ],
   "the_on": {
@@ -196,5 +269,27 @@
       ],
       "khi_sai": "Đề cho tỉ lệ 'ở lại' thay vì 'chuyển đi'."
     }
-  ]
+  ],
+  "de_hieu": {
+    "hinh_dung": "Hai phòng thông cửa không có người mới. Đếm được phòng này là biết ngay phòng kia.",
+    "phai_nho": [
+      {
+        "ct": "$P_{n+1} = (1-v)P_n + u(1-P_n)$",
+        "doc": "$P_n$ là tỉ lệ nhóm đang xét, $v$ là phần rời đi, $u$ là phần nhóm kia sang.",
+        "meo_nho": "Đứa cũ ở lại cộng đứa bên kia chạy sang.",
+        "khi_nao": "Đề cho hai nhóm đổi qua lại, tổng giữ nguyên, hỏi công thức $P_{n+1}$.",
+        "muc": "hieu"
+      }
+    ],
+    "khoi_nho": [
+      "$P_{n+1}=u+(1-u-v)P_n$: khỏi thuộc, cứ viết dòng trên rồi nhân bung $u(1-P_n)$ ra.",
+      "Dù đề cho tổng dân số $N$ cụ thể (như $60$ em), khi chia cho $N$ nó cũng tự biến mất."
+    ],
+    "quy_trinh": [
+      "Bước 1: Đổi câu chữ: phần ở lại $= 1$ trừ phần rời đi.",
+      "Bước 2: Viết $P_{n+1} = (\\text{giu})P_n + (\\text{vao})(1 - P_n)$.",
+      "Bước 3: Nhân bung ngoặc và gom $P_n$ lại thành $b + rP_n$.",
+      "Bước 4: Thử nhanh $P_n=0$ và $P_n=1$ để kiểm tra đáp án."
+    ]
+  }
 }

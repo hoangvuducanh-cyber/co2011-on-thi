@@ -27,7 +27,33 @@
       "B": "số nhiễu, không theo cách tính nào",
       "C": "số nhiễu, không theo cách tính nào"
     },
-    "doc_de": "Vay $500$, lãi $24\\%$/năm gộp tháng trong $18$ tháng → dùng $r=1{,}02$, giải $p=500\\cdot0{,}02/(1-1{,}02^{-18})$."
+    "doc_de": "Vay $500$, lãi $24\\%$/năm gộp tháng trong $18$ tháng → dùng $r=1{,}02$, giải $p=500\\cdot0{,}02/(1-1{,}02^{-18})$.",
+    "giai_de": {
+      "steps": [
+        {
+          "lam": "Đọc đề lấy số: vay $a_0 = 500$, lãi $24\\%$/năm gộp tháng, trả $n = 18$ tháng.",
+          "tex": "$a_0 = 500,\\quad i_{yr} = 0{,}24,\\quad n = 18$",
+          "vi_sao": "Nhận ra đây là bài tìm khoản trả góp hàng tháng $p$."
+        },
+        {
+          "lam": "Đổi lãi năm $24\\%$ ra lãi mỗi tháng.",
+          "tex": "$i = \\dfrac{0{,}24}{12} = 0{,}02 \\implies 1 + i = 1{,}02$",
+          "vi_sao": "Gộp hàng tháng nên phải chia $12$."
+        },
+        {
+          "lam": "Thay $a_0=500$, $i=0{,}02$, $n=18$ vào công thức trả góp $p$.",
+          "tex": "$p = \\dfrac{500 \\cdot 0{,}02}{1 - 1{,}02^{-18}}$",
+          "vi_sao": "Chú ý dấu trừ ở số mũ $-18$."
+        },
+        {
+          "lam": "Bấm máy tính ra kết quả chính xác.",
+          "tex": "$p = \\dfrac{10}{1 - 0{,}70016} = \\dfrac{10}{0{,}29984} \\approx 33{,}35$",
+          "vi_sao": "Mỗi tháng trả $33{,}35$ USD thì hết sạch nợ đúng tháng $18$, chọn D."
+        }
+      ],
+      "chot": "Nhớ chia lãi năm cho $12$ và đặt mũ âm $-n$ dưới mẫu trong công thức trả góp.",
+      "may_tinh": "MENU 1: 500 * 0.02 / (1 - 1.02^(-18)) = 33.35"
+    }
   },
   "nhan_dang": [
     "Cho khoản vay, lãi năm gộp tháng, số tháng → hỏi khoản trả đều $p$.",
@@ -132,7 +158,33 @@
         "B": "số nhiễu, không theo cách tính nào",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Trả nợ đều $50$/tháng, hỏi kỳ CUỐI → lặp tới kỳ $25$ còn $39{,}09$, nhớ nhân $1{,}02$ trước khi trả."
+      "doc_de": "Trả nợ đều $50$/tháng, hỏi kỳ CUỐI → lặp tới kỳ $25$ còn $39{,}09$, nhớ nhân $1{,}02$ trước khi trả.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: vay $a_0=1000$, lãi $24\\%$/năm gộp tháng ($i=0{,}02$), trả $p=50$/tháng.",
+            "tex": "$a_0 = 1000,\\quad r = 1{,}02,\\quad p = 50,\\quad a_{k+1} = 1{,}02\\,a_k - 50$",
+            "vi_sao": "Thay số vào quy luật giảm nợ từng tháng."
+          },
+          {
+            "lam": "Tìm số tháng $n$ trả đều $50$ để xác định tháng gần hết nợ bằng $a_n = 2500 - 1500\\cdot 1{,}02^n$.",
+            "tex": "$x^* = \\dfrac{50}{0{,}02} = 2500 \\implies a_n = 2500 - 1500 \\cdot 1{,}02^n$",
+            "vi_sao": "Dùng công thức đóng để nhảy thẳng tới kỳ $25$ mà không cần bấm $25$ lần."
+          },
+          {
+            "lam": "Tính dư nợ ngay sau kỳ trả thứ $25$.",
+            "tex": "$a_{25} = 2500 - 1500 \\cdot 1{,}02^{25} \\approx 39{,}09$",
+            "vi_sao": "Còn $39{,}09$ USD (ít hơn $50$), nên sang tháng $26$ sẽ trả nốt phần này."
+          },
+          {
+            "lam": "Cộng thêm lãi $2\\%$ của tháng thứ $26$ trước khi trả sạch nợ.",
+            "tex": "$39{,}09 \\times 1{,}02 \\approx 39{,}87$",
+            "vi_sao": "Trả $39{,}87$ USD (không phải $39{,}09$ ở A), nên chọn C (Phương án khác)."
+          }
+        ],
+        "chot": "Dư nợ cuối kỳ $25$ là $39{,}09$, nhớ nhân thêm lãi tháng cuối $1{,}02$ ra $39{,}87$ nên chọn C.",
+        "may_tinh": "MENU 1: (2500 - 1500 * 1.02^25) * 1.02 = 39.87"
+      }
     },
     {
       "de": "Vay $2000$ USD, lãi $12\\%$/năm gộp tháng, trả đều trong $12$ tháng. Khoản trả mỗi tháng?",
@@ -153,7 +205,28 @@
         "C": "tính lãi đơn cả năm $2240/12$ thay vì dư nợ giảm dần",
         "D": "số nhiễu, không theo cách tính nào"
       },
-      "doc_de": "Vay $2000$, lãi $12\\%$/năm gộp tháng, trả $12$ kỳ → dùng $r=1{,}01$, tính $p=2000\\cdot0{,}01/(1-1{,}01^{-12})$."
+      "doc_de": "Vay $2000$, lãi $12\\%$/năm gộp tháng, trả $12$ kỳ → dùng $r=1{,}01$, tính $p=2000\\cdot0{,}01/(1-1{,}01^{-12})$.",
+      "giai_de": {
+        "steps": [
+          {
+            "lam": "Đọc đề lấy số: vay $a_0=2000$, lãi $12\\%$/năm gộp tháng, trả $n=12$ tháng.",
+            "tex": "$a_0 = 2000,\\quad i_{yr} = 0{,}12,\\quad n = 12$",
+            "vi_sao": "Xác định bài tìm khoản trả đều hàng tháng $p$."
+          },
+          {
+            "lam": "Đổi lãi năm $12\\%$ ra lãi mỗi tháng $i = 0{,}12/12$.",
+            "tex": "$i = \\dfrac{0{,}12}{12} = 0{,}01 \\implies 1 + i = 1{,}01$",
+            "vi_sao": "Gộp hàng tháng nên phải chia cho $12$."
+          },
+          {
+            "lam": "Thay vào công thức trả góp $p = a_0 i / (1 - (1+i)^{-n})$.",
+            "tex": "$p = \\dfrac{2000 \\cdot 0{,}01}{1 - 1{,}01^{-12}} = \\dfrac{20}{1 - 0{,}88745} \\approx 177{,}70$",
+            "vi_sao": "Ra $177{,}70$ USD, chọn B (tránh bẫy A chia đều $2000/12$ bỏ quên lãi)."
+          }
+        ],
+        "chot": "Trả góp trên dư nợ giảm dần luôn nằm giữa $a_0/n$ (không lãi) và lãi đơn.",
+        "may_tinh": "MENU 1: 2000 * 0.01 / (1 - 1.01^(-12)) = 177.70"
+      }
     }
   ],
   "the_on": {
@@ -194,5 +267,26 @@
       "Lãi tháng $=\\dfrac{\\text{lãi năm}}{12}$ ($\\dfrac{24}{12}=2\\%=0{,}02$)"
     ],
     "kiem": "chưa kiểm trên máy thật"
+  },
+  "de_hieu": {
+    "hinh_dung": "Như cái bể nợ cứ mỗi tháng tự phình thêm $i\\%$, còn mình múc ra đều đặn $p$ đồng. Đích là tháng thứ $n$ bể vừa cạn sạch.",
+    "phai_nho": [
+      {
+        "ct": "$p = \\dfrac{a_0\\,i}{1 - (1+i)^{-n}}$",
+        "doc": "$p$ là tiền trả đều mỗi tháng, $a_0$ là tiền vay gốc, $i$ là lãi suất tháng, $n$ là số tháng trả.",
+        "meo_nho": "Vay nhân lãi tháng chia cho một trừ $(1+i)$ mũ âm $n$. Mũ âm là trả nợ.",
+        "khi_nao": "Vay tiền $a_0$, lãi năm gộp tháng, trả đều trong $n$ tháng cho đến hết nợ.",
+        "muc": "thuoc"
+      }
+    ],
+    "khoi_nho": [
+      "Hỏi tháng CUỐI khi đã biết khoản trả $p$: lặp tới khi dư $< p$ rồi nhân $(1+i)$ cho tháng cuối.",
+      "Tháng cuối luôn phải cộng thêm lãi của chính tháng cuối đó rồi mới trả dứt điểm."
+    ],
+    "quy_trinh": [
+      "Bước 1: Chia lãi năm cho $12$ để ra lãi tháng $i$ (và $r = 1+i$).",
+      "Bước 2: Nếu hỏi khoản trả đều $p$: thay $a_0, i, n$ vào $p = a_0 i / (1 - (1+i)^{-n})$.",
+      "Bước 3: Nếu hỏi kỳ cuối: lặp $a_{k+1} = r\\,a_k - p$ đến dư nợ $< p$, rồi nhân thêm $r$ một lần nữa."
+    ]
   }
 }
