@@ -7,6 +7,32 @@
     return m + ':' + String(s).padStart(2, '0');
   }
 
+  function renderStepBodyText(text, key) {
+    var raw = String(text || '').trim();
+    if (!raw) return '';
+    if (raw.length <= 140) {
+      return '<div class="prose-limit" style="font-weight:700;margin:4px 0 8px">' + RENDER.rich(raw) + '</div>';
+    }
+    var cut = -1;
+    var inMath = false;
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw.charAt(i);
+      if (ch === '$' && raw.charAt(i - 1) !== '\\') inMath = !inMath;
+      if (!inMath && i >= 60 && i <= 140 && (ch === '.' || ch === ';' || /\s/.test(ch))) {
+        cut = (ch === '.' || ch === ';') ? i + 1 : i;
+      }
+      if (!inMath && i > 140 && cut > 0) break;
+    }
+    if (cut <= 40 || cut >= raw.length - 16) {
+      return '<div class="prose-limit" style="font-weight:700;margin:4px 0 8px">' + RENDER.rich(raw) + '</div>';
+    }
+    var head = raw.slice(0, cut).trim();
+    var tail = raw.slice(cut).trim();
+    return '<div class="prose-limit" style="font-weight:700;margin:4px 0 6px">' + RENDER.rich(head) + '</div>' +
+      '<details class="why-fold" data-fold-key="' + RENDER.esc(key) + '"><summary>Vì sao? \u25BE</summary>' +
+      '<div class="fold-body">' + RENDER.rich(tail) + '</div></details>';
+  }
+
   function render(container, ctx) {
     var tid = ctx.tid;
     var indexItem = (ctx.index || []).find(function (x) { return x.id === tid; });
@@ -52,7 +78,6 @@
       var autoTimer = null;
       var mainTimer = null;
       var variantTimers = [];
-      var activeFigureEl = null;
       var lastAttemptTs = null;
 
       function syncHot() {
@@ -97,7 +122,7 @@
         '</div>' +
         '<div class="muted" style="margin-bottom:8px">' + RENDER.rich(de.nguon || '') + '</div>' +
         '<div class="q-text" id="main-q-text">' + RENDER.para(de.text || '') + '</div>' +
-        (de.cho_them ? '<div class="panel-soft" style="margin-top:8px">' + RENDER.rich(de.cho_them) + '</div>' : '') +
+        (de.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(de.cho_them) + '</div>' : '') +
         '<div class="choice-list" id="main-choices">' +
         (de.lua_chon || []).map(function (c) {
           var p = RENDER.letter(c);
@@ -117,55 +142,94 @@
 
       var solutionHTML = '<div id="solution-blocks"' + (unlocked ? '' : ' hidden') + ' style="margin-top:14px">';
 
-      // 2. Nhận dạng
+      // 2. Nhận dạng (thẻ nhỏ có icon)
       solutionHTML +=
         '<section class="panel" id="sec-nhan">' +
-        '<h2 class="section-title">2. Nhận dạng trong đề thi</h2>' +
-        '<ul class="nd-list">' +
+        '<h2 class="section-title">2. Nhận dạng nhanh trong đề</h2>' +
+        '<div class="essence-grid">' +
         (t.nhan_dang || []).map(function (s, idx) {
-          return '<li><span class="nd-num">' + (idx + 1) + '</span><span>' + RENDER.rich(s) + '</span></li>';
+          return '<div class="essence-card is-detect"><div class="essence-head">' +
+            '<span class="essence-ico" aria-hidden="true">🎯</span>' +
+            '<div class="prose-limit">' + RENDER.foldText(s, { limit: 220, key: t.id + ':nd:' + idx }) + '</div>' +
+            '</div></div>';
         }).join('') +
-        '</ul>' +
+        '</div>' +
         '</section>';
 
-      // 3. Tà đạo / Casio (đặt TRƯỚC lời giải chính thống nếu có)
+      // 3. Tà đạo / Casio
       var hasTaDao = Array.isArray(t.ta_dao) && t.ta_dao.length > 0;
       var hasCasio = t.casio && typeof t.casio === 'object';
       if (hasTaDao || hasCasio) {
-        solutionHTML += '<section class="panel" id="sec-tadao"><h2 class="section-title">3. Mẹo Tà đạo &amp; Casio (dùng trước khi đi thi)</h2>';
+        solutionHTML += '<section class="panel" id="sec-tadao"><h2 class="section-title">3. Mẹo Tà đạo &amp; Casio</h2><div class="essence-grid">';
         if (hasTaDao) {
-          t.ta_dao.forEach(function (td) {
+          t.ta_dao.forEach(function (td, ti) {
+            var stepsHTML = '';
+            if (Array.isArray(td.lam) && td.lam.length) {
+              var strip = RENDER.stepStrip(td.lam, { keyPrefix: t.id + ':td:' + ti });
+              var joinedLen = td.lam.join(' ').length;
+              if (td.lam.length > 2 || joinedLen > 200) {
+                stepsHTML = '<details class="fold-more" data-fold-key="' + RENDER.esc(t.id + ':tdlam:' + ti) + '">' +
+                  '<summary>Xem thêm (' + td.lam.length + ' bước) \u25BE</summary>' +
+                  '<div class="fold-body">' + strip + '</div></details>';
+              } else {
+                stepsHTML = '<div class="essence-body">' + strip + '</div>';
+              }
+            }
             solutionHTML +=
-              '<div class="ta-dao-card">' +
-              '<div style="font-weight:800">⚡ ' + RENDER.rich(td.meo || '') + '</div>' +
-              (Array.isArray(td.lam) && td.lam.length
-                ? '<ol style="margin:6px 0;padding-left:20px">' + td.lam.map(function (b) { return '<li>' + RENDER.rich(b) + '</li>'; }).join('') + '</ol>'
-                : '') +
-              (td.khi_sai ? '<div class="badge bad" style="margin-top:4px">Khi nào sai: ' + RENDER.rich(td.khi_sai) + '</div>' : '') +
+              '<div class="essence-card is-tip">' +
+              '<div class="essence-head"><span class="essence-ico" aria-hidden="true">⚡</span>' +
+              '<div class="essence-title">' + RENDER.foldText(td.meo || '', { limit: 220, key: t.id + ':td:' + ti }) + '</div></div>' +
+              stepsHTML +
+              (td.khi_sai ? '<div class="a4-pill is-trap" style="margin-top:8px"><b>⚠️ Khi sai:</b> ' + RENDER.foldText(td.khi_sai, { limit: 220, key: t.id + ':tdsai:' + ti }) + '</div>' : '') +
               '</div>';
           });
         }
         if (hasCasio) {
           var phimList = Array.isArray(t.casio.phim) ? t.casio.phim : [];
           var isLongLines = phimList.some(function (k) { return String(k).length > 18; });
+          var casioBody = '';
+          if (phimList.length) {
+            if (!isLongLines) {
+              casioBody = '<div class="casio-keys">' + phimList.map(function (k) { return '<span class="key-cap">' + RENDER.esc(k) + '</span>'; }).join('') + '</div>';
+            } else {
+              var headLines = phimList.slice(0, 2);
+              var tailLines = phimList.slice(2);
+              casioBody = '<ol class="casio-steps">' + headLines.map(function (k, ci) {
+                return '<li><span class="step-dot">' + (ci + 1) + '</span><span>' + RENDER.casioLine(k) + '</span></li>';
+              }).join('') + '</ol>';
+              if (tailLines.length) {
+                casioBody += '<details class="fold-more" data-fold-key="' + RENDER.esc(t.id + ':casio') + '">' +
+                  '<summary>Xem thêm (' + tailLines.length + ' dòng bấm) \u25BE</summary>' +
+                  '<ol class="casio-steps">' + tailLines.map(function (k, ci) {
+                    return '<li><span class="step-dot">' + (ci + 3) + '</span><span>' + RENDER.casioLine(k) + '</span></li>';
+                  }).join('') + '</ol></details>';
+              }
+            }
+          }
           solutionHTML +=
-            '<div class="casio-card">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-            '<div><span class="badge ok">Casio</span> <b>Bấm máy: ' + RENDER.esc(t.casio.may || 'fx-580VN X') + '</b></div>' +
+            '<div class="essence-card is-casio">' +
+            '<div class="essence-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap">' +
+            '<div style="display:flex;align-items:center;gap:10px">' +
+            '<span class="essence-ico" aria-hidden="true">🔢</span>' +
+            '<div class="essence-title">Casio: ' + RENDER.esc(t.casio.may || 'fx-580VN X') + '</div>' +
+            '</div>' +
             (t.casio.kiem ? '<span class="badge">' + RENDER.esc(t.casio.kiem) + '</span>' : '') +
             '</div>' +
-            (phimList.length
-              ? (isLongLines
-                ? '<ol style="margin:8px 0 0;padding-left:20px">' + phimList.map(function (k) { return '<li class="mono" style="margin:4px 0;font-size:13.5px">' + RENDER.rich(k) + '</li>'; }).join('') + '</ol>'
-                : '<div class="casio-keys">' + phimList.map(function (k) { return '<span class="key-cap">' + RENDER.esc(k) + '</span>'; }).join('') + '</div>')
-              : '') +
+            casioBody +
             '</div>';
         }
-        solutionHTML += '</section>';
+        solutionHTML += '</div></section>';
       }
 
       // 4. Lời giải từng bước trên hình (split view trên >=768px)
       var totalSteps = (t.buoc || []).length;
+      var railHTML = '<div class="step-rail" id="step-rail" role="tablist" aria-label="Chọn bước giải">';
+      for (var si = 0; si <= totalSteps; si++) {
+        if (si > 0) railHTML += '<span class="step-rail-line" aria-hidden="true"></span>';
+        railHTML += '<button type="button" class="step-pill" data-step-jump="' + si + '">' + (si === 0 ? 'Đề' : si) + '</button>';
+      }
+      railHTML += '</div>';
+
       solutionHTML +=
         '<section class="panel" id="sec-buoc">' +
         '<h2 class="section-title"><span>4. Lời giải từng bước trên hình</span><span class="badge" id="step-counter">Bước 0/' + totalSteps + '</span></h2>' +
@@ -175,16 +239,17 @@
         '<button type="button" class="pill-btn" id="btn-step-next">Tiếp ▶</button>' +
         '<input type="range" id="step-slider" min="0" max="' + totalSteps + '" value="' + curStep + '" aria-label="Thanh trượt bước giải">' +
         '</div>' +
+        railHTML +
         '<div class="split-view">' +
         '<div>' +
         '<div id="step-content" class="panel-soft"></div>' +
         (t.hieu_sau ? (
-          '<details style="margin-top:12px">' +
-          '<summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Hiểu sâu: ví von &amp; công thức gốc</summary>' +
+          '<details class="fold-more" data-fold-key="' + RENDER.esc(t.id + ':hieusau') + '" style="margin-top:12px">' +
+          '<summary>💡 Hiểu sâu: ví von &amp; công thức gốc \u25BE</summary>' +
           '<div style="margin-top:8px">' +
           '<div id="vivon-slot" class="figbox" style="margin-bottom:10px"></div>' +
-          (t.hieu_sau.truc_giac ? '<p style="margin:6px 0"><b>Trực giác:</b> ' + RENDER.rich(t.hieu_sau.truc_giac) + '</p>' : '') +
-          (t.hieu_sau.cong_thuc || []).map(function (c) { return '<div class="panel-soft" style="margin-top:6px;overflow-x:auto">' + RENDER.tex(c, true) + '</div>'; }).join('') +
+          (t.hieu_sau.truc_giac ? '<div class="prose-limit" style="margin:6px 0"><b>Trực giác:</b> ' + RENDER.foldText(t.hieu_sau.truc_giac, { limit: 220, key: t.id + ':trucgiac' }) + '</div>' : '') +
+          (t.hieu_sau.cong_thuc || []).map(function (c) { return RENDER.formulaCard(c, true); }).join('') +
           '</div></details>'
         ) : '') +
         '</div>' +
@@ -218,21 +283,31 @@
         solutionHTML += '</section>';
       }
 
-      // 6. Bẫy
+      // 6. Bẫy (thẻ đỏ nhạt trực quan)
       if (Array.isArray(t.bay) && t.bay.length > 0) {
-        solutionHTML += '<section class="panel" id="sec-bay"><h2 class="section-title">6. Bẫy mất điểm thường gặp</h2>';
+        solutionHTML += '<section class="panel" id="sec-bay"><h2 class="section-title">6. Bẫy mất điểm thường gặp</h2><div class="essence-grid">';
         t.bay.forEach(function (b, k) {
+          var lechStr = String(b.lech || '').trim();
+          var shortLech = lechStr && lechStr.length <= 28;
           solutionHTML +=
-            '<div class="panel-soft" style="margin-top:10px">' +
-            '<div id="trap-slot-' + k + '" class="figbox"></div>' +
-            '<div class="trap-grid">' +
-            '<div class="trap-col sai"><b>Sai:</b> ' + RENDER.rich(b.sai || '') + '</div>' +
-            '<div class="trap-col dung"><b>Đúng:</b> ' + RENDER.rich(b.dung || '') + '</div>' +
+            '<div class="essence-card is-trap">' +
+            '<div class="essence-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap">' +
+            '<div style="display:flex;align-items:center;gap:10px">' +
+            '<span class="essence-ico" aria-hidden="true">⚠️</span>' +
+            '<div class="essence-title">Bẫy #' + (k + 1) + '</div>' +
             '</div>' +
-            '<div style="margin-top:8px;font-size:14px"><b>Lệch ở đâu:</b> ' + RENDER.rich(b.lech || '') + ' · <b>Mất điểm vì:</b> ' + RENDER.rich(b.mat_diem || '') + '</div>' +
+            (shortLech ? '<span class="badge bad">Lệch: ' + RENDER.rich(lechStr) + '</span>' : '') +
+            '</div>' +
+            (!shortLech && lechStr ? '<div class="a4-pill is-trap" style="margin-top:8px"><b>Lệch:</b> ' + RENDER.foldText(lechStr, { limit: 220, key: t.id + ':blech:' + k }) + '</div>' : '') +
+            '<div id="trap-slot-' + k + '" class="figbox" style="margin-top:8px"></div>' +
+            '<div class="trap-grid">' +
+            '<div class="trap-col sai"><div class="badge bad" style="margin-bottom:4px">❌ Sai</div><div class="prose-limit">' + RENDER.foldText(b.sai || '', { limit: 220, key: t.id + ':bsai:' + k }) + '</div></div>' +
+            '<div class="trap-col dung"><div class="badge ok" style="margin-bottom:4px">✅ Đúng</div><div class="prose-limit">' + RENDER.foldText(b.dung || '', { limit: 220, key: t.id + ':bdung:' + k }) + '</div></div>' +
+            '</div>' +
+            (b.mat_diem ? '<details class="why-fold" data-fold-key="' + RENDER.esc(t.id + ':bmd:' + k) + '"><summary>Vì sao mất điểm? \u25BE</summary><div class="fold-body">' + RENDER.rich(b.mat_diem) + '</div></details>' : '') +
             '</div>';
         });
-        solutionHTML += '</section>';
+        solutionHTML += '</div></section>';
       }
 
       // 7. Biến thể
@@ -273,14 +348,18 @@
           '<span>8. Thẻ ôn nhanh &amp; đưa vào tờ A4</span>' +
           '<button type="button" class="pill-btn pri" id="btn-pin-a4-2" aria-pressed="' + isPinned + '">' + (isPinned ? '✓ Đã đưa vào tờ A4' : '+ Đưa vào tờ A4') + '</button>' +
           '</div>' +
-          '<div class="btn-row" style="align-items:stretch">' +
+          '<div class="essence-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
           (t.the_on.tex || []).map(function (x) {
-            return '<div class="panel-soft" style="flex:1 1 240px;overflow-x:auto">' + RENDER.tex(x, true) + '</div>';
+            return RENDER.formulaCard(x, true);
           }).join('') +
           '</div>' +
-          '<ul style="margin:10px 0 0;padding-left:20px">' +
-          (t.the_on.meo || []).map(function (m) { return '<li>' + RENDER.rich(m) + '</li>'; }).join('') +
-          '</ul>' +
+          ((t.the_on.meo && t.the_on.meo.length)
+            ? '<div class="essence-grid" style="margin-top:10px">' +
+              t.the_on.meo.map(function (m, mi) {
+                return '<div class="essence-card is-tip"><div class="essence-head"><span class="essence-ico" aria-hidden="true">⚡</span><div class="prose-limit">' + RENDER.foldText(m, { limit: 220, key: t.id + ':meo:' + mi }) + '</div></div></div>';
+              }).join('') +
+              '</div>'
+            : '') +
           '</section>';
       }
 
@@ -288,6 +367,7 @@
 
       container.innerHTML = headerHTML + sec1HTML + solutionHTML;
       RENDER.wireHL(container);
+      RENDER.wireFolds(container);
 
       // Pin buttons
       function updatePinBtns() {
@@ -307,7 +387,6 @@
 
       // Hydrate figures & traps & vivon
       var figSlot = container.querySelector('#main-fig-slot');
-      activeFigureEl = figSlot;
 
       function applyStep(i) {
         var max = (t.buoc || []).length;
@@ -323,24 +402,42 @@
         if (prevEl) prevEl.disabled = curStep === 0;
         if (nextEl) nextEl.disabled = curStep === max;
 
+        container.querySelectorAll('#step-rail [data-step-jump]').forEach(function (pill) {
+          var sIdx = +pill.getAttribute('data-step-jump');
+          pill.classList.toggle('is-cur', sIdx === curStep);
+          pill.classList.toggle('is-done', sIdx < curStep);
+          if (sIdx === curStep) pill.setAttribute('aria-current', 'step');
+          else pill.removeAttribute('aria-current');
+        });
+
         if (contentEl) {
           if (curStep === 0) {
-            contentEl.innerHTML = '<div style="font-weight:800">Bước 0: Đọc đề và quan sát dữ kiện ban đầu trên hình.</div><div class="muted" style="margin-top:4px">Bấm Tiếp hoặc phím → để xem từng bước giải.</div>';
+            contentEl.innerHTML =
+              '<div class="essence-head"><span class="essence-ico" aria-hidden="true">🎯</span>' +
+              '<div class="prose-limit"><b>Bước 0: Quan sát dữ kiện trên hình.</b><div class="muted" style="margin-top:2px">Bấm Tiếp hoặc chạm số bước ở trên để xem từng bước.</div></div></div>';
           } else {
             var b = t.buoc[curStep - 1];
             var kh = b.ky_hieu || {};
             contentEl.innerHTML =
               '<div class="badge real" style="margin-bottom:6px">Bước ' + curStep + '/' + max + '</div>' +
-              '<p style="margin:4px 0 8px;font-weight:700">' + RENDER.rich(b.y || '') + '</p>' +
-              '<div style="overflow-x:auto;padding:4px 0">' + RENDER.tex(b.tex || '', true) + '</div>' +
+              renderStepBodyText(b.y || '', t.id + ':stepwhy:' + curStep) +
+              (b.tex ? RENDER.formulaCard(b.tex, false) : '') +
               '<div class="chips">' +
               Object.keys(kh).map(function (k) { return RENDER.chip(k, kh[k]); }).join('') +
               '</div>';
+            RENDER.wireFolds(contentEl);
           }
         }
         RENDER.stepFig(figSlot, t.id, curStep);
         syncHot();
       }
+
+      container.querySelectorAll('#step-rail [data-step-jump]').forEach(function (pill) {
+        pill.onclick = function () {
+          stopPlay();
+          applyStep(+pill.getAttribute('data-step-jump'));
+        };
+      });
 
       RENDER.loadFig(t.id).then(function () {
         if (ctx.isCancelled && ctx.isCancelled()) return;
@@ -410,7 +507,6 @@
         });
         if (!isNaN(vend)) {
           vid.addEventListener('timeupdate', function () {
-            // pause once at segment end; later the learner may keep watching
             if (!vid._endDone && vid.currentTime >= vend && !vid.paused) { vid._endDone = true; vid.pause(); }
           });
         }
@@ -437,7 +533,10 @@
       } else {
         ringSlot.innerHTML = '<span class="badge ok">Đã mở lời giải</span>';
         var qt = container.querySelector('#main-q-text');
-        if (qt) qt.innerHTML = RENDER.highlightKeywordsText(de.text || '', t.nhan_dang);
+        if (qt) {
+          qt.innerHTML = RENDER.highlightKeywordsText(de.text || '', t.nhan_dang, { limit: 260, key: t.id + ':de', para: true });
+          RENDER.wireFolds(qt);
+        }
       }
 
       function revealSolution(feedbackHTML) {
@@ -445,9 +544,15 @@
         var solEl = container.querySelector('#solution-blocks');
         if (solEl) solEl.removeAttribute('hidden');
         var qt = container.querySelector('#main-q-text');
-        if (qt) qt.innerHTML = RENDER.highlightKeywordsText(de.text || '', t.nhan_dang);
+        if (qt) {
+          qt.innerHTML = RENDER.highlightKeywordsText(de.text || '', t.nhan_dang, { limit: 260, key: t.id + ':de', para: true });
+          RENDER.wireFolds(qt);
+        }
         var fb = container.querySelector('#main-feedback');
-        if (fb && feedbackHTML) fb.innerHTML = feedbackHTML;
+        if (fb && feedbackHTML) {
+          fb.innerHTML = feedbackHTML;
+          RENDER.wireFolds(fb);
+        }
         syncHot();
       }
 
@@ -510,7 +615,7 @@
             '<div class="panel-soft">' +
             '<span class="badge ' + (isOk ? 'ok' : 'bad') + '">' + (isOk ? 'Đúng!' : 'Sai · Đáp án đúng là ' + RENDER.esc(de.dap_an)) + '</span> ' +
             '<span class="badge ' + (tRes.onTime ? 'ok' : 'bad') + '">' + timeTag + '</span>' +
-            (de.ghi_chu ? '<div class="muted" style="margin-top:6px">' + RENDER.rich(de.ghi_chu) + '</div>' : '') +
+            (de.ghi_chu ? '<div class="muted prose-limit" style="margin-top:6px">' + RENDER.foldText(de.ghi_chu, { limit: 220, key: t.id + ':ghichu' }) + '</div>' : '') +
             '</div>';
           revealSolution(fbHTML);
           if (!isOk) {
@@ -571,8 +676,9 @@
               '<div class="badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Đúng!' : 'Sai · Đáp án ' + RENDER.esc(bt.dap_an)) + '</div> ' +
               '<span class="badge">' + formatSecClock(r.elapsedSec) + '</span>' +
               (Array.isArray(bt.loi_giai) && bt.loi_giai.length
-                ? '<ol style="margin:8px 0 0;padding-left:20px">' + bt.loi_giai.map(function (s) { return '<li>' + RENDER.rich(s) + '</li>'; }).join('') + '</ol>'
+                ? RENDER.stepStrip(bt.loi_giai, { keyPrefix: t.id + ':btlg:' + j })
                 : '');
+            RENDER.wireFolds(fb);
             if (!ok) renderCausePicker(fb, rec.ts);
           };
         });

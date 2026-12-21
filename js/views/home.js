@@ -11,12 +11,12 @@
 
   function dailyPlanText(days, mistakeCount) {
     if (days <= 1) {
-      return 'Còn ' + Math.max(0, days) + ' ngày → hôm nay làm: Chỉ ôn dạng hay ra có đề thật, dọn Sổ lỗi (' + mistakeCount + ' câu), rà Tờ A4 rồi nghỉ sớm.';
+      return 'Ôn dạng có đề thật → dọn Sổ lỗi (' + mistakeCount + ' câu) → rà Tờ A4.';
     }
     if (days <= 6) {
-      return 'Còn ' + days + ' ngày → hôm nay làm: Làm các dạng còn lung lay/chưa làm + 1 đề Thi thử 25 câu + dọn Sổ lỗi.';
+      return 'Dọn dạng lung lay/chưa làm + 1 đề Thi thử 25 câu + Sổ lỗi.';
     }
-    return 'Còn ' + days + ' ngày → hôm nay làm: Học dạng mới theo thứ tự, luyện trộn dạng mỗi tối, xen 2 lần Thi thử.';
+    return 'Học dạng mới theo thứ tự → luyện trộn dạng mỗi tối + Thi thử.';
   }
 
   function render(container, ctx) {
@@ -63,6 +63,11 @@
       ? 'Đã tới ngày thi'
       : (cd.days <= 1 ? Math.max(1, Math.ceil(cd.diffMs / 3600000)) + ' giờ nữa' : 'Còn ' + cd.days + ' ngày');
 
+    var totalAvail = Math.max(1, availCount);
+    var pctVung = Math.round((counts.vung * 100) / totalAvail);
+    var pctLung = Math.round((counts.lunglay * 100) / totalAvail);
+    var pctChua = Math.max(0, 100 - pctVung - pctLung);
+
     var html =
       '<div class="hero-home">' +
       '<div class="panel countdown-box">' +
@@ -71,7 +76,12 @@
       '<div class="countdown-num" style="margin-top:8px">' + RENDER.esc(cdLabel) + '</div>' +
       '<div class="muted">Ngày thi: <b>' + RENDER.esc(cd.target.toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short' })) + '</b></div>' +
       '</div>' +
-      '<div class="panel-soft" style="font-size:14px;font-weight:700">' + RENDER.esc(dailyPlanText(cd.days, mistakes.length)) + '</div>' +
+      '<div class="essence-card is-detect">' +
+      '<div class="essence-head">' +
+      '<span class="essence-ico" aria-hidden="true">🎯</span>' +
+      '<div class="prose-limit"><b>Hôm nay:</b> ' + RENDER.rich(dailyPlanText(cd.days, mistakes.length)) + '</div>' +
+      '</div>' +
+      '</div>' +
       '<div class="btn-row">' +
       '<button type="button" class="pill-btn" id="btn-edit-exam">Đổi ngày thi</button>' +
       '<a class="pill-btn" href="#a4">Tờ A4 tóm tắt</a>' +
@@ -80,13 +90,21 @@
       '</div>' +
       '<div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
       '<div>' +
-      '<h2 class="section-title" style="margin-bottom:6px">Tiến độ ' + idx.length + ' dạng (' + availCount + ' dạng đã sẵn sàng)</h2>' +
+      '<h2 class="section-title" style="margin-bottom:6px">Tiến độ ' + idx.length + ' dạng (' + availCount + ' sẵn sàng)</h2>' +
       '<div class="btn-row">' +
       '<span class="badge ok">Vững: ' + counts.vung + '</span>' +
       '<span class="badge warn">Lung lay: ' + counts.lunglay + '</span>' +
       '<span class="badge">Chưa làm: ' + counts.chua + '</span>' +
       '</div>' +
-      '<p class="muted" style="margin:8px 0 0">Vững = đúng 2 lần ở 2 ngày khác nhau và đúng giờ (≤ 3:12/câu). Ô có viền xanh là vững, vàng là lung lay.</p>' +
+      '<div class="progress-bar-multi" role="img" aria-label="Vững ' + counts.vung + ', Lung lay ' + counts.lunglay + ', Chưa làm ' + counts.chua + '">' +
+      '<span class="progress-seg ok" style="width:' + pctVung + '%"></span>' +
+      '<span class="progress-seg warn" style="width:' + pctLung + '%"></span>' +
+      '<span class="progress-seg idle" style="width:' + pctChua + '%"></span>' +
+      '</div>' +
+      '<details class="why-fold" data-fold-key="home:vungrule">' +
+      '<summary>Quy tắc lên "Vững" \u25BE</summary>' +
+      '<div class="fold-body">Đúng 2 lần ở 2 ngày khác nhau và đúng nhịp ≤ 3:12/câu. Ô viền xanh: vững · viền vàng: lung lay.</div>' +
+      '</details>' +
       '</div>' +
       '<div class="cta-grid">' +
       '<a class="cta-big pri" href="#thithu">Thi thử 25 câu · 80 phút<small>60% Hệ ĐL · 40% Automata</small></a>' +
@@ -129,6 +147,7 @@
     });
 
     container.innerHTML = html;
+    RENDER.wireFolds(container);
 
     var btnExam = container.querySelector('#btn-edit-exam');
     if (btnExam) {

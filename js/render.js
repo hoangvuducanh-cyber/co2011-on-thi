@@ -10,6 +10,45 @@
     bank: null
   };
 
+  var FOLD_KEY = 'co2011_fold_v1';
+
+  function getFoldState() {
+    try {
+      var raw = sessionStorage.getItem(FOLD_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function setFoldOpen(key, isOpen) {
+    if (!key) return;
+    try {
+      var st = getFoldState();
+      if (isOpen) st[key] = 1;
+      else delete st[key];
+      sessionStorage.setItem(FOLD_KEY, JSON.stringify(st));
+    } catch (e) {}
+  }
+
+  function wireFolds(root) {
+    if (!root) return;
+    var st = getFoldState();
+    root.querySelectorAll('details[data-fold-key]').forEach(function (d) {
+      var k = d.getAttribute('data-fold-key');
+      if (k && st[k]) d.open = true;
+    });
+    if (root._foldsWired) return;
+    root._foldsWired = true;
+    root.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (d && d.tagName === 'DETAILS') {
+        var k = d.getAttribute('data-fold-key');
+        if (k) setFoldOpen(k, d.open);
+      }
+    }, true);
+  }
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;')
@@ -17,24 +56,145 @@
       .replace(/>/g, '&gt;');
   }
 
-  function tex(t, disp) {
+  function tex(t, disp, fallbackRaw) {
+    var src = String(t || '');
     try {
       if (window.katex && window.katex.renderToString) {
-        return window.katex.renderToString(String(t || ''), {
+        var out = window.katex.renderToString(src, {
           trust: true,
           strict: 'ignore',
           displayMode: !!disp,
           throwOnError: false
         });
+        if (out && out.indexOf('katex-error') < 0) return out;
       }
     } catch (e) {}
-    return '<code>' + esc(t) + '</code>';
+    if (fallbackRaw !== undefined) return esc(fallbackRaw);
+    return '<code>' + esc(src) + '</code>';
+  }
+
+  function normMath(m) {
+    return String(m || '')
+      .replace(/\u2212/g, '-')
+      .replace(/(\d),(\d)/g, '$1{,}$2')
+      .replace(/\u00D7/g, '\\times ')
+      .replace(/\u00F7/g, '\\div ');
+  }
+
+  function autoMath(plain) {
+    var s = String(plain == null ? '' : plain).replace(/[\uE000\uE001]/g, '');
+    if (!s) return '';
+    var tokens = [];
+    function stash(texCode, rawMatch) {
+      var id = tokens.length;
+      tokens.push({ tex: texCode, raw: rawMatch });
+      return '\uE000M' + id + '\uE001';
+    }
+
+    // 1. Derivatives: dP/dt, dN/dt
+    s = s.replace(/\bd([A-Za-z])\/d([a-z])\b/g, function (m, y, x) {
+      return stash('\\tfrac{d' + y + '}{d' + x + '}', m);
+    });
+    // 2. e^(...)
+    s = s.replace(/\be\^\(([^()\u00C0-\u024F\u1E00-\u1EFF]{1,24})\)/g, function (m, exp) {
+      if (/\b(SHIFT|ALPHA|MENU|CALC|SOLVE|MODE|OPTN|Ans)\b/.test(exp)) return m;
+      return stash('e^{' + normMath(exp) + '}', m);
+    });
+    // 3. sqrt(...)
+    s = s.replace(/\bsqrt\(([^()\u00C0-\u024F\u1E00-\u1EFF]{1,28})\)/g, function (m, inner) {
+      return stash('\\sqrt{' + normMath(inner) + '}', m);
+    });
+    // 4. ln(...)
+    s = s.replace(/\bln\(([^()\u00C0-\u024F\u1E00-\u1EFF]{1,28})\)/g, function (m, inner) {
+      return stash('\\ln\\!\\left(' + normMath(inner) + '\\right)', m);
+    });
+    // 5. lim <expr>
+    s = s.replace(/\blim\s+([A-Za-z]\([a-z]\))/g, function (m, fn) {
+      return stash('\\lim ' + normMath(fn), m);
+    });
+    // 6. Parenthesized fractions (A)/(B) without Vietnamese diacritics
+    s = s.replace(/\(([^()\u00C0-\u024F\u1E00-\u1EFF]{1,24})\)\s*\/\s*\(([^()\u00C0-\u024F\u1E00-\u1EFF]{1,24})\)/g, function (m, a, b) {
+      if (m.indexOf('\uE000') >= 0) return m;
+      return stash('\\tfrac{' + normMath(a) + '}{' + normMath(b) + '}', m);
+    });
+    // 7. Powers a^b and 2ⁿ
+    s = s.replace(/(?<![A-Za-z0-9\u00C0-\u1EFF\uE000-\uE001])([A-Za-z]|\d+(?:[.,]\d+)?)\^(\([^()\u00C0-\u024F\u1E00-\u1EFF]{1,16}\)|\{[^}{\u00C0-\u024F\u1E00-\u1EFF]{1,12}\}|[+\-\u2212]?[A-Za-z0-9]+)(?![A-Za-z0-9\u00C0-\u1EFF])/g, function (m, base, exp) {
+      if (m.indexOf('\uE000') >= 0) return m;
+      var first = exp.charAt(0), last = exp.charAt(exp.length - 1);
+      var cleanExp = ((first === '(' && last === ')') || (first === '{' && last === '}')) ? exp.slice(1, -1) : exp;
+      return stash(normMath(base) + '^{' + normMath(cleanExp) + '}', m);
+    });
+    s = s.replace(/(\d)\u207F/g, function (m, base) {
+      return stash(base + '^n', m);
+    });
+    // 8. Explicit subscripts x_i, P_0, F_D, a_{n+1}
+    s = s.replace(/(?<![A-Za-z0-9_\u00C0-\u1EFF\uE000-\uE001])([A-Za-z])_(\{[^}{\u00C0-\u024F\u1E00-\u1EFF]{1,12}\}|[A-Za-z0-9+\u2212\-]{1,6})(?![A-Za-z0-9_\u00C0-\u1EFF])/g, function (m, v, sub) {
+      var cleanSub = (sub.charAt(0) === '{' && sub.charAt(sub.length - 1) === '}') ? sub.slice(1, -1) : sub;
+      return stash(v + '_{' + normMath(cleanSub) + '}', m);
+    });
+    // 9. Common single-digit math subscripts q0, q1, P0, a0, x0
+    s = s.replace(/(?<![A-Za-z0-9_#\u00C0-\u1EFF\uE000-\uE001])(q|P|a|x)([0-9])(?![0-9A-Za-z\u00C0-\u1EFF])/g, function (m, v, d) {
+      return stash(v + '_{' + d + '}', m);
+    });
+    // 10. Tight numeric fractions a/b
+    s = s.replace(/(?<![\d.,A-Za-z\/:#\-\uE000-\uE001])(\d{1,4}(?:[.,]\d+)?)\/(\d{1,4}(?:[.,]\d+)?)(?![\d.,A-Za-z\/-])/g, function (m, a, b) {
+      return stash('\\tfrac{' + normMath(a) + '}{' + normMath(b) + '}', m);
+    });
+    // 11. Tight variable fractions P/1000, P/K, K/P
+    s = s.replace(/(?<![A-Za-z0-9\u00C0-\u1EFF\/\uE000-\uE001])([A-Z])\/([A-Z]|\d{2,5})(?![A-Za-z0-9\u00C0-\u1EFF\/])/g, function (m, a, b) {
+      return stash('\\tfrac{' + a + '}{' + b + '}', m);
+    });
+    // 12. ASCII operators <=, >=, !=, ->
+    s = s.replace(/(?<![-<>=!])(<=|>=|!=|(?<!-)->)(?![->])/g, function (m) {
+      var map = { '<=': '\\le', '>=': '\\ge', '!=': '\\ne', '->': '\\to' };
+      return stash(map[m] || m, m);
+    });
+    // 13. Standalone Unicode math symbols
+    var symMap = {
+      '\u2264': '\\le',
+      '\u2265': '\\ge',
+      '\u2260': '\\ne',
+      '\u2192': '\\to',
+      '\u2194': '\\leftrightarrow',
+      '\u221E': '\\infty',
+      '\u2208': '\\in',
+      '\u2209': '\\notin',
+      '\u2205': '\\emptyset',
+      '\u222A': '\\cup',
+      '\u2229': '\\cap',
+      '\u2248': '\\approx',
+      '\u03B4': '\\delta',
+      '\u03B5': '\\varepsilon',
+      '\u03BB': '\\lambda'
+    };
+    s = s.replace(/[\u2264\u2265\u2260\u2192\u2194\u221E\u2208\u2209\u2205\u222A\u2229\u2248\u03B4\u03B5\u03BB]/g, function (m) {
+      return stash(symMap[m], m);
+    });
+
+    var escaped = esc(s);
+    return escaped.replace(/\uE000M(\d+)\uE001/g, function (_, idx) {
+      var tok = tokens[+idx];
+      return tex(tok.tex, false, tok.raw);
+    });
+  }
+
+  function formulaCard(texStr, compact) {
+    return '<div class="formula-card' + (compact ? ' is-compact' : '') + '">' +
+      '<div class="formula-scroll">' + tex(texStr, true) + '</div></div>';
   }
 
   function rich(s) {
     return String(s == null ? '' : s)
-      .split(/\$([^$]+)\$/)
-      .map(function (p, i) { return i % 2 ? tex(p, false) : esc(p); })
+      .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/)
+      .map(function (p, i) {
+        if (i % 2 === 1) {
+          if (p.slice(0, 2) === '$$' && p.slice(-2) === '$$' && p.length > 4) {
+            return formulaCard(p.slice(2, -2), true);
+          }
+          return tex(p.slice(1, -1), false);
+        }
+        return autoMath(p);
+      })
       .join('');
   }
 
@@ -42,6 +202,129 @@
     return String(s == null ? '' : s)
       .split(/\n\n/)
       .map(function (p) { return '<p>' + p.split('\n').map(rich).join('<br>') + '</p>'; })
+      .join('');
+  }
+
+  function findSafeSplit(raw, limit) {
+    var minPos = Math.min(90, Math.max(40, Math.floor(limit * 0.45)));
+    var inMath = false;
+    var mathDelim = '';
+    var nlPos = -1;
+    var sentPos = -1;
+    var spacePos = -1;
+    var firstAfter = -1;
+
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw.charAt(i);
+      if (ch === '$' && raw.charAt(i - 1) !== '\\') {
+        if (!inMath) {
+          if (raw.charAt(i + 1) === '$') {
+            inMath = true; mathDelim = '$$'; i++;
+          } else {
+            inMath = true; mathDelim = '$';
+          }
+          continue;
+        } else if (mathDelim === '$$' && raw.charAt(i + 1) === '$') {
+          inMath = false; mathDelim = ''; i++;
+          continue;
+        } else if (mathDelim === '$') {
+          inMath = false; mathDelim = '';
+          continue;
+        }
+      }
+      if (inMath) continue;
+
+      if (i >= minPos && i <= limit) {
+        if (ch === '\n') nlPos = i;
+        else if ((ch === '.' || ch === '!' || ch === '?') && /\s/.test(raw.charAt(i + 1))) sentPos = i + 1;
+        else if (/\s/.test(ch)) spacePos = i;
+      } else if (i > limit && firstAfter < 0 && /\s/.test(ch)) {
+        firstAfter = i;
+        break;
+      }
+    }
+    if (nlPos >= minPos) return nlPos;
+    if (sentPos >= minPos) return sentPos;
+    if (spacePos >= minPos) return spacePos;
+    if (firstAfter > 0 && firstAfter < raw.length - 18) return firstAfter;
+    return -1;
+  }
+
+  function foldText(str, opts) {
+    opts = opts || {};
+    var limit = opts.limit || 220;
+    var raw = String(str == null ? '' : str).trim();
+    var renderFn = opts.para ? para : (opts.rich === false ? esc : rich);
+    if (!raw || raw.length <= limit) return renderFn(raw);
+
+    var splitIdx = findSafeSplit(raw, limit);
+    if (splitIdx <= 0 || splitIdx >= raw.length - 18) return renderFn(raw);
+
+    var head = raw.slice(0, splitIdx).trim();
+    var tail = raw.slice(splitIdx).trim();
+    if (!tail) return renderFn(raw);
+
+    var keyAttr = opts.key ? ' data-fold-key="' + esc(opts.key) + '"' : '';
+    var isOpen = opts.key && getFoldState()[opts.key] ? ' open' : '';
+    var lbl = opts.label || 'Xem thêm \u25BE';
+
+    return '<div class="fold-wrap">' +
+      renderFn(head) +
+      '<details class="fold-more"' + keyAttr + isOpen + '>' +
+      '<summary>' + esc(lbl) + '</summary>' +
+      '<div class="fold-body">' + renderFn(tail) + '</div>' +
+      '</details></div>';
+  }
+
+  function stepStrip(items, opts) {
+    opts = opts || {};
+    if (!Array.isArray(items) || !items.length) return '';
+    var html = '<ol class="step-strip">';
+    items.forEach(function (item, idx) {
+      var body = '';
+      if (item && typeof item === 'object') {
+        if (item.formula) body += formulaCard(item.formula, true);
+        if (item.text) body += '<div class="step-text">' + rich(item.text) + '</div>';
+        if (item.why) {
+          var wk = opts.keyPrefix ? ' data-fold-key="' + esc(opts.keyPrefix + ':why:' + idx) + '"' : '';
+          var wo = opts.keyPrefix && getFoldState()[opts.keyPrefix + ':why:' + idx] ? ' open' : '';
+          body += '<details class="why-fold"' + wk + wo + '><summary>Vì sao? \u25BE</summary><div class="fold-body">' + rich(item.why) + '</div></details>';
+        }
+      } else {
+        var str = String(item == null ? '' : item).trim();
+        if (str.length > 160) {
+          var splitIdx = findSafeSplit(str, 145);
+          if (splitIdx > 60 && splitIdx < str.length - 16) {
+            var wk2 = opts.keyPrefix ? ' data-fold-key="' + esc(opts.keyPrefix + ':why:' + idx) + '"' : '';
+            var wo2 = opts.keyPrefix && getFoldState()[opts.keyPrefix + ':why:' + idx] ? ' open' : '';
+            body += '<div class="step-text">' + rich(str.slice(0, splitIdx).trim()) + '</div>' +
+              '<details class="why-fold"' + wk2 + wo2 + '><summary>Vì sao? \u25BE</summary><div class="fold-body">' + rich(str.slice(splitIdx).trim()) + '</div></details>';
+          } else {
+            body += '<div class="step-text">' + rich(str) + '</div>';
+          }
+        } else {
+          body += '<div class="step-text">' + rich(str) + '</div>';
+        }
+      }
+      html += '<li class="step-item"><span class="step-dot">' + (idx + 1) + '</span><div class="step-body">' + body + '</div></li>';
+    });
+    html += '</ol>';
+    return html;
+  }
+
+  function casioLine(str) {
+    return String(str == null ? '' : str)
+      .split(/(\$[^$]+\$)/)
+      .map(function (seg, i) {
+        if (i % 2 === 1) return rich(seg);
+        return seg
+          .split(/(MENU\s+\d|SHIFT|ALPHA|CALC|SOLVE|Ans|OPTN|MODE|AC|\bln\b|\blog\b|(?<=(?:rồi|bấm|phím|nút|dấu)\s)=)/)
+          .map(function (tok, j) {
+            if (j % 2 === 1) return '<span class="key-cap">' + esc(tok) + '</span>';
+            return rich(tok);
+          })
+          .join('');
+      })
       .join('');
   }
 
@@ -415,16 +698,45 @@
     return uniq.slice(0, 6);
   }
 
-  function highlightKeywordsText(text, nhanDang) {
-    var html = para(text);
+  function highlightKeywordsText(text, nhanDang, foldOpts) {
+    var html = para(text); // never fold the question itself
     var kws = extractKeywords(nhanDang);
-    if (!kws.length) return html;
-    kws.forEach(function (kw) {
-      var safeKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      var re = new RegExp('(' + safeKw + ')(?![^<]*>)', 'gi');
-      html = html.replace(re, '<mark class="kw-hit">$1</mark>');
+    if (!kws.length || typeof document === 'undefined') return html;
+    var pattern = kws.map(function (kw) {
+      return kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('|');
+    if (!pattern) return html;
+    var re = new RegExp('(' + pattern + ')', 'gi');
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    var walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (p && p.closest('.katex, code, pre, mark, summary')) continue;
+      re.lastIndex = 0;
+      if (re.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.forEach(function (tn) {
+      re.lastIndex = 0;
+      var parts = tn.nodeValue.split(re);
+      if (parts.length <= 1) return;
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (part, idx) {
+        if (!part) return;
+        if (idx % 2 === 1) {
+          var mk = document.createElement('mark');
+          mk.className = 'kw-hit';
+          mk.textContent = part;
+          frag.appendChild(mk);
+        } else {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      tn.parentNode.replaceChild(frag, tn);
     });
-    return html;
+    return tmp.innerHTML;
   }
 
   function showModal(opts) {
@@ -493,8 +805,14 @@
   window.RENDER = {
     esc: esc,
     tex: tex,
+    autoMath: autoMath,
     rich: rich,
     para: para,
+    formulaCard: formulaCard,
+    foldText: foldText,
+    wireFolds: wireFolds,
+    stepStrip: stepStrip,
+    casioLine: casioLine,
     classesOf: classesOf,
     chip: chip,
     legend: legend,

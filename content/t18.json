@@ -9,24 +9,24 @@
   "co_de_that": false,
   "video": {
     "da": "Chưa có video nào giảng dạng này.",
-    "thieu": "Cả dạng: đỉnh dịch S = β/α, phương trình dI/dS, thêm sinh–tử và vắc-xin."
+    "thieu": "Đỉnh dịch $S=\\dfrac{\\beta}{\\alpha}$, quỹ đạo $\\dfrac{dI}{dS}$, thêm sinh–tử và vắc-xin."
   },
   "de": {
-    "text": "Đỉnh dịch (điểm có số người mang bệnh cao nhất) xảy ra khi tốc độ tăng ca nhiễm bằng 0 (dI/dt = 0). Với dS/dt = −αSI, dI/dt = αSI − βI, tại đỉnh dịch số người chưa nhiễm S_peak bằng bao nhiêu (theo tốc độ lây nhiễm α và tốc độ phục hồi β)?",
+    "text": "Đỉnh dịch (điểm có số người mang bệnh cao nhất) xảy ra khi tốc độ tăng ca nhiễm bằng $0$ ($\\dfrac{dI}{dt}=0$). Với $\\dfrac{dS}{dt}=-\\alpha SI$, $\\dfrac{dI}{dt}=\\alpha SI-\\beta I$, tại đỉnh dịch số người chưa nhiễm $S_{\\text{peak}}$ bằng bao nhiêu (theo tốc độ lây nhiễm $\\alpha$ và tốc độ phục hồi $\\beta$)?",
     "lua_chon": [
-      "A. S_peak = α/β",
-      "B. S_peak = β/α",
-      "C. S_peak = N − β/α",
-      "D. S_peak = Nα/β"
+      "A. $S_{\\text{peak}}=\\dfrac{\\alpha}{\\beta}$",
+      "B. $S_{\\text{peak}}=\\dfrac{\\beta}{\\alpha}$",
+      "C. $S_{\\text{peak}}=N-\\dfrac{\\beta}{\\alpha}$",
+      "D. $S_{\\text{peak}}=\\dfrac{N\\alpha}{\\beta}$"
     ],
     "dap_an": "B",
     "nguon": "quiz 15 câu, câu 9; chưa có đề thật",
-    "ghi_chu": "Quiz chỉ cho hệ SIR ở câu 10 và gắn nhãn a–d; web ghép hệ vào đề và đổi nhãn thành A–D. Key do mình tự giải."
+    "ghi_chu": "Quiz chỉ cho hệ SIR ở câu 10 và gắn nhãn a–d; web ghép hệ vào đề và đổi thành A–D. Key tự giải."
   },
   "nhan_dang": [
-    "Có dS/dt = −αSI và dI/dt = αSI − βI (α là lây, β là hồi phục)",
-    "Hỏi đỉnh dịch, hoặc dI/dS (quỹ đạo pha)",
-    "Thêm sinh, tử, tiêm vắc-xin: hỏi dS/dt (câu mở rộng của cùng dạng)"
+    "Có $\\dfrac{dS}{dt}=-\\alpha SI$ và $\\dfrac{dI}{dt}=\\alpha SI-\\beta I$ ($\\alpha$: lây, $\\beta$: khỏi)",
+    "Hỏi đỉnh dịch $S_{\\text{peak}}$, quỹ đạo pha $\\dfrac{dI}{dS}$, hoặc $I_{\\max}$",
+    "Mở rộng thêm sinh–tử $\\mu$ và vắc-xin $p$ trong $\\dfrac{dS}{dt}$"
   ],
   "hieu_sau": {
     "vi_von": {
@@ -34,33 +34,33 @@
       "anh_xa": [
         [
           "cây chưa cháy",
-          "S: người chưa nhiễm"
+          "$S$: người chưa nhiễm"
         ],
         [
           "cây đang cháy",
-          "I: người đang nhiễm"
+          "$I$: người đang nhiễm"
         ],
         [
-          "lửa nhảy sang cây bên cạnh",
-          "αSI: gặp nhau thì lây"
+          "lửa nhảy sang cây cạnh",
+          "$\\alpha SI$: gặp nhau lây bệnh"
         ],
         [
-          "cây cháy xong thành tro",
-          "βI: hồi phục, miễn dịch"
+          "cây cháy thành tro",
+          "$\\beta I$: hồi phục, miễn dịch"
         ]
       ],
-      "het_dung": "Người khỏi bệnh còn sống và có miễn dịch. Cây cháy rồi thì mất hẳn."
+      "het_dung": "Người khỏi bệnh vẫn sống với miễn dịch; cây cháy xong mất hẳn."
     },
-    "truc_giac": "Ca nhiễm tăng khi người mới nhiễm nhiều hơn người khỏi. Đỉnh dịch là lúc hai số này bằng nhau.",
+    "truc_giac": "Ca nhiễm tăng khi ca mới $>$ ca khỏi. Đỉnh dịch là lúc hai tốc độ bằng nhau ($\\alpha S=\\beta$).",
     "cong_thuc": [
-      "\\frac{dS}{dt}=-\\htmlClass{k-rej}{\\alpha}SI,\\quad \\frac{dI}{dt}=\\htmlClass{k-rej}{\\alpha}SI-\\htmlClass{k-acc}{\\beta}I",
-      "S_{\\text{peak}}=\\htmlClass{k-xs}{\\frac{\\beta}{\\alpha}}"
+      "\\dfrac{dS}{dt}=-\\htmlClass{k-rej}{\\alpha}SI,\\quad \\dfrac{dI}{dt}=\\htmlClass{k-rej}{\\alpha}SI-\\htmlClass{k-acc}{\\beta}I",
+      "S_{\\text{peak}}=\\htmlClass{k-xs}{\\dfrac{\\beta}{\\alpha}}"
     ]
   },
   "buoc": [
     {
-      "y": "Đỉnh dịch là lúc dI/dt = 0. Đặt I ra ngoài, I khác 0 nên ngoặc phải bằng 0.",
-      "tex": "\\frac{dI}{dt}=I(\\htmlClass{k-rej}{\\alpha}S-\\htmlClass{k-acc}{\\beta})=0\\;\\Rightarrow\\;S_{\\text{peak}}=\\htmlClass{k-xs}{\\frac{\\beta}{\\alpha}}",
+      "y": "Tại đỉnh $\\dfrac{dI}{dt}=0$: rút $I\\ne0\\Rightarrow\\alpha S-\\beta=0$.",
+      "tex": "\\dfrac{dI}{dt}=I(\\htmlClass{k-rej}{\\alpha}S-\\htmlClass{k-acc}{\\beta})=0\\;\\Rightarrow\\;S_{\\text{peak}}=\\htmlClass{k-xs}{\\dfrac{\\beta}{\\alpha}}",
       "ky_hieu": {
         "I": "người nhiễm",
         "S": "người chưa nhiễm",
@@ -71,28 +71,28 @@
       }
     },
     {
-      "y": "Muốn có quỹ đạo pha thì chia hai phương trình cho nhau, bỏ t đi.",
-      "tex": "\\frac{dI}{dS}=\\frac{\\alpha SI-\\beta I}{-\\alpha SI}=-1+\\frac{\\beta}{\\alpha S}",
+      "y": "Chia $\\dfrac{dI}{dt}$ cho $\\dfrac{dS}{dt}$ để khử $t$ → quỹ đạo pha $\\dfrac{dI}{dS}$.",
+      "tex": "\\dfrac{dI}{dS}=\\dfrac{\\alpha SI-\\beta I}{-\\alpha SI}=-1+\\dfrac{\\beta}{\\alpha S}",
       "ky_hieu": {}
     },
     {
-      "y": "Tích phân theo S. Hằng số lấy từ lúc đầu (S₀, I₀). Đường cong này là quỹ đạo.",
-      "tex": "I=I_0+S_0-S+\\frac{\\beta}{\\alpha}\\ln\\frac{S}{S_0}",
+      "y": "Tích phân theo $S$ với điều kiện đầu $(S_0,I_0)$.",
+      "tex": "I=I_0+S_0-S+\\dfrac{\\beta}{\\alpha}\\ln\\dfrac{S}{S_0}",
       "ky_hieu": {
         "I_0": "số nhiễm lúc đầu",
         "S_0": "số chưa nhiễm lúc đầu"
       }
     },
     {
-      "y": "Thay S = β/α vào quỹ đạo, được số nhiễm cao nhất. Với α = 0,0005, β = 0,1, S₀ = 990, I₀ = 10 thì khoảng 480.",
-      "tex": "I_{\\max}=I_0+S_0-\\frac{\\beta}{\\alpha}\\left(1+\\ln\\frac{\\alpha S_0}{\\beta}\\right)\\approx 480",
+      "y": "Thay $S=\\dfrac{\\beta}{\\alpha}$ vào quỹ đạo ra $I_{\\max}\\approx480$ ($\\alpha=0{,}0005, \\beta=0{,}1$).",
+      "tex": "I_{\\max}=I_0+S_0-\\dfrac{\\beta}{\\alpha}\\left(1+\\ln\\dfrac{\\alpha S_0}{\\beta}\\right)\\approx 480",
       "ky_hieu": {
         "I_max": "số nhiễm cao nhất"
       }
     },
     {
-      "y": "Thêm sinh, tử và vắc-xin: con sinh ra đã tiêm vào thẳng R, chỉ phần (1 − p) vào S.",
-      "tex": "\\frac{dS}{dt}=\\htmlClass{k-b}{\\mu}N(1-\\htmlClass{k-r}{p})-\\alpha SI-\\htmlClass{k-b}{\\mu}S",
+      "y": "Thêm sinh–tử $\\mu$, vắc-xin $p$: trẻ tiêm vào thẳng $R$, phần $(1-p)$ vào $S$.",
+      "tex": "\\dfrac{dS}{dt}=\\htmlClass{k-b}{\\mu}N(1-\\htmlClass{k-r}{p})-\\alpha SI-\\htmlClass{k-b}{\\mu}S",
       "ky_hieu": {
         "μ": "tỉ lệ sinh, tử",
         "N": "tổng dân số",
@@ -103,114 +103,114 @@
   ],
   "bay": [
     {
-      "sai": "Đảo α và β: S_peak = α/β = 0,0005 / 0,1 = 0,005 người.",
-      "dung": "S_peak = β/α = 0,1 / 0,0005 = 200 người. Dùng thử đơn vị: S phải cỡ hàng trăm.",
-      "lech": "Phân số bị lật ngược.",
-      "mat_diem": "Chọn A ra số 0,005 là vô lý với số người, mất điểm vì đảo tỉ số."
+      "sai": "Đảo $\\alpha,\\beta$: $S_{\\text{peak}}=\\dfrac{\\alpha}{\\beta}=\\dfrac{0{,}0005}{0{,}1}=0{,}005$ người.",
+      "dung": "$S_{\\text{peak}}=\\dfrac{\\beta}{\\alpha}=\\dfrac{0{,}1}{0{,}0005}=200$ người (đúng cỡ số người).",
+      "lech": "Lật ngược phân số $\\dfrac{\\beta}{\\alpha}$.",
+      "mat_diem": "Chọn A ra $0{,}005$ người là vô lý về đơn vị."
     },
     {
-      "sai": "Chọn S_peak = N − β/α = 1000 − 200 = 800.",
-      "dung": "S_peak = 200. Con số 800 là I + R tại đỉnh, không phải số chưa nhiễm.",
-      "lech": "N − S là người đã dính bệnh, không phải người chưa nhiễm.",
-      "mat_diem": "Chọn C là mất câu: đề hỏi S, mà S chỉ còn 200 lúc đỉnh."
+      "sai": "Lấy $S_{\\text{peak}}=N-\\dfrac{\\beta}{\\alpha}=1000-200=800$.",
+      "dung": "$S_{\\text{peak}}=200$; $800$ là $I+R$ tại đỉnh dịch.",
+      "lech": "$N-S$ là số đã nhiễm, không phải số chưa nhiễm.",
+      "mat_diem": "Đề hỏi $S$, chọn C là mất điểm."
     },
     {
-      "sai": "Chọn dI/dS = −αS + β. Tại S = 500 ra −0,25 + 0,1 = −0,15.",
-      "dung": "Cả tử lẫn mẫu có I nên chia hết: dI/dS = −1 + β/(αS). Tại S = 500 ra −1 + 0,4 = −0,6.",
-      "lech": "Quên chia cho αSI, chỉ chia cho I.",
-      "mat_diem": "Chọn A cho dI/dS thì sai cả công thức, không nhận điểm một phần."
+      "sai": "Viết $\\dfrac{dI}{dS}=-\\alpha S+\\beta$ ($S=500\\to-0{,}15$).",
+      "dung": "Rút gọn $I$ rồi chia $\\alpha S$: $\\dfrac{dI}{dS}=-1+\\dfrac{\\beta}{\\alpha S}$ ($S=500\\to-0{,}6$).",
+      "lech": "Quên chia mẫu số cho $\\alpha S$, chỉ chia cho $I$.",
+      "mat_diem": "Chọn sai công thức quỹ đạo pha."
     },
     {
-      "sai": "Với vắc-xin, viết μN − αSI − μS − pS. Mỗi đơn vị thời gian trừ thêm pS.",
-      "dung": "p là tỉ lệ trên trẻ mới sinh. Số vào S là μN(1−p) = 10 × 0,7 = 7 (N = 1000, μ = 0,01, p = 0,3).",
-      "lech": "pS nhân p với số người chưa nhiễm, không phải với số trẻ sinh ra.",
-      "mat_diem": "Chọn A (có −pS) là sai; số hạng sinh phải là μN(1−p)."
+      "sai": "Với vắc-xin: $\\mu N-\\alpha SI-\\mu S-pS$ (trừ $pS$ mỗi đơn vị $t$).",
+      "dung": "$p$ là tỉ lệ trên trẻ mới sinh → cộng $\\mu N(1-p)=7$ ($\\mu=0{,}01, p=0{,}3$).",
+      "lech": "$-pS$ nhân nhầm $p$ với toàn bộ nhóm $S$.",
+      "mat_diem": "Số hạng sinh đúng phải là $\\mu N(1-p)$."
     }
   ],
   "bien_the": [
     {
-      "de": "Từ dS/dt = −αSI và dI/dt = αSI − βI, phương trình quỹ đạo pha dI/dS có dạng nào?",
+      "de": "Từ $\\dfrac{dS}{dt}=-\\alpha SI$ và $\\dfrac{dI}{dt}=\\alpha SI-\\beta I$, phương trình quỹ đạo pha $\\dfrac{dI}{dS}$ có dạng nào?",
       "lua_chon": [
-        "A. dI/dS = −αS + β",
-        "B. dI/dS = −1 + β/(αS)",
-        "C. dI/dS = −S + β/α",
-        "D. dI/dS = 1 − αS/β"
+        "A. $\\dfrac{dI}{dS}=-\\alpha S+\\beta$",
+        "B. $\\dfrac{dI}{dS}=-1+\\dfrac{\\beta}{\\alpha S}$",
+        "C. $\\dfrac{dI}{dS}=-S+\\dfrac{\\beta}{\\alpha}$",
+        "D. $\\dfrac{dI}{dS}=1-\\dfrac{\\alpha S}{\\beta}$"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "dI/dS = (αSI − βI) / (−αSI)",
-        "Rút gọn I: (αS − β) / (−αS)",
-        "Tách ra: −1 + β/(αS)"
+        "$\\dfrac{dI}{dS}=\\dfrac{\\alpha SI-\\beta I}{-\\alpha SI}$",
+        "Rút gọn $I$: $\\dfrac{\\alpha S-\\beta}{-\\alpha S}$",
+        "Tách thành $-1+\\dfrac{\\beta}{\\alpha S}$"
       ]
     },
     {
-      "de": "Thêm tỉ lệ sinh = tử vong μ (N không đổi), và tỉ lệ p trẻ sinh ra được tiêm vắc-xin vào thẳng R. Phương trình của S là:",
+      "de": "Thêm tỉ lệ sinh $=$ tử vong $\\mu$ ($N$ không đổi), và tỉ lệ $p$ trẻ sinh ra được tiêm vắc-xin vào thẳng $R$. Phương trình của $S$ là:",
       "lua_chon": [
-        "A. dS/dt = μN − αSI − μS − pS",
-        "B. dS/dt = μN(1 − p) − αSI",
-        "C. dS/dt = μN(1 − p) − αSI − μS",
-        "D. dS/dt = −αSI − μS"
+        "A. $\\dfrac{dS}{dt}=\\mu N-\\alpha SI-\\mu S-pS$",
+        "B. $\\dfrac{dS}{dt}=\\mu N(1-p)-\\alpha SI$",
+        "C. $\\dfrac{dS}{dt}=\\mu N(1-p)-\\alpha SI-\\mu S$",
+        "D. $\\dfrac{dS}{dt}=-\\alpha SI-\\mu S$"
       ],
       "dap_an": "C",
       "loi_giai": [
-        "Vào S: trẻ sinh ra chưa tiêm, μN(1 − p)",
-        "Ra khỏi S: bị lây αSI, và chết μS",
-        "Kiểm tra: dS + dI + dR = 0 nên N không đổi"
+        "Vào $S$: trẻ sinh chưa tiêm $\\mu N(1-p)$",
+        "Ra khỏi $S$: lây $\\alpha SI$ và tử $\\mu S$",
+        "Kiểm: $\\dfrac{dS}{dt}+\\dfrac{dI}{dt}+\\dfrac{dR}{dt}=0\\Rightarrow N$ không đổi"
       ]
     },
     {
-      "de": "α = 0,002; β = 0,5; N = 1000; ban đầu S = 900, I = 100. Số người nhiễm cao nhất gần nhất với:",
+      "de": "$\\alpha=0{,}002$; $\\beta=0{,}5$; $N=1000$; ban đầu $S=900$, $I=100$. Số người nhiễm cao nhất gần nhất với:",
       "lua_chon": [
-        "A. 430",
-        "B. 250",
-        "C. 570",
-        "D. 1000"
+        "A. $430$",
+        "B. $250$",
+        "C. $570$",
+        "D. $1000$"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "β/α = 0,5 / 0,002 = 250",
-        "αS₀/β = 3,6 nên ln 3,6 ≈ 1,281",
-        "I_max = 1000 − 250 × 2,281 ≈ 430"
+        "$\\dfrac{\\beta}{\\alpha}=\\dfrac{0{,}5}{0{,}002}=250$",
+        "$\\dfrac{\\alpha S_0}{\\beta}=3{,}6\\Rightarrow\\ln 3{,}6\\approx1{,}281$",
+        "$I_{\\max}=1000-250\\cdot2{,}281\\approx430$"
       ]
     }
   ],
   "the_on": {
     "tex": [
-      "S_{\\text{peak}}=\\frac{\\beta}{\\alpha},\\quad \\frac{dI}{dS}=-1+\\frac{\\beta}{\\alpha S}",
-      "\\frac{dS}{dt}=\\mu N(1-p)-\\alpha SI-\\mu S"
+      "S_{\\text{peak}}=\\dfrac{\\beta}{\\alpha},\\quad \\dfrac{dI}{dS}=-1+\\dfrac{\\beta}{\\alpha S}",
+      "\\dfrac{dS}{dt}=\\mu N(1-p)-\\alpha SI-\\mu S"
     ],
     "meo": [
-      "Đỉnh dịch: S = β/α, không phụ thuộc số nhiễm ban đầu.",
-      "Dịch chỉ bùng khi S₀ > β/α. Nếu không thì I chỉ giảm.",
-      "Có sinh và tử bằng nhau, N không đổi. Kiểm tra bằng cách cộng dS + dI + dR = 0."
+      "Đỉnh dịch $S=\\dfrac{\\beta}{\\alpha}$ (không phụ thuộc $I_0$).",
+      "Dịch chỉ bùng khi $S_0>\\dfrac{\\beta}{\\alpha}$; ngược lại $I$ giảm ngay.",
+      "Kiểm bảo toàn: cộng $dS+dI+dR$ phải bằng $0$."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Thế số cho α, β để loại đáp án sai đơn vị: S_peak phải là một số người, nhỏ hơn N, và làm αS − β = 0.",
+      "meo": "Thế số $\\alpha, \\beta$: $S_{\\text{peak}}$ phải cỡ số người ($<N$) và làm $\\alpha S-\\beta=0$.",
       "lam": [
-        "α = 0,002, β = 0,5, N = 1000: A = α/β = 0,004 (không phải số người), D = Nα/β = 4, loại",
-        "C = N − β/α = 750: 0,002 × 750 − 0,5 = 1 ≠ 0, loại",
-        "B = β/α = 250: 0,002 × 250 − 0,5 = 0, chọn B"
+        "$\\alpha=0{,}002, \\beta=0{,}5, N=1000$: A $=0{,}004$, D $=4$ → loại",
+        "C $=750$: $0{,}002\\cdot750-0{,}5=1\\ne0$ → loại",
+        "B $=250$: $0{,}002\\cdot250-0{,}5=0$ → chọn B"
       ],
-      "khi_sai": "Bài hỏi đơn vị khác (tỉ lệ thay vì số người) thì làm lại đơn vị."
+      "khi_sai": "Đề đổi sang tỉ lệ ($S/N$) thì đổi lại đơn vị."
     },
     {
-      "meo": "Số người nhiễm cao nhất: I_max = N − S_peak × (1 + ln(S₀ ÷ S_peak)), với S_peak = β/α và N = S₀ + I₀.",
+      "meo": "Công thức $I_{\\max}=N-S_{\\text{peak}}\\left(1+\\ln\\dfrac{S_0}{S_{\\text{peak}}}\\right)$, với $S_{\\text{peak}}=\\dfrac{\\beta}{\\alpha}$.",
       "lam": [
-        "S_peak = 0,5 ÷ 0,002 = 250",
-        "I_max = 1000 − 250 × (1 + ln 3,6) = 429,8",
-        "Gần nhất là 430, chọn A"
+        "$S_{\\text{peak}}=\\dfrac{0{,}5}{0{,}002}=250$",
+        "$I_{\\max}=1000-250(1+\\ln 3{,}6)=429{,}8$",
+        "Gần nhất là $430$ → chọn A"
       ],
-      "khi_sai": "Chỉ dùng khi không có sinh, tử, vắc-xin. Có thêm thì phải giải lại."
+      "khi_sai": "Không dùng khi có thêm sinh, tử hoặc tiêm vắc-xin."
     }
   ],
   "casio": {
     "may": "fx-580VN X",
     "phim": [
-      "MENU 1, nhập: 1000 - 250 × ( 1 + ln ( 900 ÷ 250 ) ) rồi = → 429.7665",
-      "S_peak = β ÷ α: nhập 0.5 ÷ 0.002 = → 250",
-      "Nếu S₀ < S_peak thì dịch không bùng, I chỉ giảm"
+      "MENU 1: $1000-250\\times(1+\\ln(900\\div250))=429{,}7665$",
+      "$S_{\\text{peak}}=\\dfrac{\\beta}{\\alpha}=0{,}5\\div0{,}002=250$",
+      "Nếu $S_0<S_{\\text{peak}}$ thì dịch không bùng, $I$ chỉ giảm"
     ],
     "kiem": "chưa kiểm trên máy thật"
   }

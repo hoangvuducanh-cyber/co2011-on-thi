@@ -8,171 +8,171 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": true,
   "video": {
-    "da": "Video 03: một câu ao cá (500 con, gấp đôi sau 6 tháng) và phân rã 40%/ngày.",
-    "thieu": "Lãi liên tục e^(kt), còn x%, nửa đời, so hai quần thể, liên tục và rời rạc."
+    "da": "Video 03: ao cá ($500$ con, gấp đôi sau $6$ tháng) và phân rã $40\\%$/ngày.",
+    "thieu": "Lãi liên tục $e^{kt}$, còn $x\\%$, chu kỳ bán rã, so hai quần thể, liên tục vs rời rạc."
   },
   "de": {
-    "text": "Giả sử quần thể cá tăng theo hàm mũ. Một cái ao ban đầu nuôi 1000 con cá. Biết rằng sau 1 năm, trong ao có 2500 con cá. Người chủ sẽ cho phép bạn bè và hàng xóm câu cá trên ao của mình sau khi số lượng cá đạt 10000 con. Khi nào bạn bè của chủ sở hữu sẽ được phép câu cá?",
+    "text": "Giả sử quần thể cá tăng theo hàm mũ. Một cái ao ban đầu nuôi $1000$ con cá. Biết rằng sau $1$ năm, trong ao có $2500$ con cá. Người chủ sẽ cho phép bạn bè và hàng xóm câu cá trên ao của mình sau khi số lượng cá đạt $10000$ con. Khi nào bạn bè của chủ sở hữu sẽ được phép câu cá?",
     "lua_chon": [
-      "A. 2 năm sau.",
-      "B. 29 tháng sau.",
-      "C. 31 tháng sau.",
+      "A. $2$ năm sau.",
+      "B. $29$ tháng sau.",
+      "C. $31$ tháng sau.",
       "D. Phương án khác."
     ],
     "dap_an": "C",
     "nguon": "HK233 mã 2331 câu 24",
-    "ghi_chu": "Đề HK233 không có key chính thức. C là kết quả tự giải: 30,16 tháng, làm tròn lên 31 vì hỏi lúc \"đạt\"."
+    "ghi_chu": "Đề HK233 không có key chính thức. C là tự giải: $30{,}16$ tháng → làm tròn lên $31$ vì hỏi lúc \"đạt\"."
   },
   "de_khac": [
     {
-      "text": "Giả sử số lượng dân số y của một quần thể tăng theo mô hình dy/dt = ky(t), trong đó k là hằng số và t để chỉ số năm. Nếu dân số tăng gấp đôi mỗi 20 năm thì giá trị của k là",
+      "text": "Giả sử số lượng dân số $y$ của một quần thể tăng theo mô hình $\\dfrac{dy}{dt}=k\\,y(t)$, trong đó $k$ là hằng số và $t$ để chỉ số năm. Nếu dân số tăng gấp đôi mỗi $20$ năm thì giá trị của $k$ là",
       "lua_chon": [
-        "A. 0,235.",
-        "B. 0,069.",
-        "C. 0,301.",
-        "D. 0,035."
+        "A. $0{,}235$.",
+        "B. $0{,}069$.",
+        "C. $0{,}301$.",
+        "D. $0{,}035$."
       ],
       "dap_an": "D",
       "nguon": "HK233 mã 2331 câu 11 (key tự giải)",
       "loi_giai": [
-        "y = y0·e^(kt), 2 = e^(20k)",
-        "k = ln2/20 = 0,0347"
+        "$y=y_0 e^{kt}$, $2=e^{20k}$",
+        "$k=\\dfrac{\\ln 2}{20}=0{,}0347$"
       ]
     },
     {
-      "text": "Giả sử phương trình phân rã của một chất phóng xạ được biết đến là y = y0·e^(−0,03t), với t là số ngày. Hỏi sẽ mất bao lâu để lượng chất phân hủy chỉ còn 40% khối lượng gốc của nó?",
+      "text": "Giả sử phương trình phân rã của một chất phóng xạ được biết đến là $y=y_0 e^{-0{,}03t}$, với $t$ là số ngày. Hỏi sẽ mất bao lâu để lượng chất phân hủy chỉ còn $40\\%$ khối lượng gốc của nó?",
       "lua_chon": [
-        "A. 30,5 ngày.",
-        "B. 52,8 ngày.",
-        "C. 13,3 ngày.",
+        "A. $30{,}5$ ngày.",
+        "B. $52{,}8$ ngày.",
+        "C. $13{,}3$ ngày.",
         "D. Phương án khác."
       ],
       "dap_an": "A",
       "nguon": "HK233 mã 2331 câu 17 (key tự giải)",
       "loi_giai": [
-        "e^(−0,03t) = 0,4",
-        "t = ln(0,4)/(−0,03) = 30,54"
+        "$e^{-0{,}03t}=0{,}4$",
+        "$t=\\dfrac{\\ln(0{,}4)}{-0{,}03}=30{,}54$"
       ]
     },
     {
-      "text": "Trong một đợt dịch bệnh, giả sử số người bị nhiễm bệnh bất cứ lúc nào cũng tăng theo thời gian liên tục. Nếu 500 người bị nhiễm khi dịch bệnh được phát hiện lần đầu tiên và 1000 người bị nhiễm 10 ngày sau đó, thì có khoảng bao nhiêu người bị nhiễm 15 ngày sau khi dịch bệnh được phát hiện lần đầu tiên?",
+      "text": "Trong một đợt dịch bệnh, giả sử số người bị nhiễm bệnh bất cứ lúc nào cũng tăng theo thời gian liên tục. Nếu $500$ người bị nhiễm khi dịch bệnh được phát hiện lần đầu tiên và $1000$ người bị nhiễm $10$ ngày sau đó, thì có khoảng bao nhiêu người bị nhiễm $15$ ngày sau khi dịch bệnh được phát hiện lần đầu tiên?",
       "lua_chon": [
-        "A. 1343 người.",
-        "B. 1415 người.",
-        "C. 1621 người.",
+        "A. $1343$ người.",
+        "B. $1415$ người.",
+        "C. $1621$ người.",
         "D. Phương án khác."
       ],
       "dap_an": "B",
       "nguon": "HK233 mã 2331 câu 18 (key tự giải)",
       "loi_giai": [
-        "Gấp đôi mỗi 10 ngày: P = 500·2^(t/10)",
-        "P(15) = 500·2^1,5 = 1414,2, gần 1415 nhất"
+        "Gấp đôi mỗi $10$ ngày: $P=500\\cdot2^{t/10}$",
+        "$P(15)=500\\cdot2^{1{,}5}=1414{,}2\\approx1415$"
       ]
     },
     {
-      "text": "Lượng dự trữ dầu của một quốc gia giảm theo tỷ lệ không đổi, k > 0, biết dN/dt = −kN trong đó N(t) là số thùng dầu còn lại sau t năm. Hỏi sau bao lâu lượng dữ trữ dầu giảm xuống còn một nửa mức hiện tại?",
+      "text": "Lượng dự trữ dầu của một quốc gia giảm theo tỷ lệ không đổi, $k>0$, biết $\\dfrac{dN}{dt}=-kN$ trong đó $N(t)$ là số thùng dầu còn lại sau $t$ năm. Hỏi sau bao lâu lượng dữ trữ dầu giảm xuống còn một nửa mức hiện tại?",
       "lua_chon": [
-        "A. k·ln(2)",
-        "B. e^(2/k).",
-        "C. ln(2)/k",
+        "A. $k\\ln(2)$",
+        "B. $e^{2/k}$.",
+        "C. $\\dfrac{\\ln(2)}{k}$",
         "D. Phương án khác."
       ],
       "dap_an": "C",
       "nguon": "HK233 mã 2331 câu 21 (key tự giải)",
       "loi_giai": [
-        "N = N0·e^(−kt) = N0/2",
-        "t = ln2/k"
+        "$N=N_0 e^{-kt}=\\dfrac{N_0}{2}$",
+        "$t=\\dfrac{\\ln 2}{k}$"
       ]
     },
     {
-      "text": "Trong thành phố Công Nghệ, TS.Sáng Tạo bắt đầu với một quần thể 1000 vi khuẩn, số lượng này tăng gấp ba mỗi 6 giờ. Trong khi đó, TS.Tiến Bộ bắt đầu với một quần thể khác gồm 3375 vi khuẩn và số lượng này tăng gấp đôi mỗi 6 giờ. Họ so sánh xem quần thể của ai đạt số lượng cao nhất trong một khung thời gian nhất định. Phát biểu nào sau đây là đúng?",
+      "text": "Trong thành phố Công Nghệ, TS.Sáng Tạo bắt đầu với một quần thể $1000$ vi khuẩn, số lượng này tăng gấp ba mỗi $6$ giờ. Trong khi đó, TS.Tiến Bộ bắt đầu với một quần thể khác gồm $3375$ vi khuẩn và số lượng này tăng gấp đôi mỗi $6$ giờ. Họ so sánh xem quần thể của ai đạt số lượng cao nhất trong một khung thời gian nhất định. Phát biểu nào sau đây là đúng?",
       "lua_chon": [
-        "A. Sau 30 giờ, cả hai quần thể sẽ vượt mức 200000 vi khuẩn.",
-        "B. Sau 18 giờ, Sáng Tạo đạt 27000, Tiến Bộ đạt 100000.",
-        "C. Quần thể TS.Tiến Bộ vẫn lớn hơn quần thể TS.Sáng Tạo sau 15 giờ.",
-        "D. Sau 18 giờ hai quần thể bằng nhau (27000), sau 24 giờ Tiến Bộ đạt 81000."
+        "A. Sau $30$ giờ, cả hai quần thể sẽ vượt mức $200000$ vi khuẩn.",
+        "B. Sau $18$ giờ, Sáng Tạo đạt $27000$, Tiến Bộ đạt $100000$.",
+        "C. Quần thể TS.Tiến Bộ vẫn lớn hơn quần thể TS.Sáng Tạo sau $15$ giờ.",
+        "D. Sau $18$ giờ hai quần thể bằng nhau ($27000$), sau $24$ giờ Tiến Bộ đạt $81000$."
       ],
       "dap_an": "C",
       "nguon": "HK241 mã 4101 câu 22 (mã 4111 câu 4, key chính thức C)",
       "loi_giai": [
-        "Hai bằng nhau lúc 18 giờ: 1000·27 = 3375·8 = 27000",
-        "Lúc 15 giờ: 15588 (Sáng Tạo) < 19092 (Tiến Bộ), C đúng; A, B, D sai"
+        "Bằng nhau tại $18$ giờ: $1000\\cdot27=3375\\cdot8=27000$",
+        "Tại $15$ giờ: $15588$ (Sáng Tạo) $< 19092$ (Tiến Bộ) → C đúng"
       ]
     },
     {
-      "text": "Một doanh nghiệp vận tải có 9 xe buýt và 840 khách hàng. Doanh nghiệp dự tính mỗi xe có thể phục vụ tối đa 100 khách hàng. Biết rằng lượng khách hàng đi xe buýt chiếm 5% dân số khu vực và dân số thì tăng liên tục theo một tỉ lệ cố định và sẽ tăng gấp đôi sau 5 năm. Đâu là số lượng xe buýt mà hãng phải bổ sung sau 100 tháng để phục vụ đầy đủ các khách hàng?",
+      "text": "Một doanh nghiệp vận tải có $9$ xe buýt và $840$ khách hàng. Doanh nghiệp dự tính mỗi xe có thể phục vụ tối đa $100$ khách hàng. Biết rằng lượng khách hàng đi xe buýt chiếm $5\\%$ dân số khu vực và dân số thì tăng liên tục theo một tỉ lệ cố định và sẽ tăng gấp đôi sau $5$ năm. Đâu là số lượng xe buýt mà hãng phải bổ sung sau $100$ tháng để phục vụ đầy đủ các khách hàng?",
       "lua_chon": [
-        "A. 18",
-        "B. 27",
-        "C. 14",
-        "D. 5"
+        "A. $18$",
+        "B. $27$",
+        "C. $14$",
+        "D. $5$"
       ],
       "dap_an": "A",
       "nguon": "HK231 mã 1821 câu 6 (key chính thức A)",
       "loi_giai": [
-        "Khách = 840·2^(100/60) = 2666,8, cần 27 xe",
-        "Thêm 27 − 9 = 18"
+        "Khách $=840\\cdot2^{100/60}=2666{,}8\\Rightarrow$ cần $27$ xe",
+        "Bổ sung: $27-9=18$"
       ]
     },
     {
-      "text": "Giả sử quần thể cá tăng theo hàm mũ. Một cái ao ban đầu nuôi 500 con cá. Biết rằng sau 6 tháng, trong ao có 1000 con cá. Người chủ sẽ cho phép bạn bè và hàng xóm câu cá trên ao của mình sau khi số lượng cá đạt 10.000 con. Khi nào bạn bè của chủ sở hữu sẽ được phép câu cá?",
+      "text": "Giả sử quần thể cá tăng theo hàm mũ. Một cái ao ban đầu nuôi $500$ con cá. Biết rằng sau $6$ tháng, trong ao có $1000$ con cá. Người chủ sẽ cho phép bạn bè và hàng xóm câu cá trên ao của mình sau khi số lượng cá đạt $10.000$ con. Khi nào bạn bè của chủ sở hữu sẽ được phép câu cá?",
       "lua_chon": [
-        "A. 2 năm sau.",
-        "B. 25 tháng sau.",
-        "C. 26 tháng sau.",
-        "D. 27 tháng sau."
+        "A. $2$ năm sau.",
+        "B. $25$ tháng sau.",
+        "C. $26$ tháng sau.",
+        "D. $27$ tháng sau."
       ],
       "dap_an": "C",
       "nguon": "HK231 mã 1821 câu 10 (key chính thức C)",
       "loi_giai": [
-        "Gấp đôi mỗi 6 tháng: 500·2^(m/6) = 10000",
-        "m = 6·log2(20) = 25,93, làm tròn lên 26"
+        "Gấp đôi mỗi $6$ tháng: $500\\cdot2^{m/6}=10000$",
+        "$m=6\\log_2(20)=25{,}93$ → làm tròn lên $26$"
       ]
     },
     {
-      "text": "Giả sử một quần thể loài nào đó đang tăng trưởng với tốc độ liên tục để số lượng tăng lên được gấp ba cứ sau 20 năm. Hỏi phải mất bao lâu để số lượng cá thể của loài đó tăng gấp đôi?",
+      "text": "Giả sử một quần thể loài nào đó đang tăng trưởng với tốc độ liên tục để số lượng tăng lên được gấp ba cứ sau $20$ năm. Hỏi phải mất bao lâu để số lượng cá thể của loài đó tăng gấp đôi?",
       "lua_chon": [
-        "A. 13,3 năm.",
-        "B. 12,6 năm.",
-        "C. 11,6 năm.",
-        "D. 12,2 năm."
+        "A. $13{,}3$ năm.",
+        "B. $12{,}6$ năm.",
+        "C. $11{,}6$ năm.",
+        "D. $12{,}2$ năm."
       ],
       "dap_an": "B",
       "nguon": "quiz 15 câu, câu 2 và câu 13 (key tự giải)",
       "loi_giai": [
-        "e^(20k) = 3, k = ln3/20",
-        "t = ln2/k = 20·ln2/ln3 = 12,62"
+        "$e^{20k}=3\\Rightarrow k=\\dfrac{\\ln 3}{20}$",
+        "$t=\\dfrac{\\ln 2}{k}=\\dfrac{20\\ln 2}{\\ln 3}=12{,}62$"
       ]
     }
   ],
   "nhan_dang": [
-    "\"hàm mũ\", \"tăng liên tục\", dy/dt = ky, \"gấp đôi/gấp ba sau ... năm\"",
-    "Hỏi k, thời gian gấp đôi, ngày còn x%, hoặc so hai quần thể"
+    "\"hàm mũ\", \"tăng liên tục\", $\\dfrac{dy}{dt}=k\\,y$, \"gấp đôi/gấp ba sau $\\dots$ năm\"",
+    "Hỏi $k$, chu kỳ gấp đôi, lúc còn $x\\%$, hoặc so hai quần thể"
   ],
   "hieu_sau": {
     "vi_von": {
-      "hinh": "Tế bào chia đôi đều đặn, mỗi lần một hàng mới",
+      "hinh": "Tế bào chia đôi đều đặn qua từng thế hệ",
       "anh_xa": [
         [
           "số tế bào ban đầu",
-          "P0"
+          "$P_0$"
         ],
         [
-          "mỗi hàng nhân đôi",
-          "nhân e^k mỗi năm"
+          "mỗi năm nhân cùng hệ số",
+          "$e^k$"
         ],
         [
-          "thời gian giữa hai hàng",
-          "thời gian gấp đôi ln2/k"
+          "thời gian nhân đôi",
+          "$T_2=\\dfrac{\\ln 2}{k}$"
         ],
         [
-          "số hàng cần để đạt ngưỡng",
-          "t = ln(P/P0)/k"
+          "thời gian đạt ngưỡng $P$",
+          "$t=\\dfrac{\\ln(P/P_0)}{k}$"
         ]
       ],
-      "het_dung": "Thật ra tế bào chậm dần khi chật chỗ, đó là logistic"
+      "het_dung": "Thực tế tế bào chậm dần khi hết chỗ (logistic)."
     },
-    "truc_giac": "Tăng mũ thì tỉ lệ tăng không đổi: cùng khoảng thời gian, số lượng nhân cùng một hệ số.",
+    "truc_giac": "Tăng mũ giữ tỉ lệ tăng không đổi: cùng $\\Delta t$, số lượng nhân cùng một hệ số.",
     "cong_thuc": [
       "P(\\htmlClass{k-n}{t})=\\htmlClass{k-a0}{P_0}\\,e^{\\htmlClass{k-r}{k}t},\\quad k=\\dfrac{\\ln(P_1/P_0)}{t_1}",
       "t=\\dfrac{\\ln(P/P_0)}{k},\\quad T_{2}=\\dfrac{\\ln 2}{k},\\quad r=e^{k}"
@@ -180,7 +180,7 @@
   },
   "buoc": [
     {
-      "y": "Mô hình mũ, tìm k từ mốc 1 năm.",
+      "y": "Mô hình mũ: tìm $k$ từ mốc $1$ năm.",
       "tex": "P(\\htmlClass{k-n}{t})=\\htmlClass{k-a0}{P_0}e^{\\htmlClass{k-r}{k}t}:\\;2500=1000e^{k}\\Rightarrow k=\\ln 2{,}5\\approx0{,}9163",
       "ky_hieu": {
         "t": "thời gian, đơn vị năm",
@@ -190,74 +190,74 @@
       }
     },
     {
-      "y": "Đặt P = 10000, chia hai vế cho 1000.",
+      "y": "Đặt $P=10000$, chia hai vế cho $1000$.",
       "tex": "10000=1000\\,e^{kt}\\;\\Rightarrow\\;e^{kt}=10",
       "ky_hieu": {}
     },
     {
-      "y": "Lấy ln hai vế, chia cho k.",
-      "tex": "t=\\dfrac{\\ln 10}{\\ln 2{,}5}\\approx 2,513\\text{ năm}\\approx 30,16\\text{ tháng}",
+      "y": "Lấy $\\ln$ hai vế rồi chia $k$.",
+      "tex": "t=\\dfrac{\\ln 10}{\\ln 2{,}5}\\approx 2{,}513\\text{ năm}\\approx 30{,}16\\text{ tháng}",
       "ky_hieu": {}
     },
     {
-      "y": "Hỏi lúc \"đạt\" thì làm tròn lên: kiểm tháng 30 và 31.",
+      "y": "Hỏi lúc \"đạt\" → làm tròn lên $31$ tháng (chọn C).",
       "tex": "P(30)\\approx 9882<10000\\le P(31)\\approx 10666\\;\\Rightarrow\\;31\\text{ tháng, chọn C}",
       "ky_hieu": {}
     }
   ],
   "bay": [
     {
-      "sai": "Làm tròn xuống 30,16 tháng thành 30 tháng",
-      "dung": "P(30) = 9882 chưa đủ, phải 31 tháng",
-      "lech": "1 tháng",
-      "mat_diem": "Lúc \"đạt\" mà còn thiếu 118 con thì chưa đạt"
+      "sai": "Làm tròn xuống $30{,}16$ thành $30$ tháng",
+      "dung": "$P(30)=9882$ chưa đủ $\\Rightarrow31$ tháng",
+      "lech": "$1$ tháng",
+      "mat_diem": "Lúc \"đạt\" mà thiếu $118$ con là chưa đạt."
     },
     {
-      "sai": "Lấy k = 1,5 (tăng 150%): t = ln10/1,5 ≈ 18,4 tháng",
-      "dung": "k = ln2,5 = 0,916: t = 30,2 tháng",
-      "lech": "11,7 tháng",
-      "mat_diem": "Tăng 2,5 lần là e^k = 2,5, k phải là ln 2,5"
+      "sai": "Lấy $k=1{,}5$ (tăng $150\\%$): $t=\\dfrac{\\ln 10}{1{,}5}\\approx18{,}4$ tháng",
+      "dung": "$k=\\ln 2{,}5=0{,}916\\Rightarrow t=30{,}2$ tháng",
+      "lech": "$11{,}7$ tháng",
+      "mat_diem": "Tăng $2{,}5$ lần là $e^k=2{,}5$, nên $k=\\ln 2{,}5$."
     },
     {
-      "sai": "\"Gấp ba mỗi 20 năm\" mà lấy k = ln2/20: gấp đôi sau 20 năm",
-      "dung": "k = ln3/20, gấp đôi sau 12,6 năm",
-      "lech": "7,4 năm",
-      "mat_diem": "Đọc lộn gấp ba thành gấp đôi"
+      "sai": "\"Gấp ba mỗi $20$ năm\" mà dùng $k=\\dfrac{\\ln 2}{20}$",
+      "dung": "$k=\\dfrac{\\ln 3}{20}$, thời gian gấp đôi $=12{,}6$ năm",
+      "lech": "$7{,}4$ năm",
+      "mat_diem": "Đọc nhầm gấp ba thành gấp đôi."
     },
     {
-      "sai": "Bỏ ln: 0,4/0,03 = 13,3 ngày",
-      "dung": "ln(0,4)/(−0,03) = 30,5 ngày",
-      "lech": "17,2 ngày",
-      "mat_diem": "13,3 là một đáp án nhiễu có sẵn trong đề"
+      "sai": "Bỏ $\\ln$: $\\dfrac{0{,}4}{0{,}03}=13{,}3$ ngày",
+      "dung": "$\\dfrac{\\ln(0{,}4)}{-0{,}03}=30{,}5$ ngày",
+      "lech": "$17{,}2$ ngày",
+      "mat_diem": "$13{,}3$ nằm ngay trong các đáp án nhiễu."
     }
   ],
   "bien_the": [
     {
-      "de": "Dân số gấp đôi mỗi 20 năm. Nếu mô hình rời rạc P(n+1) = r·P(n) theo năm thì r bằng",
+      "de": "Dân số gấp đôi mỗi $20$ năm. Nếu mô hình rời rạc $P(n+1)=r\\,P(n)$ theo năm thì $r$ bằng",
       "lua_chon": [
-        "A. 1,0347",
-        "B. 1,0353",
-        "C. 1,0500",
-        "D. 1,0693"
+        "A. $1{,}0347$",
+        "B. $1{,}0353$",
+        "C. $1{,}0500$",
+        "D. $1{,}0693$"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "r^20 = 2, r = 2^(1/20) = 1,03526",
-        "1 + ln2/20 = 1,0347 là k liên tục cộng 1, không đúng"
+        "$r^{20}=2\\Rightarrow r=2^{1/20}=1{,}03526$",
+        "$1+\\dfrac{\\ln 2}{20}=1{,}0347$ là $1+k$ (sai dạng)"
       ]
     },
     {
-      "de": "Quần thể X có 2000 con, gấp ba mỗi 3 giờ. Quần thể Y có 6750 con, gấp đôi mỗi 3 giờ. Hai quần thể bằng nhau lúc nào?",
+      "de": "Quần thể $X$ có $2000$ con, gấp ba mỗi $3$ giờ. Quần thể $Y$ có $6750$ con, gấp đôi mỗi $3$ giờ. Hai quần thể bằng nhau lúc nào?",
       "lua_chon": [
-        "A. 6 giờ",
-        "B. 9 giờ",
-        "C. 12 giờ",
-        "D. 15 giờ"
+        "A. $6$ giờ",
+        "B. $9$ giờ",
+        "C. $12$ giờ",
+        "D. $15$ giờ"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "2000·3^m = 6750·2^m, (3/2)^m = 3,375 = 1,5^3",
-        "m = 3 chu kỳ, 9 giờ: cả hai bằng 54000"
+        "$2000\\cdot3^m=6750\\cdot2^m\\Rightarrow\\left(\\dfrac{3}{2}\\right)^m=3{,}375=1{,}5^3$",
+        "$m=3$ chu kỳ $=9$ giờ (cùng bằng $54000$)"
       ]
     }
   ],
@@ -268,38 +268,38 @@
       "\\text{rời rạc: }r=e^{k}\\;\\Leftrightarrow\\;k=\\ln r"
     ],
     "meo": [
-      "\"Đạt\" hoặc \"vượt\": làm tròn lên rồi thử lại hai mốc.",
-      "\"Gấp đôi mỗi T\": viết P = P0·2^(t/T), khỏi tìm k.",
-      "Phân rã: k âm, ln của số nhỏ hơn 1 cũng âm, chia ra dương.",
-      "Chuỗi nhân: so sánh bằng cách xét tỉ số hai quần thể."
+      "\"Đạt\" / \"vượt\": làm tròn lên rồi thử lại.",
+      "\"Gấp đôi mỗi $T$\": viết $P=P_0\\cdot2^{t/T}$, khỏi tìm $k$.",
+      "Phân rã: $k<0$ và $\\ln(x)<0\\Rightarrow t>0$.",
+      "So hai quần thể: lập tỉ số hai vế."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Thế mốc thời gian của đáp án vào P = 1000 × 2,5^(năm). Mốc nào vừa vượt 10000 thì chọn.",
+      "meo": "Thế đáp án vào $P=1000\\cdot2{,}5^{t}$ xem mốc nào vừa vượt $10000$.",
       "lam": [
-        "2 năm: 1000 × 2,5² = 6250, chưa đủ, loại A",
-        "29 tháng = 2,4167 năm: 1000 × 2,5^2,4167 ≈ 9156, chưa đủ, loại B",
-        "31 tháng: ≈ 10666 ≥ 10000, chọn C"
+        "$2$ năm: $1000\\cdot2{,}5^2=6250<10000$ → loại A",
+        "$29$ tháng $=2{,}4167$ năm: $1000\\cdot2{,}5^{2{,}4167}\\approx9156<10000$ → loại B",
+        "$31$ tháng: $\\approx10666\\ge10000$ → chọn C"
       ],
-      "khi_sai": "Đề hỏi 'khi nào đạt' mà đáp án có mốc dài hơn 31 tháng, phải tính thêm mốc nhỏ hơn."
+      "khi_sai": "Có nhiều mốc dài hơn $31$ tháng → phải thử thêm mốc nhỏ hơn."
     },
     {
-      "meo": "Quy đổi 'gấp k lần mỗi T' thành r = k^(1/T), rồi thế đáp án vào r^T.",
+      "meo": "Gấp $k$ lần mỗi $T\\Rightarrow r=k^{1/T}$; thế đáp án vào $r^T$.",
       "lam": [
-        "Gấp đôi mỗi 20 năm: đáp án đúng phải thỏa r^20 = 2",
-        "Thế: A 1.978, B 2.001, C 2.653, D 3.819",
-        "B ra 2,000, chọn B (1,0347 = ln 2 ÷ 20 + 1 là bẫy lấy k thay r)"
+        "Gấp đôi mỗi $20$ năm: đáp án phải thỏa $r^{20}=2$",
+        "Thế: A $1{,}978$, B $2{,}001$, C $2{,}653$, D $3{,}819$",
+        "B ra $2{,}000$ → chọn B ($1{,}0347$ là bẫy lấy $1+k$)"
       ],
-      "khi_sai": "Dùng phép tính nhiều chữ số thập phân, hai đáp án đầu chỉ lệch 0,0006."
+      "khi_sai": "Hai đáp án đầu sát nhau → giữ đủ chữ số thập phân."
     }
   ],
   "casio": {
     "may": "fx-580VN X",
     "phim": [
-      "MENU 1, nhập: ln ( 10 ) ÷ ln ( 2.5 ) rồi = → 2.5129 năm",
-      "Nhân 12: bấm × 12 = → 30.16 tháng, làm tròn lên 31 (đề hỏi 'đạt')",
-      "Kiểm r: nhập 1.0353 ^ 20 rồi = → 2.0014"
+      "MENU 1: $\\ln(10)\\div\\ln(2{,}5)=2{,}5129$ năm",
+      "Đổi tháng: $\\times12=30{,}16$ → làm tròn lên $31$",
+      "Kiểm $r$: $1{,}0353^{20}=2{,}0014$"
     ],
     "kiem": "chưa kiểm trên máy thật"
   }

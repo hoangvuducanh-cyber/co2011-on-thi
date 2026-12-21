@@ -8,38 +8,50 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": false,
   "video": {
-    "da": "Video 03 giải bậc 1; video 05 nhắc bậc cao qua quiz Q7.",
-    "thieu": "Cách tìm công thức đóng đủ 3 dạng nghiệm: phân biệt, kép, phức."
+    "da": "Video 03 giải bậc $1$; video 05 nhắc bậc cao qua quiz Q7.",
+    "thieu": "Công thức đóng đủ $3$ dạng nghiệm: phân biệt, kép, phức."
   },
   "de": {
-    "text": "Giải phương trình sai phân tuyến tính a_n = 5a_{n-1} − 6a_{n-2} với điều kiện đầu a_0 = 1, a_1 = 4. Công thức tổng quát của a_n là:",
+    "text": "Giải phương trình sai phân tuyến tính $a_n = 5a_{n-1} - 6a_{n-2}$ với điều kiện đầu $a_0 = 1$, $a_1 = 4$. Công thức tổng quát của $a_n$ là:",
     "lua_chon": [
-      "A. a_n = 2·3^n − 2^n",
-      "B. a_n = 3^n + 2^n",
-      "C. a_n = 3·2^n − 2·3^n",
-      "D. a_n = (1 + 3n)·2^n"
+      "A. $a_n = 2\\cdot 3^n - 2^n$",
+      "B. $a_n = 3^n + 2^n$",
+      "C. $a_n = 3\\cdot 2^n - 2\\cdot 3^n$",
+      "D. $a_n = (1 + 3n)\\cdot 2^n$"
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Elaydi Ch 2 (§2.2); Rosen §8.2, số liệu tự đặt",
-    "ghi_chu": "Bài mẫu chuẩn cho bậc 2 hệ số hằng, hai nghiệm thực phân biệt."
+    "ghi_chu": "Bài mẫu chuẩn cho bậc $2$ hệ số hằng, hai nghiệm thực phân biệt."
   },
   "nhan_dang": [
-    "Hệ thức có cả a_{n-1} và a_{n-2} (hoặc a_{n+2}, a_{n+1}, a_n)",
-    "Cho hai giá trị đầu a_0, a_1 rồi hỏi a_n hoặc hành vi dài hạn",
-    "Dạng thuần nhất a_n + p·a_{n-1} + q·a_{n-2} = 0"
+    "Hệ thức có cả $a_{n-1}$ và $a_{n-2}$ (hoặc $a_{n+2}, a_{n+1}, a_n$).",
+    "Cho $a_0, a_1$, hỏi $a_n$ hoặc hành vi dài hạn.",
+    "Dạng thuần nhất $a_n + p\\,a_{n-1} + q\\,a_{n-2} = 0$."
   ],
   "hieu_sau": {
     "vi_von": {
-      "hinh": "Hai cây cầu thời gian đưa thế hệ n−1 và n−2 sang thế hệ n",
+      "hinh": "Hai cây cầu đưa thế hệ $n-1$ và $n-2$ sang thế hệ $n$",
       "anh_xa": [
-        ["chuyển vế lập đa thức", "tìm tỉ lệ nhân mỗi bước λ"],
-        ["hai nghiệm phân biệt", "hai nhịp tăng λ_1^n và λ_2^n chồng lên nhau"],
-        ["nghiệm kép (Δ = 0)", "phải nhân thêm n để không trùng hai nhịp"],
-        ["nghiệm phức (Δ < 0)", "vừa phóng to theo R^n vừa quay nên dao động"]
+        [
+          "chuyển vế lập đa thức",
+          "tìm tỉ lệ nhân mỗi bước $\\lambda$"
+        ],
+        [
+          "hai nghiệm phân biệt",
+          "hai nhịp $\\lambda_1^n$ và $\\lambda_2^n$ chồng nhau"
+        ],
+        [
+          "nghiệm kép ($\\Delta = 0$)",
+          "nhân thêm $n$ tránh trùng nhịp"
+        ],
+        [
+          "nghiệm phức ($\\Delta < 0$)",
+          "phóng theo $R^n$ và quay dao động"
+        ]
       ],
-      "het_dung": "Nếu vế phải có thêm hằng số hay hàm theo n, phải cộng thêm nghiệm riêng."
+      "het_dung": "Vế phải có hằng số hay hàm theo $n$ thì phải cộng nghiệm riêng."
     },
-    "truc_giac": "Thử nghiệm dạng λ^n biến phương trình sai phân thành phương trình bậc hai quen thuộc.",
+    "truc_giac": "Thử $a_n = \\lambda^n$ biến sai phân bậc $2$ thành phương trình bậc hai.",
     "cong_thuc": [
       "a_n+p\\,a_{n-1}+q\\,a_{n-2}=0\\ \\Rightarrow\\ \\htmlClass{k-r}{\\lambda}^2+p\\htmlClass{k-r}{\\lambda}+q=0",
       "\\Delta>0:\\ c_1\\lambda_1^n+c_2\\lambda_2^n\\quad|\\quad \\Delta=0:\\ (c_1+c_2\\htmlClass{k-n}{n})\\lambda^n"
@@ -47,35 +59,35 @@
   },
   "buoc": [
     {
-      "y": "Chuyển tất cả sang một vế, thay a_{n-k} thành λ^(2-k) được phương trình đặc trưng.",
+      "y": "Chuyển sang một vế, thay $a_{n-k} \\to \\lambda^{2-k}$ lập phương trình đặc trưng.",
       "tex": "\\htmlClass{k-r}{\\lambda}^2-5\\htmlClass{k-r}{\\lambda}+6=0\\;\\Rightarrow\\;\\lambda_1=2,\\;\\lambda_2=3",
       "ky_hieu": {
         "r": "nghiệm đặc trưng"
       }
     },
     {
-      "y": "Hai nghiệm thực phân biệt (Δ = 1 > 0) nên nghiệm tổng quát là tổng hai hàm mũ.",
+      "y": "$\\Delta = 1 > 0$ (hai nghiệm phân biệt): tổng hai hàm mũ.",
       "tex": "\\htmlClass{k-q}{a_n}=c_1\\cdot\\htmlClass{k-r}{2}^n+c_2\\cdot\\htmlClass{k-r}{3}^n",
       "ky_hieu": {
         "q:a_n": "nghiệm tổng quát"
       }
     },
     {
-      "y": "Thay n = 0 và n = 1 từ giả thiết để lập hệ hai ẩn c_1, c_2.",
+      "y": "Thay $n=0, n=1$ lập hệ giải $c_1, c_2$.",
       "tex": "\\begin{cases}c_1+c_2=\\htmlClass{k-a0}{1}\\\\2c_1+3c_2=\\htmlClass{k-a0}{4}\\end{cases}\\;\\Rightarrow\\;c_1=-1,\\;c_2=2",
       "ky_hieu": {
         "a0": "điều kiện đầu a_0, a_1"
       }
     },
     {
-      "y": "Lắp c_1, c_2 vào công thức, thử lại n = 2 (ra 14) và n = 3 (ra 46) khớp đệ quy.",
+      "y": "Lắp $c_1, c_2$, kiểm tra $n=2$ ($14$) và $n=3$ ($46$) khớp đệ quy.",
       "tex": "\\htmlClass{k-acc}{a_n}=2\\cdot3^n-2^n\\quad(a_2=14,\\;a_3=46)",
       "ky_hieu": {
         "acc": "công thức đã kiểm khớp"
       }
     },
     {
-      "y": "Ghi nhớ cả ba nhánh nghiệm theo biệt thức Δ để không lúng túng khi gặp nghiệm kép hoặc phức.",
+      "y": "Nhớ đủ $3$ nhánh theo $\\Delta$: phân biệt, kép (nhân $n$), phức.",
       "tex": "\\Delta=0:\\,(c_1+c_2\\htmlClass{k-n}{n})\\lambda^n;\\quad \\Delta<0:\\,R^n(A\\cos n\\theta+B\\sin n\\theta)",
       "ky_hieu": {
         "n": "nhân thêm khi nghiệm kép"
@@ -84,53 +96,53 @@
   ],
   "bay": [
     {
-      "sai": "Thấy a_n = 5a_{n-1} − 6a_{n-2} giữ nguyên dấu viết λ² + 5λ − 6 = 0, ra λ = 1 và −6.",
-      "dung": "Phải chuyển sang một vế: a_n − 5a_{n-1} + 6a_{n-2} = 0 nên λ² − 5λ + 6 = 0.",
-      "lech": "Quên đổi dấu các số hạng khi chuyển từ vế phải sang vế trái.",
-      "mat_diem": "Sai ngay bước 1 làm hỏng toàn bộ nghiệm mũ phía sau."
+      "sai": "Từ $a_n = 5a_{n-1} - 6a_{n-2}$ viết luôn $\\lambda^2 + 5\\lambda - 6 = 0$.",
+      "dung": "Chuyển vế trước: $a_n - 5a_{n-1} + 6a_{n-2} = 0 \\Rightarrow \\lambda^2 - 5\\lambda + 6 = 0$.",
+      "lech": "Quên đổi dấu khi chuyển vế.",
+      "mat_diem": "Sai $\\lambda$ ngay bước $1$ làm hỏng toàn bài."
     },
     {
-      "sai": "Gặp nghiệm kép λ = 2 (như a_n = 4a_{n-1} − 4a_{n-2}) lại viết a_n = c_1·2^n + c_2·2^n.",
-      "dung": "Nghiệm kép phải nhân thêm n cho số hạng thứ hai: a_n = (c_1 + c_2·n)·2^n.",
-      "lech": "Gộp thành C·2^n chỉ có 1 ẩn, thay a_0 = 1, a_1 = 6 sẽ vô nghiệm.",
-      "mat_diem": "Thiếu chữ n làm sai cả hai hệ số hoặc không giải được hệ."
+      "sai": "Nghiệm kép $\\lambda = 2$ lại viết $a_n = c_1\\cdot 2^n + c_2\\cdot 2^n$.",
+      "dung": "Nghiệm kép phải nhân $n$: $a_n = (c_1 + c_2\\,n)\\cdot 2^n$.",
+      "lech": "Gộp thành $C\\cdot 2^n$ chỉ còn $1$ ẩn, hệ vô nghiệm.",
+      "mat_diem": "Thiếu $n$ nên không giải được hệ."
     },
     {
-      "sai": "Đề cho a_1 = 4, a_2 = 14 lại thay như n = 0, 1: c_1 + c_2 = 4, 2c_1 + 3c_2 = 14.",
-      "dung": "Chỉ số nào thay đúng n đó: 2c_1 + 3c_2 = 4 và 4c_1 + 9c_2 = 14.",
-      "lech": "Đọc nhầm điều kiện đầu bắt đầu từ 1 thành bắt đầu từ 0.",
-      "mat_diem": "Công thức lệch 1 bậc, cho kết quả a_n = −2·2^n + 6·3^n thay vì 2·3^n − 2^n."
+      "sai": "Cho $a_1=4, a_2=14$ lại thay như $n=0, 1$: $c_1+c_2=4, 2c_1+3c_2=14$.",
+      "dung": "Thay đúng chỉ số: $2c_1+3c_2=4$ và $4c_1+9c_2=14$.",
+      "lech": "Đọc nhầm chỉ số đầu $1$ thành $0$.",
+      "mat_diem": "Lệch $1$ bậc ra $-2\\cdot 2^n + 6\\cdot 3^n$."
     }
   ],
   "bien_the": [
     {
-      "de": "Giải a_n = 4a_{n-1} − 4a_{n-2} với a_0 = 1, a_1 = 6. Công thức tổng quát của a_n là:",
+      "de": "Giải $a_n = 4a_{n-1} - 4a_{n-2}$ với $a_0 = 1$, $a_1 = 6$. Công thức tổng quát của $a_n$ là:",
       "lua_chon": [
-        "A. a_n = (1 + 2n)·2^n",
-        "B. a_n = (1 + 3n)·2^n",
-        "C. a_n = 2^n + 4^n",
-        "D. a_n = (2 + n)·2^n"
+        "A. $a_n = (1 + 2n)\\cdot 2^n$",
+        "B. $a_n = (1 + 3n)\\cdot 2^n$",
+        "C. $a_n = 2^n + 4^n$",
+        "D. $a_n = (2 + n)\\cdot 2^n$"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "λ² − 4λ + 4 = 0 có nghiệm kép λ = 2",
-        "a_n = (c_1 + c_2·n)·2^n; n=0 cho c_1 = 1; n=1 cho (1 + c_2)·2 = 6 nên c_2 = 2",
-        "Kiểm tra n=2: (1+4)·4 = 20 = 4·6 − 4·1"
+        "$\\lambda^2 - 4\\lambda + 4 = 0 \\Rightarrow$ nghiệm kép $\\lambda = 2$.",
+        "$a_n = (c_1 + c_2 n)2^n$: $n=0\\Rightarrow c_1=1$; $n=1\\Rightarrow (1+c_2)2=6\\Rightarrow c_2=2$.",
+        "Kiểm $n=2$: $(1+4)\\cdot 4 = 20 = 4\\cdot 6 - 4\\cdot 1$."
       ]
     },
     {
-      "de": "Cho a_n = 2a_{n-1} − 2a_{n-2} với a_0 = 1, a_1 = 1 (nghiệm đặc trưng phức λ = 1 ± i). Giá trị a_4 bằng:",
+      "de": "Cho $a_n = 2a_{n-1} - 2a_{n-2}$ với $a_0 = 1$, $a_1 = 1$ (nghiệm $\\lambda = 1 \\pm i$). Giá trị $a_4$ bằng:",
       "lua_chon": [
-        "A. −4",
-        "B. 4",
-        "C. 0",
-        "D. 16"
+        "A. $-4$",
+        "B. $4$",
+        "C. $0$",
+        "D. $16$"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "Nghiệm λ = 1 ± i = √2(cos π/4 ± i sin π/4), dãy dao động tuần hoàn dấu",
-        "Từ công thức đóng a_n = (√2)^n·cos(nπ/4): a_4 = 4·cos(π) = −4",
-        "Tính tay kiểm tra: a_2 = 0, a_3 = −2, a_4 = 2(−2) − 2(0) = −4"
+        "$\\lambda = 1\\pm i = \\sqrt{2}(\\cos\\frac{\\pi}{4} \\pm i\\sin\\frac{\\pi}{4})$.",
+        "$a_n = (\\sqrt{2})^n\\cos\\frac{n\\pi}{4} \\Rightarrow a_4 = 4\\cos\\pi = -4$.",
+        "Tính tay: $a_2 = 0, a_3 = -2, a_4 = 2(-2) - 2(0) = -4$."
       ]
     }
   ],
@@ -140,26 +152,26 @@
       "\\Delta>0:\\ c_1\\lambda_1^n+c_2\\lambda_2^n\\quad|\\quad \\Delta=0:\\ (c_1+c_2n)\\lambda^n"
     ],
     "meo": [
-      "Chuyển hết sang trái rồi thay a_{n-k} bằng λ^(2-k) để khỏi nhầm dấu.",
-      "Về lâu dài, nghiệm có |λ| lớn nhất quyết định tốc độ tăng trưởng của a_n."
+      "Chuyển hết sang trái, thay $a_{n-k} \\to \\lambda^{2-k}$ để tránh nhầm dấu.",
+      "Dài hạn: nghiệm có $|\\lambda|$ lớn nhất quyết định tốc độ tăng $a_n$."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Thế trực tiếp n = 0, 1, 2 vào 4 đáp án để loại ngay phương án sai.",
+      "meo": "Thế $n = 0, 1, 2$ vào $4$ đáp án để loại phương án sai.",
       "lam": [
-        "Tính tay một bước nữa: a_2 = 5(4) − 6(1) = 14",
-        "Thử n = 0, 1, 2 vào A–D: chỉ A cho đúng bộ ba (1, 4, 14)"
+        "Tính thêm $a_2 = 5(4) - 6(1) = 14$",
+        "Thử $n=0,1,2$ vào A–D: chỉ A khớp $(1, 4, 14)$"
       ],
-      "khi_sai": "Không sai nếu thử đủ cả ba giá trị đầu a_0, a_1, a_2; tốn thêm vài giây nếu số mũ lớn."
+      "khi_sai": "Không sai nếu thử đủ $a_0, a_1, a_2$; hơi lâu nếu mũ lớn."
     },
     {
-      "meo": "Nhìn hệ số cuối của công thức đóng để đoán tích hai nghiệm đặc trưng.",
+      "meo": "Nhìn cơ số nghiệm đoán nghiệm đặc trưng để loại dạng sai.",
       "lam": [
-        "Thay λ = 2 hoặc 3 vào λ² − 5λ + 6 xem có bằng 0 không",
-        "Loại ngay phương án D vì chứa n·2^n (chỉ xuất hiện khi Δ = 0)"
+        "Thử $\\lambda = 2, 3$ vào $\\lambda^2 - 5\\lambda + 6 = 0$",
+        "Loại ngay D vì có $n\\cdot 2^n$ (chỉ xuất hiện khi $\\Delta = 0$)"
       ],
-      "khi_sai": "Chỉ loại được đáp án khác dạng cơ số, vẫn cần thử a_0, a_1 để phân biệt A và C."
+      "khi_sai": "Chỉ loại khác cơ số; vẫn cần thế $a_0, a_1$ tách A và C."
     }
   ]
 }

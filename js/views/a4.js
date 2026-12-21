@@ -41,15 +41,16 @@
           '<a href="#' + RENDER.esc(t.id) + '" style="font-weight:800;color:var(--acc);text-decoration:none">#' + String(t.so).padStart(2, '0') + ' · ' + RENDER.esc(t.ten) + '</a>' +
           '<button type="button" class="pill-btn" style="min-height:36px;padding:4px 10px;font-size:13px" data-a4-pin="' + RENDER.esc(t.id) + '" aria-pressed="' + isPin + '">' + (isPin ? '★ Đã ghim' : '☆ Ghim') + '</button>' +
           '</div>' +
-          (nd ? '<div><b>Nhận dạng:</b> ' + RENDER.rich(nd) + '</div>' : '') +
-          (fms.length ? '<div style="overflow-x:auto;margin:4px 0">' + fms.map(function (f) { return RENDER.tex(f, false); }).join(' · ') + '</div>' : '') +
-          (trap ? '<div><b style="color:var(--c-bad)">Bẫy:</b> ' + RENDER.rich(trap) + '</div>' : '') +
-          (tadao ? '<div><b style="color:var(--c-ok)">Mẹo:</b> ' + RENDER.rich(tadao) + '</div>' : '') +
+          (nd ? '<div class="a4-row"><span aria-hidden="true">🎯</span><div>' + RENDER.foldText(nd, { limit: 220, key: 'a4:nd:' + t.id }) + '</div></div>' : '') +
+          (fms.length ? '<div style="margin:6px 0">' + fms.map(function (f) { return RENDER.formulaCard(f, true); }).join('') + '</div>' : '') +
+          (trap ? '<div class="a4-pill is-trap"><b>⚠️ Bẫy:</b> ' + RENDER.foldText(trap, { limit: 220, key: 'a4:trap:' + t.id }) + '</div>' : '') +
+          (tadao ? '<div class="a4-pill is-tip"><b>⚡ Mẹo:</b> ' + RENDER.foldText(tadao, { limit: 220, key: 'a4:tip:' + t.id }) + '</div>' : '') +
           '</div>';
       });
 
       html += '</div>';
       container.innerHTML = html;
+      RENDER.wireFolds(container);
 
       container.querySelectorAll('[data-a4-pin]').forEach(function (b) {
         b.onclick = function () {

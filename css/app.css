@@ -23,7 +23,7 @@ code, pre, .mono, .timer-num, .pill-num, .key-cap, .tile-num {
 }
 
 .katex {
-  font-size: 1.02em;
+  font-size: 1.04em;
 }
 
 .katex-display {
@@ -49,7 +49,7 @@ button, a.btn, .nav-desktop a, .nav-mobile a, .pill-btn {
   cursor: pointer;
 }
 
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
   outline: 3px solid var(--c-a0);
   outline-offset: 2px;
 }
@@ -532,13 +532,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-weight: 800;
 }
 
-/* ===== Quiz Options & Confidence ===== */
-.q-text {
-  font-size: 16px;
-  line-height: 1.6;
+/* ===== Quiz Options, Formula Cards & Confidence ===== */
+.q-text, .prose-limit {
+  font-size: 15px;
+  line-height: 1.58;
+  max-width: 60ch;
 }
 
-.q-text p {
+.q-text p, .prose-limit p {
   margin: 0.35em 0;
 }
 
@@ -546,6 +547,53 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--hl);
   border-radius: 6px;
   padding: 1px 4px;
+}
+
+.formula-card {
+  background: color-mix(in srgb, var(--acc) 7%, var(--ssoft));
+  border: 1.5px solid var(--sline);
+  border-radius: 22px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.formula-card .formula-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+
+.formula-card .katex-display {
+  margin: 0 !important;
+  padding: 2px 0;
+}
+
+.formula-card .katex {
+  font-size: 1.25em;
+}
+
+@media (max-width: 420px) {
+  .formula-card {
+    padding: 12px 12px;
+    border-radius: 20px;
+  }
+  .formula-card .katex {
+    font-size: 1.16em;
+  }
+}
+
+.formula-card.is-compact {
+  border-radius: 18px;
+  padding: 10px 12px;
+  margin: 6px 0;
+}
+
+.formula-card.is-compact .katex {
+  font-size: 1.12em;
 }
 
 .choice-list {
@@ -556,13 +604,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .choice-btn {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   width: 100%;
   text-align: left;
   border: 0;
   border-radius: 18px;
-  padding: 12px 16px;
+  padding: 12px 14px;
   min-height: 48px;
   background: var(--ssoft);
   color: var(--sink);
@@ -576,10 +624,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .choice-btn b {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--acc) 14%, var(--spanel));
+  color: var(--acc);
   font-family: var(--font-mono);
   font-weight: 800;
-  color: var(--acc);
-  min-width: 1.3em;
+  font-size: 14px;
+}
+
+.choice-btn > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+.choice-btn > span .katex {
+  font-size: 1.06em;
 }
 
 .choice-btn.is-picked {
@@ -592,9 +658,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background: color-mix(in srgb, var(--c-ok) 18%, var(--spanel));
 }
 
+.choice-btn.is-correct b {
+  background: var(--c-ok);
+  color: #ffffff;
+}
+
 .choice-btn.is-wrong {
   box-shadow: inset 0 0 0 3px var(--c-bad);
   background: color-mix(in srgb, var(--c-bad) 16%, var(--spanel));
+}
+
+.choice-btn.is-wrong b {
+  background: var(--c-bad);
+  color: #ffffff;
 }
 
 .conf-row {
@@ -611,7 +687,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .stepper-bar input[type="range"] {
@@ -671,13 +747,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .key-cap {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 10px;
+  padding: 3px 9px;
+  border-radius: 9px;
   background: var(--spanel);
+  border: 1px solid var(--sline);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.10);
 }
 
 .trap-grid {
@@ -695,6 +772,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .trap-col {
   border-radius: 18px;
   padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .trap-col.sai {
@@ -802,6 +881,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .bar-stat-head {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
   font-size: 14px;
   font-weight: 700;
 }
@@ -842,11 +924,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .a4-item {
   background: var(--spanel);
-  border-radius: 16px;
-  padding: 10px 12px;
+  border-radius: 18px;
+  padding: 12px 14px;
   box-shadow: var(--shadow-panel);
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.48;
+  overflow: hidden;
 }
 
 .a4-item.is-pinned {
@@ -895,3 +978,331 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 #luyen-timer, #drill-timer, #main-ring-timer, [id^="bt-timer-"] { flex: 1 1 100%; min-width: 0; }
+
+/* ===== Essence Micro-cards, Step Strips, Step Rail & Folds ===== */
+.essence-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.essence-card {
+  background: var(--ssoft);
+  color: var(--sink);
+  border-radius: 18px;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.essence-card + .essence-card {
+  margin-top: 10px;
+}
+
+.essence-grid .essence-card + .essence-card {
+  margin-top: 0;
+}
+
+.essence-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.essence-ico {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  background: var(--spanel);
+  box-shadow: 0 2px 6px rgba(30, 20, 50, 0.08);
+}
+
+.essence-title {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.4;
+  max-width: 60ch;
+}
+
+.essence-body {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.essence-card.is-detect {
+  background: var(--ssoft);
+  border-color: color-mix(in srgb, var(--acc) 22%, transparent);
+}
+
+.essence-card.is-formula {
+  background: color-mix(in srgb, var(--acc) 7%, var(--ssoft));
+  border-color: var(--sline);
+}
+
+.essence-card.is-trap {
+  background: color-mix(in srgb, var(--c-bad) 10%, var(--spanel));
+  border-color: color-mix(in srgb, var(--c-bad) 26%, transparent);
+}
+
+.essence-card.is-tip {
+  background: color-mix(in srgb, var(--c-a0) 14%, var(--spanel));
+  border-color: color-mix(in srgb, var(--c-a0) 28%, transparent);
+}
+
+.essence-card.is-tip .essence-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.essence-card.is-casio {
+  background: color-mix(in srgb, var(--c-b) 12%, var(--spanel));
+  border-color: color-mix(in srgb, var(--c-b) 28%, transparent);
+}
+
+.step-strip {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  position: relative;
+}
+
+.step-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: -12px;
+  width: 2px;
+  background: var(--sline);
+}
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--onacc);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-body {
+  min-width: 0;
+  background: color-mix(in srgb, var(--spanel) 72%, var(--ssoft));
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.step-text {
+  font-size: 15px;
+  line-height: 1.52;
+  max-width: 60ch;
+}
+
+.step-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  margin-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.step-pill {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ssoft);
+  color: var(--sink);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-pill.is-done {
+  background: color-mix(in srgb, var(--acc) 18%, var(--spanel));
+  color: var(--acc);
+}
+
+.step-pill.is-cur {
+  background: var(--acc);
+  color: var(--onacc);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--acc) 35%, transparent);
+}
+
+.step-rail-line {
+  flex: 1 0 10px;
+  min-width: 10px;
+  max-width: 24px;
+  height: 2px;
+  background: var(--sline);
+}
+
+.fold-wrap > p:last-of-type {
+  margin-bottom: 4px;
+}
+
+details.fold-more, details.why-fold {
+  margin-top: 6px;
+}
+
+details.fold-more > summary, details.why-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 12%, var(--spanel));
+  user-select: none;
+}
+
+details.fold-more > summary::-webkit-details-marker,
+details.why-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.fold-more[open] > summary,
+details.why-fold[open] > summary {
+  margin-bottom: 6px;
+  background: color-mix(in srgb, var(--acc) 20%, var(--spanel));
+}
+
+.fold-body {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--spanel) 78%, var(--ssoft));
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.fold-body p {
+  margin: 0.3em 0;
+}
+
+.mini-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--ssoft);
+  color: var(--sink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.progress-bar-multi {
+  display: flex;
+  height: 12px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ssoft);
+  margin-top: 8px;
+  gap: 2px;
+}
+
+.progress-seg {
+  height: 100%;
+  min-width: 0;
+  transition: width 0.25s ease;
+}
+
+.progress-seg.ok { background: var(--c-ok); }
+.progress-seg.warn { background: var(--c-a0); }
+.progress-seg.idle { background: color-mix(in srgb, var(--smut) 22%, transparent); }
+
+.casio-steps {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.casio-steps li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  background: color-mix(in srgb, var(--spanel) 78%, var(--ssoft));
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.casio-steps .step-dot {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.a4-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 60ch;
+}
+
+.a4-pill {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.a4-pill.is-trap {
+  background: color-mix(in srgb, var(--c-bad) 11%, var(--spanel));
+}
+
+.a4-pill.is-tip {
+  background: color-mix(in srgb, var(--c-a0) 14%, var(--spanel));
+}

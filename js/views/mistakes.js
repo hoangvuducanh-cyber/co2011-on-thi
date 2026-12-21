@@ -67,7 +67,10 @@
           '<div>' +
           '<div class="badge bad">Sổ lỗi &amp; Hiệu chỉnh tự tin</div>' +
           '<h1 class="page-title" style="margin-top:6px">Đang tồn ' + active.length + ' câu cần ôn lại</h1>' +
-          '<p class="muted" style="margin-top:4px">Câu sai chỉ xóa khỏi sổ khi bạn trả lời đúng 2 lần ở 2 phiên khác nhau. Câu sai lúc chọn "Chắc" được xếp đầu.</p>' +
+          '<div class="mini-strip">' +
+          '<span class="rule-chip">✓ Đúng 2 phiên → xóa</span>' +
+          '<span class="rule-chip">🔥 Sai lúc "Chắc" → ưu tiên đầu</span>' +
+          '</div>' +
           '</div>' +
           '<button type="button" class="pill-btn pri" id="btn-start-drill" ' + (active.length ? '' : 'disabled') + '>Ôn lỗi ngay (' + active.length + ' câu) ▶</button>' +
           '</div>' +
@@ -87,8 +90,10 @@
           '</div>' +
 
           '<div class="panel" style="margin-top:14px">' +
-          '<h2 class="section-title">Sao lưu &amp; khôi phục tiến độ (không mất khi đổi máy)</h2>' +
-          '<p class="muted" style="margin-top:0">Tiến độ lưu trong trình duyệt hiện tại. Bấm Copy mã để cất hoặc dán mã cũ vào ô dưới để khôi phục.</p>' +
+          '<h2 class="section-title" style="margin-bottom:4px">Sao lưu &amp; khôi phục tiến độ</h2>' +
+          '<details class="fold-more" data-fold-key="solo:backup">' +
+          '<summary>💾 Mở sao lưu / khôi phục mã (tránh mất khi đổi máy) \u25BE</summary>' +
+          '<div class="fold-body" style="margin-top:8px">' +
           '<div class="btn-row">' +
           '<button type="button" class="pill-btn pri" id="btn-copy-backup">Copy mã sao lưu</button>' +
           '<span class="badge" id="backup-status" hidden></span>' +
@@ -97,9 +102,12 @@
           '<div class="btn-row" style="margin-top:8px">' +
           '<button type="button" class="pill-btn" id="btn-do-restore">Khôi phục tiến độ</button>' +
           '</div>' +
+          '</div>' +
+          '</details>' +
           '</div>';
 
         container.innerHTML = html;
+        RENDER.wireFolds(container);
 
         var btnDrill = container.querySelector('#btn-start-drill');
         if (btnDrill) {
@@ -177,7 +185,7 @@
           '<span class="badge bad">Ôn lỗi câu ' + (drill.idx + 1) + '/' + drill.list.length + ' · #' + q.so + ' ' + RENDER.esc(q.ten) + '</span>' +
           '<div id="drill-timer"></div>' +
           '</div>' +
-          '<div class="q-text" style="margin-top:12px">' + RENDER.para(q.text) + '</div>' +
+          '<div class="q-text" style="margin-top:12px">' + RENDER.foldText(q.text, { limit: 260, key: 'solo:' + q.qid, para: true }) + '</div>' +
           '<div class="choice-list" id="drill-choices">' +
           q.lua_chon.map(function (c) {
             var p = RENDER.letter(c);
@@ -198,6 +206,7 @@
           '</div>' +
           '</div>';
 
+        RENDER.wireFolds(container);
         activeTimer = TIMER.createRingTimer(container.querySelector('#drill-timer'), 192, drill.qStartTs, { label: 'Nhịp 3:12' });
 
         container.querySelector('#btn-back-solo').onclick = function () {

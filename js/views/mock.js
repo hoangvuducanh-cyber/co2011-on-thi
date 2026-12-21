@@ -177,7 +177,11 @@
           '<div class="panel">' +
           '<div class="badge real">Khuôn đề cuối kỳ CO2011</div>' +
           '<h1 class="page-title" style="margin-top:8px">Thi thử 25 câu · 80 phút</h1>' +
-          '<p class="muted" style="margin-top:6px">Tỷ trọng: ~60% Hệ động lực (15 câu, ưu tiên dạng có đề thật) + ~40% Automata (10 câu). Trộn thứ tự đáp án, không phản hồi tới khi nộp.</p>' +
+          '<div class="mini-strip">' +
+          '<span class="rule-chip">🧮 15 câu Hệ ĐL</span>' +
+          '<span class="rule-chip">🤖 10 câu Automata</span>' +
+          '<span class="rule-chip">⏱️ 80 phút · Chấm khi nộp</span>' +
+          '</div>' +
           '<div class="btn-row" style="margin-top:14px">' +
           '<button type="button" class="pill-btn pri" id="btn-start-mock">Bắt đầu làm bài (80:00) ▶</button>' +
           '</div>' +
@@ -196,6 +200,7 @@
         }
 
         container.innerHTML = html;
+        RENDER.wireFolds(container);
         container.querySelector('#btn-start-mock').onclick = function () {
           exam.questions = buildMockPaper(allData.bank);
           exam.active = true;
@@ -241,7 +246,7 @@
           '<button type="button" class="pill-btn" id="btn-flag-q" aria-pressed="' + (!!q.flagged) + '">' + (q.flagged ? '⚑ Đã đánh dấu' : '⚐ Đánh dấu xem lại') + '</button>' +
           '</div>' +
           '<div class="q-text">' + RENDER.para(q.text) + '</div>' +
-          (q.cho_them ? '<div class="panel-soft" style="margin-top:8px">' + RENDER.rich(q.cho_them) + '</div>' : '') +
+          (q.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(q.cho_them) + '</div>' : '') +
           '<div class="choice-list" id="mock-choices">' +
           q.lua_chon.map(function (c) {
             var p = RENDER.letter(c);
@@ -270,6 +275,7 @@
           '</div>';
 
         var clockEl = container.querySelector('#mock-clock');
+        RENDER.wireFolds(container);
         var paceEl = container.querySelector('#mock-pace');
         var barEl = container.querySelector('#mock-bar');
         countdown = TIMER.createCountdown(4800, exam.startTs, function (t) {
@@ -404,10 +410,15 @@
                   '</div>' +
                   '<div class="btn-row" style="margin-top:8px">' +
                   '<a class="pill-btn" href="#' + RENDER.esc(it.tid) + '">Xem dạng #' + it.so + '</a>' +
+                  '</div>' +
+                  '<details class="fold-more" data-fold-key="mock:w:' + it.origIdx + '">' +
+                  '<summary id="mock-cause-sum-' + it.origIdx + '">🏷️ Gắn nguyên nhân sai' + (it.cause ? ' (' + RENDER.esc(it.cause) + ')' : '') + ' \u25BE</summary>' +
+                  '<div class="fold-body btn-row">' +
                   STORE.CAUSES.map(function (c) {
                     return '<button type="button" class="pill-btn" data-w-idx="' + it.origIdx + '" data-w-cause="' + RENDER.esc(c) + '" aria-pressed="' + (it.cause === c) + '">' + RENDER.esc(c) + '</button>';
                   }).join('') +
-                  '</div></div>';
+                  '</div></details>' +
+                  '</div>';
               }).join('')) +
           '</div>' +
 
@@ -422,6 +433,7 @@
           '</div>';
 
         container.innerHTML = html;
+        RENDER.wireFolds(container);
 
         container.querySelector('#btn-new-mock').onclick = function () {
           exam.active = false;
@@ -450,6 +462,8 @@
             container.querySelectorAll('[data-w-idx="' + idx + '"]').forEach(function (x) {
               x.setAttribute('aria-pressed', String(x === btn));
             });
+            var sumEl = container.querySelector('#mock-cause-sum-' + idx);
+            if (sumEl) sumEl.textContent = '🏷️ Gắn nguyên nhân sai (' + cause + ') \u25BE';
           };
         });
       }

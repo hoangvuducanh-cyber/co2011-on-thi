@@ -8,24 +8,24 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": false,
   "video": {
-    "da": "Video 07: chạy DFA/NFA bằng 3 ô nhớ, ε-NFA aut-27 lướt qua.",
-    "thieu": "Thiếu: bao đóng ε từng bước, đoán ngôn ngữ từ hình, loại đáp án bằng chuỗi thử."
+    "da": "Video 07: chạy DFA/NFA bằng $3$ ô nhớ, $\\varepsilon$-NFA aut-27 lướt qua.",
+    "thieu": "Thiếu: bao đóng $\\varepsilon$ từng bước, đoán ngôn ngữ, loại đáp án bằng chuỗi thử."
   },
   "de": {
-    "text": "Cho ε-NFA N = ({q0, q1, q2, q3}, {a, b}, δ, q0, {q3}) với các cung: q0 -ε-> q1, q0 -a-> q0, q1 -b-> q2, q2 -ε-> q1, q2 -ε-> q3, q3 -a-> q3. Chuỗi nào sau đây KHÔNG thuộc ngôn ngữ L(N)?",
+    "text": "Cho $\\varepsilon$-NFA $N = (\\{q_0, q_1, q_2, q_3\\}, \\{a, b\\}, \\delta, q_0, \\{q_3\\})$ với các cung: $q_0 \\xrightarrow{\\varepsilon} q_1$, $q_0 \\xrightarrow{a} q_0$, $q_1 \\xrightarrow{b} q_2$, $q_2 \\xrightarrow{\\varepsilon} q_1$, $q_2 \\xrightarrow{\\varepsilon} q_3$, $q_3 \\xrightarrow{a} q_3$. Chuỗi nào sau đây KHÔNG thuộc ngôn ngữ $L(N)$?",
     "lua_chon": [
-      "A. b",
-      "B. aabba",
-      "C. abab",
-      "D. bbbaa"
+      "A. $b$",
+      "B. $aabba$",
+      "C. $abab$",
+      "D. $bbbaa$"
     ],
     "dap_an": "C",
     "nguon": "chưa có đề thật; ngân hàng tự soạn aut-07 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có 0 câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
   },
   "nhan_dang": [
-    "Cho danh sách cung (có ε) và hỏi chuỗi nào KHÔNG thuộc L(N).",
-    "Có cung ε hoặc hai cung cùng chữ: theo dõi cả tập trạng thái, không theo một đường."
+    "Cho danh sách cung (có $\\varepsilon$), hỏi chuỗi nào KHÔNG thuộc $L(N)$.",
+    "Có cung $\\varepsilon$ hoặc nhiều cung cùng chữ: giữ cả tập trạng thái."
   ],
   "hieu_sau": {
     "vi_von": {
@@ -33,24 +33,24 @@
       "anh_xa": [
         [
           "quân cờ đang đứng",
-          "trạng thái trong tập S"
+          "trạng thái trong tập $S$"
         ],
         [
           "đi một ô theo chữ vừa đọc",
           "cung nhãn chữ"
         ],
         [
-          "ô có cổng ε: bước thêm miễn phí",
-          "cung ε, bao đóng ε"
+          "cổng $\\varepsilon$: bước thêm miễn phí",
+          "cung $\\varepsilon$, bao đóng $\\varepsilon$"
         ],
         [
           "còn quân ở ô đích sau chữ cuối",
           "chuỗi được nhận"
         ]
       ],
-      "het_dung": "Quân cờ thật chỉ có một đường; NFA đi mọi đường cùng lúc."
+      "het_dung": "Quân cờ thật đi một đường; NFA đi mọi đường cùng lúc."
     },
-    "truc_giac": "Mỗi chữ đọc: mọi quân đi theo cung chữ, rồi đi thêm mọi cung ε. Tập S rỗng nghĩa là mọi quân kẹt.",
+    "truc_giac": "Mỗi chữ: đi theo cung chữ, rồi mở rộng mọi cung $\\varepsilon$. $S = \\emptyset$ là kẹt.",
     "cong_thuc": [
       "S_0=\\htmlClass{k-q}{\\mathrm{ECLOSE}}(q_0)",
       "S_i=\\htmlClass{k-q}{\\mathrm{ECLOSE}}\\big(\\textstyle\\bigcup_{p\\in S_{i-1}}\\delta(p,\\htmlClass{k-s}{a_i})\\big)",
@@ -59,7 +59,7 @@
   },
   "buoc": [
     {
-      "y": "Xuất phát không chỉ ở q0: thêm mọi nút tới được bằng cung ε.",
+      "y": "Xuất phát từ $q_0$, thêm mọi nút đi tới bằng cung $\\varepsilon$.",
       "tex": "S_0=\\mathrm{ECLOSE}(q_0)=\\{q_0,q_1\\}",
       "ky_hieu": {
         "S₀": "tập trạng thái lúc đầu",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "y": "Đọc a: q0 theo a về q0, q1 không có cung a. Rồi đóng ε.",
+      "y": "Đọc $a$: $q_0 \\to q_0$, $q_1$ kẹt. Đóng $\\varepsilon$ lại được $\\{q_0,q_1\\}$.",
       "tex": "\\delta(q_0,a)=\\{q_0\\},\\ \\delta(q_1,a)=\\emptyset,\\ S_1=\\{q_0,q_1\\}",
       "ky_hieu": {
         "δ": "hàm chuyển",
@@ -75,22 +75,22 @@
       }
     },
     {
-      "y": "Đọc b: chỉ q1 có cung b tới q2. Đóng ε từ q2 thêm q1 và q3.",
+      "y": "Đọc $b$: $q_1 \\to q_2$. Đóng $\\varepsilon$ từ $q_2$ thêm $q_1, q_3$.",
       "tex": "\\delta(q_1,b)=\\{q_2\\},\\ S_2=\\{q_1,q_2,q_3\\}",
       "ky_hieu": {}
     },
     {
-      "y": "Đọc a: chỉ q3 có cung a. Từ q3 không có cung ε.",
+      "y": "Đọc $a$: chỉ $q_3$ có cung $a$, không có cung $\\varepsilon$.",
       "tex": "S_3=\\mathrm{ECLOSE}(\\delta(q_3,a))=\\{q_3\\}",
       "ky_hieu": {}
     },
     {
-      "y": "Đọc b: q3 không có cung b, mọi quân kẹt. Tập rỗng nghĩa là từ chối.",
+      "y": "Đọc $b$: $q_3$ không có cung $b$, $S_4 = \\emptyset \\Rightarrow$ từ chối.",
       "tex": "S_4=\\delta(q_3,b)=\\emptyset",
       "ky_hieu": {}
     },
     {
-      "y": "Ba chuỗi còn lại đều nhận. Ngôn ngữ: a, rồi b ít nhất một lần, rồi a.",
+      "y": "Ba chuỗi kia đều nhận. $L(N)$: $a^*$, một cụm $b^+$, rồi $a^*$.",
       "tex": "L(N)=a^*b^+a^*,\\ abab\\notin L",
       "ky_hieu": {
         "a*": "a lặp 0 lần trở lên",
@@ -100,46 +100,46 @@
   ],
   "bay": [
     {
-      "sai": "S₀ = {q0}, đọc b: δ(q0,b)=∅ nên b bị loại, khoanh A.",
-      "dung": "S₀ = {q0,q1}, đọc b: q1 tới q2, đóng ε ra {q1,q2,q3} chứa q3, b được nhận.",
-      "lech": "Quên q1 trong tập đầu.",
+      "sai": "$S_0=\\{q_0\\}$, đọc $b$: $\\delta(q_0,b)=\\emptyset$ nên loại $b$, khoanh A.",
+      "dung": "$S_0=\\{q_0,q_1\\}$, đọc $b$ tới $q_2$, đóng $\\varepsilon$ ra $\\{q_1,q_2,q_3\\} \\ni q_3$, nhận $b$.",
+      "lech": "Quên $q_1$ trong tập đầu.",
       "mat_diem": "Khoanh A thay vì C."
     },
     {
-      "sai": "Đọc b xong dừng ở {q2}, q2 ∉ F nên b bị loại.",
-      "dung": "{q2} đóng ε: q2→q1, q2→q3. Tập {q1,q2,q3} có q3 ∈ F, b được nhận.",
-      "lech": "Bỏ bao đóng ε sau khi đọc chữ.",
+      "sai": "Đọc $b$ dừng ở $\\{q_2\\}$, $q_2 \\notin F$ nên loại $b$.",
+      "dung": "$\\{q_2\\}$ đóng $\\varepsilon$ ra $\\{q_1,q_2,q_3\\}$ chứa $q_3 \\in F$, nhận $b$.",
+      "lech": "Quên đóng $\\varepsilon$ sau khi đọc chữ.",
       "mat_diem": "Loại nhầm chuỗi đúng, khoanh A."
     }
   ],
   "bien_the": [
     {
-      "de": "NFA N = ({q0,q1,q2},{0,1},δ,q0,{q2}) không có ε: δ(q0,0)={q0,q1}, δ(q0,1)={q0}, δ(q1,0)=∅, δ(q1,1)={q2}, δ(q2,0)=δ(q2,1)={q2}. Tính δ*({q0}, 001).",
+      "de": "NFA $N = (\\{q_0,q_1,q_2\\},\\{0,1\\},\\delta,q_0,\\{q_2\\})$ không có $\\varepsilon$: $\\delta(q_0,0)=\\{q_0,q_1\\}$, $\\delta(q_0,1)=\\{q_0\\}$, $\\delta(q_1,0)=\\emptyset$, $\\delta(q_1,1)=\\{q_2\\}$, $\\delta(q_2,0)=\\delta(q_2,1)=\\{q_2\\}$. Tính $\\delta^*(\\{q_0\\}, 001)$.",
       "lua_chon": [
-        "A. {q2}",
-        "B. {q0, q1, q2}",
-        "C. {q0}",
-        "D. {q0, q2}"
+        "A. $\\{q_2\\}$",
+        "B. $\\{q_0, q_1, q_2\\}$",
+        "C. $\\{q_0\\}$",
+        "D. $\\{q_0, q_2\\}$"
       ],
       "dap_an": "D",
       "loi_giai": [
-        "Sau 0: {q0,q1}.",
-        "Sau 0 nữa: q0 cho {q0,q1}, q1 cho ∅, ra {q0,q1}.",
-        "Sau 1: q0 cho {q0}, q1 cho {q2}, ra {q0,q2}."
+        "Sau $0$: $\\{q_0,q_1\\}$.",
+        "Sau $0$ nữa: $q_0\\to\\{q_0,q_1\\}$, $q_1\\to\\emptyset \\Rightarrow \\{q_0,q_1\\}$.",
+        "Sau $1$: $q_0\\to\\{q_0\\}$, $q_1\\to\\{q_2\\} \\Rightarrow \\{q_0,q_2\\}$."
       ]
     },
     {
-      "de": "DFA M = ({r0,r1,r2},{0,1},δ,r0,{r1}), δ(r0,0)=r0, δ(r0,1)=r1, δ(r1,0)=r2, δ(r1,1)=r0, δ(r2,0)=r1, δ(r2,1)=r2. Chuỗi nhị phân w ≠ ε đọc từ bit cao. L(M) là tập nào?",
+      "de": "DFA $M = (\\{r_0,r_1,r_2\\},\\{0,1\\},\\delta,r_0,\\{r_1\\})$, $\\delta(r_0,0)=r_0$, $\\delta(r_0,1)=r_1$, $\\delta(r_1,0)=r_2$, $\\delta(r_1,1)=r_0$, $\\delta(r_2,0)=r_1$, $\\delta(r_2,1)=r_2$. Chuỗi nhị phân $w \\neq \\varepsilon$ đọc từ bit cao. $L(M)$ là tập nào?",
       "lua_chon": [
-        "A. Số bit 1 chia 3 dư 1",
-        "B. Số nguyên chia 3 dư 1",
-        "C. Số nguyên chia 3 dư 2",
-        "D. Số nguyên chia hết cho 3"
+        "A. Số bit $1$ chia $3$ dư $1$",
+        "B. Số nguyên chia $3$ dư $1$",
+        "C. Số nguyên chia $3$ dư $2$",
+        "D. Số nguyên chia hết cho $3$"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "δ(rk,b)=r((2k+b) mod 3): đọc thêm bit b thì số mới = 2·số cũ + b.",
-        "Trạng thái rk là số dư k, nhận r1 nên dư 1."
+        "$\\delta(r_k,b)=r_{(2k+b)\\bmod 3}$: thêm bit $b$ cho số mới $= 2\\cdot\\text{cũ} + b$.",
+        "Trạng thái $r_k$ là số dư $k$; nhận $r_1$ nên chia $3$ dư $1$."
       ]
     }
   ],
@@ -149,28 +149,28 @@
       "w\\in L\\iff S_{|w|}\\cap F\\neq\\emptyset"
     ],
     "meo": [
-      "Hỏi 'KHÔNG thuộc': chạy từng chuỗi, dừng khi tập thành ∅.",
-      "Đoán L từ hình xong, thử lại bằng ε và một chuỗi 1 chữ."
+      "Hỏi 'KHÔNG thuộc': chạy từng chuỗi, dừng khi $S = \\emptyset$.",
+      "Đoán $L$ xong, thử lại bằng $\\varepsilon$ và chuỗi $1$ chữ."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Chạy từng chuỗi đáp án, theo dõi tập trạng thái (nhớ đóng ε). Chuỗi nào làm tập thành rỗng thì bị loại.",
+      "meo": "Chạy từng đáp án, nhớ đóng $\\varepsilon$; tập thành $\\emptyset$ thì loại.",
       "lam": [
-        "abab: sau a: {q0, q1}; sau b: {q1, q2, q3}; sau a: {q3}",
-        "Chữ b cuối: q3 không có cung b, tập thành rỗng. abab bị loại, chọn C",
-        "b, aabba, bbbaa chạy hết và còn q3 nên thuộc L"
+        "$abab$: sau $a \\to \\{q_0,q_1\\}$; sau $b \\to \\{q_1,q_2,q_3\\}$; sau $a \\to \\{q_3\\}$",
+        "Chữ $b$ cuối: $q_3$ không có cung $b \\Rightarrow \\emptyset$. Chọn C",
+        "$b$, $aabba$, $bbbaa$ đều còn $q_3 \\Rightarrow$ thuộc $L$"
       ],
-      "khi_sai": "Hỏi 'thuộc' thì ngược lại: tìm chuỗi chạy hết và còn q3."
+      "khi_sai": "Hỏi 'thuộc' thì ngược lại: tìm chuỗi chạy hết còn $q_3$."
     },
     {
-      "meo": "Đọc ra ngôn ngữ: L = a* b⁺ a* (a ở đầu, một cụm b liền nhau, a ở cuối). Chuỗi có b, a, b là sai.",
+      "meo": "Đọc ngôn ngữ: $L = a^* b^+ a^*$ ($a$ đầu, $1$ cụm $b$, $a$ cuối). Có $b\\dots a\\dots b$ là sai.",
       "lam": [
-        "q0 giữ a, ε sang q1; b sang q2, ε quay q1 (nhiều b), ε sang q3, q3 giữ a",
-        "abab có b, a, b: b bị tách bởi a, loại. Chọn C",
-        "Biến thể DFA mod 3: trạng thái = giá trị mod 3, nhận r1 là dư 1, chọn B"
+        "$q_0$ giữ $a$, $\\varepsilon \\to q_1$; $b \\to q_2$, $\\varepsilon \\to q_1$ (nhiều $b$), $\\varepsilon \\to q_3$ giữ $a$",
+        "$abab$ tách cụm $b$ bởi $a \\Rightarrow$ loại, chọn C",
+        "DFA $\\bmod 3$: nút $r_k$ = số dư $k$, nhận $r_1 \\Rightarrow$ dư $1$, chọn B"
       ],
-      "khi_sai": "ε-NFA khác thì phải đọc lại hình, đừng dùng regex này."
+      "khi_sai": "$\\varepsilon$-NFA khác phải đọc lại hình, đừng áp công thức này."
     }
   ]
 }

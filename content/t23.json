@@ -8,45 +8,45 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": false,
   "video": {
-    "da": "Video 09: bảng khác biệt, M_TBL2 6 nút gộp {q3,q4}.",
-    "thieu": "Thiếu: tự điền bảng từng ô, DFA thiếu cung, Myhill–Nerode, đếm nhanh."
+    "da": "Video 09: bảng khác biệt, $M_{\\mathrm{TBL2}}$ $6$ nút gộp $\\{q_3,q_4\\}$.",
+    "thieu": "Thiếu: tự điền từng ô, DFA thiếu cung, Myhill–Nerode, đếm nhanh."
   },
   "de": {
-    "text": "Cho DFA M = ({A, B, C, D, E, F}, {0, 1}, δ, A, {C, D, E}) với bảng chuyển: A: 0→B, 1→C; B: 0→A, 1→D; C: 0→E, 1→F; D: 0→E, 1→F; E: 0→E, 1→F; F: 0→F, 1→F. Sau khi tối tiểu hóa M (thuật toán Hopcroft / chia phân hoạch), các lớp trạng thái tương đương là:",
+    "text": "Cho DFA $M = (\\{A, B, C, D, E, F\\}, \\{0, 1\\}, \\delta, A, \\{C, D, E\\})$ với bảng chuyển: $A$: $0\\to B$, $1\\to C$; $B$: $0\\to A$, $1\\to D$; $C$: $0\\to E$, $1\\to F$; $D$: $0\\to E$, $1\\to F$; $E$: $0\\to E$, $1\\to F$; $F$: $0\\to F$, $1\\to F$. Sau khi tối thiểu hóa $M$ (thuật toán Hopcroft / chia phân hoạch), các lớp trạng thái tương đương là:",
     "lua_chon": [
-      "A. {A, B}, {C, D}, {E}, {F} (4 trạng thái).",
-      "B. {A}, {B}, {C, D, E}, {F} (4 trạng thái).",
-      "C. {A, B}, {C, D, E}, {F} (3 trạng thái).",
-      "D. {A, B, F}, {C, D, E} (2 trạng thái)."
+      "A. $\\{A, B\\}, \\{C, D\\}, \\{E\\}, \\{F\\}$ ($4$ trạng thái).",
+      "B. $\\{A\\}, \\{B\\}, \\{C, D, E\\}, \\{F\\}$ ($4$ trạng thái).",
+      "C. $\\{A, B\\}, \\{C, D, E\\}, \\{F\\}$ ($3$ trạng thái).",
+      "D. $\\{A, B, F\\}, \\{C, D, E\\}$ ($2$ trạng thái)."
     ],
     "dap_an": "C",
     "nguon": "chưa có đề thật; ngân hàng tự soạn aut-42 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có 0 câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
   },
   "nhan_dang": [
-    "Cho bảng chuyển, hỏi các lớp tương đương hoặc số trạng thái DFA tối tiểu.",
-    "Nút không tới được từ nút đầu, hoặc ngôn ngữ 'chứa/kết thúc bằng' có thể đếm nhanh."
+    "Cho bảng chuyển, hỏi các lớp tương đương hoặc số nút DFA tối tiểu.",
+    "Chú ý nút không tới được, hoặc ngôn ngữ chứa/kết thúc chuỗi để đếm nhanh."
   ],
   "hieu_sau": {
     "vi_von": {
       "hinh": "Hai nhân viên làm cùng một việc: bỏ bớt một người mà kết quả không đổi",
       "anh_xa": [
         [
-          "thử giao cùng một loạt việc",
-          "đưa cùng một chuỗi z cho hai trạng thái"
+          "giao cùng một loạt việc",
+          "đưa cùng chuỗi $z$ cho hai trạng thái"
         ],
         [
           "kết quả khác nhau",
           "một nhận, một không: đã tách"
         ],
         [
-          "mọi việc đều ra cùng kết quả",
+          "mọi việc cùng kết quả",
           "hai trạng thái tương đương, gộp"
         ]
       ],
-      "het_dung": "Nhân viên thật có thể giỏi hơn; trạng thái chỉ khác nhau khi có chuỗi z tách được."
+      "het_dung": "Trạng thái chỉ khác khi có chuỗi $z$ phân biệt được."
     },
-    "truc_giac": "p và q khác nhau khi có chuỗi z để một bên nhận, một bên từ chối. Bảng đánh dấu cặp đã tách, lặp đến khi đứng yên.",
+    "truc_giac": "$p\\not\\equiv q$ khi có $z$ tách một nhận một từ chối. Đánh dấu bảng đến khi không thêm ô mới.",
     "cong_thuc": [
       "p\\not\\equiv q\\iff\\exists z:\\ \\delta^*(p,z)\\in \\htmlClass{k-acc}{F}\\ \\oplus\\ \\delta^*(q,z)\\in F",
       "(p,q)\\text{ đã đánh dấu}\\Leftarrow(\\delta(p,\\htmlClass{k-s}{a}),\\delta(q,\\htmlClass{k-s}{a}))\\text{ đã đánh dấu}"
@@ -54,78 +54,78 @@
   },
   "buoc": [
     {
-      "y": "Duyệt từ A: tới được cả 6 nút, không phải xóa nút nào.",
+      "y": "Duyệt từ $A$: tới được cả $6$ nút, không xóa nút nào.",
       "tex": "\\text{tới được}=\\{A,B,C,D,E,F\\}",
       "ky_hieu": {
         "A..F": "sáu trạng thái"
       }
     },
     {
-      "y": "Đánh dấu mọi cặp một nhận một không (nhãn ε): 9 ô.",
+      "y": "Đánh dấu mọi cặp một nhận một không (nhãn $\\varepsilon$): $9$ ô.",
       "tex": "\\{A,B,F\\}\\times\\{C,D,E\\}\\ \\text{nhãn }\\varepsilon",
       "ky_hieu": {
         "ε": "chuỗi rỗng tách được"
       }
     },
     {
-      "y": "Vòng 1: đọc 1, A→C và F→F đã tách nên (A,F) tách; tương tự (B,F).",
+      "y": "Vòng $1$: đọc $1$, $A\\to C$ và $F\\to F$ đã tách $\\Rightarrow$ tách $(A,F), (B,F)$.",
       "tex": "(A,F)\\xrightarrow{1}(C,F),\\ (B,F)\\xrightarrow{1}(D,F)",
       "ky_hieu": {}
     },
     {
-      "y": "Vòng 2: không ô nào đổi. (A,B) về chính nó và (C,D) chưa tách. Ô trắng là gộp.",
+      "y": "Vòng $2$: không đổi. $(A,B)$ về chính nó; ô trắng còn lại đều gộp.",
       "tex": "A\\equiv B,\\ C\\equiv D\\equiv E",
       "ky_hieu": {
         "≡": "tương đương, gộp được"
       }
     },
     {
-      "y": "Mỗi lớp thành một nút: {A,B}, {C,D,E}, {F}. Còn 3 trạng thái.",
+      "y": "Mỗi lớp thành $1$ nút: $\\{A,B\\}, \\{C,D,E\\}, \\{F\\} \\Rightarrow 3$ trạng thái.",
       "tex": "\\{A,B\\},\\{C,D,E\\},\\{F\\}\\Rightarrow 3",
       "ky_hieu": {}
     }
   ],
   "bay": [
     {
-      "sai": "A→B và B→A với chữ 0 'khác nút' nên tách A, B: ra 4 lớp, khoanh B.",
-      "dung": "Xét cặp đích: (A,B) đọc 0 ra (B,A), tức chính cặp đó. Đọc 1 ra (C,D) chưa tách. Gộp, 3 lớp.",
+      "sai": "$A\\to B, B\\to A$ khác tên nút nên tách $A,B$: ra $4$ lớp, khoanh B.",
+      "dung": "Xét cặp đích: $(A,B)\\xrightarrow{0}(B,A)$ (chính nó), $\\xrightarrow{1}(C,D)$ chưa tách $\\Rightarrow$ gộp.",
       "lech": "So tên nút đích thay vì xét cặp đích.",
-      "mat_diem": "Đếm 4 thay vì 3."
+      "mat_diem": "Đếm $4$ thay vì $3$."
     },
     {
-      "sai": "Giữ nút không tới được: DFA 4 nút q0..q3 (q2,q3 không có cung vào), đáp án 4.",
-      "dung": "Bỏ q2, q3 trước; còn q0, q1 và chúng khác nhau (q1 nhận): 2 trạng thái.",
-      "lech": "Quên lọc nút không tới được.",
-      "mat_diem": "Khoanh B (giữ nguyên 4) thay vì A (2)."
+      "sai": "Giữ nút cô lập $q_2,q_3$ trong DFA $4$ nút $q_0..q_3$: đáp án $4$.",
+      "dung": "Xóa $q_2,q_3$ trước; còn $q_0,q_1$ khác phía $F \\Rightarrow 2$ trạng thái.",
+      "lech": "Quên lọc nút không tới được từ $q_0$.",
+      "mat_diem": "Khoanh B ($4$) thay vì A ($2$)."
     }
   ],
   "bien_the": [
     {
-      "de": "DFA M = ({q0,q1,q2,q3},{0,1},δ,q0,{q1,q3}): δ(q0,0)=q1, δ(q0,1)=q0; δ(q1,0)=q1, δ(q1,1)=q0; δ(q2,0)=q3, δ(q2,1)=q2; δ(q3,0)=q3, δ(q3,1)=q2. Bước đầu và số trạng thái tối tiểu?",
+      "de": "DFA $M = (\\{q_0,q_1,q_2,q_3\\},\\{0,1\\},\\delta,q_0,\\{q_1,q_3\\})$: $\\delta(q_0,0)=q_1$, $\\delta(q_0,1)=q_0$; $\\delta(q_1,0)=q_1$, $\\delta(q_1,1)=q_0$; $\\delta(q_2,0)=q_3$, $\\delta(q_2,1)=q_2$; $\\delta(q_3,0)=q_3$, $\\delta(q_3,1)=q_2$. Bước đầu và số trạng thái tối tiểu?",
       "lua_chon": [
-        "A. Loại q2, q3 (không tới được); 2 trạng thái",
-        "B. Giữ nguyên 4 trạng thái",
-        "C. Chỉ loại q2; 3 trạng thái",
-        "D. Gộp q0, q1 thành 1; 1 trạng thái"
+        "A. Loại $q_2, q_3$ (không tới được); $2$ trạng thái",
+        "B. Giữ nguyên $4$ trạng thái",
+        "C. Chỉ loại $q_2$; $3$ trạng thái",
+        "D. Gộp $q_0, q_1$ thành $1$; $1$ trạng thái"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "Từ q0 chỉ tới q0, q1. q2, q3 bị loại.",
-        "q0 không nhận, q1 nhận: khác nhau, giữ 2."
+        "Từ $q_0$ chỉ tới $q_0, q_1$; loại $q_2, q_3$.",
+        "$q_0 \\notin F$, $q_1 \\in F \\Rightarrow$ khác nhau, còn $2$."
       ]
     },
     {
-      "de": "L = {w ∈ {0,1}* : |w| ≥ 2 và ký tự đầu bằng ký tự cuối}. DFA tối tiểu có bao nhiêu trạng thái?",
+      "de": "$L = \\{w \\in \\{0,1\\}^* : |w| \\ge 2 \\text{ và ký tự đầu bằng ký tự cuối}\\}$. DFA tối tiểu có bao nhiêu trạng thái?",
       "lua_chon": [
-        "A. 7",
-        "B. 6",
-        "C. 5",
-        "D. 4"
+        "A. $7$",
+        "B. $6$",
+        "C. $5$",
+        "D. $4$"
       ],
       "dap_an": "C",
       "loi_giai": [
-        "Một nút đầu; với mỗi chữ đầu c có 'cuối = c, đủ dài' (nhận) và 'cuối ≠ c hoặc mới 1 chữ' (không nhận).",
-        "1 + 2 + 2 = 5."
+        "$1$ nút đầu; mỗi chữ đầu $c\\in\\{0,1\\}$ có $2$ nút: 'cuối $=c$' (nhận) và 'khác $c$ / mới $1$ chữ'.",
+        "Tổng: $1 + 2 + 2 = 5$ trạng thái."
       ]
     }
   ],
@@ -135,36 +135,36 @@
       "\\text{bước 1: tách }F/\\neg F;\\ \\text{bước 2: tách cặp nhảy sang cặp đã tách}"
     ],
     "meo": [
-      "Hai dòng bảng chuyển giống hệt và cùng phía F thì gộp liền.",
-      "Đếm nhanh: chứa/kết thúc bằng chuỗi dài k thì cỡ k+1 trạng thái."
+      "Hai dòng bảng chuyển giống hệt và cùng phía $F$ thì gộp liền.",
+      "Chứa/kết thúc chuỗi dài $k$: thường cỡ $k+1$ trạng thái."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Gộp liền các nút nhận (hoặc không nhận) có hai dòng bảng chuyển giống hệt.",
+      "meo": "Gộp liền các nút cùng phía $F$ có dòng bảng chuyển giống hệt.",
       "lam": [
-        "C, D, E đều nhận và đều là 0→E, 1→F: gộp thành {C, D, E}",
-        "A: 0→B, 1→C; B: 0→A, 1→D; C và D cùng lớp nên A, B cùng kiểu: gộp {A, B}",
-        "F là bẫy chết riêng. 3 lớp: {A, B}, {C, D, E}, {F}, chọn C"
+        "$C, D, E$ đều nhận và đều $0\\to E, 1\\to F$: gộp $\\{C, D, E\\}$",
+        "$A: 0\\to B, 1\\to C$; $B: 0\\to A, 1\\to D$ ($C\\equiv D$): gộp $\\{A, B\\}$",
+        "$F$ bẫy chết riêng $\\Rightarrow 3$ lớp, chọn C"
       ],
-      "khi_sai": "Dòng giống nhau nhưng một nút nhận, một nút không thì không gộp."
+      "khi_sai": "Dòng giống hệt nhưng khác phía $F$ thì không gộp."
     },
     {
-      "meo": "Thử chuỗi '1' loại đáp án gộp sai: từ A đọc 1 tới C (nhận), từ F đọc 1 vẫn ở F (không nhận).",
+      "meo": "Thử chuỗi '$1$' loại gộp sai: $A\\xrightarrow{1}C\\in F$, $F\\xrightarrow{1}F\\notin F$.",
       "lam": [
-        "A và F khác nhau ở chuỗi '1', nên đáp án D ({A, B, F}) sai",
-        "Tách A khỏi B cần một chuỗi phân biệt: thử ε, 0, 1, 00, 01, 10, 11 đều không có",
-        "Không có chuỗi nào tách thì gộp, chọn C"
+        "$A$ và $F$ tách ở '$1$' $\\Rightarrow$ loại D ($\\{A, B, F\\}$)",
+        "Thử chuỗi ngắn $\\varepsilon, 0, 1, 00, 01, 10, 11$ đều không tách được $A, B$",
+        "Không tách được $\\Rightarrow$ gộp, chọn C"
       ],
-      "khi_sai": "Thử chuỗi ngắn chưa thấy khác chưa chắc là gộp được, phải thử tới độ dài cỡ số nút."
+      "khi_sai": "Cần thử tới độ dài cỡ số nút mới chắc gộp được."
     },
     {
-      "meo": "Biến thể 'ký tự đầu = ký tự cuối, dài ≥ 2': mỗi chữ cái đầu chỉ cần 2 nút.",
+      "meo": "'Ký tự đầu = ký tự cuối, $|w| \\ge 2$': mỗi chữ đầu cần $2$ nút.",
       "lam": [
-        "Nút 'cuối = đầu' (nhận) và nút 'cuối ≠ đầu' (không nhận), nút 'mới 1 ký tự' gộp vào nút sau",
-        "Hai chữ cái đầu: 2 + 2 = 4 nút, cộng nút bắt đầu: 5, chọn C"
+        "Nút 'cuối = đầu' (nhận) và 'cuối $\\neq$ đầu' (không nhận)",
+        "$2$ chữ đầu: $2 + 2 = 4$ nút, cộng nút đầu: $5$, chọn C"
       ],
-      "khi_sai": "Đề khác (chỉ cần ký tự đầu là a, hoặc dài ≥ 3) thì đếm lại."
+      "khi_sai": "Đề đổi điều kiện (vd $|w| \\ge 3$) phải đếm lại."
     }
   ]
 }

@@ -8,96 +8,96 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": true,
   "video": {
-    "da": "Video 04: công thức đóng, tìm r rồi t (K = 25000).",
-    "thieu": "Vì sao ra công thức (tách biến + phân thức), K ẩn trong P(3 − P/1000)."
+    "da": "Video 04: công thức đóng, tìm $r$ rồi $t$ ($K=25000$).",
+    "thieu": "Cách suy ra công thức (tách biến), tìm $K$ ẩn trong $P(3-P/1000)$."
   },
   "de": {
-    "text": "Một quần thể sinh vật phát triển theo mô hình tăng trưởng logistic với số lượng tối đa (sức chứa) là 25,000 cá thể trong một khu vực nhất định. Giả sử ban đầu có 1500 cá thể và sau 5 năm tăng lên 5000 cá thể. Sau bao lâu quần thể sẽ đạt 20,000 cá thể?",
+    "text": "Một quần thể sinh vật phát triển theo mô hình tăng trưởng logistic với số lượng tối đa (sức chứa) là $25{,}000$ cá thể trong một khu vực nhất định. Giả sử ban đầu có $1500$ cá thể và sau $5$ năm tăng lên $5000$ cá thể. Sau bao lâu quần thể sẽ đạt $20{,}000$ cá thể?",
     "lua_chon": [
-      "A. 15 năm.",
-      "B. 16 năm.",
-      "C. 15.2 năm.",
-      "D. 15.5 năm."
+      "A. $15$ năm.",
+      "B. $16$ năm.",
+      "C. $15.2$ năm.",
+      "D. $15.5$ năm."
     ],
     "dap_an": "C",
     "nguon": "HK241 mã 4111 câu 19 (mã 4101 câu 15)",
-    "ghi_chu": "Câu liền sau hỏi tốc độ r, đáp án 0.27 (xem de_khac). Key khớp hai bản EN và VIE."
+    "ghi_chu": "Câu sau hỏi $r=0.27$ (xem `de_khac`). Key khớp EN và VIE."
   },
   "de_khac": [
     {
-      "text": "(Cùng dữ kiện câu trên) Tốc độ tăng trưởng logistic r của quần thể là bao nhiêu?",
+      "text": "(Cùng dữ kiện câu trên) Tốc độ tăng trưởng logistic $r$ của quần thể là bao nhiêu?",
       "lua_chon": [
-        "A. 0.2.",
-        "B. 0.25.",
-        "C. 0.27.",
-        "D. 0.3."
+        "A. $0.2$.",
+        "B. $0.25$.",
+        "C. $0.27$.",
+        "D. $0.3$."
       ],
       "dap_an": "C",
       "nguon": "HK241 mã 4111 câu 20 (mã 4101 câu 16)",
       "loi_giai": [
-        "1 + (47/3)·e^(−5r) = 5",
-        "e^(−5r) = 12/47, r = ln(47/12)/5 = 0,273"
+        "$1+\\dfrac{47}{3}e^{-5r}=5$",
+        "$e^{-5r}=\\dfrac{12}{47}\\Rightarrow r=\\dfrac{\\ln(47/12)}{5}=0{,}273$"
       ]
     },
     {
-      "text": "Giả sử số lượng cá thể P(t) của một loài tăng theo mô hình logistic dP/dt = P(3 − P/1000), trong đó P(0) = 1000 và t chỉ số năm. Khi đó giá trị giới hạn lim P(t) khi t → +∞ là",
+      "text": "Giả sử số lượng cá thể $P(t)$ của một loài tăng theo mô hình logistic $\\dfrac{dP}{dt}=P\\left(3-\\dfrac{P}{1000}\\right)$, trong đó $P(0)=1000$ và $t$ chỉ số năm. Khi đó giá trị giới hạn $\\lim_{t\\to+\\infty} P(t)$ là",
       "lua_chon": [
-        "A. 5000.",
-        "B. 10000.",
-        "C. 3000.",
-        "D. +∞."
+        "A. $5000$.",
+        "B. $10000$.",
+        "C. $3000$.",
+        "D. $+\\infty$."
       ],
       "dap_an": "C",
       "nguon": "HK233 mã 2331 câu 10 (key tự giải, đề không có key)",
       "loi_giai": [
-        "P(3 − P/1000) = 3P(1 − P/3000)",
-        "r = 3, K = 3000, giới hạn là K = 3000"
+        "$P\\left(3-\\dfrac{P}{1000}\\right)=3P\\left(1-\\dfrac{P}{3000}\\right)$",
+        "$r=3$, $K=3000$ → giới hạn là $K=3000$"
       ]
     },
     {
-      "text": "Giả sử một quần thể cá trong một cái hồ có mô hình dN/dt = 0.25N(1 − N/100), N(0) = 30 con, t tính theo tháng. Trong bao nhiêu tháng thì quần thể đạt xấp xỉ 65.76 con?",
+      "text": "Giả sử một quần thể cá trong một cái hồ có mô hình $\\dfrac{dN}{dt}=0.25N\\left(1-\\dfrac{N}{100}\\right)$, $N(0)=30$ con, $t$ tính theo tháng. Trong bao nhiêu tháng thì quần thể đạt xấp xỉ $65.76$ con?",
       "lua_chon": [
-        "A. 6",
-        "B. 5",
-        "C. 7",
-        "D. 8"
+        "A. $6$",
+        "B. $5$",
+        "C. $7$",
+        "D. $8$"
       ],
       "dap_an": "A",
       "nguon": "HK231 mã 1821 câu 21 (cũng là quiz câu 12)",
       "loi_giai": [
-        "A = 70/30 = 7/3, 1 + (7/3)e^(−0,25t) = 100/65,76",
-        "e^(−0,25t) = 0,2232, t = 5,99 ≈ 6"
+        "$A=\\dfrac{70}{30}=\\dfrac{7}{3}$, $1+\\dfrac{7}{3}e^{-0{,}25t}=\\dfrac{100}{65{,}76}$",
+        "$e^{-0{,}25t}=0{,}2232\\Rightarrow t=5{,}99\\approx6$"
       ]
     }
   ],
   "nhan_dang": [
-    "Đề ghi logistic, hoặc dP/dt = rP(1 − P/K), hoặc \"sức chứa\"",
-    "Hỏi mốc thời gian, tốc độ r hoặc giới hạn dài hạn"
+    "Đề nhắc logistic, $\\dfrac{dP}{dt}=rP\\left(1-\\dfrac{P}{K}\\right)$, hoặc \"sức chứa\"",
+    "Hỏi mốc thời gian $t$, tốc độ $r$ hoặc giới hạn $t\\to+\\infty$"
   ],
   "hieu_sau": {
     "vi_von": {
-      "hinh": "Tin đồn lan trong một lớp có K người",
+      "hinh": "Tin đồn lan trong lớp có $K$ người",
       "anh_xa": [
         [
           "người đã biết tin",
-          "P"
+          "$P$"
         ],
         [
-          "cả lớp",
-          "K, sức chứa"
+          "sĩ số cả lớp",
+          "$K$ (sức chứa)"
         ],
         [
-          "người chưa biết tin",
-          "K − P"
+          "người chưa biết",
+          "$K-P$"
         ],
         [
-          "tin lan khi người biết gặp người chưa biết",
-          "dP/dt = rP(1 − P/K)"
+          "tin lan khi hai nhóm gặp nhau",
+          "$\\dfrac{dP}{dt}=rP\\left(1-\\dfrac{P}{K}\\right)$"
         ]
       ],
-      "het_dung": "Quần thể có chết và di cư, tin đồn thì không"
+      "het_dung": "Quần thể có tử vong và di cư; tin đồn thì không."
     },
-    "truc_giac": "Đầu chậm vì ít cá thể sinh sản. Giữa (P = K/2) nhanh nhất. Cuối chậm vì hết chỗ.",
+    "truc_giac": "Đầu chậm (ít cá thể), giữa ($P=\\dfrac{K}{2}$) nhanh nhất, cuối chậm dần vì chạm trần $K$.",
     "cong_thuc": [
       "\\dfrac{dP}{dt}=\\htmlClass{k-r}{r}P\\Big(1-\\dfrac{P}{\\htmlClass{k-xs}{K}}\\Big)",
       "P(t)=\\dfrac{\\htmlClass{k-xs}{K}}{1+A\\,e^{-\\htmlClass{k-r}{r}\\,\\htmlClass{k-n}{t}}},\\quad A=\\dfrac{K-\\htmlClass{k-a0}{P_0}}{\\htmlClass{k-a0}{P_0}}",
@@ -106,31 +106,31 @@
   },
   "dan_xuat": [
     {
-      "y": "Tách biến: P về một vế, t về vế kia. Diện tích dưới đường 1/(P(1−P/K)) từ P0 đến P bằng r·t.",
+      "y": "Tách biến: đưa $P$ về vế trái, $t$ về vế phải.",
       "tex": "\\dfrac{dP}{P\\,(1-P/K)}=r\\,dt",
       "ky_hieu": {
         "dt": "bước thời gian vô cùng nhỏ"
       }
     },
     {
-      "y": "Tách phân thức: tổng hai đường đơn giản 1/P và 1/(K−P).",
+      "y": "Tách phân thức thành $\\dfrac{1}{P}$ và $\\dfrac{1}{K-P}$.",
       "tex": "\\dfrac{1}{P(1-P/K)}=\\dfrac1P+\\dfrac{1}{K-P}",
       "ky_hieu": {}
     },
     {
-      "y": "Tích phân từng phần: nguyên hàm là ln P − ln(K−P), hiệu hai ln thành một ln.",
+      "y": "Nguyên hàm cho $\\ln P-\\ln(K-P)=\\ln\\dfrac{P}{K-P}$.",
       "tex": "\\ln P-\\ln(K-P)=rt+c\\;\\Rightarrow\\;\\ln\\dfrac{P}{K-P}=rt+c",
       "ky_hieu": {
         "c": "hằng số tích phân"
       }
     },
     {
-      "y": "ln(P/(K−P)) tăng đều theo t với độ dốc r. Điều kiện P(0) = P0 chọn c.",
+      "y": "$\\ln\\dfrac{P}{K-P}$ tăng tuyến tính theo $t$; thay $P(0)=P_0$ tìm $c$.",
       "tex": "\\ln\\dfrac{P}{K-P}=\\ln\\dfrac{P_0}{K-P_0}+rt",
       "ky_hieu": {}
     },
     {
-      "y": "Lấy mũ rồi giải P: ra đường chữ S.",
+      "y": "Lấy $e$ mũ hai vế rồi rút $P(t)$ (đường chữ S).",
       "tex": "\\dfrac{P}{K-P}=\\dfrac{P_0}{K-P_0}e^{rt}\\;\\Rightarrow\\;P=\\dfrac{K}{1+Ae^{-rt}}",
       "ky_hieu": {
         "A": "(K − P0)/P0"
@@ -139,7 +139,7 @@
   ],
   "buoc": [
     {
-      "y": "Đọc K và P0 từ đề, tính A: tỉ số phần chưa đầy và phần đã có.",
+      "y": "Đọc $K,P_0$; tính $A=\\dfrac{K-P_0}{P_0}$.",
       "tex": "P(t)=\\dfrac{\\htmlClass{k-xs}{K}}{1+A\\,e^{-\\htmlClass{k-r}{r}t}},\\;A=\\dfrac{\\htmlClass{k-xs}{K}-\\htmlClass{k-a0}{P_0}}{\\htmlClass{k-a0}{P_0}}=\\dfrac{23500}{1500}=\\dfrac{47}{3}",
       "ky_hieu": {
         "K": "sức chứa, 25000",
@@ -150,77 +150,77 @@
       }
     },
     {
-      "y": "Dùng P(5) = 5000 để tìm r.",
-      "tex": "1+\\tfrac{47}{3}e^{-5\\htmlClass{k-r}{r}}=\\tfrac{25000}{5000}=5\\;\\Rightarrow\\;\\htmlClass{k-r}{r}=\\dfrac{\\ln(47/12)}{5}\\approx 0,27305",
+      "y": "Thay $P(5)=5000$ để giải tìm $r$.",
+      "tex": "1+\\tfrac{47}{3}e^{-5\\htmlClass{k-r}{r}}=\\tfrac{25000}{5000}=5\\;\\Rightarrow\\;\\htmlClass{k-r}{r}=\\dfrac{\\ln(47/12)}{5}\\approx 0{,}27305",
       "ky_hieu": {}
     },
     {
-      "y": "Đặt P = 20000, giải phần e mũ.",
+      "y": "Thay $P=20000$, rút phần $e^{-rt}$.",
       "tex": "1+\\tfrac{47}{3}e^{-rt}=\\tfrac{25000}{20000}=1{,}25\\;\\Rightarrow\\;e^{-rt}=\\tfrac{0{,}25}{47/3}=\\tfrac{3}{188}",
       "ky_hieu": {
         "t": "thời gian cần tìm"
       }
     },
     {
-      "y": "Lấy ln (tự nhiên), chia cho r vừa tìm.",
-      "tex": "\\htmlClass{k-n}{t}=\\dfrac{\\ln(188/3)}{r}=\\dfrac{4,138}{0,27305}\\approx 15,15\\;\\Rightarrow\\;\\text{chọn C}",
+      "y": "Lấy $\\ln$ tự nhiên hai vế rồi chia cho $r$.",
+      "tex": "\\htmlClass{k-n}{t}=\\dfrac{\\ln(188/3)}{r}=\\dfrac{4{,}138}{0{,}27305}\\approx 15{,}15\\;\\Rightarrow\\;\\text{chọn C}",
       "ky_hieu": {}
     }
   ],
   "bay": [
     {
-      "sai": "Đổi log10 ở bước r: r = 0,1186, rồi lại ln ở bước t: t ≈ 34,9",
-      "dung": "Chỉ dùng ln cả hai bước: r = 0,273, t = 15,15",
-      "lech": "19,7 năm",
-      "mat_diem": "Trộn log10 với ln, ra số xa mọi đáp án"
+      "sai": "Bấm $\\log_{10}$ cho $r=0{,}1186$, rồi dùng $\\ln$ ở bước $t\\approx34{,}9$",
+      "dung": "Dùng $\\ln$ cả hai bước: $r=0{,}273$, $t=15{,}15$",
+      "lech": "$19{,}7$ năm",
+      "mat_diem": "Trộn $\\log_{10}$ với $\\ln$ → ra số xa mọi đáp án."
     },
     {
-      "sai": "Đọc K = 1000 từ P(3 − P/1000)",
-      "dung": "Đưa về 3P(1 − P/3000): K = 3000",
-      "lech": "2000",
-      "mat_diem": "Chọn giới hạn sai, câu hỏi giới hạn mất trọn điểm"
+      "sai": "Đọc $K=1000$ từ $P\\left(3-\\dfrac{P}{1000}\\right)$",
+      "dung": "Viết thành $3P\\left(1-\\dfrac{P}{3000}\\right)\\Rightarrow K=3000$",
+      "lech": "$2000$",
+      "mat_diem": "Chưa rút $3$ ra ngoài nên đọc nhầm $K$."
     },
     {
-      "sai": "Lấy A = K/P0 = 16,67: r = 0,285, t ≈ 14,7",
-      "dung": "A = (K − P0)/P0 = 15,67: t = 15,15",
-      "lech": "0,45 năm",
-      "mat_diem": "Ra số gần đáp án nên khó tự phát hiện"
+      "sai": "Lấy $A=\\dfrac{K}{P_0}=16{,}67$: $r=0{,}285$, $t\\approx14{,}7$",
+      "dung": "$A=\\dfrac{K-P_0}{P_0}=15{,}67\\Rightarrow t=15{,}15$",
+      "lech": "$0{,}45$ năm",
+      "mat_diem": "Số lệch ít nên rất dễ tin nhầm."
     },
     {
-      "sai": "Quên số 1 ở mẫu: A·e^(−rt) = 1,25, t ≈ 9,25",
-      "dung": "1 + A·e^(−rt) = 1,25, t = 15,15",
-      "lech": "5,9 năm",
-      "mat_diem": "Thiếu số 1 làm hỏng cả hai bước"
+      "sai": "Quên $+1$ ở mẫu: $A\\,e^{-rt}=1{,}25\\Rightarrow t\\approx9{,}25$",
+      "dung": "$1+A\\,e^{-rt}=1{,}25\\Rightarrow t=15{,}15$",
+      "lech": "$5{,}9$ năm",
+      "mat_diem": "Thiếu số $1$ làm hỏng cả hai bước."
     }
   ],
   "bien_the": [
     {
-      "de": "Quần thể tăng theo dP/dt = P(2 − P/500), P(0) = 100, t tính theo năm. Giá trị giới hạn của P(t) khi t → +∞ là",
+      "de": "Quần thể tăng theo $\\dfrac{dP}{dt}=P\\left(2-\\dfrac{P}{500}\\right)$, $P(0)=100$, $t$ tính theo năm. Giá trị giới hạn của $P(t)$ khi $t\\to+\\infty$ là",
       "lua_chon": [
-        "A. 500",
-        "B. 1000",
-        "C. 2",
-        "D. 250"
+        "A. $500$",
+        "B. $1000$",
+        "C. $2$",
+        "D. $250$"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "P(2 − P/500) = 2P(1 − P/1000)",
-        "K = 1000"
+        "$P\\left(2-\\dfrac{P}{500}\\right)=2P\\left(1-\\dfrac{P}{1000}\\right)$",
+        "$K=1000$"
       ]
     },
     {
-      "de": "Quần thể logistic có K = 10000, P0 = 1000, sau 2 năm có 2500. Sau bao lâu đạt 9000?",
+      "de": "Quần thể logistic có $K=10000$, $P_0=1000$, sau $2$ năm có $2500$. Sau bao lâu đạt $9000$?",
       "lua_chon": [
-        "A. 6 năm",
-        "B. 7 năm",
-        "C. 8 năm",
-        "D. 9 năm"
+        "A. $6$ năm",
+        "B. $7$ năm",
+        "C. $8$ năm",
+        "D. $9$ năm"
       ],
       "dap_an": "C",
       "loi_giai": [
-        "A = 9, 1 + 9e^(−2r) = 4, r = ln3/2",
-        "1 + 9e^(−rt) = 10/9, e^(−rt) = 1/81",
-        "t = ln81/r = 4ln3/(ln3/2) = 8"
+        "$A=9$, $1+9e^{-2r}=4\\Rightarrow r=\\dfrac{\\ln 3}{2}$",
+        "$1+9e^{-rt}=\\dfrac{10}{9}\\Rightarrow e^{-rt}=\\dfrac{1}{81}$",
+        "$t=\\dfrac{\\ln 81}{r}=\\dfrac{4\\ln 3}{\\ln 3/2}=8$"
       ]
     }
   ],
@@ -231,37 +231,37 @@
       "P'=P\\Big(a-\\dfrac{P}{b}\\Big)\\Rightarrow K=ab"
     ],
     "meo": [
-      "Hỏi \"bao lâu\": đặt 1 + A·e^(−rt) = K/P rồi lấy ln.",
-      "Hỏi giới hạn: chỉ cần K, bỏ qua P(0).",
-      "Máy tính: ln là nút ln, đừng bấm log.",
-      "Biết r: thử đáp án vào P(t), khi ln dễ nhầm."
+      "Hỏi \"bao lâu\": giải $1+A\\,e^{-rt}=\\dfrac{K}{P}$ bằng $\\ln$.",
+      "Hỏi giới hạn: chỉ tìm $K$, bỏ qua $P(0)$.",
+      "Casio: bấm phím $\\ln$, tuyệt đối không bấm $\\log$.",
+      "Nếu đã biết $r$: thử $t$ vào $P(t)$ để kiểm nhanh."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Dùng tỉ lệ P ÷ (K − P) (odds). Mỗi khoảng thời gian bằng nhau, odds nhân cùng một số.",
+      "meo": "Dùng tỉ số odds $=\\dfrac{P}{K-P}$: mỗi khoảng $\\Delta t$ bằng nhau, odds nhân cùng một hệ số.",
       "lam": [
-        "odds đầu = 1500/23500 = 0,0638; sau 5 năm = 5000/20000 = 0,25; cần = 20000/5000 = 4",
-        "Hệ số mỗi 5 năm: 0,25 ÷ 0,0638 = 3,917",
-        "Số chu kỳ = ln(4 ÷ 0,0638) ÷ ln(3,917) = 3,03, t ≈ 15,2 năm, chọn C"
+        "$t=0$: $\\dfrac{1500}{23500}=0{,}0638$; $t=5$: $\\dfrac{5000}{20000}=0{,}25$; cần $\\dfrac{20000}{5000}=4$",
+        "Hệ số mỗi $5$ năm: $\\dfrac{0{,}25}{0{,}0638}=3{,}917$",
+        "Số chu kỳ: $\\dfrac{\\ln(4/0{,}0638)}{\\ln(3{,}917)}=3{,}03\\Rightarrow t\\approx15{,}2$ năm → C"
       ],
-      "khi_sai": "A (15) và C (15,2) sát nhau, phải tính đủ hai chữ số."
+      "khi_sai": "A ($15$) và C ($15{,}2$) sát nhau → giữ ít nhất $2$ số lẻ."
     },
     {
-      "meo": "Mẫu dP/dt = P(a − bP): giới hạn là a ÷ b, bỏ qua P(0).",
+      "meo": "Dạng $\\dfrac{dP}{dt}=P(a-bP)$: giới hạn $=\\dfrac{a}{b}$, bỏ qua $P(0)$.",
       "lam": [
-        "dP/dt = P(2 − P/500) = P(2 − 0,002P)",
-        "Giới hạn = 2 ÷ 0,002 = 1000, chọn B"
+        "$\\dfrac{dP}{dt}=P\\left(2-\\dfrac{P}{500}\\right)=P(2-0{,}002P)$",
+        "Giới hạn $=\\dfrac{2}{0{,}002}=1000$ → chọn B"
       ],
-      "khi_sai": "Dạng rP(1 − P/K): giới hạn là K, đừng lấy r."
+      "khi_sai": "Dạng $rP\\left(1-\\dfrac{P}{K}\\right)$ thì giới hạn là $K$, đừng lấy $r$."
     }
   ],
   "casio": {
     "may": "fx-580VN X",
     "phim": [
-      "MENU 1, nhập một dòng: 5 × ln ( 4 × 23500 ÷ 1500 ) ÷ ln ( 0.25 × 23500 ÷ 1500 ) rồi =",
-      "Màn hình: 15.1542 (≈ 15.2 năm)",
-      "Nút ln là phím ln, đừng bấm log"
+      "MENU 1: $5\\times\\ln(4\\times23500\\div1500)\\div\\ln(0{,}25\\times23500\\div1500)=$",
+      "Màn hình: $15{,}1542$ ($\\approx15{,}2$ năm)",
+      "Dùng phím $\\ln$, đừng nhầm sang phím $\\log$"
     ],
     "kiem": "chưa kiểm trên máy thật"
   }

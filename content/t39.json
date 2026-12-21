@@ -9,36 +9,45 @@
   "co_de_that": false,
   "video": {
     "da": "Chưa có video nào giảng máy Mealy và Moore.",
-    "thieu": "Cả dạng: đọc bảng chuyển, tính độ dài đầu ra, phát hiện chuỗi chồng lấn và đổi Mealy sang Moore."
+    "thieu": "Đọc bảng chuyển, độ dài đầu ra, phát hiện chồng lấn, đổi Mealy $\\to$ Moore."
   },
   "de": {
-    "text": "Cho máy Mealy phát hiện chuỗi 101 (cho phép chồng lấn), bắt đầu tại s0, bảng chuyển: s0(0→s0/0, 1→s1/0), s1(0→s2/0, 1→s1/0), s2(0→s0/0, 1→s1/1). Với đầu vào w = 10101, chuỗi đầu ra là:",
+    "text": "Cho máy Mealy phát hiện chuỗi $101$ (cho phép chồng lấn), bắt đầu tại $s_0$, bảng chuyển: $s_0(0\\to s_0/0,\\ 1\\to s_1/0)$, $s_1(0\\to s_2/0,\\ 1\\to s_1/0)$, $s_2(0\\to s_0/0,\\ 1\\to s_1/1)$. Với đầu vào $w = 10101$, chuỗi đầu ra là:",
     "lua_chon": [
-      "A. 00101",
-      "B. 00100",
-      "C. 000101",
-      "D. 01010"
+      "A. $00101$",
+      "B. $00100$",
+      "C. $000101$",
+      "D. $01010$"
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Rosen §13.2 (Finite-State Machines with Output), số liệu tự đặt",
-    "ghi_chu": "Chuỗi w = 10101 có hai lần xuất hiện 101 (tại bit 3 và bit 5) để kiểm tra chồng lấn."
+    "ghi_chu": "Chuỗi $w = 10101$ có hai lần $101$ (bit $3$ và $5$) để kiểm tra chồng lấn."
   },
   "nhan_dang": [
-    "Automata có nhãn cung dạng vào/ra (như 1/0) là máy Mealy",
-    "Đầu ra ghi ngay trong vòng tròn trạng thái (như q3/1) là máy Moore",
-    "Hỏi chuỗi đầu ra ứng với chuỗi vào w hoặc số trạng thái khi đổi Mealy ↔ Moore"
+    "Nhãn cung dạng vào/ra (vd $1/0$) là máy Mealy.",
+    "Đầu ra ghi trong vòng tròn nút (vd $q_3/1$) là máy Moore.",
+    "Hỏi chuỗi đầu ra theo $w$ hoặc số nút khi đổi Mealy $\\leftrightarrow$ Moore."
   ],
   "hieu_sau": {
     "vi_von": {
       "hinh": "Máy bán nước và bảng đèn tầng thang máy",
       "anh_xa": [
-        ["bấm nút thì lon nước rớt ngay", "Mealy: đầu ra gắn trên cung chuyển (theo cả trạng thái và phím bấm)"],
-        ["đèn tầng chỉ phụ thuộc thang đang ở đâu", "Moore: đầu ra gắn trên trạng thái"],
-        ["bảng đèn bật sẵn số 0 trước khi bấm", "Moore xuất thêm 1 ký tự ứng trạng thái đầu"]
+        [
+          "bấm nút là lon nước rớt ngay",
+          "Mealy: đầu ra gắn trên cung chuyển"
+        ],
+        [
+          "đèn tầng phụ thuộc tầng đang đứng",
+          "Moore: đầu ra gắn trên trạng thái"
+        ],
+        [
+          "bảng đèn bật sẵn số $0$ lúc đầu",
+          "Moore xuất thêm $1$ ký tự đầu"
+        ]
       ],
-      "het_dung": "Thang máy ngoài đời còn đang chạy giữa hai tầng. Máy Moore luôn ở một trạng thái rời rạc xác định."
+      "het_dung": "Thang máy chạy giữa các tầng; Moore luôn ở một trạng thái rời rạc."
     },
-    "truc_giac": "Mealy phản ứng ngay trên từng cung đọc nên dài bằng |w|. Moore đọc xong mới vào nút đích nên dài |w| + 1.",
+    "truc_giac": "Mealy xuất trên cung nên dài $|w|$; Moore xuất tại nút đích (kể cả $q_0$) nên dài $|w|+1$.",
     "cong_thuc": [
       "|\\text{out}_{\\text{Mealy}}(w)|=|w|,\\qquad |\\text{out}_{\\text{Moore}}(w)|=|w|+1",
       "\\text{Mealy }\\to\\text{ Moore: tách mỗi nút } s \\text{ theo số giá trị ra khác nhau đi vào } s"
@@ -46,33 +55,33 @@
   },
   "buoc": [
     {
-      "y": "Bắt đầu tại s0. Máy Mealy xuất trên cung nên lúc chưa đọc chữ nào thì đầu ra rỗng.",
+      "y": "Bắt đầu tại $s_0$; máy Mealy chưa đọc chữ nào nên đầu ra rỗng.",
       "tex": "\\text{bắt đầu: }\\htmlClass{k-q}{s_0},\\quad \\text{đầu ra rỗng}\\ (|\\text{out}|=0)",
       "ky_hieu": {
         "q": "trạng thái hiện tại"
       }
     },
     {
-      "y": "Đọc hai bit đầu 1 và 0: đi qua s0 --1/0--> s1 --0/0--> s2, xuất ra 00.",
+      "y": "Đọc $1, 0$: $s_0 \\xrightarrow{1/0} s_1 \\xrightarrow{0/0} s_2$, xuất $00$.",
       "tex": "s_0\\xrightarrow{\\htmlClass{k-sym}{1}/0}s_1\\xrightarrow{\\htmlClass{k-sym}{0}/0}\\htmlClass{k-q}{s_2},\\quad \\text{out}=00",
       "ky_hieu": {
         "sym": "ký tự đầu vào đang đọc"
       }
     },
     {
-      "y": "Đọc bit 1 thứ ba tại s2: khớp 101 nên xuất 1, và về s1 (không về s0) để giữ hậu tố 1.",
+      "y": "Đọc bit $1$ thứ $3$ ở $s_2$: khớp $101 \\Rightarrow$ xuất $1$ và về $s_1$ (giữ hậu tố $1$).",
       "tex": "\\htmlClass{k-q}{s_2}\\xrightarrow{1/\\htmlClass{k-acc}{1}}\\htmlClass{k-q}{s_1},\\quad \\text{out}=001",
       "ky_hieu": {
         "acc": "đầu ra khi phát hiện 101"
       }
     },
     {
-      "y": "Đọc tiếp 0 rồi 1: s1 --0/0--> s2 --1/1--> s1, chốt đầu ra 00101 (độ dài 5 = |w|).",
+      "y": "Đọc tiếp $0, 1$: $s_1 \\xrightarrow{0/0} s_2 \\xrightarrow{1/1} s_1$, chốt $00101$ (dài $5=|w|$).",
       "tex": "s_1\\xrightarrow{0/0}s_2\\xrightarrow{1/1}s_1\\;\\Rightarrow\\;\\htmlClass{k-acc}{\\text{out}=00101}\\ (|\\text{out}|=5)",
       "ky_hieu": {}
     },
     {
-      "y": "So với máy Moore tương đương: cần 4 nút (tách s1 thành q1/0 và q3/1), xuất 000101.",
+      "y": "Đổi sang Moore: tách $s_1$ thành $q_1/0, q_3/1$ ($4$ nút), xuất $000101$.",
       "tex": "\\text{Moore: }q_0/0\\to q_1/0\\to q_2/0\\to q_3/1\\to q_2/0\\to q_3/1\\;\\Rightarrow\\;\\htmlClass{k-b}{000101}",
       "ky_hieu": {
         "b": "đầu ra máy Moore (dài |w|+1)"
@@ -81,53 +90,53 @@
   ],
   "bay": [
     {
-      "sai": "Cho s2 --1/1--> s0 (quay về đầu): khi đọc 10101 chỉ xuất 00100.",
-      "dung": "Bit 1 cuối của 101 là bit mở đầu của 101 kế tiếp nên phải về s1, xuất 00101.",
-      "lech": "Quên giữ hậu tố 1 làm mất lần khớp thứ hai khi chuỗi chồng lấn.",
-      "mat_diem": "Chọn B (00100) là mất điểm ngay nếu đề cho phép chồng lấn."
+      "sai": "Cho $s_2 \\xrightarrow{1/1} s_0$: đọc $10101$ chỉ xuất $00100$.",
+      "dung": "Bit $1$ cuối mở đầu $101$ kế tiếp nên phải về $s_1$, xuất $00101$.",
+      "lech": "Quên giữ hậu tố $1$ làm mất lần khớp chồng lấn.",
+      "mat_diem": "Chọn B ($00100$) khi đề cho phép chồng lấn."
     },
     {
-      "sai": "Ghi thêm bit 0 của trạng thái đầu vào kết quả Mealy, viết thành 000101 (6 bit).",
-      "dung": "Mealy chỉ xuất khi đi qua cung: 5 ký tự vào cho đúng 5 ký tự ra (00101).",
-      "lech": "Lẫn lộn quy tắc độ dài |w| + 1 của máy Moore sang máy Mealy.",
-      "mat_diem": "Chọn C (000101) dù chạy đúng bảng chuyển vẫn sai độ dài."
+      "sai": "Thêm bit $0$ của $s_0$ vào Mealy, viết thành $000101$ ($6$ bit).",
+      "dung": "Mealy xuất theo cung: $5$ bit vào cho đúng $5$ bit ra ($00101$).",
+      "lech": "Lẫn quy tắc độ dài $|w|+1$ của Moore sang Mealy.",
+      "mat_diem": "Chọn C ($000101$) dù đi đúng bảng chuyển vẫn sai độ dài."
     },
     {
-      "sai": "Chạy máy Moore với w = 1011 lại bỏ qua đầu ra của q0, ghi thiếu thành 0010.",
-      "dung": "Máy Moore xuất bit của q0 ngay khi khởi động, nên 4 bit vào phải cho 5 bit ra: 00010.",
-      "lech": "Thiếu ký tự đầu làm mất dấu tương ứng |out| = |w| + 1.",
-      "mat_diem": "Mất điểm ở câu đọc đầu ra Moore vì thiếu đúng một chữ số đầu."
+      "sai": "Chạy Moore với $w=1011$ mà bỏ đầu ra của $q_0$, ghi $0010$.",
+      "dung": "Moore xuất bit của $q_0$ lúc đầu, nên $4$ bit vào cho $5$ bit ra: $00010$.",
+      "lech": "Thiếu bit đầu làm mất quy tắc $|\\text{out}| = |w|+1$.",
+      "mat_diem": "Mất điểm Moore vì thiếu đúng $1$ bit đầu."
     }
   ],
   "bien_the": [
     {
-      "de": "Máy Moore 4 trạng thái (q0/0 khởi đầu, q1/0, q2/0, q3/1) nhận diện chuỗi 101. Với w = 1011, đầu ra là:",
+      "de": "Máy Moore $4$ trạng thái ($q_0/0$ đầu, $q_1/0, q_2/0, q_3/1$) nhận diện $101$. Với $w = 1011$, đầu ra là:",
       "lua_chon": [
-        "A. 00010",
-        "B. 0010",
-        "C. 00011",
-        "D. 00101"
+        "A. $00010$",
+        "B. $0010$",
+        "C. $00011$",
+        "D. $00101$"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "Khởi đầu q0 xuất 0; đọc 1→q1(0), 0→q2(0), 1→q3(1), 1→q1(0)",
-        "Ghép 5 ký tự: 00010 (độ dài bằng |w| + 1 = 5)",
-        "Loại B vì chỉ có 4 bit; loại D vì có 2 bit 1 dù 1011 chỉ chứa một lần 101"
+        "Đầu $q_0(0)$; đọc $1\\to q_1(0), 0\\to q_2(0), 1\\to q_3(1), 1\\to q_1(0)$.",
+        "Ghép $5$ bit: $00010$ (độ dài $|w|+1 = 5$).",
+        "Loại B ($4$ bit); loại D ($2$ bit $1$ dù $1011$ chỉ có một $101$)."
       ]
     },
     {
-      "de": "Khi chuyển máy Mealy 3 trạng thái phát hiện 101 sang máy Moore tương đương, số trạng thái tối thiểu cần dùng là:",
+      "de": "Đổi máy Mealy $3$ nút phát hiện $101$ sang máy Moore tương đương cần tối thiểu bao nhiêu trạng thái?",
       "lua_chon": [
-        "A. 3 trạng thái",
-        "B. 4 trạng thái",
-        "C. 5 trạng thái",
-        "D. 6 trạng thái"
+        "A. $3$ trạng thái",
+        "B. $4$ trạng thái",
+        "C. $5$ trạng thái",
+        "D. $6$ trạng thái"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "s0 và s2 chỉ có các cung đi vào cùng xuất 0 nên mỗi nút giữ 1 bản",
-        "s1 có hai cung vào khác đầu ra (0 từ s0, s1 và 1 từ s2) nên tách làm đôi",
-        "Tổng số trạng thái Moore là 1 + 2 + 1 = 4"
+        "$s_0, s_2$ chỉ có cung vào xuất $0 \\Rightarrow$ mỗi nút $1$ bản.",
+        "$s_1$ có cung vào xuất $0$ (từ $s_0, s_1$) và $1$ (từ $s_2$) $\\Rightarrow$ tách $2$ nút.",
+        "Tổng số trạng thái Moore: $1 + 2 + 1 = 4$."
       ]
     }
   ],
@@ -137,26 +146,26 @@
       "\\text{Mealy }\\leftrightarrow\\text{ Moore: } \\text{tách nút theo đầu ra cung đi vào}"
     ],
     "meo": [
-      "Mealy: đọc từng chữ rồi ghi luôn bit trên mũi tên; không ghi trước khi đọc.",
-      "Moore: ghi bit của trạng thái đầu trước, rồi sau mỗi mũi tên ghi bit của nút đích."
+      "Mealy: đọc từng chữ, ghi bit trên mũi tên (không ghi lúc đầu).",
+      "Moore: ghi bit ở $q_0$ trước, rồi ghi bit của nút đích sau mỗi bước."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Đếm độ dài đầu ra trước để gạch ngay phương án sai loại máy.",
+      "meo": "Kiểm tra độ dài đầu ra trước để gạch đáp án sai loại máy.",
       "lam": [
-        "Đề cho w dài 5 trên máy Mealy thì đáp án bắt buộc dài 5 (gạch ngay C dài 6)",
-        "Nếu là máy Moore thì đáp án bắt buộc dài 6 (|w| + 1)"
+        "Mealy với $|w|=5 \\Rightarrow$ đầu ra dài $5$ (loại C dài $6$)",
+        "Moore thì đầu ra dài $|w|+1 = 6$"
       ],
-      "khi_sai": "Không sai về độ dài; chỉ không phân biệt được hai đáp án có cùng độ dài."
+      "khi_sai": "Chỉ phân biệt được độ dài, không tách được đáp án cùng độ dài."
     },
     {
-      "meo": "Đếm số lần xuất hiện của mẫu 101 trên w để biết ngay có bao nhiêu bit 1 ở đầu ra.",
+      "meo": "Đếm vị trí kết thúc mẫu $101$ trên $w$ để đặt bit $1$.",
       "lam": [
-        "Soi w = 10101 thấy hai cụm 101 kết thúc tại vị trí 3 và vị trí 5",
-        "Đáp án đúng phải có bit 1 đúng tại vị trí 3 và 5 (là 00101)"
+        "$w = 10101$ có hai mẫu $101$ kết thúc tại bit $3$ và bit $5$",
+        "Bit $1$ đặt ở vị trí $3$ và $5 \\Rightarrow 00101$"
       ],
-      "khi_sai": "Chỉ dùng được khi hiểu rõ máy phát hiện đúng mẫu cho trước (và biết có chồng lấn hay không)."
+      "khi_sai": "Phải biết rõ đề có cho phép chồng lấn hay không."
     }
   ]
 }

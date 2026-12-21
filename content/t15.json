@@ -8,45 +8,45 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": false,
   "video": {
-    "da": "Video 05 giảng hệ 2 nhóm bằng cách rút về 1 chiều, nói rõ 'bỏ trị riêng'.",
-    "thieu": "Chưa có ma trận Leslie, trị riêng, vector riêng, hệ số tăng dài hạn."
+    "da": "Video 05 rút hệ $2$ nhóm về $1$ chiều, không giảng trị riêng.",
+    "thieu": "Ma trận Leslie, trị riêng, vector riêng và hệ số tăng dài hạn."
   },
   "de": {
-    "text": "Xét một quần thể động vật được chia làm hai nhóm tuổi (trẻ và trưởng thành). Sự phát triển của quần thể được mô hình hóa bởi phương trình trạng thái xₙ₊₁ = L·xₙ, với ma trận Leslie L = [[1; 4], [0,5; 0]] (hàng 1: 1 và 4, hàng 2: 0,5 và 0). Về mặt dài hạn (khi n → ∞), tổng số lượng cá thể của quần thể này sẽ có xu hướng thay đổi như thế nào sau mỗi chu kỳ?",
+    "text": "Xét một quần thể động vật được chia làm hai nhóm tuổi (trẻ và trưởng thành). Sự phát triển của quần thể được mô hình hóa bởi phương trình trạng thái $x_{n+1}=L\\cdot x_n$, với ma trận Leslie $L=\\begin{pmatrix}1&4\\\\0{,}5&0\\end{pmatrix}$ (hàng $1$: $1$ và $4$, hàng $2$: $0{,}5$ và $0$). Về mặt dài hạn (khi $n\\to\\infty$), tổng số lượng cá thể của quần thể này sẽ có xu hướng thay đổi như thế nào sau mỗi chu kỳ?",
     "lua_chon": [
-      "A. Tăng gấp rưỡi (tăng 50%).",
-      "B. Tăng gấp đôi (tăng 100%).",
+      "A. Tăng gấp rưỡi (tăng $50\\%$).",
+      "B. Tăng gấp đôi (tăng $100\\%$).",
       "C. Suy giảm và tiến tới tuyệt chủng.",
-      "D. Giữ nguyên không đổi (tăng 0%)."
+      "D. Giữ nguyên không đổi (tăng $0\\%$)."
     ],
     "dap_an": "B",
     "nguon": "quiz 15 câu, câu 14 (chưa có đề thật)",
-    "ghi_chu": "File quiz không có key; B là kết quả tự giải: λ² − λ − 2 = 0, trị riêng trội 2."
+    "ghi_chu": "File quiz không có key; B do tự giải: $\\lambda^2-\\lambda-2=0$, trị riêng trội $2$."
   },
   "nhan_dang": [
-    "Ma trận vuông 2×2 có hàng 1 là sinh sản, hàng 2 là sống sót; có chữ 'Leslie'.",
-    "Hỏi 'dài hạn' mỗi chu kỳ tăng bao nhiêu: đáp án là trị riêng trội λ."
+    "Ma trận vuông $2\\times2$: hàng $1$ sinh sản, hàng $2$ sống sót (hoặc chữ \"Leslie\")",
+    "Hỏi \"dài hạn\" mỗi chu kỳ tăng mấy lần → tìm trị riêng trội $\\lambda$"
   ],
   "hieu_sau": {
     "vi_von": {
-      "hinh": "Khối bột nở: khi tỉ lệ nước và bột đã ổn định, cả khối chỉ việc phình ra theo một hệ số mỗi giờ.",
+      "hinh": "Khối bột nở: khi tỉ lệ ổn định, cả khối chỉ phình theo đúng $1$ hệ số $\\lambda$",
       "anh_xa": [
         [
-          "tỉ lệ nước : bột đã ổn định",
-          "tỉ lệ trẻ : trưởng thành = 4 : 1 (vector riêng)"
+          "tỉ lệ trẻ : trưởng thành ổn định",
+          "vector riêng $(4;1)$"
         ],
         [
-          "cả khối phình ×2 mỗi giờ",
-          "cả đàn nhân λ = 2 mỗi chu kỳ"
+          "cả khối phình $\\times 2$ mỗi kỳ",
+          "cả đàn nhân $\\lambda=2$"
         ],
         [
-          "vài giờ đầu pha sai tỉ lệ nên khối méo",
-          "x₀ lệch hướng nên vài chu kỳ đầu nhảy lung tung"
+          "pha sai tỉ lệ lúc đầu",
+          "$x_0$ lệch hướng nên vài kỳ đầu dao động"
         ]
       ],
-      "het_dung": "Bột không có thành phần lật dấu; đàn có thành phần (−1)ⁿ nhưng nó nhỏ dần so với 2ⁿ."
+      "het_dung": "Bột không đảo dấu; đàn có phần $(-1)^n$ nhưng nhỏ dần so với $2^n$."
     },
-    "truc_giac": "L kéo mỗi hướng một kiểu. Có hướng chỉ bị kéo dài ×λ mà không xoay: đó là vector riêng. Hướng kéo mạnh nhất thắng sau nhiều chu kỳ.",
+    "truc_giac": "$L$ kéo riêng hướng vector riêng $\\mathbf{v}$ đúng $\\lambda$ lần. Hướng có $|\\lambda|$ lớn nhất sẽ thắng dài hạn.",
     "cong_thuc": [
       "L\\mathbf v=\\htmlClass{k-r}{\\lambda}\\mathbf v,\\qquad \\det(L-\\lambda I)=0",
       "\\lambda^2-(\\mathrm{tr}\\,L)\\lambda+\\det L=0"
@@ -54,7 +54,7 @@
   },
   "buoc": [
     {
-      "y": "Lập đa thức đặc trưng: định thức của L trừ λ ở đường chéo.",
+      "y": "Lập đa thức đặc trưng $\\det(L-\\lambda I)=0$.",
       "tex": "\\det(L-\\htmlClass{k-r}{\\lambda} I)=(1-\\lambda)(-\\lambda)-4\\cdot 0{,}5=\\lambda^2-\\lambda-2",
       "ky_hieu": {
         "L": "ma trận Leslie",
@@ -63,19 +63,19 @@
       }
     },
     {
-      "y": "Phân tích thành nhân tử: hai trị riêng 2 và −1.",
+      "y": "Phân tích nhân tử → hai trị riêng $\\lambda=2$ và $-1$.",
       "tex": "\\lambda^2-\\lambda-2=(\\lambda-2)(\\lambda+1)\\;\\Rightarrow\\;\\lambda=\\htmlClass{k-r}{2},\\;-1",
       "ky_hieu": {}
     },
     {
-      "y": "Kiểm vector riêng của λ=2: nhân L với (4; 1) được đúng 2 lần nó.",
+      "y": "Kiểm vector riêng ứng $\\lambda=2$: $L\\mathbf{v}=2\\mathbf{v}$ với $\\mathbf{v}=(4;1)^T$.",
       "tex": "L\\mathbf v=\\begin{pmatrix}1&4\\\\0{,}5&0\\end{pmatrix}\\begin{pmatrix}4\\\\1\\end{pmatrix}=\\begin{pmatrix}8\\\\2\\end{pmatrix}=\\htmlClass{k-r}{2}\\mathbf v",
       "ky_hieu": {
         "v": "vector riêng (4; 1)"
       }
     },
     {
-      "y": "|2| > |−1| nên hướng (4; 1) thắng. Quỹ đạo dồn về hướng đó, tổng nhân dần ×2.",
+      "y": "$|2|>|-1|$ → quỹ đạo tiến về hướng $(4;1)^T$, tổng nhân dần $\\times2$.",
       "tex": "\\mathbf x_n\\approx c\\cdot\\htmlClass{k-r}{2^n}\\mathbf v,\\qquad \\frac{\\text{tổng}_{n+1}}{\\text{tổng}_n}\\to 2",
       "ky_hieu": {
         "x_n": "số cá thể (trẻ; trưởng thành) kỳ n",
@@ -83,62 +83,60 @@
       }
     },
     {
-      "y": "Mỗi chu kỳ tăng 100%, tức tăng gấp đôi. Chọn B.",
+      "y": "$\\lambda_{\\max}=2\\Rightarrow$ tăng $100\\%$ (gấp đôi) → chọn B.",
       "tex": "\\lambda_{\\max}=2\\;\\Rightarrow\\;+100\\%",
       "ky_hieu": {}
     }
   ],
   "bay": [
     {
-      "sai": "Cộng cột 1: 1 + 0,5 = 1,5 nên tăng 50% (chọn A).",
-      "dung": "Trị riêng trội là 2. Cột 2 cộng lại là 4: tổng cột không bằng nhau nên không dùng được.",
-      "lech": "Tổng cột chỉ cho tỉ lệ khi các cột bằng nhau.",
-      "mat_diem": "Với x₀=(2;2) bước đầu tổng đã nhân 2,75, không phải 1,5."
+      "sai": "Cộng cột $1$: $1+0{,}5=1{,}5\\Rightarrow$ tăng $50\\%$ (chọn A).",
+      "dung": "Trị riêng trội là $2$; tổng cột $2$ bằng $4\\ne1{,}5$ nên không lấy được.",
+      "lech": "Chỉ lấy tổng cột khi các cột có cùng tổng.",
+      "mat_diem": "Với $x_0=(2;2)$, ngay bước $1$ tổng đã nhân $2{,}75$."
     },
     {
-      "sai": "Trung bình hai trị riêng: (2 + (−1))/2 = 0,5 nên suy giảm (chọn C).",
-      "dung": "Chỉ trị riêng lớn nhất theo |λ| quyết định: |2| > |−1| nên nhân 2.",
-      "lech": "Tính trung bình thay vì chọn trị riêng trội.",
-      "mat_diem": "Kết luận tuyệt chủng trong khi tổng đã là 4, 11, 19, 41, 79."
+      "sai": "Lấy trung bình $\\dfrac{2+(-1)}{2}=0{,}5\\Rightarrow$ suy giảm (chọn C).",
+      "dung": "Chỉ trị riêng trội theo $|\\lambda|$ quyết định: $|2|>|-1|\\Rightarrow$ nhân $2$.",
+      "lech": "Trung bình hai trị riêng là vô nghĩa.",
+      "mat_diem": "Tổng dãy thật $4, 11, 19, 41, 79$ đang tăng vọt."
     },
     {
-      "sai": "Định thức tính 1·0 + 4·0,5 = 2 nên λ² − λ + 2 = 0, vô nghiệm thực.",
-      "dung": "det = ad − bc = 0 − 2 = −2, đa thức λ² − λ − 2, nghiệm 2 và −1.",
-      "lech": "Cộng thay vì trừ tích chéo bc.",
-      "mat_diem": "Bỏ cuộc hoặc đoán, mất cả câu."
+      "sai": "Tính $\\det=1\\cdot0+4\\cdot0{,}5=2\\Rightarrow\\lambda^2-\\lambda+2=0$ (vô nghiệm).",
+      "dung": "$\\det=ad-bc=0-2=-2\\Rightarrow\\lambda^2-\\lambda-2=0$ (nghiệm $2,-1$).",
+      "lech": "Cộng nhầm thay vì trừ tích chéo $bc$.",
+      "mat_diem": "Không giải được nghiệm nên khoanh bừa."
     }
   ],
   "bien_the": [
     {
-      "de": "Ma trận Leslie L = [[2; 3], [1; 0]]. Dài hạn, tổng số cá thể thay đổi thế nào mỗi chu kỳ?",
+      "de": "Ma trận Leslie $L=\\begin{pmatrix}2&3\\\\1&0\\end{pmatrix}$. Dài hạn, tổng số cá thể thay đổi thế nào mỗi chu kỳ?",
       "lua_chon": [
-        "A. Tăng 50%.",
+        "A. Tăng $50\\%$.",
         "B. Tăng gấp đôi.",
         "C. Tăng gấp ba.",
         "D. Suy giảm."
       ],
       "dap_an": "C",
       "loi_giai": [
-        "det(L − λI) = (2 − λ)(−λ) − 3 = λ² − 2λ − 3.",
-        "Nhân tử: (λ − 3)(λ + 1), trị riêng 3 và −1.",
-        "Trị riêng trội 3 nên nhân ba mỗi chu kỳ.",
-        "Chọn C."
+        "$\\det(L-\\lambda I)=(2-\\lambda)(-\\lambda)-3=\\lambda^2-2\\lambda-3$.",
+        "$(\\lambda-3)(\\lambda+1)=0\\Rightarrow\\lambda=3$ và $-1$.",
+        "Trị riêng trội $3\\Rightarrow$ tăng gấp ba → chọn C."
       ]
     },
     {
-      "de": "Ma trận Leslie L = [[0,5; 0,5], [1; 0]]. Về dài hạn, tổng số cá thể thay đổi thế nào?",
+      "de": "Ma trận Leslie $L=\\begin{pmatrix}0{,}5&0{,}5\\\\1&0\\end{pmatrix}$. Về dài hạn, tổng số cá thể thay đổi thế nào?",
       "lua_chon": [
         "A. Tăng gấp đôi.",
-        "B. Tăng 50%.",
+        "B. Tăng $50\\%$.",
         "C. Giữ nguyên.",
         "D. Tuyệt chủng."
       ],
       "dap_an": "C",
       "loi_giai": [
-        "det(L − λI) = (0,5 − λ)(−λ) − 0,5 = λ² − 0,5λ − 0,5.",
-        "Nghiệm 1 và −0,5.",
-        "Trị riêng trội bằng 1 nên tổng không đổi.",
-        "Chọn C."
+        "$\\det(L-\\lambda I)=\\lambda^2-0{,}5\\lambda-0{,}5=0$.",
+        "Nghiệm $1$ và $-0{,}5$.",
+        "Trị riêng trội $=1\\Rightarrow$ tổng giữ nguyên → chọn C."
       ]
     }
   ],
@@ -148,37 +146,37 @@
       "\\lambda_{\\max}>1:\\text{tăng};\\quad =1:\\text{giữ};\\quad <1:\\text{giảm}"
     ],
     "meo": [
-      "Ma trận 2×2: λ² − (a+d)λ + (ad − bc) = 0.",
-      "Mẹo tà đạo: cộng cột để đoán; chỉ dùng loại đáp án xa, sai khi các cột không bằng nhau."
+      "Ma trận $2\\times2$: $\\lambda^2-(a+d)\\lambda+(ad-bc)=0$.",
+      "Kẹp theo tổng cột chỉ giúp loại số xa, sai khi các cột lệch nhau."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Hệ số tăng dài hạn λ nằm giữa tổng cột nhỏ nhất và tổng cột lớn nhất (ma trận không âm).",
+      "meo": "Với ma trận không âm, $\\lambda_{\\max}$ luôn nằm giữa tổng cột min và tổng cột max.",
       "lam": [
-        "Tổng cột: 1 + 0,5 = 1,5 và 4 + 0 = 4",
-        "Hai tổng khác nhau nên 1,5 < λ < 4",
-        "Loại giữ nguyên, suy giảm, tăng 50%. Còn tăng gấp đôi (λ = 2), chọn B"
+        "Tổng cột: $1+0{,}5=1{,}5$ và $4+0=4$",
+        "$1{,}5<\\lambda_{\\max}<4$",
+        "Loại giữ nguyên, suy giảm, tăng $50\\%$ → còn gấp đôi ($\\lambda=2$) → B"
       ],
-      "khi_sai": "Hai tổng cột bằng nhau thì λ chính là số đó."
+      "khi_sai": "Nếu hai tổng cột bằng nhau thì $\\lambda_{\\max}$ bằng đúng tổng đó."
     },
     {
-      "meo": "Thế λ của từng đáp án vào λ² − (a + d)λ + (ad − bc) = 0.",
+      "meo": "Thế $\\lambda$ từ đáp án vào $\\lambda^2-(a+d)\\lambda+(ad-bc)=0$.",
       "lam": [
-        "λ² − λ − 2 = 0 (a + d = 1, ad − bc = 0 − 2)",
-        "λ = 2: 4 − 2 − 2 = 0, đúng; nghiệm còn lại −1",
-        "Biến thể [[2; 3], [1; 0]]: λ² − 2λ − 3 = 0, λ = 3, chọn C"
+        "$\\lambda^2-\\lambda-2=0$ ($a+d=1$, $ad-bc=-2$)",
+        "$\\lambda=2$: $4-2-2=0$ đúng (nghiệm kia $-1$)",
+        "Biến thể $\\begin{pmatrix}2&3\\\\1&0\\end{pmatrix}$: $\\lambda^2-2\\lambda-3=0\\Rightarrow\\lambda=3$ → C"
       ],
-      "khi_sai": "Ma trận 3×3 trở lên thì không dùng được công thức này."
+      "khi_sai": "Ma trận cỡ $3\\times3$ trở lên không dùng được công thức $2\\times2$."
     }
   ],
   "casio": {
     "may": "fx-580VN X",
     "phim": [
-      "MENU A (Phương trình/Hàm), chọn bậc 2 (a x² + b x + c = 0)",
-      "Nhập a = 1, b = -1, c = -2, bấm = → x = 2 và x = -1; lấy nghiệm có |λ| lớn nhất (2 = tăng gấp đôi)",
-      "Biến thể: a = 1, b = -2, c = -3 → 3 và -1",
-      "Đa thức đặc trưng: hệ số b = −(a + d), c = ad − bc"
+      "MENU A → bậc $2$ ($ax^2+bx+c=0$)",
+      "Nhập $a=1, b=-1, c=-2\\to$ nghiệm $2$ và $-1$ ($|\\lambda|_{\\max}=2$)",
+      "Biến thể: $a=1, b=-2, c=-3\\to3$ và $-1$",
+      "Ghi nhớ: $b=-(a+d)$, $c=ad-bc$"
     ],
     "kiem": "chưa kiểm trên máy thật"
   }

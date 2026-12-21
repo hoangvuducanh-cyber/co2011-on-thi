@@ -9,49 +9,49 @@
   "co_de_that": false,
   "video": {
     "da": "Chưa có video nào giảng dạng này.",
-    "thieu": "Cả dạng: hai đường cân bằng, giao điểm, xét bền bằng ma trận Jacobi, ai thắng."
+    "thieu": "Hai đường cân bằng, giao điểm, xét bền Jacobi, phân định loài thắng."
   },
   "de": {
-    "text": "Hai loài X và Y cạnh tranh nguồn sống: dx/dt = x(10 − 2x − y), dy/dt = y(8 − x − y). Điểm cân bằng mà cả hai loài cùng tồn tại (x > 0, y > 0) là:",
+    "text": "Hai loài $X$ và $Y$ cạnh tranh nguồn sống: $\\frac{dx}{dt} = x(10 - 2x - y)$, $\\frac{dy}{dt} = y(8 - x - y)$. Điểm cân bằng mà cả hai loài cùng tồn tại ($x > 0$, $y > 0$) là:",
     "lua_chon": [
-      "A. (2; 6)",
-      "B. (5; 0)",
-      "C. (6; 2)",
-      "D. (3; 4)"
+      "A. $(2; 6)$",
+      "B. $(5; 0)$",
+      "C. $(6; 2)$",
+      "D. $(3; 4)$"
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Dạng 'competitive hunters' của Giordano–Fox–Horton §12.2, hệ số do mình đặt",
-    "ghi_chu": "Mình chưa đối chiếu được dạng hệ số của sách. Hệ trên là mô hình cạnh tranh chuẩn có tự kìm logistic, số tự đặt. Key do verify tính."
+    "ghi_chu": "Hệ cạnh tranh có tự kìm logistic, số tự đặt; key do verify tính."
   },
   "nhan_dang": [
-    "Hai phương trình dx/dt, dy/dt, mỗi phương trình có −x và −y (cả hai loài kìm nhau)",
-    "Hỏi điểm cân bằng cùng tồn tại, loài nào thắng, hay cân bằng có bền không",
-    "Cả hai vế phải đều đặt được x hoặc y ra ngoài làm nhân tử"
+    "Hệ $\\frac{dx}{dt}, \\frac{dy}{dt}$ có cả $-x$ và $-y$ trong ngoặc.",
+    "Hỏi điểm cùng tồn tại, loài thắng hoặc độ bền cân bằng.",
+    "Cả hai vế phải đều đặt được $x$ hoặc $y$ làm nhân tử."
   ],
   "hieu_sau": {
     "vi_von": {
       "hinh": "Hai quán cà phê cùng một con phố",
       "anh_xa": [
         [
-          "khách của phố là có hạn",
-          "mỗi quán tự kìm mình: −2x² và −y²"
+          "khách của phố có hạn",
+          "tự kìm mình: $-2x^2$ và $-y^2$"
         ],
         [
-          "quán Y cướp khách của X",
-          "−xy trong dx/dt"
+          "quán $Y$ hút khách của $X$",
+          "$-xy$ trong $\\frac{dx}{dt}$"
         ],
         [
-          "quán X cướp khách của Y",
-          "−xy trong dy/dt"
+          "quán $X$ hút khách của $Y$",
+          "$-xy$ trong $\\frac{dy}{dt}$"
         ],
         [
           "hai quán cùng sống",
-          "điểm cân bằng (x*, y*) trong góc dương"
+          "cân bằng $(x^*, y^*)$ ở góc dương"
         ]
       ],
-      "het_dung": "Quán thật đổi giá, đổi menu. Mô hình giữ hệ số cố định mãi."
+      "het_dung": "Quán thật đổi giá, đổi menu; mô hình giữ hệ số cố định."
     },
-    "truc_giac": "Cùng tồn tại khi mỗi loài kìm chính mình mạnh hơn kìm loài kia. Ngược lại, một loài sẽ thắng.",
+    "truc_giac": "Cùng tồn tại khi mỗi loài tự kìm mình mạnh hơn kìm loài kia.",
     "cong_thuc": [
       "\\frac{dx}{dt}=x\\,(r_1-a_{11}x-a_{12}y),\\quad \\frac{dy}{dt}=y\\,(r_2-a_{21}x-a_{22}y)",
       "a_{11}a_{22}>a_{12}a_{21}\\;\\Rightarrow\\;\\text{cùng tồn tại, bền}"
@@ -59,7 +59,7 @@
   },
   "buoc": [
     {
-      "y": "Cho dx/dt = 0. Đặt x ra ngoài, được hai khả năng: trục x = 0 hoặc một đường thẳng.",
+      "y": "Cho $\\frac{dx}{dt} = 0$: được trục $x = 0$ hoặc đường $2x + y = 10$.",
       "tex": "x(10-2x-y)=0\\;\\Rightarrow\\;x=0\\ \\text{hoặc}\\ 2x+y=10",
       "ky_hieu": {
         "x": "số loài X",
@@ -68,12 +68,12 @@
       }
     },
     {
-      "y": "Cho dy/dt = 0. Cũng hai khả năng: y = 0 hoặc một đường thẳng.",
+      "y": "Cho $\\frac{dy}{dt} = 0$: được trục $y = 0$ hoặc đường $x + y = 8$.",
       "tex": "y(8-x-y)=0\\;\\Rightarrow\\;y=0\\ \\text{hoặc}\\ x+y=8",
       "ky_hieu": {}
     },
     {
-      "y": "Cân bằng cần cả hai. Giao hai đường thẳng cho điểm cả hai loài cùng sống. Ba điểm còn lại nằm trên trục.",
+      "y": "Giao hai đường thẳng cho điểm cùng sống $(2; 6)$; $3$ điểm kia nằm trên trục.",
       "tex": "\\begin{cases}2x+y=10\\\\ x+y=8\\end{cases}\\Rightarrow(\\htmlClass{k-xs}{x^*},\\htmlClass{k-xs}{y^*})=(2,6)",
       "ky_hieu": {
         "x*": "X lúc cân bằng",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "y": "Xét bền bằng ma trận đạo hàm tại (2; 6). Định thức dương, vết âm thì bền. Ba điểm trên trục không bền.",
+      "y": "Xét Jacobi tại $(2; 6)$: $\\det J > 0, \\operatorname{tr} J < 0 \\Rightarrow$ bền. Điểm trên trục bất ổn.",
       "tex": "J=\\begin{pmatrix}-4&-2\\\\-6&-6\\end{pmatrix},\\quad \\det J=12>0,\\ \\operatorname{tr}J=-10<0",
       "ky_hieu": {
         "J": "ma trận đạo hàm",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "y": "Mọi điểm xuất phát có x, y > 0 đều chạy về (2; 6). Hai loài cùng tồn tại.",
+      "y": "Mọi điểm đầu $x, y > 0$ hội tụ về $(2; 6)$: hai loài cùng tồn tại.",
       "tex": "a_{11}a_{22}=2\\cdot1>a_{12}a_{21}=1\\cdot1",
       "ky_hieu": {
         "a_ij": "hệ số loài j kìm loài i"
@@ -99,42 +99,42 @@
   ],
   "bay": [
     {
-      "sai": "Chỉ giải 2x + y = 10 rồi chọn (3; 4) vì thỏa phương trình này.",
-      "dung": "Phải thỏa cả hai. Tại (3; 4): dy/dt = 4 × (8 − 3 − 4) = 4, khác 0. Đáp án (2; 6).",
-      "lech": "Một phương trình chỉ cho một đường, cần hai đường cắt nhau.",
-      "mat_diem": "Chọn D (3; 4) là sai: nó nằm trên một đường cân bằng, không phải cả hai."
+      "sai": "Chỉ giải $2x + y = 10$ rồi chọn $(3; 4)$.",
+      "dung": "Phải thỏa cả hai: tại $(3;4)$ có $\\frac{dy}{dt}=4\\neq 0$. Đúng là $(2;6)$.",
+      "lech": "Một phương trình chỉ là $1$ đường, cần giao $2$ đường.",
+      "mat_diem": "Chọn D $(3;4)$ là sai vì thiếu phương trình thứ hai."
     },
     {
-      "sai": "Giải xong ra (2; 6) rồi kết luận hệ chỉ có một điểm cân bằng.",
-      "dung": "Còn x = 0 hoặc y = 0 ở mỗi phương trình: 4 điểm (0;0), (5;0), (0;8), (2;6).",
-      "lech": "Bỏ các nghiệm có một loài tuyệt chủng.",
-      "mat_diem": "Câu 'có bao nhiêu điểm cân bằng' đáp án 1 là sai, đúng là 4."
+      "sai": "Tìm được $(2; 6)$ rồi kết luận hệ chỉ có $1$ điểm cân bằng.",
+      "dung": "Còn các trục $x=0, y=0$: tổng $4$ điểm $(0;0), (5;0), (0;8), (2;6)$.",
+      "lech": "Quên các nghiệm biên (một loài tuyệt chủng).",
+      "mat_diem": "Trả lời $1$ điểm cân bằng thay vì $4$."
     },
     {
-      "sai": "Với dx/dt = x(6 − x − 2y), dy/dt = y(4 − x − y) ra (2; 2) nên hai loài cùng sống.",
-      "dung": "det J = −4 < 0 nên (2; 2) là yên ngựa. Chỉ một loài còn lại, tùy điểm xuất phát.",
-      "lech": "Tồn tại điểm cân bằng không có nghĩa là bền.",
-      "mat_diem": "Câu hỏi bền hay không mà chỉ giải cân bằng thì mất điểm ý quan trọng nhất."
+      "sai": "Với $x(6-x-2y), y(4-x-y)$ ra $(2;2)$ nên đoán cùng sống.",
+      "dung": "$\\det J = -4 < 0 \\Rightarrow (2;2)$ là yên ngựa, chỉ $1$ loài sống sót.",
+      "lech": "Có nghiệm dương không đồng nghĩa bền.",
+      "mat_diem": "Không xét Jacobi sẽ đoán sai kết cục."
     }
   ],
   "bien_the": [
     {
-      "de": "dx/dt = x(6 − 2x − 3y), dy/dt = y(8 − 2x − 2y). Về lâu dài với x, y ban đầu dương:",
+      "de": "$\\frac{dx}{dt} = x(6 - 2x - 3y)$, $\\frac{dy}{dt} = y(8 - 2x - 2y)$. Về lâu dài với $x, y > 0$ ban đầu:",
       "lua_chon": [
-        "A. X thắng, Y tuyệt chủng",
-        "B. Y thắng, X tuyệt chủng",
+        "A. $X$ thắng, $Y$ tuyệt chủng",
+        "B. $Y$ thắng, $X$ tuyệt chủng",
         "C. Hai loài cùng tồn tại",
         "D. Tùy điểm xuất phát"
       ],
       "dap_an": "B",
       "loi_giai": [
-        "2x + 3y = 6 và x + y = 4 cắt nhau ở y = −2 (không dương)",
-        "Cân bằng trên trục: (3; 0) và (0; 4)",
-        "Tại (3; 0): dy/dt có hệ số 8 − 6 = 2 > 0, Y xâm nhập được. (0; 4) bền, Y thắng"
+        "$2x+3y=6$ và $x+y=4$ cắt tại $y=-2$ (không dương).",
+        "Cân bằng trục: $(3; 0)$ và $(0; 4)$.",
+        "Tại $(3;0)$: hệ số $\\frac{dy}{dt}$ là $8-6=2>0 \\Rightarrow Y$ xâm nhập, $(0;4)$ bền, $Y$ thắng."
       ]
     },
     {
-      "de": "dx/dt = x(9 − x − 2y), dy/dt = y(6 − x − y). Điểm cân bằng (3; 3) thuộc loại nào?",
+      "de": "$\\frac{dx}{dt} = x(9 - x - 2y)$, $\\frac{dy}{dt} = y(6 - x - y)$. Điểm cân bằng $(3; 3)$ thuộc loại nào?",
       "lua_chon": [
         "A. Bền (hai loài cùng sống)",
         "B. Yên ngựa (không bền)",
@@ -143,9 +143,9 @@
       ],
       "dap_an": "B",
       "loi_giai": [
-        "J = [[−3, −6], [−3, −3]]",
-        "det J = 9 − 18 = −9 < 0",
-        "Định thức âm nên là yên ngựa"
+        "$J = \\begin{pmatrix}-3 & -6\\\\ -3 & -3\\end{pmatrix}$.",
+        "$\\det J = 9 - 18 = -9 < 0$.",
+        "Định thức âm $\\Rightarrow$ yên ngựa."
       ]
     }
   ],
@@ -155,44 +155,44 @@
       "\\det J<0\\;\\Rightarrow\\;\\text{yên ngựa}"
     ],
     "meo": [
-      "Mỗi phương trình cho hai đường: trục và đường thẳng. Ghép hai đường lại được 4 điểm.",
-      "Đường thẳng của X không cắt phần dương đường của Y thì một loài thắng.",
-      "Hệ số tự kìm lớn hơn hệ số kìm nhau (a11·a22 > a12·a21) thì cùng sống."
+      "Mỗi phương trình cho $1$ trục và $1$ đường thẳng $\\Rightarrow$ ghép được $4$ điểm.",
+      "Hai đường không cắt ở góc dương $\\Rightarrow$ đường ngoài thắng.",
+      "$a_{11}a_{22} > a_{12}a_{21}$ (tự kìm $>$ kìm nhau) $\\Rightarrow$ cùng tồn tại."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Thế từng điểm vào hai vế trong ngoặc: 10 − 2x − y và 8 − x − y phải cùng bằng 0.",
+      "meo": "Thế từng điểm vào hai ngoặc $10-2x-y$ và $8-x-y$, cả hai phải bằng $0$.",
       "lam": [
-        "(2; 6): 10 − 4 − 6 = 0 và 8 − 2 − 6 = 0, đúng",
-        "(3; 4): 10 − 6 − 4 = 0 nhưng 8 − 3 − 4 = 1, loại D",
-        "(6; 2): 10 − 12 − 2 ≠ 0, loại. (5; 0) có y = 0, không phải cùng tồn tại. Chọn A"
+        "$(2;6)$: $10-4-6=0$ và $8-2-6=0$ (đúng)",
+        "$(3;4)$: $8-3-4=1\\neq 0$ (loại D)",
+        "$(6;2)$ sai; $(5;0)$ có $y=0$ (loại) $\\Rightarrow$ chọn A"
       ],
-      "khi_sai": "Đề hỏi tất cả điểm cân bằng thì phải liệt kê cả bốn điểm."
+      "khi_sai": "Hỏi tất cả điểm cân bằng thì phải kể đủ $4$ điểm."
     },
     {
-      "meo": "Ai thắng: vẽ hai đường (6 − 2x − 3y = 0 và 8 − 2x − 2y = 0). Đường nằm ngoài cùng, loài đó thắng.",
+      "meo": "Ai thắng: xét giao điểm với hai trục của hai đường $6-2x-3y=0$ và $8-2x-2y=0$.",
       "lam": [
-        "Đường X cắt trục tại x = 3 và y = 2; đường Y cắt tại x = 4 và y = 4",
-        "Y xa gốc hơn ở cả hai trục: Y thắng, chọn B"
+        "Đường $X$ cắt trục tại $x=3, y=2$; đường $Y$ cắt tại $x=4, y=4$",
+        "$Y$ nằm ngoài hẳn $X$ trên cả hai trục $\\Rightarrow Y$ thắng, chọn B"
       ],
-      "khi_sai": "Hai đường cắt nhau trong góc phần tư thứ nhất thì đó là điểm cân bằng chung."
+      "khi_sai": "Hai đường cắt nhau ở góc phần tư I thì phải xét bền giao điểm."
     },
     {
-      "meo": "Hai loài cùng sống bền khi (hệ số tự kìm) × (hệ số tự kìm) > (kìm nhau) × (kìm nhau).",
+      "meo": "Cùng sống bền khi $(a_{11}a_{22}) > (a_{12}a_{21})$ (tích tự kìm $>$ tích kìm nhau).",
       "lam": [
-        "Biến thể: x(9 − x − 2y), y(6 − x − y): 1 × 1 = 1 < 2 × 1 = 2",
-        "Điểm (3; 3) là yên ngựa, không bền, chọn B"
+        "Biến thể: $x(9-x-2y), y(6-x-y)$ có $1\\cdot 1 = 1 < 2\\cdot 1 = 2$",
+        "$(3;3)$ là yên ngựa, không bền $\\Rightarrow$ chọn B"
       ],
-      "khi_sai": "Hệ không có dạng x(a − bx − cy) thì tính ma trận Jacobi."
+      "khi_sai": "Hệ không có dạng $x(a-bx-cy)$ phải tính ma trận Jacobi."
     }
   ],
   "casio": {
     "may": "fx-580VN X",
     "phim": [
-      "MENU A (Phương trình/Hệ), chọn hệ 2 ẩn (2 phương trình)",
-      "Nhập: 2 x + y = 10 và x + y = 8 (hệ số: 2, 1, 10 / 1, 1, 8), bấm = → x = 2, y = 6",
-      "Biến thể: x + 2 y = 9 và x + y = 6 → x = 3, y = 3"
+      "MENU A (Hệ phương trình), chọn hệ $2$ ẩn ($2$ phương trình)",
+      "Nhập $2x + y = 10$ và $x + y = 8$ ($2, 1, 10$ / $1, 1, 8$) $\\to x=2, y=6$",
+      "Biến thể: $x + 2y = 9$ và $x + y = 6 \\to x=3, y=3$"
     ],
     "kiem": "chưa kiểm trên máy thật"
   }

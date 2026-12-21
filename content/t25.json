@@ -8,49 +8,49 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": false,
   "video": {
-    "da": "Video 08: giao/hợp/hiệu, đếm ô. Video 12: aut-59, cắt tỉa 18 → 5 cạnh.",
-    "thieu": "Bẫy mod 2 × mod 4 làm đủ, bù DFA, giải ILP thật (đường ngắn nhất), aut-57, 58, 60."
+    "da": "Video 08: giao/hợp/hiệu, đếm ô. Video 12: aut-59, cắt $18 \\to 5$ cạnh.",
+    "thieu": "Bẫy $\\bmod 2 \\times \\bmod 4$, bù DFA, ILP đường ngắn nhất, aut-57, 58, 60."
   },
   "de": {
-    "text": "Cho DFA M1 (2 trạng thái e, o) nhận các chuỗi trên {0, 1} có độ dài chia hết cho 2, và DFA M2 (4 trạng thái r0, r1, r2, r3) nhận các chuỗi có độ dài chia hết cho 4.\nTrong DFA tích M1 × M2 (có 2 × 4 = 8 cặp trạng thái), có bao nhiêu trạng thái THỰC SỰ ĐẠT ĐƯỢC từ trạng thái bắt đầu (e, r0)?",
+    "text": "Cho DFA $M_1$ ($2$ trạng thái $e, o$) nhận các chuỗi trên $\\{0, 1\\}$ có độ dài chia hết cho $2$, và DFA $M_2$ ($4$ trạng thái $r_0, r_1, r_2, r_3$) nhận các chuỗi có độ dài chia hết cho $4$.\nTrong DFA tích $M_1 \\times M_2$ (có $2 \\times 4 = 8$ cặp trạng thái), có bao nhiêu trạng thái THỰC SỰ ĐẠT ĐƯỢC từ trạng thái bắt đầu $(e, r_0)$?",
     "lua_chon": [
-      "A. 4",
-      "B. 6",
-      "C. 8",
-      "D. 2"
+      "A. $4$",
+      "B. $6$",
+      "C. $8$",
+      "D. $2$"
     ],
     "dap_an": "A",
     "nguon": "Ngân hàng tự soạn aut-34 (chưa có đề thật)",
-    "ghi_chu": "Đề tự soạn, không phải đề thật. Bẫy mod 2 × mod 4 nêu tên ở video 08 nhưng không làm; web làm đủ ở đây."
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Bẫy $\\bmod 2 \\times \\bmod 4$ làm đủ ở đây."
   },
   "de_phu": {
-    "text": "Một bài toán lập lịch T = 5 ngày dùng ràng buộc chính quy (chuyển sang ILP dạng đường đi ngắn nhất trên layered DAG) với bảng chữ cái {0 = nghỉ, 1 = trực} thỏa đồng thời 2 quy tắc: không trực 2 ngày liên tiếp (cấm '11') và không nghỉ 3 ngày liên tiếp (cấm '000').\nChi phí khi trực ở các ngày 1..5 lần lượt là c = (3, 5, 8, 4, 6), chi phí ngày nghỉ bằng 0. Giá trị chi phí TỐI THIỂU của bài toán ILP trên bằng bao nhiêu?",
+    "text": "Một bài toán lập lịch $T = 5$ ngày dùng ràng buộc chính quy (chuyển sang ILP dạng đường đi ngắn nhất trên layered DAG) với bảng chữ cái $\\{0 = \\text{nghỉ}, 1 = \\text{trực}\\}$ thỏa đồng thời $2$ quy tắc: không trực $2$ ngày liên tiếp (cấm '$11$') và không nghỉ $3$ ngày liên tiếp (cấm '$000$').\nChi phí khi trực ở các ngày $1..5$ lần lượt là $c = (3, 5, 8, 4, 6)$, chi phí ngày nghỉ bằng $0$. Giá trị chi phí TỐI THIỂU của bài toán ILP trên bằng bao nhiêu?",
     "lua_chon": [
-      "A. 7 (lịch 10010)",
-      "B. 8 (lịch 00100)",
-      "C. 9 (lịch 01010)",
-      "D. 3 (lịch 10000)"
+      "A. $7$ (lịch $10010$)",
+      "B. $8$ (lịch $00100$)",
+      "C. $9$ (lịch $01010$)",
+      "D. $3$ (lịch $10000$)"
     ],
     "dap_an": "A",
     "nguon": "Ngân hàng tự soạn aut-60 (chưa có đề thật)",
-    "ghi_chu": "Phần ILP của dạng 25. Đã brute force 0/1 trên toàn bộ biến cạnh: min = 7, lịch 10010, khớp key."
+    "ghi_chu": "Phần ILP của dạng $25$. Brute force $0/1$: $\\min = 7$, lịch $10010$."
   },
   "nhan_dang": [
-    "Hai DFA chạy cùng chuỗi, hỏi số ô tới được hoặc ô nhận",
-    "Giao, hợp, hiệu, bù: đổi tập F của máy tích",
-    "Lịch T ngày + luật cấm + chi phí: ILP trên đồ thị phân tầng"
+    "Hai DFA chạy cùng chuỗi: hỏi số ô tới được hoặc ô nhận.",
+    "Giao, hợp, hiệu, bù: đổi tập $F$ của máy tích.",
+    "Lịch $T$ ngày + luật cấm + chi phí: ILP trên đồ thị phân tầng."
   ],
   "hieu_sau": {
     "vi_von": {
-      "hinh": "Hai đồng hồ đếm nhịp chung, một đếm 2 và một đếm 4",
+      "hinh": "Hai đồng hồ đếm nhịp chung, một đếm $2$ và một đếm $4$",
       "anh_xa": [
         [
-          "đồng hồ đếm 2",
-          "máy M₁"
+          "đồng hồ đếm $2$",
+          "máy $M_1$"
         ],
         [
-          "đồng hồ đếm 4",
-          "máy M₂"
+          "đồng hồ đếm $4$",
+          "máy $M_2$"
         ],
         [
           "một nhịp",
@@ -58,12 +58,12 @@
         ],
         [
           "cặp vị trí hai kim",
-          "trạng thái (p,q) của máy tích"
+          "trạng thái $(p,q)$ của máy tích"
         ]
       ],
-      "het_dung": "Hai máy thật độc lập sẽ đủ 2×3 = 6 ô (aut-33). Ở đây hai máy dùng chung ký tự nên chỉ 4 ô."
+      "het_dung": "Hai máy độc lập cho $2\\times 3 = 6$ ô (aut-33). Dùng chung ký tự nên chỉ $4$ ô."
     },
-    "truc_giac": "Máy tích là hai máy chạy song song. Lịch hợp lệ là một viên bi lăn qua các tầng của DFA, cạnh rẻ nhất cộng lại là đáp án.",
+    "truc_giac": "Máy tích chạy song song hai máy. Lịch hợp lệ là đường đi qua các tầng DFA với tổng chi phí nhỏ nhất.",
     "cong_thuc": [
       "\\delta\\big((p,q),a\\big)=\\big(\\delta_1(p,a),\\delta_2(q,a)\\big)",
       "\\min\\sum_t \\htmlClass{k-b}{c_t}\\,z_{t,1}\\ \\ \\text{với luồng 1 đơn vị, vào}=\\text{ra},\\ x\\in\\{0,1\\}"
@@ -72,7 +72,7 @@
   "buoc": [
     {
       "phan": "A",
-      "y": "Chạy hai máy cùng lúc: mỗi ô là một cặp (trạng thái M₁, trạng thái M₂). Bắt đầu ở (e, r0).",
+      "y": "Chạy song song: mỗi ô là cặp $(p, q)$ trạng thái $M_1, M_2$, bắt đầu tại $(e, r_0)$.",
       "tex": "\\htmlClass{k-q}{(p,q)}\\in Q_1\\times Q_2,\\ \\text{đầu }(e,r_0)",
       "ky_hieu": {
         "(p,q)": "cặp trạng thái (M₁, M₂)",
@@ -81,7 +81,7 @@
     },
     {
       "phan": "A",
-      "y": "Mỗi ký tự làm cả hai máy nhích 1 nấc: (e,r0) → (o,r1) → (e,r2) → (o,r3) → (e,r0).",
+      "y": "Mỗi ký tự nhích cả hai máy $1$ nấc: $(e,r_0)\\to(o,r_1)\\to(e,r_2)\\to(o,r_3)\\to(e,r_0)$.",
       "tex": "\\delta\\big((p,q),\\htmlClass{k-sym}{a}\\big)=\\big(\\delta_1(p,a),\\delta_2(q,a)\\big)",
       "ky_hieu": {
         "δ": "hàm chuyển",
@@ -90,7 +90,7 @@
     },
     {
       "phan": "A",
-      "y": "4 ô còn lại không tới được: độ dài không thể vừa chẵn vừa chia 4 dư 1.",
+      "y": "$4$ ô kia không tới được vì $|w|$ không thể vừa chẵn vừa $\\equiv 1 \\pmod{4}$.",
       "tex": "|w|\\equiv 1\\ (\\mathrm{mod}\\ 4)\\Rightarrow |w|\\text{ lẻ}",
       "ky_hieu": {
         "w": "chuỗi đầu vào"
@@ -98,7 +98,7 @@
     },
     {
       "phan": "A",
-      "y": "Đáp án 4 ô. Chọn F theo phép toán rồi mới đếm ô nhận: giao 1, hợp 2, M₁∖M₂ 1, M₂∖M₁ 0.",
+      "y": "Đạt $4$ ô. Chọn $F$ rồi đếm: giao $1$, hợp $2$, $M_1\\setminus M_2$ $1$, $M_2\\setminus M_1$ $0$.",
       "tex": "F_\\cap=F_1\\times F_2,\\ F_\\cup=(F_1\\times Q_2)\\cup(Q_1\\times F_2),\\ F_{\\setminus}=F_1\\times(Q_2\\setminus F_2)",
       "ky_hieu": {
         "F": "tập ô nhận của máy tích"
@@ -106,7 +106,7 @@
     },
     {
       "phan": "B",
-      "y": "Phần ILP (aut-60): DFA cấm 11 và 000 trải thành 6 tầng. Mỗi cạnh là biến 0/1: 5×5×2 = 50 cạnh.",
+      "y": "ILP (aut-60): trải DFA thành $6$ tầng. Mỗi cạnh là biến $0/1$: $5\\times 5\\times 2 = 50$ cạnh.",
       "tex": "\\htmlClass{k-q}{x_{t,q,a}}\\in\\{0,1\\},\\ \\htmlClass{k-sym}{z_{t,a}}=\\sum_{q}x_{t,q,a}",
       "ky_hieu": {
         "x": "cạnh (t,q,a) có dùng không",
@@ -116,7 +116,7 @@
     },
     {
       "phan": "B",
-      "y": "Luồng 1 đơn vị: nguồn thả 1 bi ở (0,N). Mọi nút giữa: bi vào bằng bi ra, ví dụ nút (2,B).",
+      "y": "Luồng $1$ đơn vị: nguồn $(0,N)$ xuất $1$; nút giữa có vào bằng ra, vd $(2,B)$.",
       "tex": "\\sum_a x_{0,N,a}=1,\\quad \\sum_{\\delta(p,a)=q}x_{t-1,p,a}=\\sum_a x_{t,q,a}",
       "ky_hieu": {
         "N": "trạng thái đầu của DFA lịch"
@@ -124,13 +124,13 @@
     },
     {
       "phan": "B",
-      "y": "Cắt tiến: bỏ nút không tới được từ (0,N). 50 cạnh còn 30.",
+      "y": "Cắt tiến từ $(0,N)$: $50$ cạnh còn $30$.",
       "tex": "\\text{giữ }(t,q)\\text{ nếu tới được từ }(0,N)",
       "ky_hieu": {}
     },
     {
       "phan": "B",
-      "y": "Cắt lùi: bỏ nút không về được đích (cạnh dẫn vào d). 30 cạnh còn 17.",
+      "y": "Cắt lùi từ đích (bỏ cạnh dẫn vào $d$): $30$ cạnh còn $17$.",
       "tex": "\\text{giữ }(t,q)\\text{ nếu còn tới tầng }T\\text{ ở trạng thái nhận}",
       "ky_hieu": {
         "T": "số ngày, tầng cuối"
@@ -138,7 +138,7 @@
     },
     {
       "phan": "B",
-      "y": "Chi phí trực c₁..c₅ = 3,5,8,4,6. Min Σ c·z là đường ngắn nhất: lịch 10010, tốn 7.",
+      "y": "Chi phí $c=(3,5,8,4,6)$. Min $\\sum c_t z_{t,1}$ là đường ngắn nhất: $10010$, tốn $7$.",
       "tex": "\\min\\sum_t \\htmlClass{k-b}{c_t}\\,z_{t,1}=c_1+c_4=3+4=7",
       "ky_hieu": {
         "c": "chi phí trực ngày t"
@@ -147,122 +147,122 @@
   ],
   "bay": [
     {
-      "sai": "aut-34: 2 × 4 = 8 ô, đáp án 8.",
-      "dung": "BFS từ (e,r0) chỉ tới 4 ô, đáp án 4.",
-      "lech": "4 ô (e,r1), (e,r3), (o,r0), (o,r2) không bao giờ tới.",
-      "mat_diem": "Nhân số trạng thái thay vì duyệt ô tới được."
+      "sai": "aut-34: lấy $2 \\times 4 = 8$ ô.",
+      "dung": "BFS từ $(e,r_0)$ chỉ tới $4$ ô.",
+      "lech": "$4$ ô $(e,r_1), (e,r_3), (o,r_0), (o,r_2)$ không tới được.",
+      "mat_diem": "Nhân số nút thay vì duyệt ô đạt được."
     },
     {
-      "sai": "Hợp: A 3 nút (a mod 3 = 0), B 2 nút (b lẻ), đếm 2 + 3 = 5 ô nhận.",
-      "dung": "Ô chung F₁×F₂ đếm 2 lần: 2 + 3 − 1 = 4.",
-      "lech": "Lệch 1 ô, đúng bằng ô giao.",
-      "mat_diem": "Hợp quên trừ giao."
+      "sai": "Hợp: $A$ có $2$ ô nhận, $B$ có $3$ ô nhận $\\Rightarrow$ đếm $2 + 3 = 5$.",
+      "dung": "Ô giao $F_1\\times F_2$ đếm $2$ lần: $2 + 3 - 1 = 4$.",
+      "lech": "Lệch $1$ ô đúng bằng ô giao.",
+      "mat_diem": "Tính hợp quên trừ giao."
     },
     {
-      "sai": "L = {ab}, DFA thiếu cạnh (0 -a→ 1 -b→ 2, F = {2}), đảo F thành {0,1}. Chuỗi 'b' bị từ chối.",
-      "dung": "Thêm trạng thái chết d rồi đảo: F′ = {0,1,d}. 'b' vào d, được nhận.",
-      "lech": "'b', 'ba', 'abb' thuộc phần bù nhưng bản sai bỏ sót.",
-      "mat_diem": "Bù phải làm trên DFA đầy đủ."
+      "sai": "$L=\\{ab\\}$, DFA thiếu cạnh ($0\\xrightarrow{a}1\\xrightarrow{b}2, F=\\{2\\}$), đảo $F$ thành $\\{0,1\\}$: '$b$' bị từ chối.",
+      "dung": "Thêm trạng thái chết $d$ rồi đảo: $F'=\\{0,1,d\\}$. '$b$' vào $d$, được nhận.",
+      "lech": "'$b$', '$ba$', '$abb$' thuộc phần bù nhưng bản sai bỏ sót.",
+      "mat_diem": "Lấy bù phải thực hiện trên DFA đầy đủ."
     },
     {
-      "sai": "c = (3,5,8,4,6), cấm 11 và 000: chọn lịch ít ngày trực nhất 00100, tốn 8.",
-      "dung": "Lịch 10010 trực 2 ngày nhưng tốn 3 + 4 = 7.",
-      "lech": "Lệch 1 đơn vị chi phí.",
-      "mat_diem": "Min theo chi phí, không phải theo số ngày trực."
+      "sai": "$c=(3,5,8,4,6)$, chọn lịch ít ngày trực nhất $00100$, tốn $8$.",
+      "dung": "Lịch $10010$ trực $2$ ngày nhưng tổng $3 + 4 = 7$.",
+      "lech": "Lệch $1$ đơn vị chi phí.",
+      "mat_diem": "Tối thiểu hóa chi phí, không phải số ngày trực."
     }
   ],
   "bien_the": [
     {
       "lua_chon": [
-        "A. 3 trạng thái và 13 lịch hợp lệ.",
-        "B. 4 trạng thái và 13 lịch hợp lệ.",
-        "C. 4 trạng thái và 14 lịch hợp lệ.",
-        "D. 3 trạng thái và 12 lịch hợp lệ."
+        "A. $3$ trạng thái và $13$ lịch hợp lệ.",
+        "B. $4$ trạng thái và $13$ lịch hợp lệ.",
+        "C. $4$ trạng thái và $14$ lịch hợp lệ.",
+        "D. $3$ trạng thái và $12$ lịch hợp lệ."
       ],
       "dap_an": "B",
-      "de": "Trong bài toán lập lịch coi thi (Invigilator Assignment Problem), lịch của một giảng viên trong T ngày được mã hóa thành chuỗi trên Σ = {0, 1} (0 = nghỉ, 1 = trực ca). Quy tắc nghiệp vụ yêu cầu 'không được trực quá 2 ngày liên tiếp' (cấm chuỗi con '111').\nDFA đầy đủ tối tiểu nhận mọi lịch hợp lệ có bao nhiêu trạng thái, và với T = 4 ngày có bao nhiêu lịch hợp lệ?",
+      "de": "Trong bài toán lập lịch coi thi (Invigilator Assignment Problem), lịch của một giảng viên trong $T$ ngày được mã hóa thành chuỗi trên $\\Sigma = \\{0, 1\\}$ ($0 =$ nghỉ, $1 =$ trực ca). Quy tắc nghiệp vụ yêu cầu 'không được trực quá $2$ ngày liên tiếp' (cấm chuỗi con '$111$').\nDFA đầy đủ tối tiểu nhận mọi lịch hợp lệ có bao nhiêu trạng thái, và với $T = 4$ ngày có bao nhiêu lịch hợp lệ?",
       "loi_giai": [
-        "DFA đầy đủ tối tiểu: 3 trạng thái đếm số ngày trực liên tiếp (0, 1, 2) cộng 1 trạng thái chết = 4.",
-        "T = 4: 2⁴ = 16 chuỗi, trừ 3 chuỗi chứa 111 (1110, 0111, 1111) còn 13."
+        "DFA đầy đủ tối tiểu: $3$ trạng thái đếm số $1$ liên tiếp ($0, 1, 2$) + $1$ nút chết $= 4$.",
+        "$T = 4$: $2^4 = 16$ chuỗi, trừ $3$ chuỗi chứa $111$ ($1110, 0111, 1111$) còn $13$."
       ],
       "nguon": "Ngân hàng tự soạn aut-57 (chưa có đề thật)"
     },
     {
       "lua_chon": [
-        "A. ∑_{a} y_{1, q0, a} = 1; tại mọi tầng trung gian t ∈ {1..T−1} và q ∈ Q: ∑_{(p,a): δ(p,a)=q} y_{t,p,a} = ∑_{a} y_{t+1,q,a}; ∑_{q∈F} ∑_{(p,a): δ(p,a)=q} y_{T,p,a} = 1; và x_{t,a} = ∑_{q∈Q} y_{t,q,a}.",
-        "B. ∑_{q,a} y_{1, q, a} = 1; ∑_{q,a} y_{t,q,a} = 1 với mọi t; không cần ràng buộc bảo toàn luồng ở từng trạng thái q.",
-        "C. Tại tầng trung gian: ∑_{a} y_{t,q,a} ≤ 1 và ∑_{q∈F} y_{T,q,a} ≥ 1; x_{t,a} = y_{t,q0,a}.",
-        "D. Chỉ cần ràng buộc ∑_{t=1}^T ∑_{q,a} y_{t,q,a} = T và y_{T,q,a} = 0 với mọi q ∉ F."
+        "A. $\\sum_{a} y_{1, q_0, a} = 1$; tại mọi tầng trung gian $t \\in \\{1..T-1\\}$ và $q \\in Q$: $\\sum_{(p,a):\\,\\delta(p,a)=q} y_{t,p,a} = \\sum_{a} y_{t+1,q,a}$; $\\sum_{q\\in F} \\sum_{(p,a):\\,\\delta(p,a)=q} y_{T,p,a} = 1$; và $x_{t,a} = \\sum_{q\\in Q} y_{t,q,a}$.",
+        "B. $\\sum_{q,a} y_{1, q, a} = 1$; $\\sum_{q,a} y_{t,q,a} = 1$ với mọi $t$; không cần ràng buộc bảo toàn luồng ở từng trạng thái $q$.",
+        "C. Tại tầng trung gian: $\\sum_{a} y_{t,q,a} \\le 1$ và $\\sum_{q\\in F} y_{T,q,a} \\ge 1$; $x_{t,a} = y_{t,q_0,a}$.",
+        "D. Chỉ cần ràng buộc $\\sum_{t=1}^T \\sum_{q,a} y_{t,q,a} = T$ và $y_{T,q,a} = 0$ với mọi $q \\notin F$."
       ],
       "dap_an": "A",
-      "de": "Để chuyển ràng buộc chính quy w = (s_1, ..., s_T) ∈ L(M) của một DFA M = (Q, Σ, δ, q0, F) sang mô hình Quy hoạch Nguyên Tuyến tính (ILP) bằng đồ thị phân tầng (layered DAG), ta đặt biến nhị phân y_{t, q, a} ∈ {0, 1} bằng 1 nếu ở bước t (1 ≤ t ≤ T) máy đi từ trạng thái q theo ký tự a ∈ Σ sang δ(q, a), và biến x_{t, a} ∈ {0, 1} bằng 1 nếu s_t = a. Giả sử đã có ∑_a x_{t,a} = 1 với mọi t.\nHệ ràng buộc nào sau đây biểu diễn ĐÚNG điều kiện luồng đơn vị (unit flow) và liên kết ký tự?",
+      "de": "Để chuyển ràng buộc chính quy $w = (s_1, \\dots, s_T) \\in L(M)$ của một DFA $M = (Q, \\Sigma, \\delta, q_0, F)$ sang mô hình Quy hoạch Nguyên Tuyến tính (ILP) bằng đồ thị phân tầng (layered DAG), ta đặt biến nhị phân $y_{t, q, a} \\in \\{0, 1\\}$ bằng $1$ nếu ở bước $t$ ($1 \\le t \\le T$) máy đi từ trạng thái $q$ theo ký tự $a \\in \\Sigma$ sang $\\delta(q, a)$, và biến $x_{t, a} \\in \\{0, 1\\}$ bằng $1$ nếu $s_t = a$. Giả sử đã có $\\sum_a x_{t,a} = 1$ với mọi $t$.\nHệ ràng buộc nào sau đây biểu diễn ĐÚNG điều kiện luồng đơn vị (unit flow) và liên kết ký tự?",
       "loi_giai": [
-        "Nguồn: tổng cạnh rời q0 ở bước 1 bằng 1. Mỗi nút giữa: tổng cạnh vào bằng tổng cạnh ra.",
-        "Đích: thu 1 đơn vị ở trạng thái nhận, rồi x(t,a) = Σ y(t,q,a).",
-        "B, C, D thiếu bảo toàn luồng nên bi nhảy cóc giữa các trạng thái không nối nhau.",
-        "Ký hiệu ngân hàng: y(t,q,a) với t = 1..T. Bài giảng dùng x(t,q,a) với t = 0..T−1, cùng ý."
+        "Nguồn: tổng cạnh rời $q_0$ ở bước $1$ bằng $1$. Nút giữa: tổng vào = tổng ra.",
+        "Đích: thu $1$ đơn vị tại $F$, rồi $x_{t,a} = \\sum_q y_{t,q,a}$.",
+        "B, C, D thiếu bảo toàn luồng nên đường đi nhảy cóc giữa các trạng thái.",
+        "Ngân hàng dùng $y_{t,q,a}$ ($t=1..T$); bài giảng dùng $x_{t,q,a}$ ($t=0..T-1$)."
       ],
       "nguon": "Ngân hàng tự soạn aut-58 (chưa có đề thật)"
     },
     {
       "lua_chon": [
-        "A. 5",
-        "B. 8",
-        "C. 18",
-        "D. 6"
+        "A. $5$",
+        "B. $8$",
+        "C. $18$",
+        "D. $6$"
       ],
       "dap_an": "A",
-      "de": "Cho DFA M = ({q0, q1, d}, {0, 1}, δ, q0, {q1}) mô hình hóa lịch T = 3 ngày sao cho không có hai ngày trực liên tiếp ('11') và PHẢI trực ngày cuối (F = {q1}):\n  δ(q0, 0) = q0, δ(q0, 1) = q1;  δ(q1, 0) = q0, δ(q1, 1) = d;  δ(d, 0) = d, δ(d, 1) = d.\nKhi xây dựng đồ thị phân tầng (layered DAG) cho T = 3 và cắt tỉa (giữ lại đúng các đỉnh/cung nằm trên ít nhất một đường đi từ (0, q0) tới (3, q1)), số cung (biến y_{t,q,a}) còn lại sau cắt tỉa là bao nhiêu?",
+      "de": "Cho DFA $M = (\\{q_0, q_1, d\\}, \\{0, 1\\}, \\delta, q_0, \\{q_1\\})$ mô hình hóa lịch $T = 3$ ngày sao cho không có hai ngày trực liên tiếp ('$11$') và PHẢI trực ngày cuối ($F = \\{q_1\\}$):\n  $\\delta(q_0, 0) = q_0$, $\\delta(q_0, 1) = q_1$;  $\\delta(q_1, 0) = q_0$, $\\delta(q_1, 1) = d$;  $\\delta(d, 0) = d$, $\\delta(d, 1) = d$.\nKhi xây dựng đồ thị phân tầng (layered DAG) cho $T = 3$ và cắt tỉa (giữ lại đúng các đỉnh/cung nằm trên ít nhất một đường đi từ $(0, q_0)$ tới $(3, q_1)$), số cung (biến $y_{t,q,a}$) còn lại sau cắt tỉa là bao nhiêu?",
       "loi_giai": [
-        "Chuỗi hợp lệ: 001 và 101. Cắt ngược từ (3,q1).",
-        "Tầng 2→3: 1 cạnh. Tầng 1→2: 2 cạnh. Tầng 0→1: 2 cạnh. Tổng 5.",
-        "B quên cắt ngược, C là 18 cạnh chưa cắt, D đếm nhầm cạnh về q0."
+        "Chuỗi hợp lệ: $001$ và $101$. Cắt ngược từ $(3, q_1)$.",
+        "Tầng $2\\to 3$: $1$ cạnh; $1\\to 2$: $2$ cạnh; $0\\to 1$: $2$ cạnh. Tổng $5$.",
+        "B quên cắt ngược, C là $18$ cạnh thô, D đếm nhầm cạnh về $q_0$."
       ],
       "nguon": "Ngân hàng tự soạn aut-59 (chưa có đề thật)"
     },
     {
-      "de": "Một bài toán lập lịch T = 5 ngày dùng ràng buộc chính quy (ILP dạng đường đi ngắn nhất trên đồ thị phân tầng), cấm '11' và cấm '000'. Chi phí trực các ngày 1..5 là c = (4, 2, 9, 3, 5), ngày nghỉ tốn 0. Chi phí tối thiểu là bao nhiêu?",
+      "de": "Một bài toán lập lịch $T = 5$ ngày dùng ràng buộc chính quy (ILP dạng đường đi ngắn nhất trên đồ thị phân tầng), cấm '$11$' và cấm '$000$'. Chi phí trực các ngày $1..5$ là $c = (4, 2, 9, 3, 5)$, ngày nghỉ tốn $0$. Chi phí tối thiểu là bao nhiêu?",
       "lua_chon": [
-        "A. 4 (lịch 10000)",
-        "B. 7 (lịch 10010)",
-        "C. 5 (lịch 01010)",
-        "D. 9 (lịch 00100)"
+        "A. $4$ (lịch $10000$)",
+        "B. $7$ (lịch $10010$)",
+        "C. $5$ (lịch $01010$)",
+        "D. $9$ (lịch $00100$)"
       ],
       "dap_an": "C",
       "loi_giai": [
-        "Lịch hợp lệ: 00100, 01001, 01010, 10010, 10100, 00101, 10101.",
-        "Chi phí: 9, 7, 5, 7, 13, 14, 18. Nhỏ nhất là 01010: c₂ + c₄ = 2 + 3 = 5.",
-        "A sai: 10000 chứa 000. B hợp lệ nhưng đắt hơn (7)."
+        "Hợp lệ: $00100, 01001, 01010, 10010, 10100, 00101, 10101$.",
+        "Chi phí lần lượt: $9, 7, 5, 7, 13, 14, 18$. Nhỏ nhất $01010$: $2 + 3 = 5$.",
+        "A sai ($10000$ chứa $000$); B hợp lệ nhưng đắt hơn ($7$)."
       ],
       "nguon": "Biến thể của aut-60 (đổi chi phí), tự soạn"
     },
     {
       "lua_chon": [
-        "A. (p1, q1) và 6 trạng thái đạt được.",
-        "B. (p0, q1) và 6 trạng thái đạt được.",
-        "C. (p1, q2) và 5 trạng thái đạt được.",
-        "D. (p1, q1) và 5 trạng thái đạt được."
+        "A. $(p_1, q_1)$ và $6$ trạng thái đạt được.",
+        "B. $(p_0, q_1)$ và $6$ trạng thái đạt được.",
+        "C. $(p_1, q_2)$ và $5$ trạng thái đạt được.",
+        "D. $(p_1, q_1)$ và $5$ trạng thái đạt được."
       ],
       "dap_an": "A",
-      "de": "Cho M1 nhận các chuỗi trên {a, b} có số ký tự a chẵn (trạng thái {p0, p1}, bắt đầu p0, kết thúc {p0}) và M2 nhận các chuỗi có số ký tự b chia hết cho 3 (trạng thái {q0, q1, q2}, bắt đầu q0, kết thúc {q0}).\nXây dựng DFA tích M = M1 × M2 cho L(M1) ∩ L(M2). Khi chạy M trên w = ababbab, trạng thái cuối và số trạng thái đạt được của M lần lượt là:",
+      "de": "Cho $M_1$ nhận các chuỗi trên $\\{a, b\\}$ có số ký tự $a$ chẵn (trạng thái $\\{p_0, p_1\\}$, bắt đầu $p_0$, kết thúc $\\{p_0\\}$) và $M_2$ nhận các chuỗi có số ký tự $b$ chia hết cho $3$ (trạng thái $\\{q_0, q_1, q_2\\}$, bắt đầu $q_0$, kết thúc $\\{q_0\\}$).\nXây dựng DFA tích $M = M_1 \\times M_2$ cho $L(M_1) \\cap L(M_2)$. Khi chạy $M$ trên $w = ababbab$, trạng thái cuối và số trạng thái đạt được của $M$ lần lượt là:",
       "loi_giai": [
-        "w = ababbab có 3 chữ a (lẻ) và 4 chữ b (4 mod 3 = 1): ô cuối (p1,q1).",
-        "Số a và số b độc lập nên cả 2 × 3 = 6 ô đều tới được."
+        "$w = ababbab$ có $3$ chữ $a$ (lẻ) và $4$ chữ $b$ ($4\\bmod 3 = 1$) $\\Rightarrow (p_1, q_1)$.",
+        "Số $a$ và $b$ độc lập nên đạt đủ $2 \\times 3 = 6$ ô."
       ],
       "nguon": "Ngân hàng tự soạn aut-33 (chưa có đề thật)"
     },
     {
       "lua_chon": [
-        "A. F1 × F2",
-        "B. (F1 × Q2) ∪ (Q1 × F2)",
-        "C. (Q1 \\ F1) × (Q2 \\ F2)",
-        "D. F1 × (Q2 \\ F2)"
+        "A. $F_1 \\times F_2$",
+        "B. $(F_1 \\times Q_2) \\cup (Q_1 \\times F_2)$",
+        "C. $(Q_1 \\setminus F_1) \\times (Q_2 \\setminus F_2)$",
+        "D. $F_1 \\times (Q_2 \\setminus F_2)$"
       ],
       "dap_an": "D",
-      "de": "Cho hai DFA M1 = (Q1, Σ, δ1, q1, F1) và M2 = (Q2, Σ, δ2, q2, F2). Khi xây dựng DFA tích (product construction) trên Q1 × Q2 để nhận hiệu ngôn ngữ L(M1) \\ L(M2), tập trạng thái kết thúc F phải chọn là:",
+      "de": "Cho hai DFA $M_1 = (Q_1, \\Sigma, \\delta_1, q_1, F_1)$ và $M_2 = (Q_2, \\Sigma, \\delta_2, q_2, F_2)$. Khi xây dựng DFA tích (product construction) trên $Q_1 \\times Q_2$ để nhận hiệu ngôn ngữ $L(M_1) \\setminus L(M_2)$, tập trạng thái kết thúc $F$ phải chọn là:",
       "loi_giai": [
-        "w ∈ L(M₁) ∖ L(M₂) khi M₁ ở F₁ và M₂ ở ngoài F₂.",
-        "Vậy F = F₁ × (Q₂ ∖ F₂)."
+        "$w \\in L(M_1) \\setminus L(M_2) \\iff M_1$ ở $F_1$ và $M_2$ ngoài $F_2$.",
+        "Vậy $F = F_1 \\times (Q_2 \\setminus F_2)$."
       ],
       "nguon": "Ngân hàng tự soạn aut-32 (chưa có đề thật)"
     }
@@ -275,45 +275,45 @@
       "\\text{ILP chính quy}=\\text{đường ngắn nhất trên đồ thị phân tầng đã cắt tỉa}"
     ],
     "meo": [
-      "Đếm ô: BFS từ ô đầu, đừng nhân |Q₁|×|Q₂|.",
-      "Mod m × mod n: số ô tới được bằng bội chung nhỏ nhất của m, n nếu hai máy dùng chung ký tự.",
-      "T ≤ 6: liệt kê lịch hợp lệ rồi cộng chi phí, nhanh hơn dựng đồ thị. Sai khi T lớn."
+      "Đếm ô: BFS từ ô đầu, đừng nhân $|Q_1|\\times|Q_2|$.",
+      "Mod $m \\times \\bmod n$ dùng chung ký tự: số ô đạt $= \\mathrm{BCNN}(m, n)$.",
+      "$T \\le 6$: liệt kê lịch hợp lệ rồi cộng chi phí. Sai khi $T$ lớn."
     ]
   },
   "nguon_sach": "Product construction: Hopcroft–Motwani–Ullman §4.2.1; Linz Ch 4 §4.1. Regular constraint → ILP: Pesant 2004 (regular constraint, layered graph); Côté–Gendron–Rousseau, Management Science 2011 (grammar-based ILP). Đề bank aut-32..38, 57..60 tự soạn.",
   "ta_dao": [
     {
-      "meo": "Hai máy cùng đếm độ dài: cặp (len mod 2, len mod 4) chỉ có 4 cặp, đừng nhân 2 × 4.",
+      "meo": "Hai máy cùng đếm độ dài: cặp $(|w|\\bmod 2, |w|\\bmod 4)$ chỉ có $4$ cặp, đừng nhân $2\\times 4$.",
       "lam": [
-        "Từ (e, r0): đọc 1 ký tự tới (o, r1), rồi (e, r2), (o, r3), rồi về (e, r0)",
-        "Vòng 4 cặp, chọn A",
-        "Mod m và mod n dùng cùng ký tự: số cặp tới được = BCNN(m, n)"
+        "Từ $(e, r_0)$: $(o, r_1) \\to (e, r_2) \\to (o, r_3) \\to (e, r_0)$",
+        "Vòng $4$ cặp $\\Rightarrow$ chọn A",
+        "Mod $m$ và $\\bmod n$ dùng chung ký tự: số cặp $= \\mathrm{BCNN}(m, n)$"
       ],
-      "khi_sai": "Hai máy đếm hai ký tự khác nhau (đếm a và đếm b) thì tới được đủ m × n cặp."
+      "khi_sai": "Hai máy đếm hai ký tự khác nhau (đếm $a$ và đếm $b$) thì đạt đủ $m\\times n$ cặp."
     },
     {
-      "meo": "Cấm '111' trên T ngày: đếm lịch hợp lệ theo dãy 2, 4, 7, 13, 24 (mỗi số bằng tổng ba số liền trước).",
+      "meo": "Cấm '$111$' trên $T$ ngày: số lịch hợp lệ theo dãy $2, 4, 7, 13, 24$ (tổng $3$ số trước).",
       "lam": [
-        "T = 1: 2, T = 2: 4, T = 3: 7, T = 4: 4 + 7 + 2 = 13",
-        "DFA đầy đủ: đếm số 1 liên tiếp 0, 1, 2 và trạng thái chết = 4 nút",
-        "Chọn B (4 trạng thái, 13 lịch)"
+        "$T=1$: $2$, $T=2$: $4$, $T=3$: $7$, $T=4$: $4+7+2 = 13$",
+        "DFA đầy đủ: đếm $1$ liên tiếp ($0, 1, 2$) + nút chết $= 4$ nút",
+        "Chọn B ($4$ trạng thái, $13$ lịch)"
       ],
-      "khi_sai": "Cấm chuỗi khác (11, 000...) thì dãy khác."
+      "khi_sai": "Cấm chuỗi khác ($11, 000\\dots$) thì dãy khác."
     },
     {
-      "meo": "T ≤ 6: không dựng đồ thị, tìm lịch hợp lệ rẻ nhất bằng tay.",
+      "meo": "$T \\le 6$: tìm thẳng lịch hợp lệ rẻ nhất bằng tay.",
       "lam": [
-        "Cấm 000 với T = 5: chỉ 1 ngày trực là 00100 (tốn 9), nên cần ≥ 2 ngày trực",
-        "Hai ngày rẻ nhất không kề nhau là ngày 2 và 4: lịch 01010, chi phí 2 + 3 = 5",
-        "Đối chiếu 10010 = 7, 01001 = 7. Nhỏ nhất 5, chọn C"
+        "Cấm $000$ với $T=5$: $1$ ngày trực chỉ có $00100$ (tốn $9$) $\\Rightarrow$ thử $\\ge 2$ ngày",
+        "Hai ngày rẻ nhất không kề nhau là $2$ và $4$: $01010$, tốn $2+3 = 5$",
+        "So với $10010$ ($7$), $01001$ ($7$) $\\Rightarrow$ min $5$, chọn C"
       ],
-      "khi_sai": "T lớn thì số lịch tăng nhanh, phải dùng đường đi ngắn nhất."
+      "khi_sai": "$T$ lớn thì số lịch tăng nhanh, phải tìm đường ngắn nhất."
     },
     {
-      "meo": "Product mod 2 × mod 3 trên chuỗi: đếm số a và số b rồi lấy dư.",
+      "meo": "Product $\\bmod 2 \\times \\bmod 3$ trên chuỗi: đếm số $a$ và số $b$ rồi lấy dư.",
       "lam": [
-        "w = ababbab: a có 3 (lẻ, p1), b có 4 (4 mod 3 = 1, q1)",
-        "Trạng thái cuối (p1, q1); số cặp tới được 2 × 3 = 6",
+        "$w = ababbab$: $3$ chữ $a$ (lẻ, $p_1$), $4$ chữ $b$ ($4\\bmod 3 = 1, q_1$)",
+        "Trạng thái cuối $(p_1, q_1)$; đạt đủ $2\\times 3 = 6$ cặp",
         "Chọn A"
       ],
       "khi_sai": "Hai điều kiện cùng đếm một ký tự thì số cặp ít hơn tích."

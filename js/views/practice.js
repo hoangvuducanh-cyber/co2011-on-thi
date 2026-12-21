@@ -90,7 +90,11 @@
           '<div class="panel">' +
           '<div class="badge real" style="margin-bottom:8px">Chế độ Luyện tốc độ (trộn dạng)</div>' +
           '<h1 class="page-title">Nhận diện nhanh → Chọn đáp án</h1>' +
-          '<p class="muted" style="margin-top:6px">Mỗi câu gồm 2 bước: chọn đúng dạng bài trước, rồi mới tính đáp án. Câu từng sai lúc "Chắc" sẽ quay lại đầu hàng.</p>' +
+          '<div class="mini-strip">' +
+          '<span class="rule-chip">1️⃣ Chọn dạng</span>' +
+          '<span class="rule-chip">2️⃣ Tính đáp án</span>' +
+          '<span class="rule-chip">🔁 Sai lúc "Chắc" quay lại đầu</span>' +
+          '</div>' +
           '<div class="panel-soft" style="margin-top:14px">' +
           '<div style="font-weight:800;margin-bottom:8px">1. Chọn phần thi</div>' +
           '<div class="btn-row">' +
@@ -187,7 +191,7 @@
           '<div id="luyen-timer"></div>' +
           '</div>' +
           '<div class="q-text" style="margin-top:12px">' + RENDER.para(q.text) + '</div>' +
-          (q.cho_them ? '<div class="panel-soft" style="margin-top:8px">' + RENDER.rich(q.cho_them) + '</div>' : '') +
+          (q.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(q.cho_them) + '</div>' : '') +
 
           '<div class="panel-soft" style="margin-top:14px" id="step1-box">' +
           '<div style="font-weight:800;margin-bottom:8px">Bước 1: Bài này là dạng nào?</div>' +
@@ -230,6 +234,7 @@
           '</div>';
 
         container.innerHTML = html;
+        RENDER.wireFolds(container);
 
         activeTimer = TIMER.createRingTimer(container.querySelector('#luyen-timer'), session.paceSec, session.qStartTs, {
           label: 'Nhịp ' + TIMER.fmtSec(session.paceSec)
@@ -298,7 +303,7 @@
               expHTML =
                 '<div class="panel-soft" style="margin-top:8px">' +
                 '<div style="font-weight:800;margin-bottom:4px">Chỗ cần chú ý / lời giải nhanh:</div>' +
-                (steps.length ? '<ol style="margin:4px 0;padding-left:20px">' + steps.map(function (s) { return '<li>' + RENDER.rich(s) + '</li>'; }).join('') + '</ol>' : '') +
+                (steps.length ? RENDER.stepStrip(steps, { keyPrefix: 'luyen:lg:' + q.qid }) : '') +
                 '<div class="btn-row" style="margin-top:8px"><a class="pill-btn pri" href="#' + RENDER.esc(q.tid) + '">Xem lời giải dạng này (#' + q.so + ')</a></div>' +
                 '<div style="font-weight:800;margin:10px 0 6px">Chọn nguyên nhân sai:</div>' +
                 '<div class="btn-row" id="luyen-causes">' +
@@ -311,6 +316,7 @@
             fb.innerHTML =
               '<div class="badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Chính xác!' : 'Sai · Đáp án đúng: ' + RENDER.esc(q.dap_an)) + '</div> ' +
               '<span class="badge">' + TIMER.fmtSec(tRes.elapsedSec) + '</span>' + expHTML;
+            RENDER.wireFolds(fb);
 
             var causesBox = fb.querySelector('#luyen-causes');
             if (causesBox) {

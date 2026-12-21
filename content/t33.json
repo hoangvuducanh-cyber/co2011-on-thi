@@ -8,38 +8,50 @@
   "diem": "0,4 điểm/câu (giả định)",
   "co_de_that": false,
   "video": {
-    "da": "Video 04 xét cân bằng logistic liên tục qua hình chữ S.",
-    "thieu": "Cách vẽ đường pha cho hàm f(y) bất kỳ, phân biệt ổn định, bất ổn và bán ổn định."
+    "da": "Video 04 xét cân bằng logistic liên tục qua hình chữ $S$.",
+    "thieu": "Vẽ đường pha cho $f(y)$ bất kỳ; phân biệt ổn định, bất ổn, bán ổn định."
   },
   "de": {
-    "text": "Cho phương trình vi phân tự trị dy/dt = y(y − 2)(4 − y). Phân loại ba điểm cân bằng y = 0, y = 2, y = 4 lần lượt là:",
+    "text": "Cho phương trình vi phân tự trị $\\frac{dy}{dt} = y(y - 2)(4 - y)$. Phân loại ba điểm cân bằng $y = 0$, $y = 2$, $y = 4$ lần lượt là:",
     "lua_chon": [
       "A. Ổn định, bất ổn, ổn định",
       "B. Bất ổn, ổn định, bất ổn",
-      "C. Cả ba đều bất ổn vì |f'(y*)| > 1",
+      "C. Cả ba đều bất ổn vì $|f'(y^*)| > 1$",
       "D. Ổn định, bán ổn định, ổn định"
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Giordano–Fox–Horton Ch 11; Elaydi, số liệu tự đặt",
-    "ghi_chu": "Bài mẫu kinh điển có đủ hai loại điểm cân bằng ổn định và bất ổn trên cùng đường pha."
+    "ghi_chu": "Bài mẫu có đủ cân bằng ổn định và bất ổn trên cùng đường pha."
   },
   "nhan_dang": [
-    "Phương trình vi phân chỉ phụ thuộc y, không có t ở vế phải: dy/dt = f(y)",
-    "Hỏi phân loại điểm cân bằng (ổn định, bất ổn, bán ổn định)",
-    "Hoặc hỏi giới hạn lim_{t → ∞} y(t) từ một điều kiện đầu y(0)"
+    "ODE tự trị không chứa $t$ ở vế phải: $\\frac{dy}{dt} = f(y)$.",
+    "Hỏi phân loại điểm cân bằng (ổn định, bất ổn, bán ổn định).",
+    "Hoặc hỏi giới hạn $\\lim_{t \\to \\infty} y(t)$ từ $y(0)$."
   ],
   "hieu_sau": {
     "vi_von": {
       "hinh": "Viên bi lăn trên đồi và thung lũng chỉ phụ thuộc độ cao hiện tại",
       "anh_xa": [
-        ["đáy thung lũng", "cân bằng ổn định: hai bên mũi tên chụm vào"],
-        ["đỉnh đồi", "cân bằng bất ổn: lệch nhẹ là lăn mất"],
-        ["bậc thang ngang", "cân bằng bán ổn định: một bên vào, một bên ra"],
-        ["độ dốc tại điểm dừng", "dấu đạo hàm f'(y*)"]
+        [
+          "đáy thung lũng",
+          "ổn định: hai mũi tên chụm vào"
+        ],
+        [
+          "đỉnh đồi",
+          "bất ổn: lệch nhẹ là lăn mất"
+        ],
+        [
+          "bậc thang ngang",
+          "bán ổn định: một vào, một ra"
+        ],
+        [
+          "độ dốc tại điểm dừng",
+          "dấu đạo hàm $f'(y^*)$"
+        ]
       ],
-      "het_dung": "Viên bi thật có quán tính nên lắc qua đáy. ODE bậc 1 không có quán tính, dừng hẳn khi chạm đáy."
+      "het_dung": "Bi thật có quán tính nên lắc qua đáy; ODE bậc $1$ dừng ngay khi chạm đáy."
     },
-    "truc_giac": "Dấu của f(y) là chiều gió thổi: dương thổi y tăng sang phải, âm thổi y giảm sang trái.",
+    "truc_giac": "Dấu $f(y)$ là chiều gió: dương sang phải, âm sang trái.",
     "cong_thuc": [
       "\\frac{dy}{dt}=f(y)=0\\ \\Rightarrow\\ \\htmlClass{k-xs}{y^*}",
       "f'(\\htmlClass{k-xs}{y^*})<0:\\ \\htmlClass{k-acc}{\\text{ổn định}}\\quad|\\quad f'(y^*)>0:\\ \\htmlClass{k-rej}{\\text{bất ổn}}"
@@ -47,7 +59,7 @@
   },
   "buoc": [
     {
-      "y": "Giải f(y) = 0 tìm ba điểm đứng yên trên trục y: 0, 2 và 4.",
+      "y": "Giải $f(y) = 0$ tìm ba điểm cân bằng: $0$, $2$, $4$.",
       "tex": "y(y-2)(4-y)=0\\;\\Rightarrow\\;\\htmlClass{k-xs}{y^*}\\in\\{0,\\,2,\\,4\\}",
       "ky_hieu": {
         "xs": "điểm cân bằng",
@@ -55,21 +67,21 @@
       }
     },
     {
-      "y": "Xét dấu f(y) giữa các nghiệm: thử mỗi khoảng một số rồi điền dấu + hoặc −.",
+      "y": "Xét dấu $f(y)$ trên từng khoảng giữa các nghiệm.",
       "tex": "(-\\infty,0):\\htmlClass{k-q}{+};\\quad(0,2):\\htmlClass{k-q}{-};\\quad(2,4):\\htmlClass{k-q}{+};\\quad(4,\\infty):\\htmlClass{k-q}{-}",
       "ky_hieu": {
         "q": "dấu tốc độ dy/dt"
       }
     },
     {
-      "y": "Đổi dấu thành mũi tên trên đường pha: dương trỏ sang phải, âm trỏ sang trái.",
+      "y": "Đổi dấu thành mũi tên: dương sang phải, âm sang trái.",
       "tex": "\\htmlClass{k-r}{\\to}\\,0\\,\\htmlClass{k-r}{\\leftarrow}\\,2\\,\\htmlClass{k-r}{\\to}\\,4\\,\\htmlClass{k-r}{\\leftarrow}",
       "ky_hieu": {
         "r": "chiều thay đổi của y"
       }
     },
     {
-      "y": "Mũi tên chụm vào (f' < 0) ổn định ở 0 và 4; chĩa ra (f' > 0) bất ổn ở 2.",
+      "y": "Mũi tên chụm ($f' < 0$) ổn định tại $0, 4$; chĩa ra ($f' > 0$) bất ổn tại $2$.",
       "tex": "f'(0)=-8<0\\ (\\htmlClass{k-acc}{\\text{ổn}});\\quad f'(2)=4>0\\ (\\htmlClass{k-rej}{\\text{bất ổn}});\\quad f'(4)=-8<0",
       "ky_hieu": {
         "acc": "cân bằng hút về",
@@ -77,7 +89,7 @@
       }
     },
     {
-      "y": "Từ đường pha vẽ họ nghiệm y(t): xuất phát dưới 2 trôi về 0, trên 2 trôi lên 4.",
+      "y": "Họ nghiệm $y(t)$: dưới $2$ trôi về $0$, trên $2$ trôi lên $4$.",
       "tex": "\\htmlClass{k-a0}{y_0}<2\\Rightarrow y(t)\\to 0;\\qquad \\htmlClass{k-a0}{y_0}>2\\Rightarrow y(t)\\to 4",
       "ky_hieu": {
         "a0:y_0": "giá trị lúc t = 0"
@@ -86,53 +98,53 @@
   ],
   "bay": [
     {
-      "sai": "Dùng nhầm điều kiện rời rạc |f'(y*)| < 1: thấy |f'(0)| = |−8| = 8 > 1 nên đoán bất ổn.",
-      "dung": "ODE liên tục chỉ cần f'(y*) < 0. Vì f'(0) = −8 < 0 nên y = 0 ổn định.",
-      "lech": "Trị tuyệt đối nhỏ hơn 1 chỉ dùng cho sai phân y_{n+1} = f(y_n), không dùng cho dy/dt.",
-      "mat_diem": "Chọn C vì |f'| > 1 là nhầm giữa phương trình liên tục và rời rạc."
+      "sai": "Dùng sai điều kiện rời rạc: thấy $|f'(0)| = 8 > 1$ nên đoán bất ổn.",
+      "dung": "ODE liên tục chỉ xét $f'(y^*) < 0$; $f'(0) = -8 < 0 \\Rightarrow$ ổn định.",
+      "lech": "$|f'| < 1$ chỉ dùng cho sai phân $y_{n+1} = f(y_n)$.",
+      "mat_diem": "Chọn C là nhầm liên tục với rời rạc."
     },
     {
-      "sai": "Với y(0) = 1,5, thấy gần 2 hơn 0 nên đoán nghiệm sẽ tiến tới 2.",
-      "dung": "Trong (0, 2) thì f(1,5) < 0 nên y giảm dần từ 1,5 xuống 0, không thể vượt sang 2.",
-      "lech": "Điểm cân bằng bất ổn đẩy nghiệm đi xa dù xuất phát rất sát nó.",
-      "mat_diem": "Chọn giới hạn 2 cho bài hỏi lim y(t) sẽ mất toàn bộ điểm."
+      "sai": "Thấy $y(0) = 1{,}5$ gần $2$ hơn $0$ nên đoán $y(t) \\to 2$.",
+      "dung": "Trên $(0, 2)$ có $f(1{,}5) < 0$ nên $y$ giảm về $0$, không chạm $2$.",
+      "lech": "Điểm bất ổn $2$ đẩy nghiệm ra xa dù rất gần.",
+      "mat_diem": "Chọn $2$ khi hỏi $\\lim y(t)$ là mất điểm."
     },
     {
-      "sai": "Gặp dy/dt = (y − 3)² thấy f'(3) = 0 (không dương) nên kết luận y = 3 ổn định.",
-      "dung": "Khi f'(y*) = 0 phải xét dấu hai bên: cùng dấu dương (→•→) là bán ổn định.",
-      "lech": "Bán ổn định chỉ hút từ phía dưới (y < 3), phía trên (y > 3) đẩy văng ra xa.",
-      "mat_diem": "Nhầm bán ổn định thành ổn định ở các nghiệm bội chẵn."
+      "sai": "Gặp $y'=(y-3)^2$ thấy $f'(3)=0$ nên đoán $y=3$ ổn định.",
+      "dung": "$f'(y^*)=0$ phải xét dấu hai bên: $(\\to\\bullet\\to)$ là bán ổn định.",
+      "lech": "Bán ổn định hút phía dưới ($y<3$), đẩy phía trên ($y>3$).",
+      "mat_diem": "Nhầm bán ổn định với ổn định tại bội chẵn."
     }
   ],
   "bien_the": [
     {
-      "de": "Vẫn phương trình dy/dt = y(y − 2)(4 − y) nhưng cho y(0) = 1,5. Giá trị lim_{t → ∞} y(t) bằng bao nhiêu?",
+      "de": "Vẫn $\\frac{dy}{dt} = y(y - 2)(4 - y)$ với $y(0) = 1{,}5$. Giá trị $\\lim_{t \\to \\infty} y(t)$ bằng bao nhiêu?",
       "lua_chon": [
-        "A. 0",
-        "B. 2",
-        "C. 4",
-        "D. −∞"
+        "A. $0$",
+        "B. $2$",
+        "C. $4$",
+        "D. $-\\infty$"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "y(0) = 1,5 nằm trong khoảng (0, 2)",
-        "Trên (0, 2) ta có dy/dt = y(y−2)(4−y) < 0 nên y(t) giảm đơn điệu",
-        "Nghiệm bị chặn dưới bởi cân bằng y = 0 nên lim_{t → ∞} y(t) = 0"
+        "$y(0) = 1{,}5 \\in (0, 2)$.",
+        "Trên $(0, 2)$ có $\\frac{dy}{dt} < 0$ nên $y(t)$ giảm đơn điệu.",
+        "Bị chặn dưới bởi cân bằng $0 \\Rightarrow \\lim_{t\\to\\infty} y(t) = 0$."
       ]
     },
     {
-      "de": "Cho dy/dt = (y − 1)(y − 3)². Phân loại hai điểm cân bằng y = 1 và y = 3 lần lượt là:",
+      "de": "Cho $\\frac{dy}{dt} = (y - 1)(y - 3)^2$. Phân loại hai điểm cân bằng $y = 1$ và $y = 3$ lần lượt là:",
       "lua_chon": [
-        "A. Bất ổn tại 1, bán ổn định tại 3",
-        "B. Ổn định tại 1, bất ổn tại 3",
-        "C. Bất ổn tại 1, ổn định tại 3",
-        "D. Bán ổn định tại 1, ổn định tại 3"
+        "A. Bất ổn tại $1$, bán ổn định tại $3$",
+        "B. Ổn định tại $1$, bất ổn tại $3$",
+        "C. Bất ổn tại $1$, ổn định tại $3$",
+        "D. Bán ổn định tại $1$, ổn định tại $3$"
       ],
       "dap_an": "A",
       "loi_giai": [
-        "Dấu f(y): (−) trên (−∞,1), (+) trên (1,3), (+) trên (3,∞)",
-        "Tại y = 1 có dấu ← • → nên bất ổn (f'(1) = 4 > 0)",
-        "Tại y = 3 có dấu → • → (nghiệm bội chẵn không đổi dấu) nên bán ổn định"
+        "Dấu $f(y)$: $(-)$ trên $(-\\infty,1)$, $(+)$ trên $(1,3)$, $(+)$ trên $(3,\\infty)$.",
+        "Tại $y=1$: $\\leftarrow\\bullet\\to \\Rightarrow$ bất ổn ($f'(1)=4>0$).",
+        "Tại $y=3$: $\\to\\bullet\\to$ (bội chẵn, không đổi dấu) $\\Rightarrow$ bán ổn định."
       ]
     }
   ],
@@ -142,26 +154,26 @@
       "\\text{Mũi tên đường pha: } f>0\\ (\\to),\\quad f<0\\ (\\leftarrow)"
     ],
     "meo": [
-      "Liên tục xét dấu f'(y*) < 0; rời rạc mới xét |f'(y*)| < 1.",
-      "Nghiệm bội lẻ đổi dấu (ổn định hoặc bất ổn); nghiệm bội chẵn giữ dấu (bán ổn định)."
+      "Liên tục xét $f'(y^*) < 0$; rời rạc mới xét $|f'(y^*)| < 1$.",
+      "Bội lẻ đổi dấu (ổn/bất ổn); bội chẵn giữ dấu (bán ổn định)."
     ]
   },
   "ta_dao": [
     {
-      "meo": "Thay 1 giá trị cụ thể trong khoảng chứa y(0) để biết ngay hướng chạy không cần vẽ cả trục.",
+      "meo": "Thay $1$ giá trị chứa $y(0)$ vào $f(y)$ biết ngay hướng chạy.",
       "lam": [
-        "Cho y(0) = 1,5 thì thế y = 1,5 vào f: 1,5·(−0,5)·2,5 < 0",
-        "Đạo hàm âm nghĩa là y chỉ có đi xuống, chốt ngay giới hạn là nghiệm gần bên trái (0)"
+        "$y(0)=1{,}5$: $f(1{,}5) = 1{,}5(-0{,}5)(2{,}5) < 0$",
+        "$y$ đi xuống $\\Rightarrow$ tiến về nghiệm gần bên trái ($0$)"
       ],
-      "khi_sai": "Không sai với ODE 1 chiều tự trị, vì nghiệm không bao giờ vượt qua một điểm cân bằng."
+      "khi_sai": "Không sai với ODE $1$ chiều tự trị (quỹ đạo không vượt cân bằng)."
     },
     {
-      "meo": "Nhìn số mũ của từng thừa số (y − c)^k để đọc loại cân bằng trong 3 giây.",
+      "meo": "Nhìn số mũ thừa số $(y-c)^k$ để đọc nhanh loại cân bằng.",
       "lam": [
-        "k chẵn (như (y − 3)²): giữ nguyên dấu hai bên, chắc chắn bán ổn định",
-        "k lẻ: hai đầu đường cong ở cùng dấu trái hay phải để suy ra ổn định xen kẽ bất ổn"
+        "$k$ chẵn (vd $(y-3)^2$): cùng dấu hai bên $\\Rightarrow$ bán ổn định",
+        "$k$ lẻ: xét dấu ngoài cùng suy ra ổn định / bất ổn xen kẽ"
       ],
-      "khi_sai": "Chỉ áp dụng được khi vế phải đã phân tích thành tích các thừa số tuyến tính."
+      "khi_sai": "Chỉ dùng khi $f(y)$ đã phân tích thành tích thừa số tuyến tính."
     }
   ]
 }
