@@ -1,0 +1,180 @@
+{
+  "id": "t31",
+  "so": 31,
+  "ten": "Bể pha trộn (mixing tank)",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "chưa có vị trí",
+  "so_lan": "0 câu / 0 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Chưa có video giảng dạng này.",
+    "thieu": "Lập dy/dt = vào − ra, nghiệm y = y* + (y0 − y*)e^(−t/τ), điểm cân bằng của bể."
+  },
+  "de": {
+    "text": "Một bể chứa 20 kg muối hòa tan trong 5000 L nước. Nước muối nồng độ 0,03 kg/L chảy vào bể với tốc độ 25 L/phút. Dung dịch được khuấy đều và chảy ra khỏi bể cùng tốc độ 25 L/phút. Sau nửa giờ, bể còn bao nhiêu kg muối?",
+    "lua_chon": [
+      "A. 35,0 kg",
+      "B. 38,1 kg",
+      "C. 42,5 kg",
+      "D. 150 kg"
+    ],
+    "dap_an": "B",
+    "nguon": "chưa có đề thật. Bài kinh điển: Stewart, Calculus, §9.3 (ví dụ bể 5000 L, nước muối 0,03 kg/L, 25 L/phút; số mục chưa đối chiếu sách). Bốn lựa chọn tự đặt.",
+    "ghi_chu": "Đáp án nhiễu C bỏ phần chảy ra, D là giới hạn dài hạn."
+  },
+  "nhan_dang": [
+    "\"bể\", \"nồng độ\", \"chảy vào, chảy ra cùng tốc độ\"",
+    "Hỏi lượng chất sau t phút hoặc giới hạn dài hạn"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Bể nước có vòi vào mặn và vòi ra, khuấy đều",
+      "anh_xa": [
+        [
+          "muối vào mỗi phút",
+          "0,03 × 25 = 0,75 kg"
+        ],
+        [
+          "muối ra mỗi phút",
+          "y/5000 × 25 = y/200"
+        ],
+        [
+          "muối trong bể",
+          "y(t)"
+        ],
+        [
+          "vào bằng ra",
+          "y* = 150 kg"
+        ]
+      ],
+      "het_dung": "Khuấy đều tức thì chỉ là giả định, bể thật có vùng mặn không đều"
+    },
+    "truc_giac": "Muối ra tỉ lệ lượng muối đang có. Càng nhiều muối thì ra càng nhanh, nên y tiến tới mức vào bằng ra.",
+    "cong_thuc": [
+      "\\dfrac{dy}{dt}=\\htmlClass{k-b}{\\text{vào}}-\\htmlClass{k-r}{\\text{ra}}=0{,}03\\cdot25-\\dfrac{y}{5000}\\cdot25",
+      "y(t)=\\htmlClass{k-xs}{y^*}+(\\htmlClass{k-a0}{y_0}-y^*)e^{-t/200}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Lập phương trình: muối vào trừ muối ra mỗi phút.",
+      "tex": "\\dfrac{dy}{dt}=\\htmlClass{k-b}{0{,}75}-\\htmlClass{k-r}{\\dfrac{y}{200}}",
+      "ky_hieu": {
+        "y": "kg muối trong bể",
+        "b:0{,}75": "muối vào, kg/phút",
+        "r:y/200": "muối ra, kg/phút"
+      }
+    },
+    {
+      "y": "Cân bằng khi vào = ra: dy/dt = 0.",
+      "tex": "0{,}75=\\dfrac{y^*}{200}\\;\\Rightarrow\\;\\htmlClass{k-xs}{y^*}=150",
+      "ky_hieu": {
+        "xs:y^*": "lượng muối cân bằng"
+      }
+    },
+    {
+      "y": "Độ lệch y − 150 co theo e^(−t/200). Dùng y(0) = 20.",
+      "tex": "y=150+(\\htmlClass{k-a0}{20}-150)e^{-t/200}=150-130e^{-t/200}",
+      "ky_hieu": {
+        "a0:20": "muối lúc đầu, y0"
+      }
+    },
+    {
+      "y": "Thế t = 30 phút.",
+      "tex": "y(30)=150-130e^{-0{,}15}\\approx150-111{,}9=38{,}1\\;\\text{kg}",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Bỏ phần chảy ra: y = 20 + 0,75·30 = 42,5",
+      "dung": "Có ra y/200: y(30) = 38,1",
+      "lech": "4,4 kg",
+      "mat_diem": "Quên dung dịch chảy ra mang muối đi"
+    },
+    {
+      "sai": "Lấy giới hạn dài hạn 150 kg",
+      "dung": "Hỏi sau 30 phút, không phải t lớn: 38,1",
+      "lech": "111,9 kg",
+      "mat_diem": "Đọc nhầm mốc thời gian"
+    },
+    {
+      "sai": "Dùng e^(−t/5000) (quên nhân 25 L/phút): y(30) = 20,8",
+      "dung": "Hằng số thời gian 5000/25 = 200 phút: y(30) = 38,1",
+      "lech": "17,3 kg",
+      "mat_diem": "Phải nhân tốc độ chảy vào tỉ lệ y/V"
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Bể 100 L nước nguyên chất. Nước muối 0,5 kg/L chảy vào 2 L/phút, khuấy đều, chảy ra 2 L/phút. Sau 50 phút lượng muối là",
+      "lua_chon": [
+        "A. 25,0 kg",
+        "B. 31,6 kg",
+        "C. 36,8 kg",
+        "D. 50,0 kg"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "dy/dt = 1 − y/50, y* = 50, y(0) = 0",
+        "y = 50(1 − e^(−t/50)), y(50) = 50(1 − e^(−1)) = 31,6"
+      ]
+    },
+    {
+      "de": "Cùng bể trên, sau bao lâu thì có 25 kg muối?",
+      "lua_chon": [
+        "A. 25,0 phút",
+        "B. 50,0 phút",
+        "C. 34,7 phút",
+        "D. 69,3 phút"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "50(1 − e^(−t/50)) = 25, e^(−t/50) = 1/2",
+        "t = 50·ln2 = 34,7 phút"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "y'=\\text{vào}-\\text{ra}=c_{in}F-\\dfrac{y}{V}F",
+      "y^*=c_{in}V,\\;\\tau=V/F",
+      "y=y^*+(y_0-y^*)e^{-t/\\tau}"
+    ],
+    "meo": [
+      "Ra = nồng độ hiện tại (y/V) nhân tốc độ chảy ra.",
+      "Vào = nồng độ vào nhân tốc độ chảy vào.",
+      "Dài hạn: nồng độ bể bằng nồng độ vào, y* = nồng độ vào × V."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Kẹp đáp án: dy/dt = 0,75 − 0,005y. y đi từ 20 lên dưới 42,5 nên tốc độ tăng nằm giữa hai mức.",
+      "lam": [
+        "y = 20: 0,75 − 0,1 = 0,65 kg/phút (nhiều nhất); y = 42,5: 0,75 − 0,2125 = 0,5375",
+        "30 phút: y từ 36,1 đến 39,5",
+        "Chỉ 38,1 nằm trong khoảng, loại 35 và 42,5 và 150. Chọn B"
+      ],
+      "khi_sai": "Hai đáp án cùng nằm trong khoảng thì phải tính e^."
+    },
+    {
+      "meo": "Bể nước nguyên chất: sau V ÷ lưu lượng phút, được 63,2% giới hạn. Nửa giới hạn ở 0,693 × V ÷ lưu lượng.",
+      "lam": [
+        "Biến thể: V = 100 L, lưu lượng 2 L/phút, giới hạn 50 kg; 50 phút = V ÷ 2",
+        "50 × 0,632 = 31,6 kg, chọn B",
+        "Đạt 25 kg (nửa giới hạn): 0,693 × 50 = 34,7 phút, chọn C"
+      ],
+      "khi_sai": "Bể có muối từ đầu thì dùng y* − (y* − y₀)e^(−kt)."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập: 150 - 130 × e^( - 0.005 × 30 ) rồi = (e^( là SHIFT ln) → 38.1080",
+      "Lưu ý: 0.005 = 25 ÷ 5000 và 130 = 150 − 20",
+      "Biến thể 100 L: 50 × ( 1 - e^( - 50 ÷ 50 ) ) = → 31.6060"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

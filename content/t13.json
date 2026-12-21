@@ -1,0 +1,176 @@
+{
+  "id": "t13",
+  "so": 13,
+  "ten": "Logistic rời rạc: công thức nghiệm x(t)",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "chưa có vị trí (quiz câu 4)",
+  "so_lan": "0 câu / 0 đề (1 câu quiz)",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 04 chỉ nhắc bản rời rạc x(n+1) = r·x(1 − x) và cân bằng 0, 1 − 1/r.",
+    "thieu": "Công thức nghiệm x(t) theo năm: gốc, hệ số 7/27, vì sao tuyến tính hóa được."
+  },
+  "de": {
+    "text": "Một chủ hồ nuôi câu cá thương phẩm mới đào xong một cái hồ có thể chứa tối đa 5000 con cá, ông ta thả vào hồ 500 con cá. Với kinh nghiệm trước đó ông ta biết được số cá tăng gấp ba lần sau năm đầu tiên. Giả sử số lượng cá trong hồ có sự gia tăng theo logistic growth. Khi đó công thức tính số lượng cá ở năm t là?",
+    "lua_chon": [
+      "A. x(t) = 2500000 / (4500·(7/27)^t + 500)",
+      "B. x(t) = 2500000 / (4500·(5/22)^t + 500)",
+      "C. Phương án khác",
+      "D. x(t) = 2500000 / (4500·(3/28)^t + 500)"
+    ],
+    "dap_an": "A",
+    "nguon": "chưa có đề thật (quiz 15 câu, câu 4)",
+    "ghi_chu": "Quiz in đáp án a, b, c, d; ở đây xếp A, B, C, D theo thứ tự đó. Key tự giải: a. Công thức có nghiệm đóng là mô hình Beverton-Holt, không phải x(1 − x) của video 04."
+  },
+  "nhan_dang": [
+    "\"logistic\" cộng \"năm đầu tiên\", \"năm t\": đo theo từng năm",
+    "Hỏi công thức x(t) hoặc số cá ở năm t"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Hồ cá: mỗi năm ghi lại tỉ số chỗ trống trên cá đang có",
+      "anh_xa": [
+        [
+          "chỗ trống / cá đang có",
+          "(K − x)/x, gọi là odds"
+        ],
+        [
+          "mỗi năm odds nhân cùng một số",
+          "hệ số q"
+        ],
+        [
+          "năm thứ t",
+          "odds = A·q^t"
+        ]
+      ],
+      "het_dung": "Chỉ đúng cho dạng Beverton-Holt, còn x(n+1) = r·x(1 − x/K) không có công thức"
+    },
+    "truc_giac": "Cá tăng thì chỗ trống giảm. Tỉ số chỗ trống trên cá co lại đều đặn mỗi năm, nên viết được thành q mũ t.",
+    "cong_thuc": [
+      "\\dfrac{K-x_t}{x_t}=A\\,\\htmlClass{k-r}{q}^{\\,\\htmlClass{k-n}{t}},\\quad A=\\dfrac{K-x_0}{x_0}",
+      "x_t=\\dfrac{\\htmlClass{k-xs}{K}}{1+A\\,q^{t}},\\quad q=\\dfrac{(K-x_1)/x_1}{(K-x_0)/x_0}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Đặt odds = chỗ trống chia cá hiện có. Tính ở năm 0.",
+      "tex": "\\dfrac{\\htmlClass{k-xs}{K}-x_0}{x_0}=\\dfrac{5000-500}{500}=\\htmlClass{k-a0}{9}",
+      "ky_hieu": {
+        "K": "sức chứa, 5000",
+        "9": "odds ở năm 0 (hệ số A)",
+        "x_0": "số cá năm 0"
+      }
+    },
+    {
+      "y": "Năm 1 cá gấp ba: x1 = 1500. Odds năm 1, rồi hệ số co q.",
+      "tex": "\\dfrac{5000-1500}{1500}=\\dfrac73,\\qquad \\htmlClass{k-r}{q}=\\dfrac{7/3}{9}=\\dfrac{7}{27}",
+      "ky_hieu": {
+        "q": "hệ số co của odds mỗi năm"
+      }
+    },
+    {
+      "y": "Mỗi năm odds nhân q, nên odds năm t là 9·q^t.",
+      "tex": "\\dfrac{K-x_t}{x_t}=9\\left(\\dfrac{7}{27}\\right)^{\\htmlClass{k-n}{t}}",
+      "ky_hieu": {
+        "t": "số năm"
+      }
+    },
+    {
+      "y": "Giải x_t, nhân tử và mẫu với 500.",
+      "tex": "x_t=\\dfrac{5000}{1+9(7/27)^t}=\\dfrac{2500000}{4500(7/27)^t+500}\\;\\Rightarrow\\;\\text{chọn A}",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Nhân 3 mỗi năm: x(t) = 500·3^t, x(2) = 4500",
+      "dung": "Chỉ năm 1 nhân 3, x(2) = 3115 vì chật chỗ",
+      "lech": "1385",
+      "mat_diem": "Quên giới hạn K = 5000"
+    },
+    {
+      "sai": "q = (K − x1)/(K − x0) = 7/9, kiểm lại x(1) = 625",
+      "dung": "q = 7/27, x(1) = 1500 đúng đề",
+      "lech": "875",
+      "mat_diem": "Phải kiểm x(1) khớp 1500 trước khi chọn"
+    },
+    {
+      "sai": "Dùng x(n+1) = r·x(1 − x/K): r = 3,33, x(2) = 3500",
+      "dung": "Đề cho \"logistic growth\" qua mốc năm: x(2) = 3115",
+      "lech": "385",
+      "mat_diem": "Nhầm với bản rời rạc không có công thức nghiệm"
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Hồ chứa tối đa 1000 con, thả 100 con, sau năm đầu có 250 con, tăng theo logistic. Số cá ở năm thứ 2 là",
+      "lua_chon": [
+        "A. 400",
+        "B. 500",
+        "C. 600",
+        "D. 750"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "odds: 9 rồi 750/250 = 3, q = 1/3",
+        "x(2) = 1000/(1 + 9/9) = 500"
+      ]
+    },
+    {
+      "de": "Cùng hồ trên, sau mấy năm số cá đạt 900?",
+      "lua_chon": [
+        "A. 3",
+        "B. 4",
+        "C. 5",
+        "D. 6"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "odds lúc 900 = 100/900 = 1/9",
+        "9·(1/3)^t = 1/9, (1/3)^t = 1/81, t = 4"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "\\dfrac{K-x_t}{x_t}=A q^t",
+      "A=\\dfrac{K-x_0}{x_0},\\;q=\\dfrac{(K-x_1)/x_1}{A}",
+      "x_t=\\dfrac{K}{1+Aq^t}"
+    ],
+    "meo": [
+      "Cả bốn đáp án cùng dạng: chỉ cần thử x(0) = 500 và x(1) = 1500.",
+      "Tính q bằng odds năm 1 chia odds năm 0.",
+      "Thử t = 0: mẫu phải bằng K/x0 = 10."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Cả 4 đáp án cùng dạng: chỉ thế t = 1 vào, x(1) phải bằng 3 × 500 = 1500.",
+      "lam": [
+        "A: 4500 × 7/27 + 500 = 1666,7; 2500000 ÷ 1666,7 = 1500, đúng",
+        "B: 4500 × 5/22 + 500 = 1522,7 cho 1641,8, sai",
+        "D: 4500 × 3/28 + 500 = 982,1 cho 2545,5, sai. Chọn A"
+      ],
+      "khi_sai": "Đề không cho x(1) mà cho x(2) thì thế t = 2."
+    },
+    {
+      "meo": "Tính q bằng odds: q = [(K − x₁)/x₁] ÷ [(K − x₀)/x₀], mỗi năm odds nhân q.",
+      "lam": [
+        "q = (3500/1500) ÷ (4500/500) = 2,333 ÷ 9 = 7/27",
+        "Biến thể (K = 1000, 100 → 250): q = 3 ÷ 9 = 1/3",
+        "odds₂ = 9 × 1/9 = 1, x(2) = 1000 ÷ (1 + 1) = 500, chọn B"
+      ],
+      "khi_sai": "Hồi sau x không tăng gấp k lần mà dùng r·x(1 − x/K) thì không dùng odds."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập: 2500000 ÷ ( 4500 × ( 7 ÷ 27 ) ^ X + 500 ) rồi bấm CALC, nhập X = 1, bấm =",
+      "Các giá trị X = 1, 2, 3: 1500.00, 3115.38, 4322.13",
+      "Muốn đổi X: bấm CALC lần nữa nhập giá trị mới (X là ALPHA ) )"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

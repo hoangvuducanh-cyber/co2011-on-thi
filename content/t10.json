@@ -1,0 +1,163 @@
+{
+  "id": "t10",
+  "so": 10,
+  "ten": "Xác định r từ lời đề",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "câu mở đầu (quiz câu 1)",
+  "so_lan": "0 câu thật; quiz 1 / 15 câu",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 01: r = 1 + k, giảm thì k âm (thải 20% thì r = 0,8).",
+    "thieu": "Bảng dịch nhiều kiểu lời (còn lại, gấp đôi, lãi gộp) sang r và chỗ nhầm với b."
+  },
+  "de": {
+    "text": "Xét hệ động lực rời rạc có dạng a_{n+1} = r·a_n + b. Một nhà máy xử lý nước thải loại bỏ 12% lượng chất ô nhiễm mỗi giờ và được bổ sung thêm một lượng chất thải cố định b mỗi giờ. Hệ số r trong mô hình này bằng bao nhiêu?",
+    "lua_chon": [
+      "A. 1,12",
+      "B. −0,12",
+      "C. 0,12",
+      "D. 0,88"
+    ],
+    "dap_an": "D",
+    "nguon": "chưa có đề thật; quiz 15 câu, câu 1 (key tự giải; thứ tự a–d của quiz đổi thành A–D)",
+    "ghi_chu": "Quiz không kèm key chính thức. Đáp án d = 0,88 do tự tính và khớp cách đọc r = 1 + k."
+  },
+  "nhan_dang": [
+    "Đề cho dạng a_{n+1} = r·a_n + b và hỏi hệ số r từ một câu chữ.",
+    "Có cụm \"mỗi giờ/tháng/năm\" kèm phần trăm tăng hoặc giảm."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Một thùng nước, mỗi giờ múc ra 12% rồi đổ thêm một xô cố định",
+      "anh_xa": [
+        [
+          "múc ra 12%",
+          "k = −0,12"
+        ],
+        [
+          "nước còn trong thùng",
+          "r·a_n với r = 0,88"
+        ],
+        [
+          "xô đổ thêm",
+          "b"
+        ]
+      ],
+      "het_dung": "Thùng thật không chứa số âm, còn x* có thể âm trong bài tài chính."
+    },
+    "truc_giac": "r là phần còn lại sau một kỳ, tính trên 100% của kỳ trước. b không nằm trong r.",
+    "cong_thuc": [
+      "\\htmlClass{k-r}{r}=1+k\\quad(k<0\\text{ khi giảm})",
+      "a_{n+1}=\\htmlClass{k-r}{r}\\,a_n+\\htmlClass{k-b}{b}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Lấy lượng đầu giờ làm 100%.",
+      "tex": "a_n=100\\%",
+      "ky_hieu": {
+        "a_n": "lượng chất đầu giờ n"
+      }
+    },
+    {
+      "y": "Loại 12% nghĩa là thay đổi k = −0,12 (âm vì giảm).",
+      "tex": "k=-0{,}12,\\quad \\Delta a=k\\,a_n",
+      "ky_hieu": {
+        "k": "tỷ lệ đổi mỗi giờ"
+      }
+    },
+    {
+      "y": "Phần còn lại là 1 + k lần lượng cũ.",
+      "tex": "\\htmlClass{k-r}{r}=1+k=1-0{,}12=0{,}88",
+      "ky_hieu": {
+        "r": "phần còn lại mỗi giờ"
+      }
+    },
+    {
+      "y": "Lượng thải thêm b cộng bên ngoài, không đụng vào r.",
+      "tex": "a_{n+1}=0{,}88\\,a_n+\\htmlClass{k-b}{b}",
+      "ky_hieu": {
+        "b": "lượng thêm cố định"
+      }
+    },
+    {
+      "y": "Áp cách đọc này cho các kiểu lời khác.",
+      "tex": "\\text{tăng }5\\%\\Rightarrow1{,}05;\\quad\\text{còn lại }30\\%\\Rightarrow0{,}30",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "r = 0,12 (lấy luôn số phần trăm đề cho).",
+      "dung": "r = 0,88: với a_n = 100 còn 88, không phải 12.",
+      "lech": "12% là phần bị loại, r là phần còn lại.",
+      "mat_diem": "Chọn C, đúng bẫy của đề."
+    },
+    {
+      "sai": "r = 1,12 vì thấy số 12 và nghĩ \"1 + 0,12\".",
+      "dung": "Giảm thì k = −0,12, nên 1 + k = 0,88.",
+      "lech": "Quên dấu của k.",
+      "mat_diem": "Chọn A, hệ tăng thay vì giảm."
+    },
+    {
+      "sai": "r = −0,12 (lấy k làm r).",
+      "dung": "r = 1 + k = 0,88.",
+      "lech": "k là độ đổi, r là hệ số nhân. r âm nghĩa là đổi dấu mỗi kỳ.",
+      "mat_diem": "Chọn B."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Hồ cá tăng 7% mỗi tháng và người ta đánh bắt cố định 30 con mỗi tháng: a_{n+1} = r·a_n − 30. Hệ số r bằng:",
+      "lua_chon": [
+        "A. 1,07",
+        "B. 0,07",
+        "C. 0,93",
+        "D. −30"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "Tăng 7% nên k = +0,07.",
+        "r = 1 + 0,07 = 1,07.",
+        "−30 là b, không nằm trong r."
+      ]
+    },
+    {
+      "de": "Gửi tiết kiệm lãi 12%/năm, gộp lãi hàng tháng, a_n là số tiền sau n tháng (không gửi thêm). Hệ số r mỗi tháng bằng:",
+      "lua_chon": [
+        "A. 1,12",
+        "B. 1,01",
+        "C. 0,01",
+        "D. 1,0001"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "Lãi mỗi tháng = 12%/12 = 1%.",
+        "r = 1 + 0,01 = 1,01.",
+        "1,12 là hệ số của cả năm."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "r=1+k",
+      "a_{n+1}=ra_n+b"
+    ],
+    "meo": [
+      "Giảm p%: r = 1 − p. Còn lại p%: r = p. Gấp m lần: r = m.",
+      "Lãi năm chia cho số kỳ trong năm trước khi cộng 1."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Dịch lời đề thành r: giảm p% thì r = 1 − p, tăng p% thì r = 1 + p, gấp m lần thì r = m.",
+      "lam": [
+        "Loại 12%/giờ: r = 1 − 0,12 = 0,88, chọn D",
+        "Tăng 7%/tháng: r = 1,07",
+        "Lãi 12%/năm gộp tháng: r = 1 + 0,12/12 = 1,01"
+      ],
+      "khi_sai": "Đề nói 'còn lại p%' thì r = p, không trừ."
+    }
+  ]
+}

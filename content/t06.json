@@ -1,0 +1,189 @@
+{
+  "id": "t06",
+  "so": 6,
+  "ten": "ODE tích phân trực tiếp dK/dt = f(t)",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "câu 15",
+  "so_lan": "1 câu / 1 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Chưa có video nào giảng dạng này.",
+    "thieu": "Tích phân từng số hạng, tìm C từ điều kiện đầu, mẹo diện tích khỏi tìm C."
+  },
+  "de": {
+    "text": "Vốn chứng khoán (K) của một nhà đầu tư biến động theo thời gian t theo phương trình sau: dK/dt = 3√t + 2, với K = 25 khi t = 1. Hãy tính vốn chứng khoán khi t = 4?",
+    "lua_chon": [
+      "A. 30.",
+      "B. 40.",
+      "C. 45.",
+      "D. 25."
+    ],
+    "dap_an": "C",
+    "nguon": "HK233 mã 2331 câu 15",
+    "ghi_chu": "Đề HK233 không có key chính thức. C = 45 là kết quả tự giải, verify/t06.py tính lại bằng hai cách."
+  },
+  "nhan_dang": [
+    "Vế phải chỉ có t, không có K (dK/dt = hàm của t)",
+    "Cho K ở một thời điểm, hỏi K ở thời điểm khác"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Vòi nước đổ vào bể, lưu lượng đổi theo giờ",
+      "anh_xa": [
+        [
+          "lưu lượng vòi lúc t",
+          "dK/dt = 3√t + 2"
+        ],
+        [
+          "lượng nước trong bể",
+          "K(t)"
+        ],
+        [
+          "nước có sẵn lúc đầu",
+          "hằng số C"
+        ],
+        [
+          "nước vào từ giờ 1 đến giờ 4",
+          "diện tích dưới f từ 1 đến 4"
+        ]
+      ],
+      "het_dung": "Bể nước không âm, còn vốn có thể giảm khi f(t) < 0"
+    },
+    "truc_giac": "K là diện tích gom dần dưới đường f. Mỗi C đẩy đường K lên hoặc xuống, điều kiện đầu chọn đúng một đường.",
+    "cong_thuc": [
+      "\\htmlClass{k-xs}{K}(t)=\\int \\htmlClass{k-r}{f}(t)\\,dt=F(t)+\\htmlClass{k-b}{C}",
+      "K(t_2)=K(t_1)+\\int_{t_1}^{t_2} f(t)\\,dt",
+      "\\int t^{p}\\,dt=\\dfrac{t^{p+1}}{p+1}+C"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Tích phân từng số hạng. √t = t^(1/2), nên ∫√t = t^(3/2) chia 3/2.",
+      "tex": "K=\\int\\big(3t^{1/2}+2\\big)\\,dt=2t^{3/2}+2t+\\htmlClass{k-b}{C}",
+      "ky_hieu": {
+        "K": "vốn cần tìm",
+        "t": "thời gian",
+        "C": "hằng số tích phân"
+      }
+    },
+    {
+      "y": "Điều kiện K(1) = 25 cho ra C.",
+      "tex": "\\htmlClass{k-a0}{25}=2\\cdot1^{3/2}+2\\cdot1+C\\;\\Rightarrow\\;C=21",
+      "ky_hieu": {
+        "25": "vốn đã biết lúc t = 1"
+      }
+    },
+    {
+      "y": "Thế t = 4 vào công thức đã có C.",
+      "tex": "K(4)=2\\cdot4^{3/2}+2\\cdot4+21=16+8+21=45",
+      "ky_hieu": {
+        "K(4)": "vốn lúc t = 4"
+      }
+    },
+    {
+      "y": "Kiểm cách khác: K(4) = K(1) + diện tích dưới f từ 1 đến 4, không cần C.",
+      "tex": "K(4)=25+\\Big[\\,2t^{3/2}+2t\\,\\Big]_1^4=25+(24-4)=45",
+      "ky_hieu": {
+        "[ ]": "hiệu giá trị tại 4 và tại 1"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Quên +C: K(4) = 2·8 + 8 = 24",
+      "dung": "Dùng K(1) = 25 tìm C = 21, rồi K(4) = 45",
+      "lech": "21",
+      "mat_diem": "24 không có đáp án, dễ khoanh bừa D = 25"
+    },
+    {
+      "sai": "∫3√t = 3t^(3/2), quên chia 3/2: C = 20, K(4) = 52",
+      "dung": "∫3√t = 2t^(3/2): K(4) = 45",
+      "lech": "7",
+      "mat_diem": "Thiếu bước chia số mũ mới, ra số lạ"
+    },
+    {
+      "sai": "Thế t = 4 thẳng vào đề: 3·2 + 2 = 8",
+      "dung": "Vế phải là tốc độ dK/dt, K(4) = 45",
+      "lech": "37",
+      "mat_diem": "Nhầm tốc độ với lượng"
+    },
+    {
+      "sai": "Cho C = 25 (nhầm K(1) thành K(0)): K(4) = 24 + 25 = 49",
+      "dung": "C = 21, vì 25 là vốn lúc t = 1",
+      "lech": "4",
+      "mat_diem": "Điều kiện đầu ở t = 1 chứ không ở t = 0"
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Dân số một thị trấn đổi theo dP/dt = 4t + 3 (nghìn người/năm), P = 20 khi t = 2. Tính P khi t = 5.",
+      "lua_chon": [
+        "A. 56",
+        "B. 65",
+        "C. 71",
+        "D. 83"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "P = 2t² + 3t + C",
+        "P(2) = 8 + 6 + C = 20, C = 6",
+        "P(5) = 50 + 15 + 6 = 71"
+      ]
+    },
+    {
+      "de": "Với dK/dt = 3√t + 2, vốn tăng thêm bao nhiêu từ t = 1 đến t = 4?",
+      "lua_chon": [
+        "A. 20",
+        "B. 24",
+        "C. 45",
+        "D. 8"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "Tăng thêm = ∫ từ 1 đến 4 của f",
+        "[2t^(3/2) + 2t] từ 1 đến 4 = 24 − 4 = 20"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "K(t)=\\int f(t)\\,dt+C",
+      "K(t_2)-K(t_1)=\\int_{t_1}^{t_2} f(t)\\,dt",
+      "\\int t^{p}\\,dt=\\dfrac{t^{p+1}}{p+1}"
+    ],
+    "meo": [
+      "Hỏi \"tăng thêm\" hoặc đã biết K(t1): dùng cận, khỏi tìm C.",
+      "f(t) > 0 nên K tăng: K(4) phải lớn hơn 25, loại D.",
+      "Số mũ tăng 1 rồi chia cho số mũ mới."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Kẹp đáp án: f tăng nên số tăng thêm nằm giữa f(đầu) × độ dài và f(cuối) × độ dài.",
+      "lam": [
+        "f(1) = 3·1 + 2 = 5, f(4) = 3·2 + 2 = 8, khoảng t dài 3",
+        "K(4) nằm giữa 25 + 5·3 = 40 và 25 + 8·3 = 49",
+        "Chỉ 45 nằm trong (40; 49), chọn C. Loại 30 và 25 (K phải tăng)"
+      ],
+      "khi_sai": "Hai đáp án cùng nằm trong khoảng kẹp thì phải tính tích phân."
+    },
+    {
+      "meo": "f(t) là hàm bậc nhất: tăng thêm = trung bình hai đầu × độ dài. Không cần tìm C.",
+      "lam": [
+        "dP/dt = 4t + 3, từ t = 2 đến 5: f(2) = 11, f(5) = 23",
+        "Tăng thêm = (11 + 23)/2 × 3 = 51, P(5) = 20 + 51 = 71, chọn C"
+      ],
+      "khi_sai": "f không phải bậc nhất (có căn, mũ) thì trung bình hai đầu chỉ là ước lượng."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, bấm phím tích phân ∫ rồi nhập: ∫ ( 3 √X + 2 , 1 , 4 ) (X là ALPHA ) ), bấm =",
+      "Màn hình: 20 (số vốn tăng thêm từ t = 1 đến 4)",
+      "Cộng K(1): bấm + 25 = → 45"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

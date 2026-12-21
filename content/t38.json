@@ -1,0 +1,195 @@
+{
+  "id": "t38",
+  "so": 38,
+  "ten": "Tính chất đóng và chứng minh không chính quy",
+  "phan": "Automata và ngôn ngữ hình thức",
+  "vi_tri": "chưa có đề thật",
+  "so_lan": "0 câu / 3 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 08 nhắc ba luật giao, hợp, hiệu của máy tích.",
+    "thieu": "Dùng tính chất đóng để chứng minh không chính quy, hộp công cụ đầy đủ, ví dụ phản (hợp vô hạn)."
+  },
+  "de": {
+    "text": "Biết rằng L0 = {a^n b^n | n ≥ 0} không chính quy. Để chứng minh nhanh L = {w ∈ {a, b}* | số ký tự a bằng số ký tự b} cũng KHÔNG chính quy bằng tính chất đóng (không cần chạy lại Pumping Lemma từ đầu), ta dùng phép toán nào?",
+    "lua_chon": [
+      "A. Giả sử L chính quy ⇒ L ∪ L(a*b*) = L0 chính quy (mâu thuẫn).",
+      "B. Giả sử L chính quy ⇒ L \\ L(a*b*) = L0 chính quy (mâu thuẫn).",
+      "C. Giả sử L chính quy ⇒ L ∩ L(a*b*) = L0 chính quy (mâu thuẫn).",
+      "D. Không thể dùng tính chất đóng vì L chứa vô hạn chuỗi không thuộc L0."
+    ],
+    "dap_an": "C",
+    "nguon": "Ngân hàng tự soạn aut-38 (chưa có đề thật)",
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã kiểm brute force độ dài ≤ 12: chỉ C cho ra đúng aⁿbⁿ."
+  },
+  "nhan_dang": [
+    "Đề cho một ngôn ngữ không chính quy đã biết, hỏi ngôn ngữ khác",
+    "Cụm 'chứng minh nhanh', 'không chạy lại Bổ đề Bơm', 'dùng tính chất đóng'",
+    "Hỏi phép toán nào ngôn ngữ chính quy KHÔNG đóng"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Cái rây: chuỗi nào lọt cả hai lưới mới ở lại",
+      "anh_xa": [
+        [
+          "lưới 1",
+          "ngôn ngữ L cần xét"
+        ],
+        [
+          "lưới 2",
+          "ngôn ngữ chính quy R chọn thêm"
+        ],
+        [
+          "phần lọt cả hai",
+          "giao L ∩ R"
+        ],
+        [
+          "phần lọt đã biết là hàng dễ vỡ",
+          "aⁿbⁿ không chính quy"
+        ]
+      ],
+      "het_dung": "Rây thật chỉ lọc. Ở đây phải chọn lưới R cho phần lọt ra đúng bằng ngôn ngữ đã biết."
+    },
+    "truc_giac": "Máy chính quy ghép với máy chính quy vẫn là máy hữu hạn. Nếu ghép ra được aⁿbⁿ thì L không thể chính quy.",
+    "cong_thuc": [
+      "\\htmlClass{k-q}{L}\\text{ chính quy},\\ \\htmlClass{k-b}{R}\\text{ chính quy}\\Rightarrow L\\cap R\\text{ chính quy}",
+      "L\\cap a^{*}b^{*}=\\{a^nb^n\\}\\text{ không chính quy}\\Rightarrow L\\text{ không chính quy}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Giả sử L (số a bằng số b) chính quy.",
+      "tex": "\\htmlClass{k-q}{L}=\\{w:\\#_a(w)=\\#_b(w)\\}",
+      "ky_hieu": {
+        "L": "ngôn ngữ cần chứng minh",
+        "#a(w)": "số chữ a trong w"
+      }
+    },
+    {
+      "y": "Chọn R = a*b*, chính quy vì viết được bằng regex.",
+      "tex": "\\htmlClass{k-b}{R}=a^{*}b^{*}",
+      "ky_hieu": {
+        "R": "ngôn ngữ chính quy tự chọn"
+      }
+    },
+    {
+      "y": "Giao L ∩ R: dạng aᵐbᵏ và m = k, tức đúng aⁿbⁿ.",
+      "tex": "L\\cap R=\\{a^nb^n\\}=L_0",
+      "ky_hieu": {
+        "L₀": "aⁿbⁿ, đã biết không chính quy"
+      }
+    },
+    {
+      "y": "Chính quy đóng dưới giao nên L₀ chính quy. Vô lý, nên L không chính quy.",
+      "tex": "L,R\\text{ chính quy}\\Rightarrow L_0\\text{ chính quy (vô lý)}",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Hộp công cụ: đóng dưới ∪, ∩, bù, ∖, nối, *, đảo. Không đóng dưới hợp vô hạn.",
+      "tex": "\\bigcup_{i\\ge 0}\\{a^ib^i\\}=\\{a^nb^n\\}",
+      "ky_hieu": {
+        "⋃": "hợp của vô hạn ngôn ngữ"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Dùng hợp: L ∪ a*b* = L₀, rồi kết luận mâu thuẫn.",
+      "dung": "Phải dùng giao: L ∩ a*b* = L₀.",
+      "lech": "'a' ∈ L ∪ a*b* nhưng 'a' ∉ aⁿbⁿ.",
+      "mat_diem": "Chọn sai phép toán thì hợp không ra đúng L₀."
+    },
+    {
+      "sai": "aⁿbⁿ ⊂ a*b*, a*b* chính quy, nên aⁿbⁿ chính quy.",
+      "dung": "Tập con của ngôn ngữ chính quy chưa chắc chính quy.",
+      "lech": "aⁿbⁿ ⊂ a*b* nhưng aⁿbⁿ không chính quy.",
+      "mat_diem": "Tập con không phải phép đóng."
+    },
+    {
+      "sai": "L₀ không chính quy, R = {ε}: L₀ ∩ R không chính quy.",
+      "dung": "L₀ ∩ {ε} = {ε} là chính quy. Chỉ mâu thuẫn khi giao ra ngôn ngữ đã biết không chính quy.",
+      "lech": "Giao có thể làm ngôn ngữ nhỏ lại thành chính quy.",
+      "mat_diem": "Chọn R không đủ lớn."
+    },
+    {
+      "sai": "L ∖ a*b* = L₀.",
+      "dung": "L ∖ a*b* gồm chuỗi cân bằng không dạng aⁿbⁿ (ba, abab, ...), khác L₀.",
+      "lech": "'ba' ∈ L ∖ a*b* nhưng 'ba' ∉ aⁿbⁿ.",
+      "mat_diem": "Hiệu lấy phần ngoài R, giao lấy phần trong R."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Biết L = {w ∈ {a,b}* | số a bằng số b} không chính quy. Chứng minh nhanh L′ = {w | số a ≠ số b} không chính quy bằng cách nào?",
+      "lua_chon": [
+        "A. L′ ∩ a*b* = {aⁿbⁿ}, mâu thuẫn.",
+        "B. Nếu L′ chính quy thì phần bù của L′ chính quy, mà phần bù của L′ chính là L, mâu thuẫn.",
+        "C. L′ ∪ a*b* = L, mâu thuẫn.",
+        "D. L′ ∖ a*b* = L, mâu thuẫn."
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "Chính quy đóng dưới bù: Σ* ∖ L′ = L.",
+        "A sai: L′ ∩ a*b* = {aᵐbⁿ, m ≠ n}, không phải aⁿbⁿ.",
+        "C sai: hợp chứa chuỗi 'a' và nhiều chuỗi khác ngoài L. D sai: hiệu cũng chỉ chứa chuỗi không cân bằng."
+      ]
+    },
+    {
+      "de": "Biết {aⁿbⁿ} không chính quy. Để chứng minh L = {aⁿbᵐcⁿ⁺ᵐ | n, m ≥ 0} không chính quy bằng tính chất đóng, giao L với ngôn ngữ chính quy nào?",
+      "lua_chon": [
+        "A. a*b*",
+        "B. a*c*",
+        "C. c*",
+        "D. Lấy hợp L ∪ a*c*"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "L ∩ a*c*: bắt buộc m = 0, còn aⁿcⁿ không chính quy.",
+        "A: L ∩ a*b* chỉ còn n+m = 0, tức {ε}, chính quy. C: cũng chỉ còn {ε}.",
+        "D: hợp không cho ra ngôn ngữ đã biết."
+      ],
+      "nguon": "Biến thể từ aut-54 (đổi cách hỏi), tự soạn"
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "\\text{Đóng: }\\cup,\\ \\cap,\\ \\overline{L},\\ L_1\\setminus L_2,\\ L_1L_2,\\ L^{*},\\ L^{R}",
+      "\\text{Không đóng: hợp vô hạn, tập con tùy ý}",
+      "L\\cap R=L_0\\ (\\text{không chính quy})\\Rightarrow L\\text{ không chính quy}"
+    ],
+    "meo": [
+      "Muốn chứng minh không chính quy: tìm R chính quy sao cho giao, bù hoặc hiệu ra ngôn ngữ đã biết.",
+      "Dùng bơm khi không chọn được R, dùng đóng khi L trông giống aⁿbⁿ đã biết.",
+      "Đừng kết luận chính quy từ tập con hay tập cha của một ngôn ngữ chính quy."
+    ]
+  },
+  "nguon_sach": "Linz, An Introduction to Formal Languages and Automata, Ch 4 §4.1 (định lý 4.1, 4.2); Hopcroft–Motwani–Ullman §4.2 (closure properties).",
+  "ta_dao": [
+    {
+      "meo": "Chọn R chính quy rồi ∩ với L: nếu ra đúng ngôn ngữ đã biết (aⁿbⁿ) thì L không chính quy. Chỉ ∩ mới đúng, ∪ và ∖ thì không.",
+      "lam": [
+        "L ∩ a*b* = chuỗi cân bằng mà a đứng trước b = {aⁿbⁿ}, nên C đúng",
+        "L ∪ a*b* chứa cả chuỗi a*b* không cân bằng như 'a', không bằng aⁿbⁿ. Loại A",
+        "L ∖ a*b* chứa 'ba', không bằng aⁿbⁿ. Loại B"
+      ],
+      "khi_sai": "Muốn dùng tính chất đóng phải biết sẵn một ngôn ngữ không chính quy giống L."
+    },
+    {
+      "meo": "Bù: nếu L' chính quy thì phần bù cũng chính quy. Biến thể L' = {số a ≠ số b}: bù của L' là L.",
+      "lam": [
+        "Giả sử L' chính quy ⇒ L chính quy, mâu thuẫn",
+        "Chọn B của biến thể"
+      ],
+      "khi_sai": "Tập con hay tập cha của ngôn ngữ chính quy chưa chắc chính quy."
+    },
+    {
+      "meo": "Biến thể aⁿbᵐcⁿ⁺ᵐ: chọn R sao cho giữ lại phần có hai chữ, m = 0.",
+      "lam": [
+        "R = a*c*: L ∩ R = {aⁿcⁿ} (b không xuất hiện)",
+        "aⁿcⁿ là aⁿbⁿ đổi tên b thành c, không chính quy. Chọn B"
+      ],
+      "khi_sai": "R chứa cả b thì giao ra ngôn ngữ chưa biết."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "t05",
+  "so": 5,
+  "ten": "Hệ 2 trạng thái (Markov): tỷ lệ dài hạn",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "câu 3–22 (trung bình 14)",
+  "so_lan": "3 câu / 3 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Video 05: rút về 1 chiều v' = r·v + b, v* = b/(1−r), công thức vào/(vào+ra).",
+    "thieu": "Ma trận và vì sao tổng cột bằng 1, cách lập hệ từ đề, các câu kèm theo (lập hệ, lập P_{n+1})."
+  },
+  "de": {
+    "text": "Một sân bay có hai hãng hàng không lớn hoạt động: Vietnam Airlines và VietJet Air. Chúng tôi khảo sát khách du lịch hàng tuần và nhận thấy những người đã đi Vietnam Airlines thì có 80% lại đi Vietnam Airlines và 20% chuyển sang đi VietJet Air. Trong số những người đi hãng hàng không VietJet Air thì 60% đi lại VietJet Air nhưng 40% chuyển sang Vietnam Airlines. Chúng tôi giả định xu hướng này tiếp tục diễn ra hàng tuần và không có thêm hành khách mới nào tham gia hoặc rời khỏi hệ thống. Khi đó, về lâu dài, tỷ lệ hành khách sẽ đi trên các hãng hàng không Vietnam Airlines và VietJet Air lần lượt là:",
+    "lua_chon": [
+      "A. 60% và 40%.",
+      "B. 90% và 10%.",
+      "C. 66,67% và 33,33%.",
+      "D. Phương án khác."
+    ],
+    "dap_an": "C",
+    "nguon": "HK231 mã 1821 câu 17",
+    "ghi_chu": "Khớp key chính thức C. Cùng dạng: HK233 câu 22 (75%/25%) và cụm HK241 câu 3–5 (44,44%)."
+  },
+  "nhan_dang": [
+    "Hai nhóm đổi qua lại mỗi kỳ, đề cho % ở lại hoặc % chuyển, hỏi \"về lâu dài\".",
+    "Đề ghi \"không có thêm hành khách mới\": tổng hai nhóm giữ nguyên, nên rút về 1 chiều được."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Hai phòng nối nhau bằng cửa, mỗi giờ một phần người đi sang phòng kia",
+      "anh_xa": [
+        [
+          "phòng",
+          "hãng bay (trạng thái)"
+        ],
+        [
+          "người đi cửa A→B",
+          "khách chuyển hãng"
+        ],
+        [
+          "lượng người hai phòng cân bằng",
+          "tỷ lệ dài hạn v*"
+        ]
+      ],
+      "het_dung": "Ở phòng thật người không đổi ý, còn khách bay đổi hãng theo xác suất cố định."
+    },
+    "truc_giac": "Khi số người vào phòng bằng số người ra thì không đổi nữa. Khoảng cách tới mức đó co lại 0,4 lần mỗi tuần.",
+    "cong_thuc": [
+      "v_{n+1}=\\htmlClass{k-r}{r}\\,v_n+\\htmlClass{k-b}{b},\\quad r=a+c-1,\\ b=1-c",
+      "\\htmlClass{k-xs}{v^*}=\\frac{1-c}{(1-a)+(1-c)}=\\frac{\\text{vào}}{\\text{vào}+\\text{ra}}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Vẽ dòng người. Mỗi nhóm có giữ + chuyển = 100%.",
+      "tex": "80\\%+20\\%=100\\%,\\quad 60\\%+40\\%=100\\%",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Viết ma trận: mỗi CỘT là một hãng đi, nên tổng cột bằng 1.",
+      "tex": "\\begin{pmatrix}v'\\\\w'\\end{pmatrix}=\\begin{pmatrix}0{,}8&0{,}4\\\\0{,}2&0{,}6\\end{pmatrix}\\begin{pmatrix}v\\\\w\\end{pmatrix}",
+      "ky_hieu": {
+        "v": "tỷ lệ khách VNA",
+        "w": "tỷ lệ khách VietJet"
+      }
+    },
+    {
+      "y": "Vì v + w = 1, thế w = 1 − v: chỉ còn một chiều.",
+      "tex": "v'=0{,}8v+0{,}4(1-v)=\\htmlClass{k-r}{0{,}4}\\,v+\\htmlClass{k-b}{0{,}4}",
+      "ky_hieu": {
+        "r": "hệ số nhân mỗi tuần",
+        "b": "khách VietJet sang VNA"
+      }
+    },
+    {
+      "y": "Cân bằng: v* = b/(1 − r), cũng bằng vào/(vào + ra).",
+      "tex": "\\htmlClass{k-xs}{v^*}=\\frac{0{,}4}{1-0{,}4}=\\frac23\\approx66{,}67\\%",
+      "ky_hieu": {
+        "v^*": "tỷ lệ dài hạn của VNA"
+      }
+    },
+    {
+      "y": "Kiểm: độ lệch với v* nhân 0,4 mỗi tuần, |r| < 1 nên hội tụ.",
+      "tex": "v_n-v^*=0{,}4^{\\,\\htmlClass{k-n}{n}}\\,(v_0-v^*)",
+      "ky_hieu": {
+        "n": "số tuần"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "25% hồi phục nên ghi 25% ở lại: I' = 0,25I + 0,2H, ra 21,05%.",
+      "dung": "Hồi phục 25% thì ở lại 75%: I' = 0,75I + 0,2H, ra 44,44%.",
+      "lech": "Đổi \"chuyển đi\" thành \"ở lại\" bằng 1 − p.",
+      "mat_diem": "Sai cả câu lập hệ lẫn tỷ lệ dài hạn."
+    },
+    {
+      "sai": "Đọc ma trận theo hàng (0,8 + 0,2 = 1): v' = 0,8v + 0,2(1 − v), ra 50,00%.",
+      "dung": "Mỗi cột cộng bằng 1: v' = 0,4v + 0,4, ra 66,67%.",
+      "lech": "Cột là hãng đi, hàng là hãng đến.",
+      "mat_diem": "Chọn phương án giữa (A hoặc D)."
+    },
+    {
+      "sai": "Tỷ lệ dài hạn = ra/(vào + ra) = 0,2/0,6 = 33,33% cho VNA.",
+      "dung": "Tử số là phần chảy vào VNA: 0,4/(0,2 + 0,4) = 66,67%.",
+      "lech": "Đảo vào và ra.",
+      "mat_diem": "Đáp án thành của VietJet."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Hai hãng: những người đi Vietnam Airlines thì 90% đi lại và 10% sang VietJet Air; những người đi VietJet Air thì 70% đi lại và 30% sang Vietnam Airlines. Không có khách mới. Về lâu dài, tỷ lệ khách Vietnam Airlines và VietJet Air lần lượt là:",
+      "lua_chon": [
+        "A. 60% và 40%.",
+        "B. 75% và 25%.",
+        "C. 66,67% và 33,33%.",
+        "D. Phương án khác."
+      ],
+      "dap_an": "B",
+      "nguon": "HK233 mã 2331 câu 22 (đề không có key, tự giải)",
+      "loi_giai": [
+        "v' = 0,9v + 0,3(1 − v) = 0,6v + 0,3.",
+        "v* = 0,3/(1 − 0,6) = 0,75.",
+        "Vào/(vào + ra) = 0,3/(0,1 + 0,3) = 75%, VietJet 25%."
+      ]
+    },
+    {
+      "de": "25% số người nhiễm bệnh hồi phục mỗi tháng, 20% số người khỏe mạnh trở nên nhiễm bệnh, dân số không đổi. Trong dài hạn tỉ lệ dân số nhiễm bệnh là:",
+      "lua_chon": [
+        "A. 33.33%.",
+        "B. 55.55%.",
+        "C. 44.44%.",
+        "D. 66.66%."
+      ],
+      "dap_an": "C",
+      "nguon": "HK241 mã 4111 câu 17 (bản EN 4101 câu 5, key C)",
+      "loi_giai": [
+        "Vào nhóm nhiễm: 0,2 (từ khỏe). Ra khỏi nhóm nhiễm: 0,25.",
+        "P* = vào/(vào + ra) = 0,2/(0,2 + 0,25) = 0,4444."
+      ]
+    },
+    {
+      "de": "Cùng dữ kiện bệnh (25% hồi phục, 20% nhiễm, dân số cố định). Với P_n = I_n/(H_n + I_n), ta có:",
+      "lua_chon": [
+        "A. P_{n+1} = 0.55 + 0.2·P_n",
+        "B. P_{n+1} = 0.25 + 0.75·P_n",
+        "C. P_{n+1} = 0.2 + 0.55·P_n",
+        "D. P_{n+1} = 0.2 + 0.75·P_n"
+      ],
+      "dap_an": "C",
+      "nguon": "HK241 mã 4111 câu 16 (bản EN 4101 câu 4, key C)",
+      "loi_giai": [
+        "I' = 0,75I + 0,2H và H = 1 − P (chia cho dân số).",
+        "P' = 0,75P + 0,2(1 − P) = 0,2 + 0,55P.",
+        "Thử nhanh: P = 0 thì P' = 0,2 (đúng: 20% khỏe nhiễm)."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "v'=(a+c-1)\\,v+(1-c)",
+      "v^*=\\frac{\\text{vào}}{\\text{vào}+\\text{ra}}"
+    ],
+    "meo": [
+      "Tổng cột phải bằng 1, lệch là lập sai ma trận.",
+      "Chỉ dùng được khi tổng dân số không đổi và |r| < 1 (sai khi có thêm khách vào hệ)."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Tỉ lệ dài hạn của một hãng = số khách từ hãng kia chuyển sang ÷ tổng hai số chuyển đi.",
+      "lam": [
+        "VietJet → VNA 40%, VNA → VietJet 20%",
+        "VNA: 0,4 ÷ (0,4 + 0,2) = 66,67%, VietJet 33,33%, chọn C",
+        "Biến thể (VNA→VJ 10%, VJ→VNA 30%): VNA = 0,3 ÷ 0,4 = 75%, chọn B"
+      ],
+      "khi_sai": "Có khách vào hoặc rời hệ thì không dùng."
+    },
+    {
+      "meo": "Thế đáp án vào v' = 0,8v + 0,4(1 − v), đáp án nào trả lại chính nó là đáp án.",
+      "lam": [
+        "v = 0,6: 0,48 + 0,16 = 0,64, khác 0,6, loại A",
+        "v = 0,9: 0,72 + 0,04 = 0,76, loại B",
+        "v = 0,6667: 0,5333 + 0,1333 = 0,6667, chọn C"
+      ],
+      "khi_sai": "Lập v' sai (đọc ma trận theo hàng) thì thế cũng sai, kiểm tổng mỗi cột = 1 trước."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập: 0.4 ÷ ( 0.4 + 0.2 ) rồi = → 0.6666666667",
+      "Lặp: nhập 0 rồi =; sau đó nhập 0.4 + 0.4 × Ans rồi = liên tục",
+      "Màn hình: 0.4000, 0.5600, 0.6240, 0.6496, 0.6598, 0.6639 ... tiến về 0.6667"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

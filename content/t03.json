@@ -1,0 +1,182 @@
+{
+  "id": "t03",
+  "so": 3,
+  "ten": "Khớp mô hình với số liệu",
+  "phan": "Dựng mô hình",
+  "vi_tri": "câu 7",
+  "so_lan": "1 câu / 1 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Video 06 làm đúng câu Lumina: loại C, D rồi so A với B.",
+    "thieu": "Cách đổi e^k ra cơ số nhanh, vì sao cộng trị tuyệt đối, một ví dụ thứ hai."
+  },
+  "de": {
+    "text": "Tại vùng đất kỳ diệu Ecoville, một nhóm các nhà khoa học nghiên cứu các mô hình tăng trưởng của một loài thực vật hiếm, Hoa Lumina. Họ theo dõi số lượng Hoa Lumina trong một khu vực được chỉ định trong 5 năm, ghi nhận số lượng hoa vào cuối mỗi năm: t = 1: 125; t = 2: 150; t = 3: 180; t = 4: 220; t = 5: 260. Các nhà khoa học đã sử dụng các mô hình toán học khác nhau để mô tả sự tăng trưởng của hoa Lumina. Mô hình nào sau đây thể hiện tốt nhất (tổng sai số tuyệt đối bé nhất) dữ liệu quan sát của các nhà khoa học?",
+    "lua_chon": [
+      "A. P(t) = 100(1 + 0.22)^t",
+      "B. P(t) = 100(1 + 0.21)^t",
+      "C. P(t) = 100e^{0.21t}",
+      "D. P(t) = 100e^{0.20t}"
+    ],
+    "dap_an": "B",
+    "nguon": "HK241 mã 4101 câu 7 (bản VIE 4111 câu 5)",
+    "ghi_chu": "Khớp key chính thức B. Tổng sai số tính lại: A 17,55; B 16,70; C 48,99; D 20,27."
+  },
+  "nhan_dang": [
+    "Đề cho bảng (t, số liệu) và 4 công thức, hỏi \"tổng sai số tuyệt đối bé nhất\".",
+    "Có cả dạng (1+r)^t lẫn e^{kt}: phải đưa về cùng một thước để so."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Thợ may thử 4 mẫu áo lên 5 khách",
+      "anh_xa": [
+        [
+          "khách",
+          "điểm số liệu"
+        ],
+        [
+          "mẫu áo",
+          "công thức mô hình"
+        ],
+        [
+          "chỗ rộng hoặc chật",
+          "sai số |P − y|"
+        ],
+        [
+          "tổng chỗ rộng, chật",
+          "tổng sai số E"
+        ]
+      ],
+      "het_dung": "Thợ may chỉ cần vừa một khách, còn đề đòi vừa cả 5 khách cùng lúc."
+    },
+    "truc_giac": "Mỗi công thức là một đường cong. Điểm số liệu cách đường bao xa thì cộng chừng đó. Tổng nhỏ nhất là đường bám sát nhất.",
+    "cong_thuc": [
+      "E=\\sum_{t=1}^{5}\\left|P(t)-y_t\\right|",
+      "100\\,e^{k t}=100\\,(\\htmlClass{k-r}{r})^{t},\\quad r=e^{k}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Đổi mọi công thức về dạng 100·r^t. Với e^k thì r = e^k.",
+      "tex": "A:\\ \\htmlClass{k-r}{r}=1{,}22;\\ B:\\ r=1{,}21;\\ C:\\ r=e^{0{,}21}\\approx1{,}2337;\\ D:\\ r=e^{0{,}2}\\approx1{,}2214",
+      "ky_hieu": {
+        "r": "cơ số, nhân mỗi năm"
+      }
+    },
+    {
+      "y": "Tính P(t) từng năm rồi trừ số liệu. Dương nghĩa là công thức cao hơn số liệu.",
+      "tex": "d_t=P(t)-y_t,\\quad B:\\ -4;\\ -3{,}59;\\ -2{,}84;\\ -5{,}64;\\ -0{,}63",
+      "ky_hieu": {
+        "P(t)": "giá trị công thức năm t",
+        "y_t": "số liệu thật năm t",
+        "d_t": "phần dư (hiệu)"
+      }
+    },
+    {
+      "y": "Lấy trị tuyệt đối từng phần dư rồi cộng 5 năm.",
+      "tex": "E_B=4+3{,}59+2{,}84+5{,}64+0{,}63=16{,}70",
+      "ky_hieu": {
+        "E": "tổng sai số tuyệt đối"
+      }
+    },
+    {
+      "y": "So bốn tổng, chọn tổng nhỏ nhất: B.",
+      "tex": "E_A=17{,}55,\\ E_B=\\mathbf{16{,}70},\\ E_C=48{,}99,\\ E_D=20{,}27",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Cộng có dấu: A cho +9,23 (gần 0 nhất) nên chọn A.",
+      "dung": "Cộng trị tuyệt đối: A = 17,55, B = 16,70. Chọn B.",
+      "lech": "Phần dư âm triệt tiêu phần dương của A.",
+      "mat_diem": "Chọn A thay vì B."
+    },
+    {
+      "sai": "Làm tròn e^0,2 ≈ 1,2: tổng của D ra 42,01.",
+      "dung": "Giữ 1,2214: tổng của D là 20,27.",
+      "lech": "Sai 1,8% mỗi năm, sau 5 năm lệch hơn 23 hoa.",
+      "mat_diem": "Xếp D sai thứ hạng, dễ nhảy sang đáp án khác."
+    },
+    {
+      "sai": "Chỉ xét năm 1: C lệch 1,63, nhỏ nhất nên chọn C.",
+      "dung": "Cộng cả 5 năm: C là 48,99, lớn nhất.",
+      "lech": "Đường e^0,21t lệch ít ở đầu và vọt lên ở cuối.",
+      "mat_diem": "Chọn C, đáp án tệ nhất."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Số liệu 3 năm: t = 1: 110; t = 2: 125; t = 3: 145. Mô hình nào có tổng sai số tuyệt đối bé nhất?",
+      "lua_chon": [
+        "A. P(t) = 100(1 + 0.10)^t",
+        "B. P(t) = 100(1 + 0.15)^t",
+        "C. P(t) = 100e^{0.12t}",
+        "D. P(t) = 100e^{0.15t}"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "Cơ số: A 1,10; B 1,15; C e^0,12 ≈ 1,1275; D e^0,15 ≈ 1,1618.",
+        "Tổng |sai số|: A 15,90; B 19,34; C 6,54; D 28,00.",
+        "Nhỏ nhất là C."
+      ]
+    },
+    {
+      "de": "Viết P(t) = 100e^{0.2t} thành dạng 100·r^t. Cơ số r gần nhất là:",
+      "lua_chon": [
+        "A. 1,2000",
+        "B. 1,2214",
+        "C. 1,2140",
+        "D. 1,2500"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "r = e^0,2.",
+        "e^0,2 = 1 + 0,2 + 0,02 + 0,00133 + … ≈ 1,2214.",
+        "Chọn B (A là lỗi làm tròn)."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "E=\\sum|P(t)-y_t|",
+      "e^{k}=r"
+    ],
+    "meo": [
+      "Đổi mọi công thức về cơ số r trước, rồi so từng năm.",
+      "Ước nhanh: r ≈ (260/100)^{1/5} ≈ 1,211, gần 1,21 nên nghĩ tới B (sai khi số liệu nhiễu, chỉ dùng để dự đoán)."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Chỉ tính năm cuối t = 5 (260): mô hình nào ra gần 260 nhất thì chọn.",
+      "lam": [
+        "Tính 100·r^5 cho từng đáp án (r = 1,22; 1,21; e^0,21; e^0,2)",
+        "Kết quả t = 5: A 270,3, B 259,4, C 285,8, D 271,8",
+        "B gần 260 nhất, chọn B"
+      ],
+      "khi_sai": "Số liệu nhiễu: chỉ dùng để đoán, hai đáp án sát nhau thì tính đủ 5 năm."
+    },
+    {
+      "meo": "Ước cơ số trung bình rồi chọn đáp án có cơ số gần nhất: (260/100) lấy căn bậc 5 ≈ 1,21.",
+      "lam": [
+        "Đổi e^(kt) về cơ số: e^0,21 = 1,2337; e^0,2 = 1,2214",
+        "Bốn cơ số: 1,22; 1,21; 1,2337; 1,2214. Gần 1,21 nhất là B",
+        "Kiểm lại bằng t = 5 ở mẹo trên"
+      ],
+      "khi_sai": "Số liệu nhiễu, chỉ dùng để đoán, hai cơ số sát nhau thì tính đủ 5 năm."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 9 (Bảng), nhập f(X) = 100 × 1.21 ^ X (X là ALPHA ) ), bấm =; nếu hỏi g(X) thì bỏ qua bằng =",
+      "Start 1, End 5, Step 1, bấm =",
+      "Cột f(X): 121.00, 146.41, 177.16, 214.36, 259.37",
+      "So từng cột với 125, 150, 180, 220, 260 rồi cộng sai số tuyệt đối: B = 16.70",
+      "Đáp án e^: nhập f(X) = 100 × e^(0.21 X) bằng SHIFT ln (phím e^x), làm lại bảng"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

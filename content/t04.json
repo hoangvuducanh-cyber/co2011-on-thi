@@ -1,0 +1,271 @@
+{
+  "id": "t04",
+  "so": 4,
+  "ten": "Lãi kép, gửi và rút định kỳ",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "câu 4–25 (trung bình 13)",
+  "so_lan": "6 câu / 3 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Video 01 và 03: gửi đầu tháng, công thức nghiệm a_n = x* + r^n(a_0 − x*), n bằng ln.",
+    "thieu": "Chứng minh công thức nghiệm, rút đều (trả góp), giá trị hiện tại, tài khoản bậc thang, tăng trưởng kép theo năm."
+  },
+  "de": {
+    "text": "Một người gởi tiết kiệm $100 vào tài khoản ngân hàng vào đầu mỗi tháng. Biết được lãi suất ngân hàng là 12% và lãi suất được gộp hàng tháng. Tổng số tiền người này có sau khi gởi 12 tháng là?",
+    "lua_chon": [
+      "A. 389,6.",
+      "B. 112,68.",
+      "C. 1280,93.",
+      "D. 1312,68."
+    ],
+    "dap_an": "C",
+    "nguon": "HK231 mã 1821 câu 4",
+    "ghi_chu": "Khớp key chính thức C. Gửi cuối kỳ cho 1268,25; gửi đầu kỳ nhân thêm 1,01 ra 1280,93."
+  },
+  "nhan_dang": [
+    "Có số tiền gửi hoặc rút lặp mỗi kỳ cộng với lãi %: a_{n+1} = r·a_n ± b.",
+    "Đề hỏi tổng sau n kỳ, vốn đầu cần có, hoặc phải gửi bao nhiêu để đạt mục tiêu."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Bể nước có lỗ thông và vòi bơm, mức nước đo từ một vạch chuẩn x*",
+      "anh_xa": [
+        [
+          "vạch chuẩn",
+          "điểm cân bằng x*"
+        ],
+        [
+          "khoảng cách từ mặt nước tới vạch",
+          "độ lệch d = a − x*"
+        ],
+        [
+          "mỗi giờ khoảng cách phình ra 1%",
+          "d nhân r mỗi kỳ"
+        ],
+        [
+          "vòi bơm 101",
+          "b mỗi kỳ"
+        ]
+      ],
+      "het_dung": "Vạch chuẩn x* = −10100 là số âm, bể thật không có mực âm, nhưng phép tính vẫn đúng."
+    },
+    "truc_giac": "Cột cao d tính từ x*. Mỗi kỳ cột cao gấp r lần cột trước. Phần cột vượt mức 0$ là tiền thật.",
+    "cong_thuc": [
+      "a_{n+1}=\\htmlClass{k-r}{r}\\,a_n+\\htmlClass{k-b}{b}",
+      "\\htmlClass{k-xs}{x^*}=\\frac{\\htmlClass{k-b}{b}}{1-\\htmlClass{k-r}{r}}",
+      "a_n=\\htmlClass{k-xs}{x^*}+\\htmlClass{k-r}{r}^{\\htmlClass{k-n}{n}}\\bigl(\\htmlClass{k-a0}{a_0}-\\htmlClass{k-xs}{x^*}\\bigr)"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Lãi 12%/năm gộp tháng: mỗi tháng nhân r = 1,01. Có 12 kỳ.",
+      "tex": "\\htmlClass{k-r}{r}=1+\\frac{0{,}12}{12}=1{,}01,\\quad \\htmlClass{k-n}{n}=12",
+      "ky_hieu": {
+        "r": "hệ số nhân mỗi tháng",
+        "n": "số tháng"
+      }
+    },
+    {
+      "y": "Gửi đầu tháng: 100$ cũng sinh lãi tháng đó, nên cả (a + 100) nhân r.",
+      "tex": "a_{n+1}=r\\,(a_n+100)=r\\,a_n+\\htmlClass{k-b}{b},\\quad b=r\\cdot100=101",
+      "ky_hieu": {
+        "a_n": "tiền sau n tháng",
+        "b": "lượng thêm mỗi kỳ"
+      }
+    },
+    {
+      "y": "Điểm cân bằng x* là số mà một kỳ không đổi nó: x* = r·x* + b.",
+      "tex": "\\htmlClass{k-xs}{x^*}=\\frac{b}{1-r}=\\frac{101}{-0{,}01}=-10100",
+      "ky_hieu": {
+        "x^*": "điểm cân bằng"
+      }
+    },
+    {
+      "y": "Trừ x* = r·x* + b khỏi a' = r·a + b: độ lệch d = a − x* nhân đúng r.",
+      "tex": "d_{n+1}=r\\,d_n\\ \\Rightarrow\\ d_n=r^n d_0,\\quad d_0=\\htmlClass{k-a0}{a_0}-x^*=0+10100",
+      "ky_hieu": {
+        "d_n": "độ lệch so với x*",
+        "a_0": "tiền đầu (0$)"
+      }
+    },
+    {
+      "y": "Tiền thật là phần cột vượt mức 0$: a_12 = x* + r^12·d_0.",
+      "tex": "a_{12}=-10100+1{,}01^{12}\\cdot10100=1280{,}93",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Coi 100$ gửi cuối tháng (b = 100): ra 1268,25.",
+      "dung": "Gửi đầu tháng, b = 101: ra 1280,93.",
+      "lech": "Chênh 12,68$ là lãi một tháng của cả 12 lần gửi.",
+      "mat_diem": "Lệch đúng 1 kỳ, chọn đáp án gần mà sai."
+    },
+    {
+      "sai": "Quên chia lãi năm cho 12: r = 1,12 mỗi tháng, ra 2702,91.",
+      "dung": "r = 1 + 0,12/12 = 1,01, ra 1280,93.",
+      "lech": "12% là lãi cả năm, không phải mỗi tháng.",
+      "mat_diem": "Kết quả gấp đôi, không có phương án nào khớp."
+    },
+    {
+      "sai": "Rút đều 20 năm mà lấy n = 20: PV = 18045,55.",
+      "dung": "Rút theo tháng nên n = 240: PV = 90819,42.",
+      "lech": "Mỗi kỳ là một tháng, không phải một năm.",
+      "mat_diem": "Lệch hơn 70000."
+    },
+    {
+      "sai": "Lợi nhuận \"khi kết thúc năm 2025\" chỉ lấy năm 2025: 258,09M.",
+      "dung": "Cộng dồn lợi nhuận 2020 đến 2025: 79,11M (key chính thức A).",
+      "lech": "230·1,3^5 − 370·1,1^5 chỉ là lãi riêng năm 2025.",
+      "mat_diem": "Chọn C thay vì A."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Gửi $100 vào CUỐI mỗi tháng, lãi 12%/năm gộp tháng. Sau 12 tháng có bao nhiêu?",
+      "lua_chon": [
+        "A. 1268,25",
+        "B. 1280,93",
+        "C. 1200,00",
+        "D. 1312,68"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "Cuối kỳ nên b = 100 (không nhân r).",
+        "x* = 100/(1−1,01) = −10000.",
+        "a_12 = −10000 + 1,01^12·10000 = 1268,25."
+      ]
+    },
+    {
+      "de": "Một người hàng tháng rút 1000$, lãi tiết kiệm 1%/tháng: a_{n+1} = 1,01a_n − 1000. Vốn ban đầu cần có để sau 20 năm tiền về 0? Chọn gần đúng nhất.",
+      "lua_chon": [
+        "A. 86372$",
+        "B. 123036$",
+        "C. 90819$",
+        "D. 104327$"
+      ],
+      "dap_an": "C",
+      "nguon": "HK233 mã 2331 câu 7 (đề không có key, tự giải)",
+      "loi_giai": [
+        "Rút nên b = −1000: x* = −1000/(1−1,01) = 100000, n = 240.",
+        "Cần a_240 = 0: 100000 + 1,01^240·(a_0 − 100000) = 0.",
+        "a_0 = 100000·(1 − 1,01^−240) = 90819,42."
+      ]
+    },
+    {
+      "de": "Nam gửi một lần với lãi 6,23%/năm để có 120 triệu VND sau 18 năm. Số tiền gửi gần nhất (triệu VND)?",
+      "lua_chon": [
+        "A. 48.47",
+        "B. 31.75",
+        "C. 19.58",
+        "D. 40.44"
+      ],
+      "dap_an": "D",
+      "nguon": "HK231 mã 1821 câu 15",
+      "loi_giai": [
+        "Không gửi thêm: b = 0, a_18 = 1,0623^18·a_0.",
+        "1,0623^18 ≈ 2,9679.",
+        "a_0 = 120 / 2,9679 = 40,43 ≈ 40,44."
+      ]
+    },
+    {
+      "de": "Doanh thu 230M, chi phí 370M năm 2020. Mỗi năm doanh thu tăng 30%, chi phí tăng 10%. Lợi nhuận ròng của doanh nghiệp khi kết thúc năm 2025 (cộng dồn từ 2020) là?",
+      "lua_chon": [
+        "A. 79.1112M",
+        "B. 420.7616M",
+        "C. 258.0852M",
+        "D. 853.9739M"
+      ],
+      "dap_an": "A",
+      "nguon": "HK231 mã 1821 câu 18 (key chính thức A)",
+      "loi_giai": [
+        "Lãi riêng từng năm: 230·1,3^n − 370·1,1^n, n = 0 đến 5.",
+        "Cộng 6 năm (tổng cấp số nhân): 230·(1,3^6−1)/0,3 − 370·(1,1^6−1)/0,1 = 2933,89 − 2854,78 = 79,11.",
+        "258,09M (phương án C) chỉ là lãi riêng năm 2025."
+      ]
+    },
+    {
+      "de": "Ngân hàng: dưới 5000$ lãi 6%/năm; từ 5000$ lãi 7%; từ 20000$ lãi 8% (gộp năm). Gửi 4000$ vào đầu mỗi năm trong 25 năm, tài khoản được nâng hạng khi đủ tiền. Tổng sau 25 năm?",
+      "lua_chon": [
+        "A. 513374$.",
+        "B. 218326$.",
+        "C. 313238$.",
+        "D. 335654$."
+      ],
+      "dap_an": "C",
+      "nguon": "HK233 mã 2331 câu 25 (đề không có key, tự giải)",
+      "loi_giai": [
+        "Mỗi năm: gửi 4000 vào số dư, chọn lãi theo số dư lúc đó, nhân (1 + lãi).",
+        "Năm 1: 4000 → ×1,06; năm 2–4: số dư 8240 đến 17714 → ×1,07; từ năm 5: ≥ 20000 → ×1,08.",
+        "Chạy 25 năm: 313238$."
+      ]
+    },
+    {
+      "de": "An: gửi 1000$, lãi 55% năm gộp quý, thêm 80$ cuối mỗi năm. Chí: gửi 1000$, lãi 55% năm gộp tháng. Cuối năm nào tổng tiền lãi của Chí lần đầu vượt An?",
+      "lua_chon": [
+        "A. 2",
+        "B. 3",
+        "C. 4",
+        "D. Đáp án khác"
+      ],
+      "dap_an": "D",
+      "nguon": "HK241 mã 4111 câu 3 (bản EN 4101 câu 9, key D)",
+      "loi_giai": [
+        "Lãi chỉ tính phần vượt vốn đã gửi (80$ gửi thêm không phải lãi).",
+        "Cuối năm 1: An 1000·1,1375^4 − 1000 = 674,19; Chí 1000·(1+0,55/12)^12 − 1000 = 712,18.",
+        "Chí đã vượt từ năm 1, không nằm trong A, B, C nên chọn D."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "a_{n+1}=ra_n+b",
+      "x^*=\\frac{b}{1-r}",
+      "a_n=x^*+r^n(a_0-x^*)"
+    ],
+    "meo": [
+      "Gửi đầu kỳ: b = r × số gửi. Gửi cuối kỳ: b = số gửi. Rút tiền: b mang dấu âm.",
+      "Hỏi vốn đầu: giải a_n = 0 hoặc a_n = mục tiêu để tìm a_0.",
+      "Gần đúng 1200 + lãi trung bình ≈ 1278 loại A, B (sai khi n lớn hoặc hai đáp án sát nhau)."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Gửi đầu kỳ = (kết quả gửi cuối kỳ) × (1 + lãi kỳ). Tính cuối kỳ trước rồi nhân thêm 1,01.",
+      "lam": [
+        "Gửi cuối tháng: 100·(1,01^12 − 1)/0,01 = 1268,25",
+        "Gửi đầu tháng: 1268,25 × 1,01 = 1280,93, chọn C",
+        "Đề 'cuối tháng' thì giữ 1268,25"
+      ],
+      "khi_sai": "Đề cho lãi không gộp tháng hoặc gửi ở giữa kỳ."
+    },
+    {
+      "meo": "Ước nhanh: 1200 × (1 + 1% × số tháng lãi trung bình). Gửi đầu tháng trung bình 6,5 tháng, gửi cuối tháng 5,5 tháng.",
+      "lam": [
+        "Đầu tháng: 1200 × 1,065 = 1278, gần C (1280,93), loại A, B (nhỏ hơn 1200) và D (1312,68)",
+        "Cuối tháng: 1200 × 1,055 = 1266, gần 1268,25"
+      ],
+      "khi_sai": "Hai đáp án cách nhau dưới 1% thì không ước được."
+    },
+    {
+      "meo": "Rút đều hàng tháng: vốn đầu luôn nhỏ hơn mức rút ÷ lãi kỳ.",
+      "lam": [
+        "Rút 1000$/tháng, lãi 1%: vốn < 1000 ÷ 0,01 = 100000$",
+        "Loại 123036 và 104327, còn 86372 và 90819",
+        "Tính 1000(1 − 1,01^−240)/0,01 = 90819, chọn C"
+      ],
+      "khi_sai": "Còn hai đáp án nhỏ hơn mức trần thì phải tính tiếp."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "Lặp: nhập 0 rồi =; sau đó nhập 1.01 × ( Ans + 100 ) rồi bấm = đúng 12 lần",
+      "Các lần đầu: 101.00, 203.01, 306.04 ... lần 12: 1280.93",
+      "Công thức một dòng: 100 × 1.01 × ( 1.01 ^ 12 - 1 ) ÷ 0.01 = 1280.93",
+      "Vốn đầu của bài rút tiền: 1000 × ( 1 - 1.01 ^ ( - 240 ) ) ÷ 0.01 = 90819.4 (phím mũ âm: bấm dấu trừ ( - ) trước 240)"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

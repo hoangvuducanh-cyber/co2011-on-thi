@@ -1,0 +1,196 @@
+{
+  "id": "t37",
+  "so": 37,
+  "ten": "Văn phạm chính quy và automata",
+  "phan": "Automata và ngôn ngữ hình thức",
+  "vi_tri": "chưa có đề thật",
+  "so_lan": "0 câu / 3 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Không có video riêng cho văn phạm.",
+    "thieu": "Cả dạng: văn phạm tuyến tính phải/trái ↔ NFA, đọc ngôn ngữ từ văn phạm."
+  },
+  "de": {
+    "text": "Văn phạm tuyến tính phải G có các luật: S → aS | bS | aA, A → bB, B → ε. Ngôn ngữ L(G) trên {a, b} là gì?",
+    "lua_chon": [
+      "A. Các chuỗi kết thúc bằng ab.",
+      "B. Các chuỗi chứa ab.",
+      "C. Các chuỗi bắt đầu bằng ab.",
+      "D. Các chuỗi kết thúc bằng ba."
+    ],
+    "dap_an": "A",
+    "nguon": "Tự đặt theo Linz Ch 3 §3.3 (chưa có đề thật)",
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã brute force: sinh chuỗi từ văn phạm, chạy NFA dựng theo định lý, so với vị từ, mọi chuỗi độ dài ≤ 8."
+  },
+  "nhan_dang": [
+    "Đề cho luật dạng A → aB, A → a, A → ε hoặc ngược lại",
+    "Hỏi ngôn ngữ sinh ra, hoặc đổi qua lại với NFA/DFA/regex",
+    "Chú ý biến luôn nằm cuối (phải) hoặc luôn nằm đầu (trái)"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Bản đồ trò chơi: mỗi biến là một phòng, mỗi luật là một cánh cửa có nhãn chữ",
+      "anh_xa": [
+        [
+          "phòng",
+          "biến = trạng thái"
+        ],
+        [
+          "cửa có nhãn a từ A sang B",
+          "luật A → aB"
+        ],
+        [
+          "phòng có biển 'được dừng'",
+          "luật B → ε, B nhận"
+        ],
+        [
+          "đường đi từ phòng đầu",
+          "dẫn xuất từ S"
+        ]
+      ],
+      "het_dung": "Cửa đi một chiều và chỉ có biến ở cuối. Luật có biến ở giữa hoặc hai phía không vẽ được thành bản đồ này."
+    },
+    "truc_giac": "Văn phạm tuyến tính phải sinh chuỗi từng chữ một từ trái sang phải, đúng như NFA đọc chuỗi.",
+    "cong_thuc": [
+      "\\htmlClass{k-q}{A}\\to \\htmlClass{k-sym}{a}B\\ \\Leftrightarrow\\ \\delta(A,a)\\ni B",
+      "A\\to\\varepsilon\\ \\Leftrightarrow\\ A\\in F"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Mỗi biến thành một trạng thái. Biến đầu S thành trạng thái đầu.",
+      "tex": "\\text{biến}\\to\\htmlClass{k-q}{q},\\quad S\\to q_0",
+      "ky_hieu": {
+        "q": "trạng thái của NFA",
+        "S": "biến đầu của văn phạm"
+      }
+    },
+    {
+      "y": "Luật A → aB thành cạnh nhãn a từ A sang B.",
+      "tex": "A\\to \\htmlClass{k-sym}{a}B\\Rightarrow \\delta(A,a)\\ni B",
+      "ky_hieu": {
+        "A, B": "biến, cũng là trạng thái",
+        "a": "ký tự cuối cùng của luật",
+        "δ": "hàm chuyển của NFA"
+      }
+    },
+    {
+      "y": "Luật B → ε làm B thành trạng thái nhận.",
+      "tex": "B\\to\\varepsilon\\Rightarrow B\\in F",
+      "ky_hieu": {
+        "ε": "chuỗi rỗng",
+        "F": "tập trạng thái nhận"
+      }
+    },
+    {
+      "y": "Chạy aab: dẫn xuất và token đi cùng nhau, dừng ở B.",
+      "tex": "S\\Rightarrow aS\\Rightarrow aaA\\Rightarrow aabB\\Rightarrow aab",
+      "ky_hieu": {
+        "⇒": "một bước dẫn xuất"
+      }
+    },
+    {
+      "y": "Vòng ở S đọc chữ tùy ý, rồi a, rồi b: chuỗi kết thúc bằng ab, chọn A.",
+      "tex": "L(G)=(a+b)^{*}ab",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "G: S → Sa | b (tuyến tính trái), vẽ như phải: S —a→ S, S —b→ F, nhận a*b.",
+      "dung": "Đảo vế phải của luật trước: L = ba*. 'ba' ∈ L, 'ab' ∉ L.",
+      "lech": "S ⇒ Sa ⇒ ba: b đứng trước a.",
+      "mat_diem": "Văn phạm trái phải đảo ngôn ngữ trước khi dựng NFA (rồi đảo lại)."
+    },
+    {
+      "sai": "Bỏ qua luật B → ε, kết luận không có trạng thái nhận nên L = ∅.",
+      "dung": "B → ε nên B nhận. 'ab' dừng ở B, 'ab' ∈ L.",
+      "lech": "Thiếu một trạng thái nhận là mất cả ngôn ngữ.",
+      "mat_diem": "Luật ε quyết định trạng thái nhận."
+    },
+    {
+      "sai": "G: S → aS | b. Luật S → b không có biến, nhãn b trỏ về S.",
+      "dung": "Thêm trạng thái V_f: S —b→ V_f, V_f nhận. L = a*b.",
+      "lech": "'aab' kết thúc ở V_f, không phải S.",
+      "mat_diem": "Luật chỉ có ký tự cần trạng thái cuối riêng."
+    },
+    {
+      "sai": "G: S → aA | ε, A → Sb: mỗi luật có 1 biến nên vẽ được NFA.",
+      "dung": "Biến lúc ở phải (aA), lúc ở trái (Sb): sinh aⁿbⁿ, không chính quy.",
+      "lech": "'aabb' ∈ L(G) mà 'aab' ∉ L(G): cần đếm.",
+      "mat_diem": "Chỉ văn phạm toàn phải hoặc toàn trái mới chính quy."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Máy DFA hai trạng thái E (đầu, nhận) và O nhận các chuỗi trên {a, b} có số chữ a chẵn. Văn phạm chính quy nào sinh đúng ngôn ngữ này?",
+      "lua_chon": [
+        "A. E → bE | aO | ε, O → bO | aE",
+        "B. E → bE | aO, O → bO | aE | ε",
+        "C. E → aE | bE | ε",
+        "D. E → aE | bO | ε, O → aO | bE"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "Mỗi cạnh p —c→ q thành luật p → cq. Trạng thái nhận E thêm luật E → ε.",
+        "E —b→ E, E —a→ O, O —b→ O, O —a→ E ra đáp án A.",
+        "B nhận số a lẻ. C nhận mọi chuỗi. D đếm chữ b."
+      ]
+    },
+    {
+      "de": "Văn phạm tuyến tính trái G: S → Sa | Sb | ab. L(G) là gì?",
+      "lua_chon": [
+        "A. Các chuỗi kết thúc bằng ab.",
+        "B. Các chuỗi bắt đầu bằng ab.",
+        "C. Các chuỗi chứa ab.",
+        "D. Chỉ gồm chuỗi ab."
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "Biến S ở đầu: S ⇒ Sa ⇒ aba, mỗi lần thêm 1 chữ vào bên phải.",
+        "Chuỗi nền ab luôn ở đầu, nên L = ab(a+b)*.",
+        "Đọc nhầm như tuyến tính phải sẽ ra 'kết thúc bằng ab' (đáp án A sai)."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "A\\to aB:\\ \\delta(A,a)\\ni B\\qquad A\\to a:\\ \\delta(A,a)\\ni V_f\\qquad A\\to\\varepsilon:\\ A\\in F",
+      "\\text{tuyến tính trái: } L(G)=\\big(L(G^{R})\\big)^{R}"
+    ],
+    "meo": [
+      "Luật nào cũng một biến ở cuối: vẽ NFA. Biến lúc đầu lúc cuối: nghi không chính quy.",
+      "Văn phạm trái: đảo vế phải, dựng NFA, rồi đảo chuỗi (hoặc đoán nhanh: biến đầu = chuỗi thêm bên phải).",
+      "Thử nhanh: sinh 3 chuỗi ngắn từ văn phạm, loại đáp án."
+    ]
+  },
+  "nguon_sach": "Linz, An Introduction to Formal Languages and Automata, Ch 3 §3.3 (định lý 3.3, 3.4, 3.5 theo bản 4; số định lý bản khác có thể lệch).",
+  "ta_dao": [
+    {
+      "meo": "Sinh vài chuỗi ngắn từ văn phạm rồi gạch đáp án. Văn phạm này sinh 'ab' và 'aab', nhưng không sinh 'abb'.",
+      "lam": [
+        "ab: S → aA → abB → ab. Loại 'kết thúc bằng ba'",
+        "abb chỉ có b thêm sau ab, mà luật không cho, nên không thuộc L",
+        "'chứa ab', 'bắt đầu ab' đều nhận abb, loại. Chọn A (kết thúc ab)"
+      ],
+      "khi_sai": "Văn phạm có luật dạng Sa (tuyến tính trái) thì đảo chiều trước khi đoán."
+    },
+    {
+      "meo": "Biến nhận phải có luật ε. Văn phạm 'số a chẵn': E đầu và nhận nên E → ε, mỗi a đổi E sang O.",
+      "lam": [
+        "A: E → bE | aO | ε, O → bO | aE: ε ở E, a đổi E ↔ O, đúng",
+        "B: ε ở O (nhận lẻ), loại. D: aE giữ E khi gặp a, loại. C: nhận mọi chuỗi, loại"
+      ],
+      "khi_sai": "Văn phạm tuyến tính trái hoặc có luật hai biến ở cuối thì không áp dụng."
+    },
+    {
+      "meo": "Văn phạm tuyến tính trái S → Sa | Sb | ab: chuỗi ab trước, rồi thêm bên phải.",
+      "lam": [
+        "Sinh: ab, aba, abb, abab... đều bắt đầu bằng ab",
+        "Chọn B (bắt đầu bằng ab)"
+      ],
+      "khi_sai": "Văn phạm tuyến tính phải thì thêm bên trái, đừng lẫn."
+    }
+  ]
+}

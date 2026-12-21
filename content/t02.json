@@ -1,0 +1,182 @@
+{
+  "id": "t02",
+  "so": 2,
+  "ten": "Lập sai phân 1 chiều từ hệ 2 nhóm",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "câu 4",
+  "so_lan": "1 câu / 1 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Video 06 làm đúng câu này và chọn C bằng cách thử $P=0$ hoặc $P=1$.",
+    "thieu": "Chưa giải thích vì sao chia cho $N$, và chỉ có 1 ví dụ."
+  },
+  "de": {
+    "text": "Các CH từ 15–17 dùng dữ kiện chung dưới đây.\n\nXét một quần thể bị ảnh hưởng bởi dịch bệnh, trong đó các cá thể chuyển đổi giữa trạng thái khỏe mạnh và nhiễm bệnh mỗi tháng. Trong mô hình thời gian rời rạc này, 25% số người nhiễm bệnh hồi phục và trở lại trạng thái khỏe mạnh, trong khi 20% số người khỏe mạnh trở nên nhiễm bệnh. Với mỗi tháng $n$, ta định nghĩa:\n$H_n$ = số người khoẻ mạnh\n$I_n$ = số người nhiễm bệnh\n$P_n=\\dfrac{I_n}{H_n+I_n}$ = tỉ lệ dân số nhiễm bệnh.\nGiả sử dân số không đổi: $H_{n+1}+I_{n+1}=H_n+I_n$.\n\n16. (L.O.3.2) Lưu ý rằng hệ phương trình trong Câu hỏi ?? tương thích với giả định dân số không đổi ở trên.\nKhi đó",
+    "cho_them": "Hệ ở câu 15 (đáp án B của đề): $I_{n+1}=0.75I_n+0.2H_n$ và $H_{n+1}=0.25I_n+0.8H_n$.",
+    "lua_chon": [
+      "A. $P_{n+1}=0.55+0.2\\ast P_n$.",
+      "B. $P_{n+1}=0.25+0.75\\ast P_n$.",
+      "C. $P_{n+1}=0.2+0.55\\ast P_n$.",
+      "D. $P_{n+1}=0.2+0.75\\ast P_n$."
+    ],
+    "dap_an": "C",
+    "nguon": "HK241 cuối kỳ, bản VIE mã 4111 câu 16 (bản EN mã 4101 câu 4). Key chính thức: C",
+    "ghi_chu": "Đề in 'Câu hỏi ??' (lỗi tham chiếu của đề), ý đúng là hệ ở câu 15. Cùng cụm 15–17 với dạng 1."
+  },
+  "nhan_dang": [
+    "Hai nhóm chuyển qua lại mỗi kỳ, tổng dân số không đổi",
+    "Đề định nghĩa $P_n=I_n/(H_n+I_n)$ và hỏi $P_{n+1}$ theo $P_n$",
+    "4 đáp án là 4 cặp số $(b,r)$ khác nhau"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Hai phòng có cửa thông nhau",
+      "anh_xa": [
+        [
+          "Phòng H và phòng I",
+          "nhóm khỏe $\\htmlClass{k-q}{H_n}$, nhóm nhiễm $\\htmlClass{k-q}{I_n}$"
+        ],
+        [
+          "Mỗi giờ 20% người phòng H sang phòng I",
+          "$\\htmlClass{k-b}{0{,}2}$: khỏe thành nhiễm"
+        ],
+        [
+          "Mỗi giờ 25% người phòng I sang H, 75% ở lại",
+          "$\\htmlClass{k-r}{0{,}75}$: nhiễm ở lại"
+        ],
+        [
+          "Tổng người hai phòng không đổi",
+          "$N=H_n+I_n$"
+        ]
+      ],
+      "het_dung": "Phòng thật đếm từng người nguyên. Công thức tính theo tỉ lệ nên ra số lẻ khi nhóm nhỏ."
+    },
+    "truc_giac": "Hai phòng chỉ đổi người cho nhau, nên biết phòng I là biết phòng H. $u$: khỏe sang nhiễm, $v$: nhiễm sang khỏe.",
+    "cong_thuc": [
+      "P_{n+1}=\\htmlClass{k-r}{(1-v)}\\,P_n+\\htmlClass{k-b}{u}\\,(1-P_n)",
+      "P_{n+1}=\\htmlClass{k-b}{u}+\\htmlClass{k-r}{(1-u-v)}\\,P_n",
+      "u=0{,}2,\\ v=0{,}25\\ \\Rightarrow\\ P_{n+1}=\\htmlClass{k-b}{0{,}2}+\\htmlClass{k-r}{0{,}55}\\,P_n"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Dân số không đổi nên chia cả hai vế cho $N$ để làm việc với tỉ lệ.",
+      "tex": "N=\\htmlClass{k-q}{H_n}+\\htmlClass{k-q}{I_n},\\quad P_n=\\dfrac{\\htmlClass{k-q}{I_n}}{N},\\quad \\dfrac{\\htmlClass{k-q}{H_n}}{N}=1-P_n",
+      "ky_hieu": {
+        "q:H_n": "số người khỏe",
+        "q:I_n": "số người nhiễm",
+        "N": "tổng dân số",
+        "P_n": "tỉ lệ nhiễm"
+      }
+    },
+    {
+      "y": "Đọc đề thành hệ: nhiễm ở lại 75% (vì 25% khỏi), khỏe sang nhiễm 20%.",
+      "tex": "\\htmlClass{k-q}{I_{n+1}}=\\htmlClass{k-r}{0{,}75}\\,I_n+\\htmlClass{k-b}{0{,}2}\\,H_n",
+      "ky_hieu": {
+        "r": "phần nhiễm ở lại",
+        "b": "phần khỏe sang nhiễm"
+      }
+    },
+    {
+      "y": "Chia cho $N$ và thay $H_n/N=1-P_n$.",
+      "tex": "P_{n+1}=\\htmlClass{k-r}{0{,}75}\\,P_n+\\htmlClass{k-b}{0{,}2}\\,(1-P_n)",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Bung ngoặc, gom $P_n$. Đừng quên trừ $0{,}2P_n$.",
+      "tex": "P_{n+1}=\\htmlClass{k-b}{0{,}2}+(\\htmlClass{k-r}{0{,}75}-0{,}2)\\,P_n=\\htmlClass{k-b}{0{,}2}+\\htmlClass{k-r}{0{,}55}\\,P_n",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Thử hai đầu: $P_n=0$ cho $0{,}2$ và $P_n=1$ cho $0{,}75$. Chỉ C khớp.",
+      "tex": "P_n=0\\Rightarrow0{,}2,\\quad P_n=1\\Rightarrow0{,}75\\ \\Rightarrow\\ \\htmlClass{k-acc}{\\text{C}}",
+      "ky_hieu": {
+        "acc:C": "đáp án đúng"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "$P_{n+1}=0{,}75P_n+0{,}2$ (quên $H=1-P$). Khi $P_n=0{,}5$ ra $0{,}575$",
+      "dung": "$P_{n+1}=0{,}75P_n+0{,}2(1-P_n)=0{,}2+0{,}55P_n$. Khi $P_n=0{,}5$ ra $0{,}475$",
+      "lech": "Số 0,2 chỉ nhân với phần khỏe $(1-P_n)$, không nhân với cả dân số.",
+      "mat_diem": "Ra đúng phương án D, nhiễu dành cho người quên trừ $0{,}2P_n$."
+    },
+    {
+      "sai": "Đọc 25% thành phần ở lại: $I_{n+1}=0{,}25I_n+0{,}2H_n$, ra $0{,}2+0{,}05P_n$",
+      "dung": "25% khỏi nghĩa là 75% ở lại: $0{,}2+0{,}55P_n$ (0,475 khi $P_n=0{,}5$)",
+      "lech": "'Hồi phục' là rời nhóm nhiễm. Ở lại $=1-$ tỉ lệ rời.",
+      "mat_diem": "Đề cho tỉ lệ rời, không cho tỉ lệ ở lại."
+    },
+    {
+      "sai": "Chỉ thử $P_n=0$: C và D cùng cho $0{,}2$, chọn D",
+      "dung": "Thử thêm $P_n=1$: D cho $0{,}95$, C cho $0{,}75$ (đúng). Chọn C",
+      "lech": "Khi $P_n=1$ cả dân số nhiễm, ở lại 75% nên ra $0{,}75$.",
+      "mat_diem": "Một phép thử chưa loại hết đáp án."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Mỗi tháng 10% số người nhiễm hồi phục và 30% số người khỏe trở nên nhiễm. Dân số không đổi, $P_n$ là tỉ lệ nhiễm. Khi đó",
+      "lua_chon": [
+        "A. $P_{n+1}=0.3+0.6P_n$.",
+        "B. $P_{n+1}=0.3+0.9P_n$.",
+        "C. $P_{n+1}=0.1+0.6P_n$.",
+        "D. $P_{n+1}=0.9+0.3P_n$."
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "$P_{n+1}=0{,}9P_n+0{,}3(1-P_n)$",
+        "$=0{,}3+(0{,}9-0{,}3)P_n=0{,}3+0{,}6P_n$",
+        "Chọn A. Thử: $P_n=0$ cho $0{,}3$, $P_n=1$ cho $0{,}9$."
+      ]
+    },
+    {
+      "de": "Lớp 60 em. Mỗi tuần 15% em học trực tuyến chuyển về lớp, 40% em học tại lớp chuyển sang trực tuyến. $P_n$: tỉ lệ trực tuyến. Khi đó",
+      "lua_chon": [
+        "A. $P_{n+1}=0.4+0.45P_n$.",
+        "B. $P_{n+1}=0.4+0.85P_n$.",
+        "C. $P_{n+1}=0.15+0.45P_n$.",
+        "D. $P_{n+1}=0.4+0.55P_n$."
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "Trực tuyến ở lại 85%, lớp sang trực tuyến 40%",
+        "$P_{n+1}=0{,}85P_n+0{,}4(1-P_n)=0{,}4+0{,}45P_n$",
+        "Chọn A. Số 60 không ảnh hưởng vì ta chia cho $N$."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "P_{n+1}=\\htmlClass{k-b}{u}+\\htmlClass{k-r}{(1-u-v)}\\,P_n",
+      "P_n=0\\Rightarrow\\htmlClass{k-b}{b},\\quad P_n=1\\Rightarrow\\htmlClass{k-r}{r}+\\htmlClass{k-b}{b}"
+    ],
+    "meo": [
+      "Thử $P_n=0$ cho ngay $b$, thử $P_n=1$ cho $r+b$. Hai phép thử loại hết 3 đáp án.",
+      "Tổng mỗi cột của hệ bằng 1. Cột nào lệch thì hệ đọc sai.",
+      "Đề cho số người (60 học sinh) vẫn chia cho $N$: $N$ triệt tiêu."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Thử P = 0 để tìm b, thử P = 1 để tìm r + b.",
+      "lam": [
+        "P = 0 (không ai nhiễm): tháng sau nhiễm 20% = 0,2, còn C và D",
+        "P = 1 (ai cũng nhiễm): tháng sau còn 75% nhiễm = 0,75",
+        "C: 0,2 + 0,55 = 0,75 đúng; D: 0,2 + 0,75 = 0,95 sai. Chọn C"
+      ],
+      "khi_sai": "Phải thử cả hai điểm, chỉ P = 0 thì C và D cùng ra 0,2."
+    },
+    {
+      "meo": "Viết thẳng r = 1 − (nhiễm) − (khỏi), b = tỉ lệ khỏe→nhiễm.",
+      "lam": [
+        "b = 0,2; r = 1 − 0,2 − 0,25 = 0,55",
+        "Biến thể 30% nhiễm, 10% khỏi: b = 0,3, r = 0,6, chọn A",
+        "Biến thể 40% sang trực tuyến, 15% về lớp: b = 0,4, r = 0,45, chọn A"
+      ],
+      "khi_sai": "Đề cho tỉ lệ 'ở lại' thay vì 'chuyển đi' thì tính lại từ đầu."
+    }
+  ]
+}

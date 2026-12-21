@@ -1,0 +1,187 @@
+{
+  "id": "t09",
+  "so": 9,
+  "ten": "Logistic có di cư hoặc thu hoạch: điểm cân bằng",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "câu 21 (mã 4101) / câu 25 (mã 4111)",
+  "so_lan": "1 câu / 1 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Video 04 chỉ lướt: cân bằng K(1 − m/r) = 80, hỏi giới hạn khi m ≥ r.",
+    "thieu": "Vì sao có hai nghiệm (có nghiệm 0), thu hoạch hằng số, xét ổn định bằng đồ thị."
+  },
+  "de": {
+    "text": "Có một khu rừng rộng lớn tên là Everwood, nơi mà các loài thú đang sinh sống và phát triển. Trong khu rừng này, có một loài đặc biệt là loài hươu đốm. Loài hươu đốm này có đặc điểm sinh học đặc biệt và được nghiên cứu để hiểu rõ hơn về sự phát triển và biến động dân số của chúng. TS.Eric nhận thấy rằng quần thể hươu đốm trong khu rừng Everwood đang có những biến động lớn và muốn hiểu rõ hơn về các yếu tố ảnh hưởng đến sự phát triển của chúng. Ông đã quan sát và xây dựng một mô hình toán học để mô phỏng sự thay đổi của quần thể hươu đốm theo thời gian như sau: dP/dt = 0.5P(1 − P/100) − 0.1P, trong đó r = 0.5 : tốc độ tăng trưởng; K = 100 : sức chứa của môi trường; m = 0.1 : tỷ lệ di cư. Chọn câu trả lời gần đúng nhất (sai số nhỏ nhất) với điểm cân bằng của quần thể hươu đốm này, biết rằng hiện tại quần thể có 50 cá thể.",
+    "lua_chon": [
+      "A. 75",
+      "B. 50",
+      "C. 150",
+      "D. 100"
+    ],
+    "dap_an": "A",
+    "nguon": "HK241 mã 4111 câu 25 (mã 4101 câu 21)",
+    "ghi_chu": "Key khớp hai bản EN và VIE. Cân bằng đúng là 80, không có trong đáp án, nên chọn số gần nhất (75). \"Hiện có 50\" là dữ kiện gây nhiễu."
+  },
+  "nhan_dang": [
+    "dP/dt = rP(1 − P/K) trừ thêm một số hạng (mP hoặc hằng số)",
+    "Hỏi điểm cân bằng, hoặc giới hạn dài hạn"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Hồ cá: cá đẻ thêm, và người ta vớt đều mỗi ngày",
+      "anh_xa": [
+        [
+          "cá đẻ thêm khi còn chỗ",
+          "rP(1 − P/K)"
+        ],
+        [
+          "vớt mỗi ngày một phần cá",
+          "mP"
+        ],
+        [
+          "đẻ bằng vớt, số cá đứng yên",
+          "dP/dt = 0, P* = 80"
+        ],
+        [
+          "hồ chứa tối đa",
+          "K = 100"
+        ]
+      ],
+      "het_dung": "Vớt một số cố định mỗi ngày thì hồ có thể sập hẳn, mô hình tỉ lệ thì không"
+    },
+    "truc_giac": "Đồ thị tốc độ đẻ là parabola, tốc độ vớt là đường thẳng. Giao điểm của hai đường là điểm cân bằng.",
+    "cong_thuc": [
+      "\\dfrac{dP}{dt}=\\htmlClass{k-r}{r}P\\Big(1-\\dfrac{P}{\\htmlClass{k-xs}{K}}\\Big)-\\htmlClass{k-b}{m}P",
+      "P^*=0\\quad\\text{hoặc}\\quad P^*=\\htmlClass{k-xs}{K}\\Big(1-\\dfrac{\\htmlClass{k-b}{m}}{\\htmlClass{k-r}{r}}\\Big)"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Đặt dP/dt = 0, đưa P ra ngoài.",
+      "tex": "0=\\htmlClass{k-r}{r}P\\Big(1-\\dfrac{P}{\\htmlClass{k-xs}{K}}\\Big)-\\htmlClass{k-b}{m}P=P\\Big[(r-m)-\\dfrac{r}{K}P\\Big]",
+      "ky_hieu": {
+        "r": "tốc độ tăng, 0,5",
+        "K": "sức chứa, 100",
+        "m": "tỉ lệ di cư, 0,1",
+        "P": "số hươu"
+      }
+    },
+    {
+      "y": "Tích bằng 0: một nhân tử là 0. Nghiệm P = 0 luôn có.",
+      "tex": "P=0\\quad\\text{hoặc}\\quad (r-m)=\\dfrac{r}{K}P\\;\\Rightarrow\\;P^*=K\\Big(1-\\dfrac{m}{r}\\Big)",
+      "ky_hieu": {
+        "P*": "điểm cân bằng"
+      }
+    },
+    {
+      "y": "Thế số.",
+      "tex": "P^*=100\\Big(1-\\dfrac{0{,}1}{0{,}5}\\Big)=100\\cdot0{,}8=80",
+      "ky_hieu": {}
+    },
+    {
+      "y": "80 không có trong đáp án: chọn số gần nhất. Từ P = 50, dP/dt > 0 nên P tiến tới 80.",
+      "tex": "|75-80|=5<|100-80|=20<|50-80|=30\\;\\Rightarrow\\;\\text{chọn A}",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Bỏ qua di cư, lấy K = 100 làm cân bằng",
+      "dung": "P* = K(1 − m/r) = 80",
+      "lech": "20",
+      "mat_diem": "D = 100 là đáp án nhiễu dành cho ai quên −mP"
+    },
+    {
+      "sai": "Chọn 50 vì đề nói hiện có 50 cá thể",
+      "dung": "50 chỉ là điểm xuất phát, dP/dt(50) = 7,5 > 0 nên chưa cân bằng",
+      "lech": "30",
+      "mat_diem": "Nhầm điều kiện đầu với điểm cân bằng"
+    },
+    {
+      "sai": "Rút gọn: 1 − P/K = m, ra P = K(1 − m) = 90",
+      "dung": "Chia cho r trước: 1 − P/K = m/r = 0,2, P = 80",
+      "lech": "10",
+      "mat_diem": "Quên chia m cho r"
+    },
+    {
+      "sai": "m = 0,6 > r = 0,5: công thức cho P* = −20",
+      "dung": "Số âm vô nghĩa: chỉ còn nghiệm 0, quần thể tuyệt chủng",
+      "lech": "20",
+      "mat_diem": "Quên nghiệm P = 0 và điều kiện m < r"
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Quần thể có mô hình dP/dt = 0,3P(1 − P/200) − 0,06P. Điểm cân bằng dương của quần thể là",
+      "lua_chon": [
+        "A. 140",
+        "B. 160",
+        "C. 180",
+        "D. 200"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "P* = K(1 − m/r) = 200(1 − 0,06/0,3)",
+        "= 200·0,8 = 160"
+      ]
+    },
+    {
+      "de": "Thu hoạch cố định mỗi năm: dP/dt = 0,4P(1 − P/100) − 6. Điểm cân bằng ổn định (lớn hơn) gần nhất là",
+      "lua_chon": [
+        "A. 18,4",
+        "B. 50",
+        "C. 81,6",
+        "D. 100"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "0,4P − 0,004P² − 6 = 0, P² − 100P + 1500 = 0",
+        "P = 50 ± √1000 = 18,4 hoặc 81,6",
+        "Ổn định là nghiệm lớn 81,6 (dP/dt đổi dấu dương sang âm)"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "P'=rP\\Big(1-\\dfrac{P}{K}\\Big)-mP",
+      "P^*=0\\;\\text{hoặc}\\;P^*=K\\Big(1-\\dfrac{m}{r}\\Big),\\;m<r",
+      "\\text{thu hoạch hằng số }H:\\;rP(1-P/K)=H"
+    ],
+    "meo": [
+      "Thêm −mP: sức chứa mới là K(1 − m/r), tốc độ mới r − m.",
+      "m ≥ r: chỉ còn P* = 0, quần thể sập.",
+      "Đáp án không có đúng số: tính P* rồi chọn gần nhất.",
+      "Không chọn số có sẵn trong đề (50, 100) khi chưa tính."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Có −mP: cân bằng mới = K × (1 − m/r). Chọn đáp án gần nhất.",
+      "lam": [
+        "K = 100, r = 0,5, m = 0,1: 100 × (1 − 0,1/0,5) = 80",
+        "Gần 80 nhất là 75, chọn A",
+        "Biến thể: 200 × (1 − 0,06/0,3) = 160, chọn B"
+      ],
+      "khi_sai": "m ≥ r thì chỉ còn P* = 0. Có thu hoạch cố định (trừ hằng số) thì dùng bậc hai."
+    },
+    {
+      "meo": "Thế đáp án vào vế phải f(P), đáp án nào cho f gần 0 nhất thì chọn.",
+      "lam": [
+        "Vế phải f(P) = 0,5P(1 − P/100) − 0,1P",
+        "f(75) = 1,88, f(50) = 7,50, f(100) = -10,00",
+        "75 cho |f| nhỏ nhất, chọn A. Đáp án 50 (số quần thể hiện có) và 100 (K) là bẫy"
+      ],
+      "khi_sai": "Bài hỏi điểm cân bằng ổn định mà có hai nghiệm dương thì chọn nghiệm lớn."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "Cách 1 (SOLVE): MENU 1, nhập 0.5 X ( 1 - X ÷ 100 ) - 0.1 X rồi ALPHA CALC (=) 0; bấm SHIFT CALC (SOLVE), giá trị đầu X = 50, bấm = → X = 80",
+      "Cách 2 (đa thức): khai triển −0.005 P² + 0.4 P = 0; MENU A (Phương trình), chọn bậc 2, nhập a = -0.005, b = 0.4, c = 0 → hai nghiệm 80 và 0",
+      "Nếu SOLVE ra 0, nhập lại giá trị đầu 50 hoặc 100"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

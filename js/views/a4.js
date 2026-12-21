@@ -1,0 +1,66 @@
+(function () {
+  window.VIEWS = window.VIEWS || {};
+
+  function render(container, ctx) {
+    container.setAttribute('data-skin', 'note');
+    container.innerHTML = '<div class="panel">Đang gom tờ tóm tắt A4…</div>';
+
+    RENDER.loadAllTopics().then(function (allData) {
+      if (ctx.isCancelled && ctx.isCancelled()) return;
+      var pinned = STORE.getState().a4Pinned || [];
+      var topics = allData.topics.slice().sort(function (a, b) {
+        var pa = pinned.indexOf(a.id) >= 0 ? 0 : 1;
+        var pb = pinned.indexOf(b.id) >= 0 ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        return a.so - b.so;
+      });
+
+      var html =
+        '<div class="panel" style="margin-bottom:14px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+        '<div>' +
+        '<div class="badge real">1 tờ A4 viết tay mang vào phòng thi</div>' +
+        '<h1 class="page-title" style="margin-top:6px">Tờ tóm tắt A4 (' + topics.length + ' dạng)</h1>' +
+        '<div class="muted">Các dạng bạn bấm "Đưa vào tờ A4" được đẩy lên đầu. Mỗi ô: Nhận dạng → Công thức → Bẫy / Tà đạo.</div>' +
+        '</div>' +
+        '<a class="pill-btn" href="#home">Về bản đồ 39 dạng</a>' +
+        '</div>' +
+        '</div>' +
+        '<div class="a4-cols">';
+
+      topics.forEach(function (t) {
+        var isPin = pinned.indexOf(t.id) >= 0;
+        var nd = (t.nhan_dang && t.nhan_dang[0]) ? t.nhan_dang[0] : '';
+        var fms = (t.the_on && t.the_on.tex) ? t.the_on.tex : [];
+        var trap = (t.bay && t.bay[0]) ? t.bay[0].lech : '';
+        var tadao = (t.ta_dao && t.ta_dao[0]) ? t.ta_dao[0].meo : ((t.the_on && t.the_on.meo && t.the_on.meo[0]) || '');
+
+        html +=
+          '<div class="a4-item' + (isPin ? ' is-pinned' : '') + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">' +
+          '<a href="#' + RENDER.esc(t.id) + '" style="font-weight:800;color:var(--acc);text-decoration:none">#' + String(t.so).padStart(2, '0') + ' · ' + RENDER.esc(t.ten) + '</a>' +
+          '<button type="button" class="pill-btn" style="min-height:36px;padding:4px 10px;font-size:13px" data-a4-pin="' + RENDER.esc(t.id) + '" aria-pressed="' + isPin + '">' + (isPin ? '★ Đã ghim' : '☆ Ghim') + '</button>' +
+          '</div>' +
+          (nd ? '<div><b>Nhận dạng:</b> ' + RENDER.rich(nd) + '</div>' : '') +
+          (fms.length ? '<div style="overflow-x:auto;margin:4px 0">' + fms.map(function (f) { return RENDER.tex(f, false); }).join(' · ') + '</div>' : '') +
+          (trap ? '<div><b style="color:var(--c-bad)">Bẫy:</b> ' + RENDER.rich(trap) + '</div>' : '') +
+          (tadao ? '<div><b style="color:var(--c-ok)">Mẹo:</b> ' + RENDER.rich(tadao) + '</div>' : '') +
+          '</div>';
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-a4-pin]').forEach(function (b) {
+        b.onclick = function () {
+          STORE.toggleA4Pin(b.getAttribute('data-a4-pin'));
+          render(container, ctx);
+        };
+      });
+    });
+
+    return function () {};
+  }
+
+  window.VIEWS.a4 = { render: render };
+})();

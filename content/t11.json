@@ -1,0 +1,183 @@
+{
+  "id": "t11",
+  "so": 11,
+  "ten": "Nghiệm dạng đóng của uₙ = r·uₙ₋₁ + b",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "quiz câu 6",
+  "so_lan": "0 câu thật; quiz 1 / 15 câu",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 03: công thức a_n = x* + r^n(a_0 − x*), có ví dụ tài chính.",
+    "thieu": "Chứng minh công thức (độ lệch nhân r) và các ví dụ có r > 1, r âm."
+  },
+  "de": {
+    "text": "Cho phương trình u_n = 3u_{n−1} + 4 với u_0 = 2. Tìm u_100?",
+    "lua_chon": [
+      "A. 2·3^100 − 2.",
+      "B. 4·3^100 − 4.",
+      "C. Phương án khác",
+      "D. 4·3^100 − 2."
+    ],
+    "dap_an": "D",
+    "nguon": "chưa có đề thật; quiz 15 câu, câu 6 (key tự giải; thứ tự a–d của quiz đổi thành A–D)",
+    "ghi_chu": "Quiz không kèm key chính thức. Đáp án d = 4·3^100 − 2 tự tính, khớp u_0 = 2 và u_1 = 10."
+  },
+  "nhan_dang": [
+    "Đề cho u_n theo u_{n−1} (một bước) rồi hỏi một số hạng rất xa như u_100.",
+    "Không tính tay được: cần công thức tổng quát u_n."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Bậc thang với mỗi bậc cao gấp 3 bậc trước, đo từ mặt sàn x*",
+      "anh_xa": [
+        [
+          "mặt sàn",
+          "điểm cân bằng x*"
+        ],
+        [
+          "chiều cao bậc",
+          "độ lệch d_n"
+        ],
+        [
+          "mỗi bậc gấp 3",
+          "d nhân r = 3"
+        ]
+      ],
+      "het_dung": "Sàn x* = −2 nằm dưới 0, bậc thang thật không có sàn âm."
+    },
+    "truc_giac": "Đo mọi số hạng từ x*. Cột d_n cao gấp 3 lần cột trước, nên d_n = 3ⁿ·d_0.",
+    "cong_thuc": [
+      "\\htmlClass{k-xs}{x^*}=\\frac{b}{1-\\htmlClass{k-r}{r}},\\quad d_n=u_n-x^*",
+      "u_n=\\htmlClass{k-xs}{x^*}+\\htmlClass{k-r}{r}^{\\htmlClass{k-n}{n}}\\,(u_0-x^*)"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Tìm x*: số mà bước lặp không đổi nó, x = 3x + 4.",
+      "tex": "\\htmlClass{k-xs}{x^*}=\\frac{b}{1-r}=\\frac{4}{1-3}=-2",
+      "ky_hieu": {
+        "x^*": "điểm cân bằng",
+        "r": "hệ số nhân (3)",
+        "b": "phần cộng (4)"
+      }
+    },
+    {
+      "y": "Độ lệch ban đầu: d_0 = u_0 − x* = 4.",
+      "tex": "d_0=u_0-x^*=2-(-2)=4",
+      "ky_hieu": {
+        "d_0": "độ lệch lúc đầu",
+        "u_0": "số hạng đầu"
+      }
+    },
+    {
+      "y": "Trừ x* = 3x* + 4 khỏi u_n = 3u_{n−1} + 4: độ lệch nhân đúng 3.",
+      "tex": "d_n=3\\,d_{n-1}\\ \\Rightarrow\\ d_n=\\htmlClass{k-r}{3}^{\\htmlClass{k-n}{n}}\\cdot4",
+      "ky_hieu": {
+        "d_n": "độ lệch của u_n",
+        "n": "chỉ số số hạng"
+      }
+    },
+    {
+      "y": "Cộng x* trở lại: u_n = x* + d_n.",
+      "tex": "u_n=-2+4\\cdot3^n,\\quad u_{100}=4\\cdot3^{100}-2",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Thử n = 0, 1 để loại đáp án: u_0 = 2, u_1 = 10.",
+      "tex": "4\\cdot3^0-2=2,\\quad 4\\cdot3^1-2=10",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Bỏ b: u_n = 2·3^n, nên u_1 = 6.",
+      "dung": "u_1 = 3·2 + 4 = 10.",
+      "lech": "b = 4 mỗi bước làm điểm cân bằng khác 0.",
+      "mat_diem": "Ra 2·3^n, gần phương án A nên dễ chọn A."
+    },
+    {
+      "sai": "x* = 4/(1−3) bị đọc thành +2: u_n = 2 + 3^n·0 = 2, u_1 = 2.",
+      "dung": "x* = 4/(−2) = −2, u_n = −2 + 4·3^n.",
+      "lech": "Quên dấu trừ của 1 − r.",
+      "mat_diem": "Ra dãy hằng 2, không khớp phương án nào, hoảng chọn C."
+    },
+    {
+      "sai": "Nhân u_0 thay vì (u_0 − x*): u_n = −2 + 2·3^n, u_1 = 4.",
+      "dung": "Nhân độ lệch 4: u_1 = −2 + 12 = 10.",
+      "lech": "3^n phải nhân với d_0 = 4, không phải u_0 = 2.",
+      "mat_diem": "Chọn A thay vì D."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Cho u_n = 2u_{n−1} + 3 với u_0 = 1. Tìm u_10.",
+      "lua_chon": [
+        "A. 4·2^10 − 3",
+        "B. 3·2^10 − 3",
+        "C. 4·2^10 + 3",
+        "D. 2^10 + 3"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "x* = 3/(1−2) = −3, d_0 = 1 − (−3) = 4.",
+        "u_n = −3 + 4·2^n.",
+        "u_10 = 4·2^10 − 3 = 4093 (u_1 = 5 khớp: 2·1 + 3)."
+      ]
+    },
+    {
+      "de": "Cho u_n = 0,5u_{n−1} + 4 với u_0 = 2. Khi n rất lớn, u_n tiến tới:",
+      "lua_chon": [
+        "A. 4",
+        "B. 8",
+        "C. +∞",
+        "D. 0"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "x* = 4/(1−0,5) = 8, d_0 = 2 − 8 = −6.",
+        "u_n = 8 − 6·0,5^n; |r| = 0,5 < 1 nên 0,5^n → 0.",
+        "u_n → 8 (từ dưới lên)."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "x^*=\\frac{b}{1-r}",
+      "u_n=x^*+r^n(u_0-x^*)"
+    ],
+    "meo": [
+      "Thử n = 0 và n = 1 vào 4 đáp án để loại nhanh.",
+      "Điểm cân bằng mà u_0 = x* thì dãy đứng yên (kiểm tra trước khi tính)."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Thế n = 0 và n = 1 vào từng đáp án, đối chiếu u₀ = 2 và u₁ = 3·2 + 4 = 10.",
+      "lam": [
+        "A: n = 0 ra 0, loại",
+        "B: n = 0 ra 0, loại",
+        "D: n = 0 ra 2, n = 1 ra 4·3 − 2 = 10, chọn D"
+      ],
+      "khi_sai": "Hai đáp án cùng khớp u₀ thì thử thêm u₁, u₂."
+    },
+    {
+      "meo": "Viết thẳng u_n = (u₀ − x*)·r^n + x*, với x* = b ÷ (1 − r).",
+      "lam": [
+        "x* = 4 ÷ (1 − 3) = −2",
+        "u_n = (2 + 2)·3^n − 2 = 4·3^n − 2",
+        "Biến thể u_n = 2u + 3, u₀ = 1: x* = −3, u_n = 4·2^n − 3"
+      ],
+      "khi_sai": "Nếu r = 1 thì không có x*, dùng u_n = u₀ + n·b."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "Lặp: nhập 2 rồi =; sau đó nhập 3 × Ans + 4 rồi = liên tục",
+      "Màn hình: 10, 34, 106 (u₁, u₂, u₃). Kiểm công thức: 4 × 3 ^ 3 - 2 = 106",
+      "u₁₀₀ quá lớn, chỉ kiểm bằng n nhỏ"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

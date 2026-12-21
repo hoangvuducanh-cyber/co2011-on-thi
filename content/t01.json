@@ -1,0 +1,198 @@
+{
+  "id": "t01",
+  "so": 1,
+  "ten": "Điểm cân bằng tuyến tính",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "câu 2–5",
+  "so_lan": "2 câu / 1 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": true,
+  "video": {
+    "da": "Video 02 giảng $x^*=b/(1-r)$ và điều kiện $|r|<1$.",
+    "thieu": "Chưa có $r=1$, $r=-1$, $|r|>1$ bằng số, và bài hỏi một mốc cụ thể (không phải dài hạn)."
+  },
+  "de": {
+    "text": "Các CH từ 15–17 dùng dữ kiện chung dưới đây.\n\nXét một quần thể bị ảnh hưởng bởi dịch bệnh, trong đó các cá thể chuyển đổi giữa trạng thái khỏe mạnh và nhiễm bệnh mỗi tháng. Trong mô hình thời gian rời rạc này, 25% số người nhiễm bệnh hồi phục và trở lại trạng thái khỏe mạnh, trong khi 20% số người khỏe mạnh trở nên nhiễm bệnh. Với mỗi tháng $n$, ta định nghĩa:\n$H_n$ = số người khoẻ mạnh\n$I_n$ = số người nhiễm bệnh\n$P_n=\\dfrac{I_n}{H_n+I_n}$ = tỉ lệ dân số nhiễm bệnh.\nGiả sử dân số không đổi: $H_{n+1}+I_{n+1}=H_n+I_n$.\n\n17. (L.O.3.2) Hệ động lực trong Câu hỏi 24 cho ta biết rằng trong dài hạn (khi $n\\to\\infty$) tỉ lệ dân số nhiễm bệnh sẽ là",
+    "cho_them": "Hệ ở câu 16 (đáp án C của đề): $P_{n+1}=0.2+0.55P_n$. Cách lập hệ này là dạng 2.",
+    "lua_chon": [
+      "A. 33.33%.",
+      "B. 55.55%.",
+      "C. 44.44%.",
+      "D. 66.66%."
+    ],
+    "dap_an": "C",
+    "nguon": "HK241 cuối kỳ, bản VIE mã 4111 câu 17 (bản EN mã 4101 câu 5). Key chính thức: C",
+    "ghi_chu": "Đề in 'Câu hỏi 24' (lỗi đánh số của đề), ý đúng là hệ ở câu 16. Dùng câu này làm câu chuẩn. Câu thỏ săn (HK241 câu 2) lệch key (EN 60, VIE 70) nên không dùng."
+  },
+  "nhan_dang": [
+    "Hỏi 'trong dài hạn' hay '$n\\to\\infty$' của một tỉ lệ hoặc số lượng",
+    "Có hệ thức một chiều $x_{n+1}=r\\,x_n+b$ (hoặc lập được từ đề)",
+    "4 đáp án là 4 con số đứng yên, không có biến $n$"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Bể nước có lỗ rò và một vòi bơm",
+      "anh_xa": [
+        [
+          "Mức nước trong bể",
+          "$P_n$, tỉ lệ nhiễm tháng $n$"
+        ],
+        [
+          "Mỗi lần giữ lại 55% mức nước",
+          "$\\htmlClass{k-r}{r}=0{,}55$"
+        ],
+        [
+          "Vòi bơm thêm 0,2 mỗi lần",
+          "$\\htmlClass{k-b}{b}=0{,}2$"
+        ],
+        [
+          "Mức đứng yên: bơm vào bằng rò ra",
+          "$\\htmlClass{k-xs}{x^*}$"
+        ]
+      ],
+      "het_dung": "Bể rò đều theo mức nước nên $r$ chỉ từ 0 đến 1. Muốn thử $r<0$ hoặc $r>1$ phải dùng đồ thị mạng nhện."
+    },
+    "truc_giac": "Mức thấp thì bơm thắng, mức dâng. Mức cao thì rò thắng, mức hạ. Hai lực cân bằng đúng một mức.",
+    "cong_thuc": [
+      "\\htmlClass{k-b}{b}=(1-\\htmlClass{k-r}{r})\\,\\htmlClass{k-xs}{x^*}",
+      "\\htmlClass{k-xs}{x^*}=\\dfrac{\\htmlClass{k-b}{b}}{1-\\htmlClass{k-r}{r}}",
+      "|\\htmlClass{k-r}{r}|<1\\ \\Rightarrow\\ x_n\\to\\htmlClass{k-xs}{x^*}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Lấy hệ thức một chiều của câu 16: giữ lại 0,55, thêm vào 0,2.",
+      "tex": "P_{n+1}=\\htmlClass{k-b}{0{,}2}+\\htmlClass{k-r}{0{,}55}\\,P_n",
+      "ky_hieu": {
+        "P_n": "tỉ lệ nhiễm tháng n",
+        "r": "phần giữ lại mỗi tháng",
+        "b": "phần thêm vào mỗi tháng"
+      }
+    },
+    {
+      "y": "Điểm cân bằng là giá trị đứng yên: $P_{n+1}$ và $P_n$ cùng bằng $x^*$.",
+      "tex": "\\htmlClass{k-xs}{x^*}=\\htmlClass{k-b}{0{,}2}+\\htmlClass{k-r}{0{,}55}\\,\\htmlClass{k-xs}{x^*}",
+      "ky_hieu": {
+        "xs:x^*": "giá trị đứng yên"
+      }
+    },
+    {
+      "y": "Gom $x^*$ về một vế rồi chia: được $0{,}4444$.",
+      "tex": "\\left(1-\\htmlClass{k-r}{0{,}55}\\right)\\htmlClass{k-xs}{x^*}=\\htmlClass{k-b}{0{,}2}\\ \\Rightarrow\\ \\htmlClass{k-xs}{x^*}=\\dfrac{0{,}2}{0{,}45}",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Kiểm $|r|<1$: xuất phát từ $P_0$ nào cũng lăn về $x^*$.",
+      "tex": "|\\htmlClass{k-r}{0{,}55}|<1\\ \\Rightarrow\\ \\htmlClass{k-a0}{P_0}\\to P_1\\to\\cdots\\to\\htmlClass{k-xs}{x^*}",
+      "ky_hieu": {
+        "a0:P_0": "giá trị lúc đầu"
+      }
+    },
+    {
+      "y": "Đổi sang phần trăm: 44,44% là đáp án C.",
+      "tex": "\\htmlClass{k-xs}{x^*}\\approx44{,}44\\%\\ \\Rightarrow\\ \\htmlClass{k-acc}{\\text{C}}",
+      "ky_hieu": {
+        "acc:C": "đáp án đúng"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "$x^*=\\dfrac{0{,}2}{0{,}55}=36{,}36\\%$ (chia cho $r$)",
+      "dung": "$x^*=\\dfrac{0{,}2}{1-0{,}55}=44{,}44\\%$",
+      "lech": "Mẫu số là $1-r$. Thế lại: $0{,}2+0{,}55\\cdot0{,}3636=0{,}4\\ne0{,}3636$.",
+      "mat_diem": "Số 36,36% không có trong đáp án, nên dễ chọn bừa số gần nhất."
+    },
+    {
+      "sai": "$a_{n+1}=1{,}5a_n+3$: $x^*=\\dfrac{3}{1-1{,}5}=-6$, kết luận $a_n\\to-6$",
+      "dung": "$|r|=1{,}5>1$: $a_n=0;\\,3;\\,7{,}5;\\,14{,}25;\\dots$ văng ra xa",
+      "lech": "$x^*$ chỉ là điểm đứng yên, không kéo $a_n$ về.",
+      "mat_diem": "Quên kiểm $|r|<1$ là lỗi hay gặp nhất."
+    },
+    {
+      "sai": "$a_{n+1}=-a_n+3$, $a_0=0$: $x^*=1{,}5$, kết luận $a_n\\to1{,}5$",
+      "dung": "$a_n=0;\\,3;\\,0;\\,3;\\dots$ dao động mãi, không hội tụ",
+      "lech": "$|r|=1$ chưa đủ điều kiện $|r|<1$.",
+      "mat_diem": "Công thức vẫn ra một số đẹp nên dễ tin."
+    },
+    {
+      "sai": "Hỏi tỉ lệ nhiễm sau 3 tháng ($P_0=0$), trả lời $x^*=44{,}44\\%$",
+      "dung": "Lặp 3 lần: $0{,}2\\to0{,}31\\to0{,}3705$, tức 37,05%",
+      "lech": "$x^*$ là giới hạn khi $n\\to\\infty$, chưa tới sau 3 tháng.",
+      "mat_diem": "Đề hỏi một mốc cụ thể thì phải lặp, không dùng $x^*$."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Mỗi tháng 10% số người nhiễm hồi phục và 30% số người khỏe trở nên nhiễm. Dân số không đổi. Trong dài hạn, tỉ lệ nhiễm là",
+      "lua_chon": [
+        "A. 50%.",
+        "B. 60%.",
+        "C. 75%.",
+        "D. 33.33%."
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "$P_{n+1}=0{,}9P_n+0{,}3(1-P_n)=0{,}3+0{,}6P_n$",
+        "$x^*=\\dfrac{0{,}3}{1-0{,}6}=0{,}75$",
+        "Chọn C. Bẫy: $0{,}3/0{,}6=50\\%$ (chia cho $r$)."
+      ]
+    },
+    {
+      "de": "Cho $a_{n+1}=-a_n+3$ và $a_0=0$. Khi $n\\to\\infty$ thì $a_n$",
+      "lua_chon": [
+        "A. Tiến về 1,5.",
+        "B. Tiến về 3.",
+        "C. Tiến về 0.",
+        "D. Không hội tụ, nhảy 0; 3; 0; 3; ..."
+      ],
+      "dap_an": "D",
+      "loi_giai": [
+        "$r=-1$, $|r|=1$ nên không có hội tụ",
+        "$a_1=3$, $a_2=0$, $a_3=3$, ...",
+        "Chọn D. Bẫy: $x^*=3/2=1{,}5$ chỉ là điểm giữa hai giá trị."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "\\htmlClass{k-xs}{x^*}=\\dfrac{\\htmlClass{k-b}{b}}{1-\\htmlClass{k-r}{r}}",
+      "|\\htmlClass{k-r}{r}|<1\\ \\Rightarrow\\ x_n\\to\\htmlClass{k-xs}{x^*}"
+    ],
+    "meo": [
+      "Thế 4 đáp án vào $0{,}2+0{,}55x$: đáp án nào trả lại chính nó là $x^*$.",
+      "Mẹo này sai khi $|r|\\ge1$: thế vẫn đúng nhưng $x_n$ không về $x^*$.",
+      "$r=1$, $b\\ne0$: không có $x^*$. $r=-1$: nhảy qua lại $a_0\\leftrightarrow b-a_0$."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Thế từng đáp án vào P' = 0,2 + 0,55P, đáp án nào trả lại đúng chính nó là đáp án.",
+      "lam": [
+        "Thế C: 0,2 + 0,55 × 0,4444 = 0,4444",
+        "Thế A: 0,2 + 0,55 × 0,3333 = 0,3833, khác 0,3333 nên loại",
+        "Chỉ C trả lại chính nó"
+      ],
+      "khi_sai": "|r| ≥ 1: thế vẫn đúng nhưng dãy không bám về x*."
+    },
+    {
+      "meo": "Công thức tắt: tỉ lệ dài hạn = tốc độ vào ÷ (vào + ra).",
+      "lam": [
+        "Khỏe→nhiễm 20%, nhiễm→khỏe 25%",
+        "0,2 ÷ (0,2 + 0,25) = 0,4444 = 44,44%, chọn C",
+        "Biến thể (30% nhiễm, 10% khỏi): 0,3 ÷ 0,4 = 75%"
+      ],
+      "khi_sai": "Dân số đổi hoặc có thêm người vào hệ thì công thức này hỏng."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1 (Tính toán), nhập: 0.2 ÷ ( 1 - 0.55 ) rồi =  → màn hình 0.4444444444",
+      "Lặp dãy: nhập 0 rồi =; sau đó nhập 0.2 + 0.55 × Ans rồi bấm = liên tục",
+      "Màn hình lần lượt: 0.2000, 0.3100, 0.3705, 0.4038, 0.4221 ... tiến về 0.4444",
+      "Dùng SOLVE: nhập X = 0.2 + 0.55X (dấu = là ALPHA CALC), bấm SHIFT CALC (SOLVE), nhập giá trị đầu 0 rồi = → X = 0.4444444444"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "t30",
+  "so": 30,
+  "ten": "Định luật làm nguội Newton",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "chưa có vị trí",
+  "so_lan": "0 câu / 0 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Chưa có video giảng dạng này.",
+    "thieu": "Mô hình dT/dt = −k(T − Ta), tìm k từ một mốc, nhiệt độ sau t và thời gian chạm mốc."
+  },
+  "de": {
+    "text": "Một chai nước ngọt ở nhiệt độ phòng 72°F được đặt vào tủ lạnh có nhiệt độ 44°F. Sau nửa giờ, chai nước ngọt nguội còn 61°F. Theo định luật làm nguội Newton, nhiệt độ chai nước sau thêm nửa giờ nữa (tức sau 1 giờ) là bao nhiêu?",
+    "lua_chon": [
+      "A. 50,0°F",
+      "B. 51,7°F",
+      "C. 54,3°F",
+      "D. 64,1°F"
+    ],
+    "dap_an": "C",
+    "nguon": "chưa có đề thật. Bài kinh điển: Stewart, Calculus, §3.8, bài soda 72°F và tủ lạnh 44°F (số hiệu bài chưa đối chiếu sách). Bốn lựa chọn tự đặt.",
+    "ghi_chu": "Đáp án nhiễu A, B, D lấy từ ba lỗi hay gặp (tuyến tính, quên T_a, lấy tỉ số sai)."
+  },
+  "nhan_dang": [
+    "\"Làm nguội\", \"tốc độ đổi nhiệt tỉ lệ chênh lệch với môi trường\"",
+    "Cho nhiệt độ môi trường Ta và một mốc nhiệt độ"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Tách trà nóng để trên bàn, nguội nhanh lúc đầu rồi chậm",
+      "anh_xa": [
+        [
+          "nhiệt độ phòng",
+          "Ta, tiệm cận"
+        ],
+        [
+          "chênh lệch trà và phòng",
+          "T − Ta"
+        ],
+        [
+          "chênh lệch nhân cùng hệ số mỗi khoảng thời gian",
+          "e^(−kt)"
+        ],
+        [
+          "nhiệt độ trà đầu",
+          "T0"
+        ]
+      ],
+      "het_dung": "Phòng chỉ coi là hằng số, thực tế phòng cũng ấm lên một chút"
+    },
+    "truc_giac": "Chênh lệch với môi trường co lại theo mũ. Chai không bao giờ nguội dưới nhiệt độ tủ lạnh.",
+    "cong_thuc": [
+      "\\dfrac{dT}{dt}=-\\htmlClass{k-r}{k}\\,(T-\\htmlClass{k-xs}{T_a})",
+      "T(t)=\\htmlClass{k-xs}{T_a}+(\\htmlClass{k-a0}{T_0}-T_a)\\,e^{-\\htmlClass{k-r}{k}t}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Chênh lệch T − Ta co theo mũ, T tiến tới Ta = 44.",
+      "tex": "T(t)=\\htmlClass{k-xs}{44}+(\\htmlClass{k-a0}{72}-44)e^{-\\htmlClass{k-r}{k}t}=44+28e^{-kt}",
+      "ky_hieu": {
+        "xs:44": "nhiệt độ tủ lạnh, Ta",
+        "a0:72": "nhiệt độ đầu, T0",
+        "r:k": "hệ số làm nguội",
+        "n:t": "thời gian, giờ"
+      }
+    },
+    {
+      "y": "Dùng T(0,5) = 61 để tìm e^(−0,5k), chênh lệch 17 trên 28.",
+      "tex": "61=44+28e^{-0{,}5k}\\;\\Rightarrow\\;e^{-0{,}5k}=\\dfrac{17}{28}\\;\\Rightarrow\\;k=2\\ln\\dfrac{28}{17}\\approx0{,}998",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Sau 1 giờ là hai nửa giờ: bình phương hệ số.",
+      "tex": "T(1)=44+28\\left(\\dfrac{17}{28}\\right)^2\\approx 44+10{,}32=54{,}3\\,^\\circ\\mathrm{F}",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Kiểm: chênh lệch 28 rồi 17 rồi 10,3, mỗi nửa giờ nhân 17/28.",
+      "tex": "28\\to17\\to10{,}32,\\quad T=72\\to61\\to54{,}3\\;\\Rightarrow\\;\\text{chọn C}",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Nguội đều: 72 → 61 mất 11 độ, nửa giờ sau còn 50",
+      "dung": "Mất chậm dần: 72 → 61 → 54,3",
+      "lech": "4,3°F",
+      "mat_diem": "Mô hình là mũ, không tuyến tính"
+    },
+    {
+      "sai": "Dùng T = 72·e^(−kt), quên Ta: T(1) = 51,7",
+      "dung": "Phải trừ Ta = 44 trước: T(1) = 54,3",
+      "lech": "2,6°F",
+      "mat_diem": "Có thể nguội xuống dưới 44, vô lý"
+    },
+    {
+      "sai": "Lấy tỉ số 61/72 thay vì 17/28: T(1) = 64,1",
+      "dung": "Tỉ số của chênh lệch (T − Ta): 17/28",
+      "lech": "9,8°F",
+      "mat_diem": "Chênh lệch mới có hệ số co, không phải nhiệt độ"
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Cà phê 90°C để trong phòng 20°C, sau 10 phút còn 70°C. Sau 20 phút kể từ đầu nhiệt độ là",
+      "lua_chon": [
+        "A. 50,0°C",
+        "B. 55,7°C",
+        "C. 60,0°C",
+        "D. 62,5°C"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "Chênh lệch: 70 rồi 50, tỉ số 5/7",
+        "Sau 20 phút: chênh 70·(5/7)² = 35,7, T = 55,7"
+      ]
+    },
+    {
+      "de": "Cùng cà phê trên, sau bao lâu thì nhiệt độ còn 40°C?",
+      "lua_chon": [
+        "A. 30 phút",
+        "B. 40,0 phút",
+        "C. 37,2 phút",
+        "D. 45 phút"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "Chênh lệch cần 20: 70·(5/7)^(t/10) = 20",
+        "t = 10·ln3,5/ln1,4 = 37,2 phút"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "T(t)=T_a+(T_0-T_a)e^{-kt}",
+      "k=\\dfrac1{t_1}\\ln\\dfrac{T_0-T_a}{T_1-T_a}",
+      "t=\\dfrac1k\\ln\\dfrac{T_0-T_a}{T-T_a}"
+    ],
+    "meo": [
+      "Luôn làm việc với T − Ta, rồi cộng Ta lại cuối bài.",
+      "Cùng khoảng thời gian thì chênh lệch nhân cùng một hệ số.",
+      "Đáp án nhỏ hơn Ta là sai ngay."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Chênh lệch với phòng nhân cùng một hệ số mỗi nửa giờ: ΔT₂ = ΔT₁² ÷ ΔT₀.",
+      "lam": [
+        "ΔT₀ = 72 − 44 = 28, ΔT₁ = 61 − 44 = 17",
+        "ΔT₂ = 17² ÷ 28 = 10,32; T = 44 + 10,32 = 54,3, chọn C",
+        "Biến thể (90 → 70 sau 10 phút, phòng 20): 20 + 50² ÷ 70 = 55,7, chọn B"
+      ],
+      "khi_sai": "Hai mốc thời gian không đều nhau (ví dụ 10 phút rồi 25 phút) thì phải dùng ln."
+    },
+    {
+      "meo": "Mỗi lần giảm ít hơn lần trước: lần 1 giảm 11, lần 2 giảm 11 × 17/28 = 6,68.",
+      "lam": [
+        "Loại A (50: nguội đều 11 độ) và D (64,1 cao hơn 61, nước nguội mà lại nóng lên)",
+        "T = 61 − 6,68 = 54,3, chọn C"
+      ],
+      "khi_sai": "Đáp án nhỏ hơn nhiệt độ phòng là sai ngay."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập: 44 + ( 61 - 44 ) ² ÷ ( 72 - 44 ) rồi = → 54.3214",
+      "Thời gian để cà phê còn 40°C: 10 × ln ( 70 ÷ 20 ) ÷ ln ( 70 ÷ 50 ) = → 37.2323 phút"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

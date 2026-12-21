@@ -1,0 +1,185 @@
+{
+  "id": "t17",
+  "so": 17,
+  "ten": "Lotka–Volterra: ý nghĩa tham số và điểm cân bằng",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "chưa có đề thật (quiz câu 8)",
+  "so_lan": "0 câu / 3 đề thật; 1 câu quiz",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Chưa có video nào giảng dạng này.",
+    "thieu": "Cả dạng: đọc nghĩa từng số hạng, giải điểm cân bằng, quỹ đạo vòng kín."
+  },
+  "de": {
+    "text": "Xét hệ phương trình vi phân Lotka-Volterra mô phỏng tương tác giữa con mồi x và thú săn mồi y: dx/dt = ax − bxy, dy/dt = −cy + dxy. Hệ số c mang ý nghĩa gì trong mô hình này?",
+    "lua_chon": [
+      "A. Tỷ lệ tử vong tự nhiên của thú săn mồi khi không có thức ăn (con mồi).",
+      "B. Hiệu suất chuyển hóa năng lượng từ việc ăn thịt con mồi.",
+      "C. Tốc độ sinh sản của con mồi trong môi trường không có thú săn mồi.",
+      "D. Tốc độ thú săn mồi tiêu thụ con mồi."
+    ],
+    "dap_an": "A",
+    "nguon": "quiz 15 câu, câu 8; chưa có đề thật",
+    "ghi_chu": "Quiz gốc gắn nhãn a–d, web đổi thành A–D. Key do mình tự giải (quiz không có key)."
+  },
+  "nhan_dang": [
+    "Hai phương trình dx/dt, dy/dt cùng có tích xy",
+    "Đề hỏi một hệ số mang ý nghĩa gì, hoặc điểm cân bằng, hoặc quỹ đạo",
+    "x là con mồi, y là thú săn mồi"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Thỏ và cáo trong một khu rừng",
+      "anh_xa": [
+        [
+          "thỏ ăn cỏ, tự đẻ thêm",
+          "ax: mồi sinh sôi, a là tốc độ sinh"
+        ],
+        [
+          "cáo gặp thỏ thì ăn",
+          "−bxy: mồi bị ăn, b là tốc độ bị ăn"
+        ],
+        [
+          "không có thỏ, cáo chết đói",
+          "−cy: thú chết tự nhiên, c là tỉ lệ chết"
+        ],
+        [
+          "ăn thỏ xong cáo đẻ thêm",
+          "+dxy: thú sinh nhờ ăn, d là hiệu suất"
+        ]
+      ],
+      "het_dung": "Thỏ thật còn bị cỏ giới hạn. Mô hình này cho thỏ tăng mãi khi vắng cáo."
+    },
+    "truc_giac": "Số lần thỏ gặp cáo tỉ lệ với x·y. Mồi mất đi và thú sinh ra đều theo số lần gặp này.",
+    "cong_thuc": [
+      "\\frac{dx}{dt}=\\htmlClass{k-r}{a}x-\\htmlClass{k-rej}{b}xy,\\qquad \\frac{dy}{dt}=-\\htmlClass{k-rej}{c}y+\\htmlClass{k-b}{d}xy",
+      "(x^*,y^*)=\\left(\\frac{c}{d},\\frac{a}{b}\\right)"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Bỏ con mồi đi (x = 0). Phương trình của thú chỉ còn một số hạng.",
+      "tex": "x=0\\;\\Rightarrow\\;\\frac{dy}{dt}=-\\htmlClass{k-rej}{c}\\,y",
+      "ky_hieu": {
+        "x": "số con mồi",
+        "y": "số thú săn",
+        "t": "thời gian",
+        "c": "thú chết tự nhiên"
+      }
+    },
+    {
+      "y": "Cân bằng thì dx/dt = 0. Đặt x ra ngoài, số hạng còn lại cho y.",
+      "tex": "x(\\htmlClass{k-r}{a}-\\htmlClass{k-rej}{b}y)=0\\;\\Rightarrow\\;y=\\frac{a}{b}",
+      "ky_hieu": {
+        "a": "mồi sinh sôi",
+        "b": "tỉ lệ bị ăn"
+      }
+    },
+    {
+      "y": "Cân bằng thì dy/dt = 0. Đặt y ra ngoài, số hạng còn lại cho x.",
+      "tex": "y(-c+\\htmlClass{k-b}{d}x)=0\\;\\Rightarrow\\;x=\\frac{c}{d}",
+      "ky_hieu": {
+        "d": "hiệu suất ăn thành sinh"
+      }
+    },
+    {
+      "y": "Ghép hai đường lại. Với a = 1, b = 0,5, c = 0,75, d = 0,25 ta có hai điểm cân bằng.",
+      "tex": "(0,0)\\quad\\text{và}\\quad(\\htmlClass{k-xs}{x^*},\\htmlClass{k-xs}{y^*})=(3,\\,2)",
+      "ky_hieu": {
+        "x*": "mồi lúc cân bằng",
+        "y*": "thú lúc cân bằng"
+      }
+    },
+    {
+      "y": "Quanh (3; 2) quỹ đạo là vòng kín. Hai loài lên xuống luân phiên, không tắt dần.",
+      "tex": "H=d\\,x-c\\ln x+b\\,y-a\\ln y=\\text{hằng số}",
+      "ky_hieu": {
+        "H": "đại lượng giữ nguyên"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Thấy c = 0,75 đứng cạnh y và d = 0,25 đứng cạnh xy, rồi đọc c là hiệu suất ăn mồi (chọn B).",
+      "dung": "c đứng với y một mình, không có x. Mất mồi vẫn chết: c là tử vong tự nhiên (A).",
+      "lech": "B và D nói về mồi, nhưng c không chứa x.",
+      "mat_diem": "Chọn B hay D là mất cả câu. Chỉ số hạng có xy mới nói về chuyện ăn mồi."
+    },
+    {
+      "sai": "Lấy x* từ phương trình của x: x* = a/b = 2, y* = c/d = 3. Ra điểm (2; 3).",
+      "dung": "x* lấy từ phương trình của y: x* = c/d = 3, y* = a/b = 2. Ra điểm (3; 2).",
+      "lech": "Hai tọa độ bị đảo chỗ.",
+      "mat_diem": "Chọn (2; 3) là sai toàn câu, dù từng phép chia đều đúng."
+    },
+    {
+      "sai": "Điểm (3; 2) là cân bằng nên quỹ đạo gần đó hội tụ về (3; 2).",
+      "dung": "Quỹ đạo gần (3; 2) là vòng kín: đi vòng mãi, H giữ nguyên, không hội tụ.",
+      "lech": "Cân bằng không có nghĩa là hút các điểm lân cận.",
+      "mat_diem": "Câu hỏi 'xu hướng dài hạn' chọn 'tắt dần về cân bằng' là sai."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Cho dx/dt = 3x − 1,5xy, dy/dt = −2y + 0,5xy. Điểm cân bằng mà cả hai loài đều khác 0 là:",
+      "lua_chon": [
+        "A. (4; 2)",
+        "B. (2; 4)",
+        "C. (6; 3)",
+        "D. (0; 0)"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "dx/dt = x(3 − 1,5y) = 0 cho y = 2",
+        "dy/dt = y(−2 + 0,5x) = 0 cho x = 4",
+        "Điểm cần tìm là (4; 2)"
+      ]
+    },
+    {
+      "de": "Ở ví dụ a = 1, b = 0,5, c = 0,75, d = 0,25, cho a tăng gấp đôi. Điểm cân bằng (khác 0) đổi thế nào?",
+      "lua_chon": [
+        "A. x* gấp đôi, y* giữ nguyên",
+        "B. x* giữ nguyên, y* gấp đôi",
+        "C. Cả hai gấp đôi",
+        "D. Cả hai giữ nguyên"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "x* = c/d = 3 không chứa a nên giữ nguyên",
+        "y* = a/b tăng từ 2 lên 4",
+        "Mồi sinh nhiều hơn thì thú đông hơn, mồi vẫn ở mức cũ"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "\\dot x=ax-bxy,\\quad \\dot y=-cy+dxy",
+      "(x^*,y^*)=\\left(\\frac{c}{d},\\frac{a}{b}\\right)"
+    ],
+    "meo": [
+      "Số hạng chỉ có một biến (ax, −cy) là sinh hoặc tử tự nhiên. Số hạng xy là gặp nhau.",
+      "x* lấy từ phương trình của y. y* lấy từ phương trình của x.",
+      "Quỹ đạo quanh điểm cân bằng là vòng kín, không tắt dần."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Điểm cân bằng: x* = c ÷ d, y* = a ÷ b (lấy chéo, x* từ phương trình của y).",
+      "lam": [
+        "dx/dt = 3x − 1,5xy: a = 3, b = 1,5; dy/dt = −2y + 0,5xy: c = 2, d = 0,5",
+        "x* = 2 ÷ 0,5 = 4, y* = 3 ÷ 1,5 = 2, chọn (4; 2)",
+        "Loại (2; 4) vì thế vào đảo ngược: 3 − 1,5·4 = −3 ≠ 0"
+      ],
+      "khi_sai": "Phương trình viết lại có hệ số khác dấu thì đọc lại a, b, c, d."
+    },
+    {
+      "meo": "Số hạng chỉ có một biến là sinh hoặc tử tự nhiên: ax (con mồi sinh), −cy (thú săn chết). Hệ số c nằm cạnh −y là tử vong.",
+      "lam": [
+        "Đề: dy/dt = −cy + dxy",
+        "−cy chỉ có y: thú săn chết khi không có mồi, chọn A",
+        "Biến thể: a gấp đôi thì y* = a/b gấp đôi, x* = c/d giữ nguyên, chọn B"
+      ],
+      "khi_sai": "Hệ có thêm số hạng logistic thì quy tắc đảo."
+    }
+  ]
+}

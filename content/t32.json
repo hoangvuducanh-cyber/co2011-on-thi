@@ -1,0 +1,189 @@
+{
+  "id": "t32",
+  "so": 32,
+  "ten": "Phương pháp Euler giải số ODE",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "chưa có đề thật (kinh điển Giordano §11.5, §12.5)",
+  "so_lan": "0 câu / 3 đề thật",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Chưa có video nào giảng dạng này.",
+    "thieu": "Cả dạng: lặp y_{k+1} = y_k + h·f, so với nghiệm đúng, ảnh hưởng của bước h."
+  },
+  "de": {
+    "text": "Cho bài toán giá trị đầu dy/dt = y − t, y(0) = 2. Dùng phương pháp Euler với bước h = 0,5, giá trị xấp xỉ của y(1) là:",
+    "lua_chon": [
+      "A. 4,25",
+      "B. 4,72",
+      "C. 4,00",
+      "D. 4,5"
+    ],
+    "dap_an": "A",
+    "nguon": "chưa có đề thật. Dạng Euler của Giordano–Fox–Horton §11.5 và §12.5, số liệu do mình đặt",
+    "ghi_chu": "Câu và 4 lựa chọn do mình đặt theo dạng giáo trình. Key do verify tính bằng cách lặp Euler."
+  },
+  "nhan_dang": [
+    "Đề cho dy/dt = f(t, y), điều kiện đầu và bước h",
+    "Có chữ 'xấp xỉ', 'phương pháp Euler', 'với bước h'",
+    "Bốn đáp án gần nhau, có một đáp án là nghiệm đúng (bẫy)"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Đi bộ trong sương mù, chỉ nhìn được dốc dưới chân",
+      "anh_xa": [
+        [
+          "dốc dưới chân",
+          "f(t_k, y_k), độ dốc tại điểm hiện tại"
+        ],
+        [
+          "đi thẳng một đoạn",
+          "bước h"
+        ],
+        [
+          "độ cao tăng thêm",
+          "h·f, phần y tăng thêm"
+        ],
+        [
+          "đường thật cong",
+          "nghiệm đúng bị bỏ qua trong mỗi bước"
+        ]
+      ],
+      "het_dung": "Người đi bộ nhìn lại được. Euler chỉ nhìn dốc tại điểm xuất phát của bước."
+    },
+    "truc_giac": "Mỗi bước thay đường cong bằng tiếp tuyến. Bước càng ngắn, đường gãy càng bám đường cong.",
+    "cong_thuc": [
+      "y_{k+1}=y_k+\\htmlClass{k-n}{h}\\,f(t_k,y_k),\\qquad t_{k+1}=t_k+\\htmlClass{k-n}{h}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Tính dốc tại điểm đầu (0; 2) bằng cách thay vào vế phải.",
+      "tex": "f(t_0,y_0)=y_0-t_0=2-0=2",
+      "ky_hieu": {
+        "f": "vế phải của dy/dt",
+        "t_0": "thời điểm đầu",
+        "y_0": "giá trị đầu"
+      }
+    },
+    {
+      "y": "Đi một bước h = 0,5 theo dốc đó.",
+      "tex": "y_1=y_0+\\htmlClass{k-n}{h}\\,f(t_0,y_0)=2+0{,}5\\cdot 2=3",
+      "ky_hieu": {
+        "h": "bước thời gian",
+        "y_1": "giá trị sau bước 1"
+      }
+    },
+    {
+      "y": "Tại điểm mới (0,5; 3) tính lại dốc, rồi đi bước thứ hai. Nhớ t đã tăng lên 0,5.",
+      "tex": "y_2=y_1+h\\,(y_1-t_1)=3+0{,}5\\,(3-0{,}5)=4{,}25",
+      "ky_hieu": {
+        "t_1": "thời điểm sau bước 1",
+        "y_2": "giá trị sau bước 2"
+      }
+    },
+    {
+      "y": "Nghiệm đúng y = t + 1 + eᵗ cho y(1) ≈ 4,72. Euler thấp hơn 0,47 vì đường cong đang uốn lên.",
+      "tex": "y(1)=1+1+e\\approx 4{,}72,\\qquad 4{,}72-4{,}25\\approx 0{,}47",
+      "ky_hieu": {
+        "e": "cơ số e ≈ 2,718"
+      }
+    },
+    {
+      "y": "Giảm h còn 0,25 (4 bước) thì kết quả 4,44. Bước ngắn hơn cho kết quả gần đúng hơn.",
+      "tex": "h=0{,}25\\;\\Rightarrow\\;y_4\\approx 4{,}44",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Giải đúng phương trình rồi chọn y(1) = 2 + e ≈ 4,72.",
+      "dung": "Đề bắt dùng Euler với h = 0,5, kết quả là 4,25. Đáp án 4,72 là nghiệm đúng, đặt làm bẫy.",
+      "lech": "Hai con số cách nhau 0,47 do sai số Euler.",
+      "mat_diem": "Chọn B là sai, dù nghiệm đúng tính chính xác."
+    },
+    {
+      "sai": "Quên tăng t: ở bước hai vẫn dùng t = 0, y_2 = 3 + 0,5 × (3 − 0) = 4,5.",
+      "dung": "Bước hai dùng t_1 = 0,5: y_2 = 3 + 0,5 × (3 − 0,5) = 4,25.",
+      "lech": "Vế phải có t, nên t cũng phải cập nhật.",
+      "mat_diem": "Chọn D (4,5) là mất câu; chỉ khi f không chứa t mới được bỏ qua."
+    },
+    {
+      "sai": "Đi một bước dài h = 1: y(1) ≈ 2 + 1 × 2 = 4.",
+      "dung": "Đề cho h = 0,5 nên đi hai bước, ra 4,25.",
+      "lech": "Số bước là (1 − 0) / h = 2, không phải 1.",
+      "mat_diem": "Chọn C (4,00) là sai vì không đủ số bước."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "dy/dt = −2y, y(0) = 1, Euler với h = 0,1. Giá trị xấp xỉ y(0,2) là:",
+      "lua_chon": [
+        "A. 0,64",
+        "B. 0,67",
+        "C. 0,80",
+        "D. 0,60"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "y_1 = 1 + 0,1 × (−2 × 1) = 0,8",
+        "y_2 = 0,8 + 0,1 × (−2 × 0,8) = 0,64",
+        "Nghiệm đúng e^(−0,4) ≈ 0,67 là đáp án bẫy"
+      ]
+    },
+    {
+      "de": "dy/dt = t + y, y(0) = 1, Euler với h = 0,2. Giá trị xấp xỉ y(0,4) là:",
+      "lua_chon": [
+        "A. 1,20",
+        "B. 1,48",
+        "C. 1,58",
+        "D. 1,56"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "y_1 = 1 + 0,2 × (0 + 1) = 1,2",
+        "y_2 = 1,2 + 0,2 × (0,2 + 1,2) = 1,48",
+        "Nghiệm đúng 2e^0,4 − 0,4 − 1 ≈ 1,58 là đáp án bẫy"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "y_{k+1}=y_k+h\\,f(t_k,y_k),\\quad t_{k+1}=t_k+h",
+      "\\text{số bước}=\\frac{t_{\\text{cuối}}-t_0}{h}"
+    ],
+    "meo": [
+      "Mỗi bước: tính dốc ở điểm hiện tại, nhân h, cộng vào y, rồi tăng t.",
+      "Đáp án trùng nghiệm đúng thường là bẫy. Euler gần như không bao giờ trùng.",
+      "Bước giảm một nửa thì sai số cuối giảm xấp xỉ một nửa."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Loại hai đáp án bẫy: nghiệm đúng (4,72) và Euler một bước dài h = 1 (4,00). Còn lại tính tay 2 bước.",
+      "lam": [
+        "Nghiệm đúng y = t + 1 + e^t: y(1) = 4,72 là bẫy 'giải đúng'",
+        "Bước 1: dốc = 2 − 0 = 2, y₁ = 2 + 0,5·2 = 3",
+        "Bước 2: dốc = 3 − 0,5 = 2,5, y₂ = 3 + 0,5·2,5 = 4,25, chọn A"
+      ],
+      "khi_sai": "Quên tăng t ở bước 2 ra 4,5 (đáp án D), nhớ t = 0,5."
+    },
+    {
+      "meo": "Dạng y' = λy: mỗi bước nhân (1 + hλ), khỏi tính dốc.",
+      "lam": [
+        "y' = −2y, h = 0,1: nhân 1 − 0,2 = 0,8 mỗi bước",
+        "Hai bước: 0,8² = 0,64, chọn A"
+      ],
+      "khi_sai": "Vế phải có t hoặc hằng số thì phải tính dốc từng bước."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập 2 rồi =; sau đó nhập Ans + 0.5 × ( Ans - 0 ) rồi = → 3 (bước 1, t = 0)",
+      "Nhập tiếp Ans + 0.5 × ( Ans - 0.5 ) rồi = → 4.25 (bước 2, t = 0.5)",
+      "Biến thể y' = −2y: 1 × 0.8 ² = → 0.64"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

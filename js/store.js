@@ -1,0 +1,286 @@
+(function () {
+  var STORAGE_KEY = 'co2011_c_v1';
+
+  var CAUSES = [
+    'Hiểu sai khái niệm',
+    'Chọn sai công thức/phương pháp',
+    'Sai một bước lập luận',
+    'Sai tính toán/đơn vị',
+    'Đọc sai đề',
+    'Không kịp giờ',
+    'Quên kiến thức'
+  ];
+
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function defaultState() {
+    return {
+      examDate: '2026-12-28T08:00',
+      theme: '',
+      lastTopic: 't07',
+      a4Pinned: [],
+      attempts: [],
+      skipped: {},
+      mocks: [],
+      session: {
+        route: 'home',
+        hotData: {}
+      }
+    };
+  }
+
+  function loadState() {
+    var base = defaultState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(base).forEach(function (k) {
+            if (parsed[k] !== undefined) base[k] = parsed[k];
+          });
+        }
+      }
+    } catch (e) {}
+    return base;
+  }
+
+  var state = loadState();
+  var currentSessionId = 's_' + Date.now();
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function replaceFromHot(hotState) {
+    if (!hotState || typeof hotState !== 'object') return;
+    if (hotState.session && typeof hotState.session === 'object') {
+      state.session = hotState.session;
+    }
+    if (hotState.route) {
+      state.session = state.session || {};
+      state.session.route = hotState.route;
+    }
+    if (hotState.hotData && typeof hotState.hotData === 'object') {
+      state.session = state.session || {};
+      state.session.hotData = hotState.hotData;
+    }
+    save();
+  }
+
+  function recordAttempt(rec) {
+    var entry = {
+      qid: String(rec.qid || ''),
+      tid: String(rec.tid || ''),
+      correct: !!rec.correct,
+      onTime: rec.onTime !== false,
+      conf: rec.conf || 'hoi',
+      cause: rec.cause || '',
+      date: rec.date || todayStr(),
+      sessionId: rec.sessionId || currentSessionId,
+      ts: rec.ts || Date.now(),
+      sec: typeof rec.sec === 'number' ? Math.round(rec.sec) : 0
+    };
+    state.attempts.push(entry);
+    if (state.skipped && entry.tid) {
+      delete state.skipped[entry.tid];
+    }
+    save();
+    return entry;
+  }
+
+  function setAttemptCause(ts, cause) {
+    for (var i = state.attempts.length - 1; i >= 0; i--) {
+      if (state.attempts[i].ts === ts) {
+        state.attempts[i].cause = cause;
+        save();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function markSkipped(tid) {
+    if (!tid) return;
+    state.skipped = state.skipped || {};
+    state.skipped[tid] = true;
+    save();
+  }
+
+  function topicStatus(tid) {
+    var list = state.attempts.filter(function (a) { return a.tid === tid; });
+    if (!list.length) return 'chua';
+    var okDates = {};
+    var okCount = 0;
+    list.forEach(function (a) {
+      if (a.correct && a.onTime) {
+        okCount += 1;
+        okDates[a.date] = true;
+      }
+    });
+    if (okCount >= 2 && Object.keys(okDates).length >= 2) return 'vung';
+    return 'lunglay';
+  }
+
+  function activeMistakes() {
+    var byQ = {};
+    state.attempts.forEach(function (a) {
+      if (!a.qid) return;
+      if (!byQ[a.qid]) byQ[a.qid] = [];
+      byQ[a.qid].push(a);
+    });
+    var res = [];
+    Object.keys(byQ).forEach(function (qid) {
+      var list = byQ[qid].slice().sort(function (x, y) { return x.ts - y.ts; });
+      var lastMissIdx = -1;
+      for (var i = list.length - 1; i >= 0; i--) {
+        if (!list[i].correct) {
+          lastMissIdx = i;
+          break;
+        }
+      }
+      if (lastMissIdx < 0) return;
+      var after = list.slice(lastMissIdx + 1);
+      var okSessions = {};
+      var okCount = 0;
+      after.forEach(function (a) {
+        if (a.correct) {
+          okCount += 1;
+          okSessions[a.sessionId] = true;
+        }
+      });
+      if (okCount >= 2 && Object.keys(okSessions).length >= 2) return;
+      var miss = list[lastMissIdx];
+      res.push({
+        qid: qid,
+        tid: miss.tid,
+        conf: miss.conf,
+        cause: miss.cause,
+        ts: miss.ts,
+        okAfter: Object.keys(okSessions).length
+      });
+    });
+    res.sort(function (a, b) {
+      var pa = a.conf === 'chac' ? 0 : 1;
+      var pb = b.conf === 'chac' ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      return b.ts - a.ts;
+    });
+    return res;
+  }
+
+  function calibration() {
+    var totalChac = 0;
+    var rightChac = 0;
+    state.attempts.forEach(function (a) {
+      if (a.conf === 'chac') {
+        totalChac += 1;
+        if (a.correct) rightChac += 1;
+      }
+    });
+    return {
+      totalChac: totalChac,
+      rightChac: rightChac,
+      pct: totalChac ? Math.round((rightChac * 100) / totalChac) : 0
+    };
+  }
+
+  function toggleA4Pin(tid) {
+    state.a4Pinned = state.a4Pinned || [];
+    var idx = state.a4Pinned.indexOf(tid);
+    if (idx >= 0) state.a4Pinned.splice(idx, 1);
+    else state.a4Pinned.push(tid);
+    save();
+    return idx < 0;
+  }
+
+  function saveMock(mockRecord) {
+    state.mocks = state.mocks || [];
+    state.mocks.unshift(mockRecord);
+    if (state.mocks.length > 20) state.mocks.length = 20;
+    save();
+  }
+
+  function updateMockWrapper(ts, itemIndex, cause, actions) {
+    var m = (state.mocks || []).find(function (x) { return x.ts === ts; });
+    if (!m) return;
+    if (typeof itemIndex === 'number' && m.items && m.items[itemIndex]) {
+      m.items[itemIndex].cause = cause;
+    }
+    if (Array.isArray(actions)) {
+      m.actions = actions;
+    }
+    save();
+  }
+
+  function exportCode() {
+    var payload = {
+      v: 1,
+      examDate: state.examDate,
+      theme: state.theme,
+      a4Pinned: state.a4Pinned,
+      attempts: state.attempts,
+      skipped: state.skipped,
+      mocks: state.mocks
+    };
+    var json = JSON.stringify(payload);
+    return btoa(unescape(encodeURIComponent(json)));
+  }
+
+  function importCode(code) {
+    var clean = String(code || '').trim();
+    if (!clean) throw new Error('Mã trống');
+    var parsed;
+    try {
+      var json = decodeURIComponent(escape(atob(clean)));
+      parsed = JSON.parse(json);
+    } catch (e) {
+      parsed = JSON.parse(clean);
+    }
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.attempts)) {
+      throw new Error('Mã không đúng định dạng sao lưu CO2011');
+    }
+    state.examDate = parsed.examDate || state.examDate;
+    state.theme = parsed.theme !== undefined ? parsed.theme : state.theme;
+    state.a4Pinned = Array.isArray(parsed.a4Pinned) ? parsed.a4Pinned : [];
+    state.attempts = parsed.attempts;
+    state.skipped = parsed.skipped || {};
+    state.mocks = Array.isArray(parsed.mocks) ? parsed.mocks : [];
+    save();
+    return state;
+  }
+
+  window.STORE = {
+    CAUSES: CAUSES,
+    getState: function () { return state; },
+    getSessionId: function () { return currentSessionId; },
+    todayStr: todayStr,
+    save: save,
+    replaceFromHot: replaceFromHot,
+    setExamDate: function (iso) { state.examDate = iso; save(); },
+    setTheme: function (th) { state.theme = th; save(); },
+    setLastTopic: function (tid) { state.lastTopic = tid; save(); },
+    setSessionHot: function (route, hotData) {
+      state.session = { route: route, hotData: hotData || {} };
+      save();
+    },
+    recordAttempt: recordAttempt,
+    setAttemptCause: setAttemptCause,
+    markSkipped: markSkipped,
+    topicStatus: topicStatus,
+    activeMistakes: activeMistakes,
+    calibration: calibration,
+    toggleA4Pin: toggleA4Pin,
+    saveMock: saveMock,
+    updateMockWrapper: updateMockWrapper,
+    exportCode: exportCode,
+    importCode: importCode
+  };
+})();

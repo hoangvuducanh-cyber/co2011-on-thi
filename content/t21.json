@@ -1,0 +1,170 @@
+{
+  "id": "t21",
+  "so": 21,
+  "ten": "NFA sang DFA (xây dựng tập con)",
+  "phan": "Automata và ngôn ngữ hình thức",
+  "vi_tri": "câu Automata (tuần S8)",
+  "so_lan": "0 câu trong 3 đề thật; kế hoạch giảng dạy có MCQ Automata",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 07: chỉ nói kết quả '2 trạng thái' của ε-NFA aut-27.",
+    "thieu": "Thiếu: bảng tập con đầy đủ từng ô, trạng thái chết ∅, đếm đúng số nút."
+  },
+  "de": {
+    "text": "Cho NFA N = ({q0, q1, q2}, {a, b}, δ, q0, {q1}) với: δ(q0, a) = {q1, q2}, δ(q0, b) = ∅, δ(q1, a) = ∅, δ(q1, b) = {q1}, δ(q2, a) = {q2}, δ(q2, b) = {q0}. Trong DFA thu được bằng subset construction (tính cả trạng thái chết ∅ nếu đạt được), tổng số trạng thái đạt được từ {q0} là bao nhiêu?",
+    "lua_chon": [
+      "A. 4",
+      "B. 5",
+      "C. 8",
+      "D. 6"
+    ],
+    "dap_an": "D",
+    "nguon": "chưa có đề thật; ngân hàng tự soạn aut-26 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có 0 câu Automata."
+  },
+  "nhan_dang": [
+    "Cho NFA và hỏi số trạng thái, số trạng thái nhận, hoặc ô của DFA tương đương.",
+    "Từ khóa: subset construction, 'đạt được từ {q0}', 'tính cả ∅'."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Ảnh chụp cả đám quân cờ sau mỗi nước",
+      "anh_xa": [
+        [
+          "một ảnh chụp: quân đứng ở đâu",
+          "một tập con = một trạng thái DFA"
+        ],
+        [
+          "đi thêm một chữ rồi chụp lại",
+          "một ô của bảng"
+        ],
+        [
+          "ảnh chưa ai có quân",
+          "tập ∅, trạng thái chết"
+        ],
+        [
+          "ảnh có quân ở đích",
+          "trạng thái nhận"
+        ]
+      ],
+      "het_dung": "Ảnh chụp là phép đếm lý thuyết; thực tế chỉ có ảnh nào chụp được mới là nút."
+    },
+    "truc_giac": "DFA không đoán đường: nó nhớ cả tập quân. Mỗi tập là một nút, ra nút mới thì thêm một hàng vào bảng.",
+    "cong_thuc": [
+      "\\delta_D(S,\\htmlClass{k-s}{a})=\\bigcup_{p\\in S}\\delta(p,\\htmlClass{k-s}{a})",
+      "S\\in F_D\\iff S\\cap \\htmlClass{k-acc}{F}\\neq\\emptyset",
+      "|Q_D|\\le 2^{|Q|}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Hàng đầu {q0}. Đọc a ra {q1,q2}, đọc b ra ∅. Hai tập mới vào hàng chờ.",
+      "tex": "A=\\{q_0\\}:\\ a\\to\\{q_1,q_2\\}=B,\\ b\\to\\emptyset=C",
+      "ky_hieu": {
+        "A,B,C": "tên gọi cho từng tập",
+        "∅": "tập rỗng"
+      }
+    },
+    {
+      "y": "Hàng B: hợp kết quả của q1 và q2 với từng chữ.",
+      "tex": "B:\\ a\\to\\emptyset\\cup\\{q_2\\}=D,\\ b\\to\\{q_1\\}\\cup\\{q_0\\}=E",
+      "ky_hieu": {
+        "∪": "hợp hai tập"
+      }
+    },
+    {
+      "y": "Hàng C = ∅ tự lặp (chết). Hàng D = {q2}: a về D, b về A.",
+      "tex": "C:\\ \\emptyset,\\emptyset;\\quad D:\\ a\\to D,\\ b\\to\\{q_0\\}=A",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Hàng E = {q0,q1}: a ra B, b ra {q1} = F. Hàng F: a ra ∅, b về F. Hết tập mới.",
+      "tex": "E:\\ B,\\ \\{q_1\\}=F;\\quad F:\\ C,\\ F",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Tập chứa q1 thì nhận: B, E, F. Đếm hàng: A đến F là 6 trạng thái.",
+      "tex": "S\\cap\\{q_1\\}\\neq\\emptyset\\Rightarrow B,E,F\\in F_D,\\ |Q_D|=6",
+      "ky_hieu": {
+        "F_D": "tập trạng thái nhận của DFA"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Bỏ ô ∅ vì 'không có cung': đếm A,B,D,E,F = 5 nút, khoanh B.",
+      "dung": "∅ là tập đạt được từ {q0} khi đọc b. Nó là nút chết, đếm đủ 6, khoanh D.",
+      "lech": "Thiếu 1 nút (∅).",
+      "mat_diem": "Đáp án lệch 1, khoanh B."
+    },
+    {
+      "sai": "Chỉ {q1} nhận vì F = {q1}: 1 trạng thái nhận.",
+      "dung": "Tập nào chứa q1 đều nhận: {q1,q2}, {q0,q1}, {q1} là 3 trạng thái nhận.",
+      "lech": "Dùng S = F thay vì S ∩ F ≠ ∅.",
+      "mat_diem": "Sai câu hỏi số trạng thái nhận."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "NFA N = ({q0,q1,q2},{0,1},δ,q0,{q2}): δ(q0,0)={q0,q1}, δ(q0,1)={q0}, δ(q1,0)=δ(q1,1)={q2}, δ(q2,·)=∅. Subset construction (chỉ tập đạt được): bao nhiêu trạng thái, bao nhiêu trạng thái nhận?",
+      "lua_chon": [
+        "A. 4 trạng thái, 2 nhận",
+        "B. 4 trạng thái, 1 nhận",
+        "C. 8 trạng thái, 4 nhận",
+        "D. 3 trạng thái, 1 nhận"
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "{q0} -0-> {q0,q1} -0-> {q0,q1,q2}; -1-> {q0,q2}.",
+        "Tập đạt được: {q0}, {q0,q1}, {q0,q1,q2}, {q0,q2}.",
+        "Chứa q2: hai tập cuối, nên 2 nhận."
+      ]
+    },
+    {
+      "de": "NFA N = ({q0,q1,q2},{0,1},δ,q0,{q1,q2}): δ(q0,0)={q0,q1}, δ(q0,1)={q0}, δ(q1,0)={q1,q2}, δ(q1,1)={q0}, δ(q2,0)={q2}, δ(q2,1)={q0}. Gọi s_sub là số nút DFA từ tập con, s_min là số nút DFA tối tiểu. (s_sub, s_min) là?",
+      "lua_chon": [
+        "A. (3, 3)",
+        "B. (4, 2)",
+        "C. (3, 2)",
+        "D. (2, 2)"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "Tập đạt được: {q0}, {q0,q1}, {q0,q1,q2}: 3 nút.",
+        "Hai tập sau đều nhận và cùng đi tới nhau theo 0, 1: gộp, còn 2."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "\\delta_D(S,a)=\\textstyle\\bigcup_{p\\in S}\\delta(p,a)",
+      "|Q_D|\\le 2^{|Q|}"
+    ],
+    "meo": [
+      "Lập bảng theo hàng chờ, dừng khi không còn tập mới.",
+      "2ⁿ chỉ là trần: đáp án đúng là số tập thật sự đạt được."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Lập bảng hàng chờ: mỗi hàng một tập, hai cột a, b. Dừng khi cột không ra tập mới, đếm số hàng (tính cả ∅).",
+      "lam": [
+        "{q0}: a→{q1,q2}, b→∅",
+        "{q1,q2}: a→{q2}, b→{q0,q1}",
+        "∅: a→∅, b→∅",
+        "... đủ 6 tập (có ∅), chọn D"
+      ],
+      "khi_sai": "Đề có ε thì phải đóng ε từng tập trước khi ghi."
+    },
+    {
+      "meo": "2ⁿ = 8 chỉ là trần. Đáp án thường nhỏ hơn: tập nào không bao giờ xuất hiện thì không đếm.",
+      "lam": [
+        "Tập nhận là tập có q1: {q1,q2}, {q0,q1}, {q1}",
+        "Các tập như {q1} đứng một mình không đạt được từ {q0}",
+        "Loại C (8) vì không đạt đủ 8 tập"
+      ],
+      "khi_sai": "Đề tính cả tập không đạt được thì lấy 2ⁿ."
+    }
+  ]
+}

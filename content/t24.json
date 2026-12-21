@@ -1,0 +1,194 @@
+{
+  "id": "t24",
+  "so": 24,
+  "ten": "Bổ đề bơm",
+  "phan": "Automata và ngôn ngữ hình thức",
+  "vi_tri": "chưa có đề thật (kế hoạch tuần 9)",
+  "so_lan": "0 câu / 3 đề",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 10: aⁿbⁿ, {uu}, m>n phải bơm i=0, 4 lượt đấu.",
+    "thieu": "Chỉ là điều kiện cần (ngôn ngữ không chính quy mà bơm được), palindrome, số nguyên tố, số chính phương."
+  },
+  "de": {
+    "text": "Để chứng minh L = {a^n b^n | n ≥ 0} không chính quy bằng Bổ đề Bơm với độ dài bơm p bất kỳ, cách chọn chuỗi w nào sau đây là HỢP LỆ và đảm bảo y chỉ gồm toàn ký tự 'a'?",
+    "lua_chon": [
+      "A. w = a^2 b^2",
+      "B. w = (ab)^p",
+      "C. w = a^p b^p",
+      "D. w = a^p b^(p+1)"
+    ],
+    "dap_an": "C",
+    "nguon": "Ngân hàng tự soạn aut-50 (chưa có đề thật)",
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã brute force p = 1..6: chỉ C hợp lệ. Lời giải ngân hàng nói i = 0 cũng ra khỏi L: đúng."
+  },
+  "nhan_dang": [
+    "Đề ghi 'Bổ đề bơm', 'không chính quy' hoặc 'chọn chuỗi w'",
+    "Ngôn ngữ phải so hai độ dài: aⁿbⁿ, uu, n², số nguyên tố",
+    "Hỏi chọn s hoặc chọn i để bơm ra khỏi L"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Tuyến tàu có p ga: đi quá p ga thì chắc chắn ghé lại một ga cũ",
+      "anh_xa": [
+        [
+          "ga",
+          "trạng thái của DFA"
+        ],
+        [
+          "p ga",
+          "p trạng thái"
+        ],
+        [
+          "đoạn đường vòng giữa hai lần ghé cùng ga",
+          "đoạn y"
+        ],
+        [
+          "đi vòng thêm i lần",
+          "bơm y^i"
+        ]
+      ],
+      "het_dung": "Ngoài đời tự chọn vòng. Ở bài thi địch chọn chỗ cắt, mình chỉ chọn s và i."
+    },
+    "truc_giac": "DFA chỉ có p trạng thái. Đọc từ p ký tự trở lên thì phải lặp một trạng thái, vòng lặp đó bơm bao nhiêu lần máy vẫn nhận.",
+    "cong_thuc": [
+      "L\\text{ chính quy}\\Rightarrow \\exists \\htmlClass{k-n}{p}\\ \\forall \\htmlClass{k-sym}{s}\\in L,|s|\\ge p:\\ s=xyz,\\ |xy|\\le p,\\ y\\ne\\varepsilon,\\ \\forall \\htmlClass{k-r}{i}\\ge 0:\\ xy^{i}z\\in L",
+      "\\text{Chứng minh không chính quy: đảo } \\exists\\leftrightarrow\\forall\\text{ thành 4 lượt đấu}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Địch chọn p. Lấy p = 3 cho dễ vẽ, p bất kỳ làm y hệt.",
+      "tex": "\\htmlClass{k-n}{p}=3",
+      "ky_hieu": {
+        "p": "độ dài bơm, địch chọn"
+      }
+    },
+    {
+      "y": "Mình chọn s = aᵖbᵖ. Thuộc L, dài 2p ≥ p.",
+      "tex": "\\htmlClass{k-sym}{s}=a^{p}b^{p}=aaabbb,\\ |s|=2p\\ge p",
+      "ky_hieu": {
+        "s": "chuỗi mình chọn trong L"
+      }
+    },
+    {
+      "y": "Địch cắt s = xyz, |xy| ≤ p. Có 6 cách cắt, y luôn toàn chữ a.",
+      "tex": "s=xyz,\\ |xy|\\le p\\Rightarrow \\htmlClass{k-q}{y}=a^{\\htmlClass{k-b}{k}},\\ 1\\le k\\le p",
+      "ky_hieu": {
+        "x": "khúc đầu",
+        "y": "khúc bơm, khác rỗng",
+        "z": "khúc cuối",
+        "k": "số chữ a trong y"
+      }
+    },
+    {
+      "y": "Mình bơm i = 2: thêm k chữ a, số b vẫn p.",
+      "tex": "xy^{\\htmlClass{k-r}{i}}z=a^{p+k}b^{p},\\ \\htmlClass{k-r}{i}=2",
+      "ky_hieu": {
+        "i": "số lần lặp y"
+      }
+    },
+    {
+      "y": "p + k > p nên số a ≠ số b. Cả 6 cách cắt đều thua.",
+      "tex": "p+k>p\\Rightarrow xy^{2}z\\notin L\\ \\Rightarrow\\ L\\text{ không chính quy}",
+      "ky_hieu": {
+        "∉": "không thuộc"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "L = {uu}, chọn s = a⁶ (p = 3). Địch lấy y = aa, bơm i tùy ý.",
+      "dung": "Chọn s = aaabaaab. y = aᵏ nằm nửa đầu, i = 2: aᵏ⁺³baaab ∉ L.",
+      "lech": "a⁶ bơm thành a⁸ = (a⁴)(a⁴) vẫn thuộc L.",
+      "mat_diem": "Chọn s toàn một chữ thì địch chọn y chẵn và thắng, mất cả câu."
+    },
+    {
+      "sai": "L = {aᵐbⁿ | m > n}, s = a⁴b³, bơm i = 2: a⁵b³.",
+      "dung": "Bơm i = 0: a³b³, m = n nên ∉ L.",
+      "lech": "a⁵b³ có 5 > 3, vẫn thuộc L.",
+      "mat_diem": "Dấu > phải bơm xuống, bơm lên không phá được."
+    },
+    {
+      "sai": "L = {cᵏaⁿbⁿ, k ≥ 1} ∪ a*b* bơm được với p = 1, vậy chính quy.",
+      "dung": "L ∩ ca*b* = {caⁿbⁿ} không chính quy, nên L không chính quy.",
+      "lech": "p = 1: w = cab, i = 0 → ab ∈ L, i = 2 → ccab ∈ L.",
+      "mat_diem": "Bổ đề bơm chỉ là điều kiện cần, không dùng để chứng minh chính quy."
+    },
+    {
+      "sai": "L = {a^q, q nguyên tố}, p = 4, s = a⁷, y = aaaa, bơm i = 2: a¹¹.",
+      "dung": "Cùng s, y: bơm i = q + 1 = 8 được a³⁵, 35 = 5·7 nên ∉ L.",
+      "lech": "11 là số nguyên tố nên i = 2 không phá được.",
+      "mat_diem": "Với số nguyên tố phải chọn i theo q, không phải i = 2."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "L = {a^q | q nguyên tố}. Chọn s = a^q (q nguyên tố, q ≥ p), y = aᵏ với 1 ≤ k ≤ p. Giá trị i nào LUÔN đưa xyⁱz ra khỏi L?",
+      "lua_chon": [
+        "A. i = 0",
+        "B. i = 2",
+        "C. i = q + 1",
+        "D. i = q"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "Độ dài sau bơm: q + (i−1)k.",
+        "i = q + 1: q + qk = q(1+k), mà 1+k ≥ 2 và q ≥ 2 nên là hợp số.",
+        "Phản ví dụ: i=2 với q=7, k=4 ra 11 (nguyên tố); i=0 với q=7, k=4 ra 3 (nguyên tố); i=q với q=5, k=2 ra 13 (nguyên tố)."
+      ]
+    },
+    {
+      "de": "Để chứng minh L = {a^(n²) | n ≥ 1} không chính quy, chọn w = a^(p²), bơm i = 2. Vì sao xy²z ∉ L?",
+      "lua_chon": [
+        "A. Vì p² < p² + k ≤ p² + p < (p+1)², độ dài nằm giữa hai số chính phương liên tiếp.",
+        "B. Vì p² + k luôn là số lẻ.",
+        "C. Vì p² + 2k không chia hết cho p.",
+        "D. Vì độ dài vượt 2p² nên vượt giới hạn của DFA."
+      ],
+      "dap_an": "A",
+      "nguon": "Ngân hàng tự soạn aut-53 (chưa có đề thật)",
+      "loi_giai": [
+        "|xy²z| = p² + k với 1 ≤ k ≤ p.",
+        "p² < p² + k ≤ p² + p < p² + 2p + 1 = (p+1)².",
+        "B sai: p=3, k=1 ra 10 chẵn. C sai công thức (độ dài là p²+k, không phải p²+2k). D sai: p²+k ≤ 2p²."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "a^nb^n:\\ s=a^pb^p,\\ i=2\\ (\\text{hoặc }0)",
+      "a^mb^n\\ (m>n):\\ s=a^{p+1}b^p,\\ \\mathbf{i=0}",
+      "uu:\\ s=a^pba^pb,\\ i=2\\qquad \\text{palindrome}:\\ s=0^p10^p,\\ i=2",
+      "a^{n^2}:\\ s=a^{p^2},\\ i=2\\qquad a^q\\ (q\\text{ nguyên tố}):\\ s=a^q,\\ i=q+1",
+      "a^mb^n\\ (m\\ne n):\\ s=a^pb^{p+p!},\\ i=1+p!/k"
+    ],
+    "meo": [
+      "Chọn s xong, hỏi: y chắc chắn gồm chữ gì? Từ đó chọn i lên hoặc xuống.",
+      "Muốn chứng minh chính quy thì không dùng bổ đề bơm: dựng DFA hoặc regex.",
+      "Mẹo tà đạo: dấu > hoặc < giữa hai độ dài thì bơm i = 0. Sai khi dấu là ≠ (cần i = 1 + p!/k)."
+    ]
+  },
+  "nguon_sach": "Linz, An Introduction to Formal Languages and Automata, Ch 4 §4.3 (định lý 4.8, ví dụ 4.7–4.8); Sipser, Introduction to the Theory of Computation, §1.4 (Bổ đề bơm); đề bank aut-50..56 tự soạn.",
+  "ta_dao": [
+    {
+      "meo": "Kiểm 3 điều với từng w: có thuộc L không, p chữ đầu có toàn a không, có phụ thuộc p không.",
+      "lam": [
+        "a²b² không chứa p (cố định), loại A",
+        "(ab)^p: p chữ đầu có b, y không toàn a, loại B",
+        "a^p b^(p+1) không thuộc L (a ≠ b), loại D. Chọn C"
+      ],
+      "khi_sai": "Ngôn ngữ có hai tham số thì chọn w theo ngôn ngữ đó, không theo mẫu."
+    },
+    {
+      "meo": "Bài nguyên tố: s = a^q, bơm i = q + 1 thì độ dài q + q·k = q(1 + k), luôn là hợp số.",
+      "lam": [
+        "Thử q = 7: i = 0 cho 7 − 2 = 5 (nguyên tố), loại A",
+        "i = 2 cho 7 + 4 = 11 (nguyên tố), loại B",
+        "i = q + 1 cho 7(1 + k), 1 + k ≥ 2, luôn hợp số. Chọn C"
+      ],
+      "khi_sai": "Chọn q nhỏ để thử, nhớ k ≤ p ≤ q."
+    }
+  ]
+}

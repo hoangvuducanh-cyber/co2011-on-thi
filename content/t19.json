@@ -1,0 +1,183 @@
+{
+  "id": "t19",
+  "so": 19,
+  "ten": "Ổn định điểm cân bằng: |f′(x*)| < 1 và mạng nhện",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "chưa có đề thật (kế hoạch tuần 12: equilibria & stability)",
+  "so_lan": "0 câu / 3 đề thật",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 02 giảng ổn định khi |r| < 1 cho aₙ₊₁ = r·aₙ + b; video 04 nhắc |f′| = |2 − r| cho logistic.",
+    "thieu": "Chưa có phi tuyến tổng quát f(x), tiếp tuyến tại x*, trường hợp |f′| = 1, mạng nhện từng bước."
+  },
+  "de": {
+    "text": "Cho phương trình sai phân xₙ₊₁ = (xₙ² + 2)/3. Phát biểu nào sau đây về các điểm cân bằng là đúng?",
+    "lua_chon": [
+      "A. Cả x = 1 và x = 2 đều ổn định.",
+      "B. x = 1 ổn định, x = 2 không ổn định.",
+      "C. x = 2 ổn định, x = 1 không ổn định.",
+      "D. Cả hai điểm đều không ổn định."
+    ],
+    "dap_an": "B",
+    "nguon": "chưa có đề thật; dạng kinh điển Elaydi Ch. 1 (định lý ổn định điểm cố định), số liệu tự đặt",
+    "ghi_chu": "Không trích bài số nào của sách; hàm f(x) = (x² + 2)/3 do người soạn chọn để có hai điểm cố định 1 và 2."
+  },
+  "nhan_dang": [
+    "Hàm phi tuyến xₙ₊₁ = f(xₙ) và hỏi điểm cân bằng nào ổn định.",
+    "Có hai điểm cân bằng trở lên: phải kiểm từng điểm, mỗi điểm một kết luận."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Viên bi đặt gần đáy thung lũng hoặc gần đỉnh đồi.",
+      "anh_xa": [
+        [
+          "đáy thung lũng",
+          "x* có |f′| < 1: lệch ra rồi bị kéo về"
+        ],
+        [
+          "đỉnh đồi",
+          "x* có |f′| > 1: lệch chút là rơi xa"
+        ],
+        [
+          "độ dốc lòng thung",
+          "|f′|: càng nhỏ, độ lệch co càng nhanh"
+        ]
+      ],
+      "het_dung": "Bi lăn một chiều; xₙ có thể nhảy qua lại hai bên x* khi f′ âm."
+    },
+    "truc_giac": "Gần x*, đồ thị f gần như thẳng với độ dốc f′. Mỗi kỳ độ lệch bị nhân với f′. Co lại khi |f′| < 1, giãn ra khi |f′| > 1.",
+    "cong_thuc": [
+      "\\htmlClass{k-xs}{x^*}=f(x^*)",
+      "e_{n+1}\\approx f'(x^*)\\,e_n,\\qquad |f'(x^*)|<1\\Rightarrow\\text{ổn định}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Điểm cân bằng: xₙ₊₁ = xₙ = x*. Giải x* = (x*² + 2)/3.",
+      "tex": "\\htmlClass{k-xs}{x^*}=\\frac{(x^*)^2+2}{3}\\;\\Rightarrow\\;(x^*)^2-3x^*+2=0\\;\\Rightarrow\\;x^*=1,\\;2",
+      "ky_hieu": {
+        "x*": "điểm cân bằng"
+      }
+    },
+    {
+      "y": "Đạo hàm f: độ dốc đồ thị tại mỗi điểm.",
+      "tex": "f(x)=\\frac{x^2+2}{3}\\;\\Rightarrow\\;f'(x)=\\frac{2x}{3}",
+      "ky_hieu": {
+        "f": "hàm xₙ₊₁ = f(xₙ)",
+        "f′": "độ dốc của f"
+      }
+    },
+    {
+      "y": "Thế từng điểm vào |f′|: x=1 dốc thoải, x=2 dốc đứng.",
+      "tex": "|f'(1)|=\\tfrac23<1,\\qquad |f'(2)|=\\tfrac43>1",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Vì sao: độ lệch mỗi kỳ nhân f′. Thả bi ở 1,5: bị kéo về 1.",
+      "tex": "e_{n+1}\\approx f'(x^*)\\cdot e_n\\;\\Rightarrow\\;e_n\\approx\\big(\\tfrac23\\big)^n e_0\\to0",
+      "ky_hieu": {
+        "e": "độ lệch xₙ − x*"
+      }
+    },
+    {
+      "y": "Thả bi ở 2,1: bị đẩy ra xa 2. Vậy 1 ổn định, 2 không. Chọn B.",
+      "tex": "e_n\\approx\\big(\\tfrac43\\big)^n e_0\\to\\infty",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Thế x = 2: (4 + 2)/3 = 2, đúng, nên 2 ổn định.",
+      "dung": "Thế chỉ chứng tỏ 2 là cân bằng. Ổn định cần |f′(2)| = 4/3 < 1: sai, nên 2 không ổn định.",
+      "lech": "Nhầm 'là điểm cân bằng' với 'ổn định'.",
+      "mat_diem": "Chọn A: kiểm một điều kiện, bỏ điều kiện thứ hai."
+    },
+    {
+      "sai": "f(x) = −1,5x + 2,5, x* = 1: f′ = −1,5 < 1 nên ổn định.",
+      "dung": "Lấy trị tuyệt đối: |−1,5| = 1,5 > 1. Dãy 1,1; 0,85; 1,225; 0,66; 1,51 văng ra, xoay quanh 1.",
+      "lech": "Quên trị tuyệt đối trên f′.",
+      "mat_diem": "Kết luận ngược cho mọi điểm có f′ < −1."
+    },
+    {
+      "sai": "f(x) = x + x², x* = 0, |f′(0)| = 1 nên kết luận ổn định (hoặc không).",
+      "dung": "|f′| = 1 là biên, chưa kết luận. x₀ = 0,1 → 0,11 → 0,1221 rời đi; x₀ = −0,1 → −0,09 về 0.",
+      "lech": "Test đạo hàm không phán được khi |f′| = 1.",
+      "mat_diem": "Chọn bừa một phía, mất điểm khi đề cố tình đặt |f′| = 1."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Cho xₙ₊₁ = 2xₙ − xₙ². Điểm cân bằng nào ổn định?",
+      "lua_chon": [
+        "A. Chỉ x = 0.",
+        "B. Chỉ x = 1.",
+        "C. Cả x = 0 và x = 1.",
+        "D. Không điểm nào."
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "x = 2x − x² ⇒ x² − x = 0 ⇒ x = 0 hoặc 1.",
+        "f′(x) = 2 − 2x.",
+        "|f′(0)| = 2 > 1: không ổn định; |f′(1)| = 0 < 1: ổn định.",
+        "Chọn B."
+      ]
+    },
+    {
+      "de": "Cho xₙ₊₁ = xₙ³. Điểm cân bằng nào ổn định?",
+      "lua_chon": [
+        "A. Chỉ x = 0.",
+        "B. Chỉ x = 1.",
+        "C. x = 0 và x = 1.",
+        "D. Cả ba điểm 0, 1, −1."
+      ],
+      "dap_an": "A",
+      "loi_giai": [
+        "x = x³ ⇒ x(x² − 1) = 0 ⇒ x = 0, 1, −1.",
+        "f′(x) = 3x².",
+        "|f′(0)| = 0 < 1; |f′(±1)| = 3 > 1.",
+        "Chọn A."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "x^*=f(x^*)",
+      "|f'(x^*)|<1\\Rightarrow\\text{ổn định};\\quad |f'(x^*)|>1\\Rightarrow\\text{không}",
+      "|f'(x^*)|=1:\\ \\text{chưa kết luận}"
+    ],
+    "meo": [
+      "Tuyến tính aₙ₊₁ = r·aₙ + b có f′ = r: quay về |r| < 1 của video 02.",
+      "Mẹo tà đạo: thả thử một điểm đầu; sai khi điểm đầu ở xa x*, bị hút sang điểm cân bằng khác."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Tính |f'(x*)| tại từng điểm: nhỏ hơn 1 thì ổn định, lớn hơn 1 thì không.",
+      "lam": [
+        "f(x) = (x² + 2)/3, f'(x) = 2x/3",
+        "x = 1: 2/3 < 1 ổn định; x = 2: 4/3 > 1 không ổn định, chọn B",
+        "Biến thể 2x − x²: f' = 2 − 2x, f'(0) = 2, f'(1) = 0, chọn B"
+      ],
+      "khi_sai": "|f'| = 1 đúng thì không kết luận được, phải vẽ mạng nhện."
+    },
+    {
+      "meo": "Thả thử điểm đầu cách điểm cân bằng một chút, bấm = vài lần xem dãy về hay đi xa.",
+      "lam": [
+        "Bắt đầu 1,5 (gần 1): dãy giảm về 1",
+        "Bắt đầu 2,05 (gần 2): dãy tăng ra xa 2",
+        "Điểm cân bằng nào hút thì ổn định"
+      ],
+      "khi_sai": "Điểm đầu quá xa thì bị hút sang điểm cân bằng khác."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "Nhập 1.5 rồi =; sau đó nhập ( Ans² + 2 ) ÷ 3 rồi bấm = liên tục (Ans² là phím x²)",
+      "Màn hình: 1.4167, 1.3356, 1.2613 ... tiến về 1 (ổn định)",
+      "Làm lại từ 2.05: 2.0675, 2.0915, 2.1248 ... tăng, rời xa 2 (không ổn định)"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "t22",
+  "so": 22,
+  "ten": "Regex và NFA (hai chiều, khử trạng thái)",
+  "phan": "Automata và ngôn ngữ hình thức",
+  "vi_tri": "câu Automata (tuần S8)",
+  "so_lan": "0 câu trong 3 đề thật; kế hoạch giảng dạy có MCQ Automata",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 11: regex sang NFA kiểu Thompson, (a|b)b* ra 10 nút.",
+    "thieu": "Thiếu: NFA sang regex (khử trạng thái), đại số ∅ và ε, so sánh tương đương bằng chuỗi thử."
+  },
+  "de": {
+    "text": "Cho DFA M = ({q0, q1, q2}, {a, b}, δ, q0, {q2}) với: δ(q0, a) = q1, δ(q0, b) = q0; δ(q1, a) = q2, δ(q1, b) = q0; δ(q2, a) = q2, δ(q2, b) = q2. Khi khử trạng thái q1 trước rồi giải vòng lặp tại q0 để lấy biểu thức chính quy chính xác của L(M) (phân tách tại lần xuất hiện 'aa' đầu tiên), ta thu được biểu thức nào?",
+    "lua_chon": [
+      "A. (b + ab)*aa(a + b)*",
+      "B. (b + ba)*aa(a + b)*",
+      "C. b*aa(a + b)*",
+      "D. (b + ab)*aa"
+    ],
+    "dap_an": "A",
+    "nguon": "chưa có đề thật; ngân hàng tự soạn aut-21 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có 0 câu Automata."
+  },
+  "nhan_dang": [
+    "Cho automata, hỏi biểu thức chính quy; hoặc cho hai regex, hỏi cặp nào KHÔNG tương đương.",
+    "Từ khóa: khử trạng thái, ∅*, R·ε, 'tương đương'."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Rút gọn sơ đồ đường đi: bỏ một ga, nối thẳng hai ga hai bên",
+      "anh_xa": [
+        [
+          "bỏ ga q1",
+          "xóa trạng thái q1"
+        ],
+        [
+          "đường vào ga rồi đường ra ga",
+          "hai nhãn nối nhau: a rồi a = aa"
+        ],
+        [
+          "vòng quay lại ga cũ",
+          "vòng lặp * hoặc đường b+ab"
+        ],
+        [
+          "ga đầu S, ga cuối T",
+          "trạng thái đầu và cuối mới"
+        ]
+      ],
+      "het_dung": "Bỏ ga thật làm mất đường; ở đây đường nối thay thế giữ đủ mọi chuỗi."
+    },
+    "truc_giac": "Xóa từng nút. Mỗi cặp (vào, ra) đi qua nút đó thành một cung mới: nhãn vào, vòng lặp*, nhãn ra.",
+    "cong_thuc": [
+      "\\htmlClass{k-s}{R_{pq}}\\leftarrow R_{pq}+R_{pk}\\,R_{kk}^{*}\\,R_{kq}",
+      "R\\varepsilon=R,\\quad R\\emptyset=\\emptyset,\\quad \\emptyset^{*}=\\varepsilon"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Thêm S đầu mới và T cuối mới, nối bằng ε. Đổi 'a,b' thành a+b.",
+      "tex": "S\\xrightarrow{\\varepsilon}q_0,\\ q_2\\xrightarrow{\\varepsilon}T",
+      "ky_hieu": {
+        "S,T": "nút đầu, nút cuối mới",
+        "ε": "chuỗi rỗng",
+        "→": "cung nhãn chữ"
+      }
+    },
+    {
+      "y": "Xóa q1: đường q0→q1→q2 thành aa, đường q0→q1→q0 thành ab cộng vòng b.",
+      "tex": "q_0\\to q_2:\\ aa;\\quad q_0\\circlearrowleft:\\ b+ab",
+      "ky_hieu": {
+        "+": "hoặc, hợp hai nhãn"
+      }
+    },
+    {
+      "y": "Xóa q2: vào bằng aa, lặp (a+b)*, ra bằng ε.",
+      "tex": "q_0\\to T:\\ aa(a+b)^*\\varepsilon=aa(a+b)^*",
+      "ky_hieu": {
+        "*": "lặp 0 lần trở lên"
+      }
+    },
+    {
+      "y": "Xóa q0: S vào ε, vòng (b+ab)*, ra aa(a+b)*. Còn một cung S→T.",
+      "tex": "L(M)=(b+ab)^*\\,aa\\,(a+b)^*",
+      "ky_hieu": {
+        "L(M)": "ngôn ngữ DFA nhận"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Khi xóa q1 chỉ viết q0→q2 = aa, bỏ ab: biểu thức b*aa(a+b)*. Chuỗi abaa bị loại.",
+      "dung": "Vòng q0 là b+ab. Biểu thức (b+ab)*aa(a+b)* nhận abaa (q0→q1→q0→q1→q2).",
+      "lech": "Mất đường q0→q1→q0 (ab).",
+      "mat_diem": "Khoanh C thay vì A."
+    },
+    {
+      "sai": "Coi R·∅ = R: (a+b)∅ = a+b nên nhận chuỗi a.",
+      "dung": "R·∅ = ∅, đường qua ∅ biến mất; (a+b)∅ nhận 0 chuỗi. R·ε mới bằng R.",
+      "lech": "Nhầm ∅ (không có chuỗi) với ε (chuỗi rỗng).",
+      "mat_diem": "Chọn sai câu đồng nhất thức."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Cặp biểu thức chính quy nào KHÔNG tương đương trên Σ = {0, 1}?",
+      "lua_chon": [
+        "A. (0*1)* và ε + (0 + 1)*1",
+        "B. (0 + 1)*0(0 + 1)* và 1*0(0 + 1)*",
+        "C. (01)*0 và 0(10)*",
+        "D. (0*1*)* và 0*1*"
+      ],
+      "dap_an": "D",
+      "loi_giai": [
+        "Thử chuỗi 10: (0*1*)* nhận (1 rồi 0), 0*1* không.",
+        "A, B, C đều trùng ngôn ngữ."
+      ]
+    },
+    {
+      "de": "Đồng nhất thức nào sau đây SAI (∅ rỗng, ε chuỗi rỗng)?",
+      "lua_chon": [
+        "A. ∅* = ε",
+        "B. R·∅ = ∅",
+        "C. R + ∅ = R",
+        "D. R·ε = ε"
+      ],
+      "dap_an": "D",
+      "loi_giai": [
+        "R·ε = R vì nối thêm chuỗi rỗng không đổi.",
+        "Thử R = a: aε = a, khác ε."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "R\\varepsilon=R,\\ R\\emptyset=\\emptyset,\\ \\emptyset^{*}=\\varepsilon",
+      "\\text{Thompson: ký tự }2,\\ |,*\\ +2,\\ \\text{nối }+0\\text{ nút}"
+    ],
+    "meo": [
+      "Hai regex: thử ε, 0, 1, 01, 10, 11 để tìm chuỗi phân biệt.",
+      "Thompson (a|b)b*: 6 + 4 = 10 nút, nối không thêm nút."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Thử hai chuỗi ngắn qua DFA rồi qua từng đáp án: 'abaa' (loại B, C) và 'aab' (loại D).",
+      "lam": [
+        "DFA: abaa → q1, q0, q1, q2, nhận. aab → q1, q2, q2, nhận",
+        "B, C không sinh được abaa (không có đường mở đầu bằng a rồi b). Loại",
+        "D kết thúc đúng aa, không sinh được aab. Loại. Còn A"
+      ],
+      "khi_sai": "Hai đáp án sát nhau thì thử chuỗi dài hơn."
+    },
+    {
+      "meo": "Hai regex có tương đương không: thử ε, 0, 1, 01, 10, 11, tìm một chuỗi một bên nhận một bên không.",
+      "lam": [
+        "(0*1*)* nhận 10 (đọc 1 rồi 0 theo hai vòng)",
+        "0*1* không nhận 10 (0 không đứng sau 1)",
+        "Hai biểu thức không tương đương, chọn D của biến thể"
+      ],
+      "khi_sai": "Nếu thử hết chuỗi ngắn đều khớp thì chưa chắc tương đương."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "t14",
+  "so": 14,
+  "ten": "Sai phân bậc cao: đa thức đặc trưng và nghiệm trội",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "chưa có đề thật (quiz câu 7)",
+  "so_lan": "0 câu / 3 đề thật; quiz 1/15 câu",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 01-03 chỉ giảng bậc 1: aₙ₊₁ = r·aₙ + b.",
+    "thieu": "Chưa có sai phân bậc 2-3, ma trận bạn đồng hành, đa thức đặc trưng, nghiệm trội."
+  },
+  "de": {
+    "text": "Xét phương trình sai phân tuyến tính thuần nhất bậc ba: xₙ₊₃ = 2xₙ₊₂ + xₙ₊₁ − 2xₙ. Thiết lập véc-tơ trạng thái Xₙ = (xₙ₊₂, xₙ₊₁, xₙ)ᵀ và chuyển về hệ Xₙ₊₁ = C·Xₙ, thì đa thức đặc trưng của ma trận bạn đồng hành C có dạng P(λ) = λ³ − 2λ² − λ + 2. Về mặt dài hạn, thành phần hàm mũ nào sẽ \"thống trị\" (chi phối) tốc độ tăng trưởng của chuỗi xₙ?",
+    "lua_chon": [
+      "A. 1ⁿ (hằng số)",
+      "B. (−1)ⁿ",
+      "C. (−2)ⁿ",
+      "D. 2ⁿ"
+    ],
+    "dap_an": "D",
+    "nguon": "quiz 15 câu, câu 7 (chưa có đề thật)",
+    "ghi_chu": "File quiz không có key; D là kết quả tự giải: P(λ) = (λ−2)(λ−1)(λ+1)."
+  },
+  "nhan_dang": [
+    "Phương trình có xₙ₊₃, xₙ₊₂, xₙ₊₁: nhiều kỳ trước cùng quyết định kỳ sau.",
+    "Hỏi 'dài hạn', 'thống trị', 'chi phối': đáp án nằm ở nghiệm có |λ| lớn nhất của P."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Ba tài khoản ngân hàng cộng lại thành số dư xₙ; mỗi tài khoản nhân số dư lên theo hệ số riêng mỗi kỳ.",
+      "anh_xa": [
+        [
+          "tài khoản nhân đôi mỗi kỳ",
+          "nghiệm λ = 2, thành phần 2ⁿ"
+        ],
+        [
+          "tài khoản đứng yên",
+          "nghiệm λ = 1, thành phần 1ⁿ"
+        ],
+        [
+          "tài khoản đổi có thành nợ, nợ thành có",
+          "nghiệm λ = −1, thành phần (−1)ⁿ"
+        ],
+        [
+          "tài khoản to nhất sau nhiều kỳ",
+          "nghiệm có |λ| lớn nhất"
+        ]
+      ],
+      "het_dung": "Tài khoản thật không đổi dấu mỗi kỳ; nghiệm âm thì có."
+    },
+    "truc_giac": "Mỗi nghiệm λ là một hệ số kéo giãn: sau n kỳ phần của nó nhân |λ|ⁿ. Hệ số lớn nhất kéo xa nhất, các phần còn lại thành bụi.",
+    "cong_thuc": [
+      "x_{n+3}=2x_{n+2}+x_{n+1}-2x_n\\;\\Rightarrow\\;P(\\lambda)=\\lambda^3-2\\lambda^2-\\lambda+2",
+      "x_n=A\\,\\htmlClass{k-r}{2^n}+B\\cdot 1^n+C\\,(-1)^n"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Thay xₙ = λⁿ vào phương trình rồi chia λⁿ. Mỗi xₙ₊ₖ thành λᵏ.",
+      "tex": "x_{n+3}=2x_{n+2}+x_{n+1}-2x_n\\;\\Rightarrow\\;\\htmlClass{k-r}{\\lambda}^3=2\\lambda^2+\\lambda-2",
+      "ky_hieu": {
+        "x_n": "số hạng ở kỳ n",
+        "n": "chỉ số kỳ",
+        "λ": "hệ số nhân mỗi kỳ"
+      }
+    },
+    {
+      "y": "Chuyển vế, nhóm hạng tử: λ²(λ−2) − (λ−2).",
+      "tex": "P(\\lambda)=\\lambda^2(\\lambda-2)-(\\lambda-2)=(\\lambda-2)(\\lambda-1)(\\lambda+1)",
+      "ky_hieu": {
+        "P": "đa thức đặc trưng"
+      }
+    },
+    {
+      "y": "Ba nghiệm 2, 1, −1 cho ba phần. xₙ là tổng ba phần đó.",
+      "tex": "x_n=A\\cdot\\htmlClass{k-r}{2^n}+B\\cdot 1^n+C\\cdot(-1)^n",
+      "ky_hieu": {
+        "A, B, C": "hằng số từ x₀, x₁, x₂"
+      }
+    },
+    {
+      "y": "So độ lớn: 2 lớn hơn 1 và 1. Chỉ phần 2ⁿ còn lớn lên.",
+      "tex": "|2|>|1|=|-1|\\;\\Rightarrow\\;x_n\\approx A\\cdot\\htmlClass{k-r}{2^n}",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Thử số: x₀=1, x₁=0, x₂=4 cho tỉ số kỳ sau/kỳ trước tiến về 2. Chọn D.",
+      "tex": "\\frac{x_{n+1}}{x_n}:\\;1{,}5;\\;2{,}7;\\;1{,}9;\\;2{,}1;\\;2{,}0\\;\\to\\;\\htmlClass{k-r}{2}",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "x_{n+3} = 7x_{n+1} − 6x_n: 'hệ số lớn nhất là 7 nên trội là 7ⁿ'.",
+      "dung": "P(λ) = λ³ − 7λ + 6 = (λ−1)(λ−2)(λ+3): nghiệm trội là −3, thành phần (−3)ⁿ.",
+      "lech": "Hệ số của phương trình không phải nghiệm của P.",
+      "mat_diem": "Đề gốc có hệ số 2 trùng nghiệm 2, đoán trúng; đổi số là trượt."
+    },
+    {
+      "sai": "x_{n+2} = x_{n+1} + 2xₙ viết P(λ) = λ² + λ − 2, nghiệm 1 và −2, trội −2.",
+      "dung": "Chuyển vế đổi dấu: P(λ) = λ² − λ − 2 = (λ−2)(λ+1), trội 2.",
+      "lech": "Quên đổi dấu hệ số khi chuyển vế sang P.",
+      "mat_diem": "Chọn nghiệm trội mang dấu sai, ví dụ (−2)ⁿ thay vì 2ⁿ."
+    },
+    {
+      "sai": "x_{n+2} = −2x_{n+1} + 15xₙ: nghiệm 3 và −5, lấy 3 vì 3 > −5.",
+      "dung": "So |3| với |−5|: trội là −5, xₙ ≈ (−5)ⁿ, đổi dấu mỗi kỳ.",
+      "lech": "So giá trị thay vì so độ lớn.",
+      "mat_diem": "Hiểu sai dấu dao động; chọn nhầm hướng tăng."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Cho xₙ₊₃ = 7xₙ₊₁ − 6xₙ. Thành phần hàm mũ nào chi phối xₙ về dài hạn?",
+      "lua_chon": [
+        "A. 2ⁿ",
+        "B. 1ⁿ",
+        "C. (−3)ⁿ",
+        "D. 7ⁿ"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "P(λ) = λ³ − 7λ + 6.",
+        "P(1) = 0 nên chia (λ−1) được λ² + λ − 6 = (λ−2)(λ+3).",
+        "Nghiệm 1, 2, −3; |−3| lớn nhất.",
+        "Chọn C."
+      ]
+    },
+    {
+      "de": "Phương trình xₙ₊₃ = 2xₙ₊₂ − xₙ có đa thức đặc trưng nào?",
+      "lua_chon": [
+        "A. λ³ − 2λ² − 1",
+        "B. λ³ − 2λ² + 1",
+        "C. λ³ + 2λ² − 1",
+        "D. λ³ − 2λ + 1"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "Thay xₙ = λⁿ: λ³ = 2λ² − 1.",
+        "Chuyển hết sang trái: λ³ − 2λ² + 1 = 0.",
+        "Chọn B."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "x_{n+k}=c_1x_{n+k-1}+\\dots+c_kx_n\\;\\Rightarrow\\;\\lambda^k=c_1\\lambda^{k-1}+\\dots+c_k",
+      "\\text{trội}=\\text{nghiệm có }|\\lambda|\\text{ lớn nhất}"
+    ],
+    "meo": [
+      "Thử λ = ±1, ±2 vào P trước: nghiệm nguyên chia hết hệ số tự do.",
+      "Mẹo tà đạo: lấy hệ số lớn nhất của đề; sai khi hệ số khác nghiệm (ví dụ 7 và −3)."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Thử nghiệm bằng đáp án: thế từng λ (±1, ±2, ...) vào P, λ nào ra 0 thì là nghiệm, trội là λ có |λ| lớn nhất.",
+      "lam": [
+        "P(2) = 8 − 8 − 2 + 2 = 0, nghiệm",
+        "P(−2) = −8 − 8 + 2 + 2 = −12, không phải nghiệm, loại C",
+        "Nghiệm 2, 1, −1, trội 2ⁿ, chọn D"
+      ],
+      "khi_sai": "Nghiệm không nguyên (thử vào đáp án sẽ không ra 0) thì dùng máy giải bậc 3."
+    },
+    {
+      "meo": "Biến thể x_{n+3} = 7x_{n+1} − 6x_n: P(λ) = λ³ − 7λ + 6. Thử các đáp án có sẵn.",
+      "lam": [
+        "P(7) = 343 − 49 + 6 ≠ 0, loại 7ⁿ",
+        "P(−3) = −27 + 21 + 6 = 0; P(2) = 0; P(1) = 0",
+        "Nghiệm 2, 1, −3: |−3| lớn nhất, trội (−3)ⁿ, chọn C"
+      ],
+      "khi_sai": "Đừng chọn hệ số lớn nhất của đề (7): hệ số khác nghiệm."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU A (Phương trình/Hàm), chọn bậc 3 (a x³ + b x² + c x + d = 0)",
+      "Nhập a = 1, b = -2, c = -1, d = 2, bấm = → ba nghiệm 2, 1, -1 (bấm = hoặc phím mũi tên để xem từng nghiệm)",
+      "Biến thể: a = 1, b = 0, c = -7, d = 6 → nghiệm -3, 1, 2",
+      "Nghiệm trội là nghiệm có giá trị tuyệt đối lớn nhất"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

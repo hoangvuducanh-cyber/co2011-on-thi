@@ -1,0 +1,180 @@
+{
+  "id": "t12",
+  "so": 12,
+  "ten": "Trả góp: khoản trả hàng tháng và kỳ cuối",
+  "phan": "Hệ động lực rời rạc",
+  "vi_tri": "quiz câu 5 và 11",
+  "so_lan": "0 câu thật; quiz 2 / 15 câu",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Video 03 có rút đều từ tài khoản (HK233 câu 7) nhưng không làm bài vay.",
+    "thieu": "Cả dạng vay: tìm khoản trả p từ a_n = 0, chia lãi/gốc, khoản trả kỳ cuối."
+  },
+  "de": {
+    "text": "Tìm khoản hoàn trả hàng tháng cho khoản vay $500 với lãi suất 24%/năm (monthly compounded) trong vòng 18 tháng.",
+    "lua_chon": [
+      "A. Phương án khác",
+      "B. $35,32",
+      "C. $42,3",
+      "D. $33,35"
+    ],
+    "dap_an": "D",
+    "nguon": "chưa có đề thật; quiz 15 câu, câu 5 (key tự giải; thứ tự a–d của quiz đổi thành A–D)",
+    "ghi_chu": "Quiz không kèm key. Tự tính p = 33,351, khớp D. Câu 11 của quiz (khoản trả tháng cuối) có xung đột, xem biến thể 1."
+  },
+  "nhan_dang": [
+    "Đề cho khoản vay, lãi năm gộp tháng, số tháng, hỏi khoản trả đều mỗi tháng.",
+    "Nợ cuối kỳ phải về 0: a_n = 0."
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Bể nước rò: mỗi tháng nước phình thêm 2%, bạn múc ra p để bể cạn đúng sau 18 tháng",
+      "anh_xa": [
+        [
+          "nước trong bể",
+          "nợ còn lại a_n"
+        ],
+        [
+          "phình 2%",
+          "lãi, r = 1,02"
+        ],
+        [
+          "múc ra p",
+          "khoản trả mỗi tháng"
+        ]
+      ],
+      "het_dung": "Bể thật có đáy cố định, còn nợ có thể âm nếu trả thừa."
+    },
+    "truc_giac": "Trần x* = 50p. Khoảng cách từ nợ tới trần nhân 1,02 mỗi tháng và phải chạm đúng trần ở tháng 18.",
+    "cong_thuc": [
+      "a_{n+1}=\\htmlClass{k-r}{r}\\,a_n-\\htmlClass{k-b}{p}",
+      "p=\\frac{a_0\\,i}{1-(1+i)^{-n}}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Lãi 24%/12 = 2% mỗi tháng, nợ nhân r = 1,02 rồi trừ khoản trả p.",
+      "tex": "a_{n+1}=\\htmlClass{k-r}{r}\\,a_n-\\htmlClass{k-b}{p},\\quad r=1{,}02,\\ a_0=500",
+      "ky_hieu": {
+        "r": "hệ số nhân mỗi tháng",
+        "a_n": "nợ còn lại sau n tháng",
+        "p": "khoản trả mỗi tháng"
+      }
+    },
+    {
+      "y": "Điểm cân bằng x* = p/(r − 1). Khoảng cách tới x* nhân r mỗi tháng.",
+      "tex": "\\htmlClass{k-xs}{x^*}=\\frac{p}{r-1}=50p,\\quad a_n=x^*-r^n(x^*-a_0)",
+      "ky_hieu": {
+        "x^*": "điểm cân bằng"
+      }
+    },
+    {
+      "y": "Hết nợ sau 18 tháng: a_18 = 0, tức là khoảng cách chạm trần.",
+      "tex": "0=50p-1{,}02^{18}\\,(50p-500)",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Giải p.",
+      "tex": "p=\\frac{500\\cdot0{,}02}{1-1{,}02^{-18}}=33{,}35",
+      "ky_hieu": {}
+    },
+    {
+      "y": "Chia khoản trả: tháng 1 trả lãi 10$, phần còn lại giảm gốc.",
+      "tex": "\\text{lãi}=0{,}02\\cdot500=10,\\quad\\text{gốc}=33{,}35-10=23{,}35",
+      "ky_hieu": {}
+    }
+  ],
+  "bay": [
+    {
+      "sai": "Lãi 24% mỗi tháng (r = 1,24): p = 122,55.",
+      "dung": "Lãi tháng = 24%/12 = 2%: p = 33,35.",
+      "lech": "24% là lãi cả năm.",
+      "mat_diem": "Kết quả gấp 3,7 lần, không có phương án khớp."
+    },
+    {
+      "sai": "Lãi đơn rồi chia đều: (500 + 500·0,02·18)/18 = 37,78.",
+      "dung": "Lãi tính trên nợ còn lại mỗi tháng: p = 33,35.",
+      "lech": "Nợ giảm dần nên lãi giảm dần.",
+      "mat_diem": "Chọn phương án gần 35 (B) thay vì D."
+    },
+    {
+      "sai": "Khoản trả kỳ cuối lấy luôn số dư 39,09 (vay 1000, 2%/tháng, trả 50).",
+      "dung": "Số dư 39,09 còn chịu lãi tháng cuối: 39,09·1,02 = 39,87.",
+      "lech": "Quên lãi của tháng cuối.",
+      "mat_diem": "Chọn a thay vì đáp án khác."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Vay 1000$, lãi 24%/năm gộp tháng. Mỗi tháng trả 50$. Tháng cuối cùng phải trả bao nhiêu để hết nợ?",
+      "lua_chon": [
+        "A. $39,09",
+        "B. 41,33",
+        "C. Phương án khác",
+        "D. $28,06"
+      ],
+      "dap_an": "C",
+      "nguon": "quiz câu 11 (không có key; xem ghi chú)",
+      "loi_giai": [
+        "a_{n+1} = 1,02a_n − 50, a_0 = 1000. Sau 25 lần trả 50 còn dư 39,09.",
+        "Tháng 26: nợ nhân 1,02 thành 39,87 rồi trả hết.",
+        "Xung đột: nếu đề coi 39,09 là khoản cuối thì chọn A. Cách tính có lãi cho 39,87 (C); chưa có key chính thức."
+      ]
+    },
+    {
+      "de": "Vay 2000$, lãi 12%/năm gộp tháng, trả đều trong 12 tháng. Khoản trả mỗi tháng?",
+      "lua_chon": [
+        "A. 166,67$",
+        "B. 177,70$",
+        "C. 186,67$",
+        "D. 150,00$"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "r = 1,01, a_12 = 0.",
+        "p = 2000·0,01/(1 − 1,01^−12) = 177,70.",
+        "A = 2000/12 bỏ lãi; C = (2000 + 240)/12 là lãi đơn."
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "p=\\frac{a_0\\,i}{1-(1+i)^{-n}}",
+      "a_n=x^*-r^n(x^*-a_0),\\ x^*=\\frac{p}{r-1}"
+    ],
+    "meo": [
+      "i = lãi năm/12; n = số tháng.",
+      "Kỳ cuối khác p: nhân số dư với r rồi trả hết (kiểm tra n kỳ nguyên trước)."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "Ước p ≈ (vay ÷ số tháng) + lãi tháng × (dư nợ trung bình), dư nợ trung bình ≈ vay × (n + 1)/(2n).",
+      "lam": [
+        "500 ÷ 18 = 27,78",
+        "Dư nợ TB ≈ 500 × 19/36 = 263,9; lãi 2% = 5,28",
+        "p ≈ 33,06, gần D (33,35) nhất, loại B (35,32) và C (42,3)"
+      ],
+      "khi_sai": "Đáp án cách nhau dưới 2$ thì tính đủ bằng công thức."
+    },
+    {
+      "meo": "Thế đáp án vào dư nợ cuối: 500·1,02^18 − p·(1,02^18 − 1)/0,02, phải ra 0.",
+      "lam": [
+        "1,02^18 = 1,4282; 500 × 1,4282 = 714,1",
+        "(1,4282 − 1)/0,02 = 21,41",
+        "p = 33,35: 714,1 − 33,35 × 21,41 = 0, chọn D"
+      ],
+      "khi_sai": "Tốn thời gian, chỉ thế khi hai đáp án còn lại."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập: 500 × 0.02 ÷ ( 1 - 1.02 ^ ( - 18 ) ) rồi = → 33.3511",
+      "Biến thể: 2000 × 0.01 ÷ ( 1 - 1.01 ^ ( - 12 ) ) = → 177.6976",
+      "Lãi tháng = lãi năm ÷ 12: 24 ÷ 12 = 2% = 0.02"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "t35",
+  "so": 35,
+  "ten": "Mô hình chiến đấu Lanchester (luật bình phương)",
+  "phan": "Hệ động lực liên tục",
+  "vi_tri": "chưa có đề thật (kinh điển Giordano §12.3)",
+  "so_lan": "0 câu / 3 đề thật",
+  "diem": "0,4 điểm/câu (giả định)",
+  "co_de_that": false,
+  "video": {
+    "da": "Chưa có video nào giảng dạng này.",
+    "thieu": "Cả dạng: đại lượng bất biến a·x² − b·y², bên nào thắng, quân còn lại."
+  },
+  "de": {
+    "text": "Hai đạo quân X (600 người) và Y (500 người) đánh nhau: dx/dt = −0,4y, dy/dt = −0,1x (mỗi người Y hạ 0,4 người X, mỗi người X hạ 0,1 người Y mỗi đơn vị thời gian). Khi một bên bị tiêu diệt, kết quả là:",
+    "lua_chon": [
+      "A. X thắng, còn 100 người",
+      "B. Y thắng, còn 350 người",
+      "C. Y thắng, còn 400 người",
+      "D. X thắng, còn 400 người"
+    ],
+    "dap_an": "C",
+    "nguon": "chưa có đề thật. Luật bình phương Lanchester, Giordano–Fox–Horton §12.3, số liệu do mình đặt",
+    "ghi_chu": "Mình chưa đối chiếu được ký hiệu của sách. Câu và 4 lựa chọn tự đặt. Key do verify tính."
+  },
+  "nhan_dang": [
+    "Hai phương trình dx/dt = −(hệ số)·y và dy/dt = −(hệ số)·x",
+    "Hỏi bên nào thắng, còn bao nhiêu người, hoặc cần bao nhiêu quân để hòa",
+    "Mỗi bên bị hạ theo số quân bên kia, không phụ thuộc quân mình"
+  ],
+  "hieu_sau": {
+    "vi_von": {
+      "hinh": "Hai đội bắn súng từ xa vào nhau",
+      "anh_xa": [
+        [
+          "mỗi xạ thủ Y bắn hạ 0,4 người X",
+          "dx/dt = −b·y, b = 0,4"
+        ],
+        [
+          "mỗi xạ thủ X bắn hạ 0,1 người Y",
+          "dy/dt = −a·x, a = 0,1"
+        ],
+        [
+          "quân đông bắn nhiều hơn",
+          "tốc độ thiệt hại tỉ lệ với số quân"
+        ],
+        [
+          "hết quân thì thua",
+          "x = 0 hoặc y = 0"
+        ]
+      ],
+      "het_dung": "Quân thật còn tiếp viện và bỏ chạy. Mô hình giữ hệ số cố định, không tiếp viện."
+    },
+    "truc_giac": "Quân đông vừa bắn nhiều vừa bị bắn ít đi. Nên sức mạnh tỉ lệ với bình phương số quân.",
+    "cong_thuc": [
+      "\\frac{dx}{dt}=-\\htmlClass{k-b}{b}\\,y,\\qquad \\frac{dy}{dt}=-\\htmlClass{k-q}{a}\\,x",
+      "\\htmlClass{k-q}{a}x^2-\\htmlClass{k-b}{b}y^2=\\text{hằng số}"
+    ]
+  },
+  "buoc": [
+    {
+      "y": "Mỗi bên giảm theo số quân bên kia. Cả hai mũi tên đều hướng xuống và sang trái.",
+      "tex": "\\frac{dx}{dt}=-\\htmlClass{k-b}{b}\\,y,\\qquad \\frac{dy}{dt}=-\\htmlClass{k-q}{a}\\,x",
+      "ky_hieu": {
+        "x": "quân X",
+        "y": "quân Y",
+        "t": "thời gian",
+        "a": "X hạ Y mỗi người",
+        "b": "Y hạ X mỗi người"
+      }
+    },
+    {
+      "y": "Chia hai phương trình cho nhau để bỏ t, rồi tích phân hai vế. Quỹ đạo là hyperbol.",
+      "tex": "\\frac{dy}{dx}=\\frac{a x}{b y}\\;\\Rightarrow\\;a x^2-b y^2=\\htmlClass{k-a0}{K}",
+      "ky_hieu": {
+        "K": "hằng số theo điểm đầu"
+      }
+    },
+    {
+      "y": "Tính K từ quân số đầu (600; 500). K âm nghĩa là Y mạnh hơn, Y thắng.",
+      "tex": "K=a x_0^2-b y_0^2=0{,}1\\cdot 600^2-0{,}4\\cdot 500^2=-64000",
+      "ky_hieu": {
+        "x_0": "quân X lúc đầu",
+        "y_0": "quân Y lúc đầu"
+      }
+    },
+    {
+      "y": "X bị tiêu diệt (x = 0) thì −b·y² = K. Giải ra số quân Y còn lại.",
+      "tex": "y_{\\text{cuối}}=\\sqrt{\\frac{-K}{b}}=\\sqrt{\\frac{64000}{0{,}4}}=400",
+      "ky_hieu": {
+        "y_cuối": "quân Y còn lại"
+      }
+    },
+    {
+      "y": "Nếu K dương thì X thắng. Ví dụ bắt đầu (700; 200) có K = 33000 và X còn khoảng 574.",
+      "tex": "x_{\\text{cuối}}=\\sqrt{\\frac{K}{a}}=\\sqrt{\\frac{33000}{0{,}1}}\\approx 574",
+      "ky_hieu": {
+        "x_cuối": "quân X còn lại"
+      }
+    }
+  ],
+  "bay": [
+    {
+      "sai": "X có 600 người, nhiều hơn Y có 500, nên chọn X thắng.",
+      "dung": "Phải nhân hệ số: a·x₀² = 36000 nhỏ hơn b·y₀² = 100000. Y thắng.",
+      "lech": "Số quân so với sức bắn mỗi người (0,1 so với 0,4).",
+      "mat_diem": "Chọn A hay D (X thắng) là sai, vì bỏ qua hệ số bắn của từng bên."
+    },
+    {
+      "sai": "Dùng luật tuyến tính: y_cuối = 500 − (0,1/0,4) × 600 = 350.",
+      "dung": "Luật bình phương: y_cuối = √(500² − 0,25 × 600²) = √160000 = 400.",
+      "lech": "Sức mạnh tỉ lệ với bình phương số quân, không phải số quân.",
+      "mat_diem": "Chọn B (350) là mất câu, đúng cách làm nhưng sai luật."
+    },
+    {
+      "sai": "Lấy căn bỏ hệ số: y_cuối = √(500² − 600²) không tồn tại, kết luận hòa.",
+      "dung": "Phải đưa b vào: K = −64000, y_cuối = √(64000 / 0,4) = 400.",
+      "lech": "Hệ số a, b làm 600² và 500² không so sánh trực tiếp được.",
+      "mat_diem": "Quên hệ số thì cả hai bên đều sai hướng."
+    }
+  ],
+  "bien_the": [
+    {
+      "de": "Với a = 0,1, b = 0,4 và Y có 500 người. X cần ít nhất bao nhiêu người để không thua (ít nhất hòa)?",
+      "lua_chon": [
+        "A. 250",
+        "B. 1000",
+        "C. 500",
+        "D. 2000"
+      ],
+      "dap_an": "B",
+      "loi_giai": [
+        "Không thua khi a·x₀² ≥ b·y₀²",
+        "x₀² ≥ (0,4/0,1) × 500² = 1000000",
+        "x₀ ≥ 1000"
+      ]
+    },
+    {
+      "de": "a = b = 0,2. X có 1000 người, Y có 600 người. Khi Y bị tiêu diệt, X còn:",
+      "lua_chon": [
+        "A. 400",
+        "B. 600",
+        "C. 800",
+        "D. 700"
+      ],
+      "dap_an": "C",
+      "loi_giai": [
+        "a = b nên K = 0,2 × (1000² − 600²) = 128000",
+        "x_cuối = √(K / a) = √640000",
+        "x_cuối = 800"
+      ]
+    }
+  ],
+  "the_on": {
+    "tex": [
+      "a x^2-b y^2=K=a x_0^2-b y_0^2",
+      "K>0\\Rightarrow X\\text{ thắng},\\; x_{\\text{cuối}}=\\sqrt{K/a}"
+    ],
+    "meo": [
+      "So sánh a·x₀² với b·y₀². Bên có tích lớn hơn thắng.",
+      "Gấp đôi quân thì sức mạnh gấp bốn. Đó là luật bình phương.",
+      "Số quân còn lại luôn dùng căn, không phải phép trừ."
+    ]
+  },
+  "ta_dao": [
+    {
+      "meo": "So a·x² với b·y² (bình phương quân số). Bên nào lớn hơn thì thắng, không so quân số.",
+      "lam": [
+        "a·x² = 0,1 × 600² = 36000; b·y² = 0,4 × 500² = 100000",
+        "100000 > 36000: Y thắng, loại A và D",
+        "Quân Y còn lại = √(500² − 0,25 × 600²) = √160000 = 400, chọn C"
+      ],
+      "khi_sai": "Luật tuyến tính (không bình phương) đề thường nói rõ."
+    },
+    {
+      "meo": "X cần bao nhiêu quân để hòa: x = y₀ × √(b/a). Hòa khi quân hai bên triệt tiêu nhau cùng lúc.",
+      "lam": [
+        "√(0,4 ÷ 0,1) = 2, x = 500 × 2 = 1000, chọn B",
+        "Biến thể a = b: x còn lại = √(1000² − 600²) = 800, chọn C"
+      ],
+      "khi_sai": "Đề hỏi 'để thắng' thì cần nhiều hơn 1000, không phải bằng."
+    }
+  ],
+  "casio": {
+    "may": "fx-580VN X",
+    "phim": [
+      "MENU 1, nhập: √ ( 500 ² - ( 0.1 ÷ 0.4 ) × 600 ² ) rồi = → 400",
+      "Biến thể: √ ( 1000 ² - 600 ² ) = → 800",
+      "√ là phím căn bậc hai, ² là phím x²"
+    ],
+    "kiem": "chưa kiểm trên máy thật"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn cuối kỳ CO2011</title>
+<meta name="claude:search" content="Web ôn thi cuối kỳ môn Mô hình hóa Toán học (CO2011) gồm 39 dạng Hệ động lực và Automata. Hỗ trợ học theo thứ tự đề trước giảng sau có đồng hồ 3 phút 12 giây, mẹo tà đạo/Casio, hình SVG từng bước, luyện tốc độ trộn dạng, thi thử 25 câu 80 phút, sổ lỗi theo nguyên nhân và tờ tóm tắt A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/skins.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home">CO2011<span>Ôn cuối kỳ</span></a>
+    <nav class="nav-desktop" id="nav-desktop" aria-label="Điều hướng chính">
+      <a href="#home" data-nav="home">Trang chủ</a>
+      <a href="#t07" data-nav="topic" id="nav-topic-d">Dạng bài</a>
+      <a href="#luyen" data-nav="luyen">Luyện tốc độ</a>
+      <a href="#thithu" data-nav="thithu">Thi thử</a>
+      <a href="#solo" data-nav="solo">Sổ lỗi</a>
+      <a href="#a4" data-nav="a4">Tờ A4</a>
+      <a href="#video" data-nav="video">Video</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="pill-mini mobile-only" href="#a4" data-nav="a4">Tờ A4</a>
+      <a class="pill-mini mobile-only" href="#video" data-nav="video">Video</a>
+      <button type="button" class="theme-btn" id="btn-theme" aria-label="Đổi giao diện sáng tối">Sáng/Tối</button>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <main id="app" class="app-main skin-card" data-skin="card" tabindex="-1">
+    <div class="loading-shell">Đang tải dữ liệu ôn thi…</div>
+  </main>
+</div>
+
+<nav class="nav-mobile" id="nav-mobile" aria-label="Điều hướng nhanh">
+  <a href="#home" data-nav="home"><span class="ico">🏠</span><span>Trang chủ</span></a>
+  <a href="#t07" data-nav="topic" id="nav-topic-m"><span class="ico">📘</span><span>Dạng</span></a>
+  <a href="#luyen" data-nav="luyen"><span class="ico">⚡</span><span>Luyện</span></a>
+  <a href="#thithu" data-nav="thithu"><span class="ico">📝</span><span>Thi thử</span></a>
+  <a href="#solo" data-nav="solo"><span class="ico">🩹</span><span>Sổ lỗi</span></a>
+</nav>
+
+<div id="modal-root" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="js/store.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/render.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/topic.js"></script>
+<script src="js/views/practice.js"></script>
+<script src="js/views/mock.js"></script>
+<script src="js/views/mistakes.js"></script>
+<script src="js/views/a4.js"></script>
+<script src="js/views/video.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
