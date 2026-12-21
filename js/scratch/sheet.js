@@ -324,17 +324,31 @@
     }
   }
 
+  // lấy các lựa chọn A-D đang hiện trên trang (chỉ đọc, không bấm được) để đề luôn đủ trên giấy nháp
+  function pinChoicesHTML() {
+    var m = /:bt:(\d+)$/.exec(currentCtx.qid || '');
+    var btns = m
+      ? document.querySelectorAll('.choice-btn[data-bt="' + m[1] + '"]')
+      : (document.querySelector('.choice-list') ? document.querySelector('.choice-list').querySelectorAll('.choice-btn') : []);
+    var out = '';
+    Array.prototype.forEach.call(btns, function (b) {
+      var k = b.querySelector('b');
+      var v = b.querySelector('span');
+      if (!k || !v) return;
+      out += '<div class="pin-choice"><b>' + k.innerHTML + '</b><span>' + v.innerHTML + '</span></div>';
+    });
+    return out ? '<div class="pin-choices">' + out + '</div>' : '';
+  }
+
   function renderPinCardContent() {
     if (!currentCtx) {
       pinBody.innerHTML = '';
       return;
     }
     var txt = currentCtx.text || '';
-    if (window.RENDER && typeof window.RENDER.para === 'function') {
-      pinBody.innerHTML = window.RENDER.para(txt);
-    } else {
-      pinBody.textContent = txt;
-    }
+    var head = (window.RENDER && typeof window.RENDER.para === 'function') ? window.RENDER.para(txt) : '';
+    if (!head) pinBody.textContent = txt;
+    else pinBody.innerHTML = head + pinChoicesHTML();
   }
 
   function setPinVisible(show) {
@@ -358,6 +372,7 @@
     fullBtn.classList.toggle('is-active', isFull);
     fullBtn.setAttribute('aria-pressed', String(isFull));
     updateLayoutOffsets();
+    setPinVisible(isFull && isOpen); // toàn màn hình thì đề luôn nổi trên giấy
     if (inkInstance && isOpen && activeTab === 'ink') {
       setTimeout(function () { inkInstance && inkInstance.resize(); }, 240);
       requestAnimationFrame(function () { inkInstance && inkInstance.resize(); });
@@ -372,6 +387,7 @@
     document.body.classList.toggle('scratch-open', isOpen);
     document.body.classList.toggle('scratch-full', isOpen && isFull);
     fab.hidden = !currentCtx || isOpen;
+    if (isFull && currentCtx) setPinVisible(isOpen);
     if (isOpen && activeTab === 'ink') {
       if (!inkInstance) mountInk();
       requestAnimationFrame(function () { inkInstance && inkInstance.resize(); });
@@ -399,6 +415,7 @@
   pinBtn.onclick = function () {
     setPinVisible(pinCard.hidden);
   };
+  pinHead.addEventListener('dblclick', function () { pinCard.classList.toggle('is-min'); });
   pinClose.onclick = function () {
     setPinVisible(false);
   };
@@ -563,6 +580,7 @@
     updateLayoutOffsets();
 
     if (!pinCard.hidden) renderPinCardContent();
+    else if (isFull && wantOpen) setPinVisible(true);
 
     var preferredTab = (currentCtx.phan && db.prefs.tabByPhan[currentCtx.phan]) || 'ink';
     selectTab(preferredTab, false);

@@ -574,3 +574,12 @@
     transition: none !important;
   }
 }
+
+/* đề nổi trên giấy khi toàn màn hình */
+.scratch-sheet.is-full .scratch-pin-card { width: min(460px, 46%); max-height: 88%; display: flex; flex-direction: column; }
+.scratch-pin-body { max-height: none; flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; font-size: 15px; line-height: 1.5; padding: 8px 12px 10px; }
+.scratch-pin-body p { margin: 0 0 6px; }
+.pin-choices { display: grid; gap: 4px; margin-top: 6px; }
+.pin-choice { display: flex; gap: 8px; align-items: baseline; background: var(--ssoft, #f5f7fc); border-radius: 10px; padding: 4px 10px; }
+.pin-choice b { color: var(--acc); min-width: 1.2em; }
+.scratch-pin-card.is-min .scratch-pin-body { display: none; }
