@@ -36,6 +36,7 @@
 
       function renderOverview() {
         cleanup();
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') window.SCRATCH.attach(null);
         var st = STORE.getState();
         var active = STORE.activeMistakes();
         var cal = STORE.calibration();
@@ -108,6 +109,14 @@
 
         container.innerHTML = html;
         RENDER.wireFolds(container);
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+          window.SCRATCH.attach({
+            qid: 'solo:' + q.qid,
+            topicId: q.tid,
+            phan: q.phan,
+            text: q.text || ''
+          });
+        }
 
         var btnDrill = container.querySelector('#btn-start-drill');
         if (btnDrill) {
@@ -207,6 +216,14 @@
           '</div>';
 
         RENDER.wireFolds(container);
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+          window.SCRATCH.attach({
+            qid: 'solo:' + q.qid,
+            topicId: q.tid,
+            phan: q.phan,
+            text: q.text || ''
+          });
+        }
         activeTimer = TIMER.createRingTimer(container.querySelector('#drill-timer'), 192, drill.qStartTs, { label: 'Nhịp 3:12' });
 
         container.querySelector('#btn-back-solo').onclick = function () {
@@ -246,6 +263,9 @@
               '<div class="badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Đúng! Đã cộng 1 lần vượt lỗi cho phiên này.' : 'Vẫn nhầm · Đáp án ' + RENDER.esc(q.dap_an)) + '</div> ' +
               '<a class="pill-btn" href="#' + RENDER.esc(q.tid) + '">Xem lại dạng #' + q.so + '</a>';
             container.querySelector('#btn-next-drill').removeAttribute('hidden');
+            if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
+              window.SCRATCH.onAnswered();
+            }
           };
         });
         container.querySelector('#btn-next-drill').onclick = function () {

@@ -1,0 +1,457 @@
+/* Visual Scratchpad Tools — CO2011 */
+.st-root, .st-root * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.st-root {
+  --st-bg: var(--spanel, var(--c-bg, #ffffff));
+  --st-soft: var(--ssoft, #f6f8ff);
+  --st-card: var(--sbg, #eef2ff);
+  --st-ink: var(--sink, var(--page-ink, #221d2a));
+  --st-mut: var(--smut, var(--page-mut, #655e72));
+  --st-line: var(--sline, #d4dcf7);
+  --st-acc: var(--acc, #3d6bff);
+  --st-onacc: var(--onacc, #ffffff);
+  --st-ok: var(--c-ok, #1f8a4c);
+  --st-bad: var(--c-bad, #c4203f);
+  --st-warn: var(--c-a0, #9a7400);
+  --st-r: var(--c-r, #d4560f);
+  --st-b: var(--c-b, #0b8a83);
+  --st-xs: var(--c-xs, #2457c8);
+  color: var(--st-ink);
+  font: 600 14px/1.45 var(--font-body, 'Nunito', system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+.st-root button {
+  font: inherit;
+  color: var(--st-ink);
+  background: var(--st-soft);
+  border: 2px solid var(--st-line);
+  border-radius: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.14s cubic-bezier(.23, 1, .32, 1), background-color 0.14s, border-color 0.14s;
+}
+
+.st-root button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.st-root button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.st-root button.on,
+.st-root button.primary {
+  background: var(--st-acc);
+  color: var(--st-onacc);
+  border-color: var(--st-acc);
+}
+
+.st-root button.ok {
+  background: color-mix(in srgb, var(--st-ok) 15%, var(--st-bg));
+  border-color: var(--st-ok);
+  color: var(--st-ok);
+}
+
+.st-root button.bad {
+  background: color-mix(in srgb, var(--st-bad) 14%, var(--st-bg));
+  border-color: var(--st-bad);
+  color: var(--st-bad);
+}
+
+.st-root button.sm {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st-root button:hover:not(:disabled):not(.on):not(.primary) {
+    border-color: var(--st-acc);
+    background: color-mix(in srgb, var(--st-acc) 9%, var(--st-bg));
+  }
+}
+
+.st-root input,
+.st-root textarea,
+.st-root select {
+  font: 600 15px/1.35 var(--font-mono, ui-monospace, monospace);
+  color: var(--st-ink);
+  background: var(--st-bg);
+  border: 2px solid var(--st-line);
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.st-root input:focus,
+.st-root textarea:focus,
+.st-root select:focus {
+  border-color: var(--st-acc);
+  outline: none;
+}
+
+.st-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--st-soft);
+  border: 2px solid var(--st-line);
+  border-radius: 18px;
+}
+
+.st-seg button {
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.st-seg button.on {
+  background: var(--st-acc);
+  color: var(--st-onacc);
+}
+
+.st-card {
+  background: var(--st-bg);
+  border: 2px solid var(--st-line);
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-soft {
+  background: var(--st-soft);
+  border: 1.5px solid var(--st-line);
+  border-radius: 18px;
+  padding: 10px 12px;
+}
+
+.st-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.st-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.st-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 520px) {
+  .st-grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.st-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 110px;
+}
+
+.st-field label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--st-mut);
+  padding-left: 4px;
+}
+
+.st-hint {
+  font-size: 12.5px;
+  color: var(--st-mut);
+  margin: 0;
+}
+
+.st-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1.5px solid var(--st-line);
+  background: var(--st-soft);
+  color: var(--st-ink);
+}
+
+.st-badge.ok {
+  border-color: var(--st-ok);
+  background: color-mix(in srgb, var(--st-ok) 15%, var(--st-bg));
+  color: var(--st-ok);
+}
+
+.st-badge.bad {
+  border-color: var(--st-bad);
+  background: color-mix(in srgb, var(--st-bad) 14%, var(--st-bg));
+  color: var(--st-bad);
+}
+
+.st-badge.warn {
+  border-color: var(--st-warn);
+  background: color-mix(in srgb, var(--st-warn) 16%, var(--st-bg));
+  color: var(--st-warn);
+}
+
+.st-katex-box {
+  background: var(--st-soft);
+  border: 1.5px solid var(--st-line);
+  border-radius: 16px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.st-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--st-line);
+  border-radius: 16px;
+  background: var(--st-bg);
+}
+
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.st-table th,
+.st-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--st-line);
+  border-right: 1px solid var(--st-line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.st-table th:last-child,
+.st-table td:last-child {
+  border-right: 0;
+}
+
+.st-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.st-table th {
+  background: var(--st-soft);
+  font-family: var(--font-body, 'Nunito', sans-serif);
+  font-weight: 800;
+  color: var(--st-mut);
+  font-size: 12.5px;
+}
+
+.st-table tr.marked td {
+  background: color-mix(in srgb, var(--st-acc) 16%, var(--st-bg));
+  font-weight: 800;
+}
+
+.st-table tr.clickable {
+  cursor: pointer;
+}
+
+.st-table td.miss {
+  background: color-mix(in srgb, var(--st-bad) 15%, var(--st-bg));
+  color: var(--st-bad);
+  font-weight: 800;
+}
+
+/* Interactive SVG / Plot Surface */
+.st-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  border: 2px solid var(--st-line);
+  background: var(--st-bg);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.st-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.st-pop {
+  position: absolute;
+  z-index: 30;
+  background: var(--st-bg);
+  border: 2px solid var(--st-acc);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 12px 28px rgba(15, 18, 40, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(290px, calc(100% - 16px));
+}
+
+.st-tape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.st-cell {
+  min-width: 34px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 2px solid var(--st-line);
+  background: var(--st-soft);
+  font-family: var(--font-mono, monospace);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-cell.cur {
+  border-color: var(--st-acc);
+  background: var(--st-acc);
+  color: var(--st-onacc);
+  transform: translateY(-2px);
+}
+
+.st-cell.done {
+  border-color: var(--st-ok);
+  color: var(--st-ok);
+}
+
+/* Matrix grid */
+.st-mat-wrap {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--st-ink);
+  border-right: 3px solid var(--st-ink);
+  border-radius: 10px;
+  background: var(--st-soft);
+}
+
+.st-mat-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.st-mat-grid input {
+  text-align: center;
+  padding: 6px;
+  min-width: 58px;
+}
+
+/* Calculator keypad */
+.st-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.st-keypad button {
+  min-height: 46px;
+  padding: 4px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.st-keypad button.op {
+  background: color-mix(in srgb, var(--st-xs) 10%, var(--st-bg));
+  color: var(--st-xs);
+}
+
+.st-keypad button.fn {
+  font-size: 13px;
+  background: color-mix(in srgb, var(--st-b) 10%, var(--st-bg));
+  color: var(--st-b);
+}
+
+.st-keypad button.eq {
+  background: var(--st-acc);
+  color: var(--st-onacc);
+  border-color: var(--st-acc);
+}
+
+.st-hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.st-hist-item {
+  width: 100%;
+  justify-content: space-between !important;
+  text-align: left;
+  padding: 8px 12px !important;
+  border-radius: 14px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-root button {
+    transition: none;
+  }
+}

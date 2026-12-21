@@ -46,6 +46,9 @@
       try { currentCleanup(); } catch (e) {}
       currentCleanup = null;
     }
+    if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+      try { window.SCRATCH.attach(null); } catch (e) {}
+    }
 
     var r = parseRoute(route);
     updateNavHighlight(r);

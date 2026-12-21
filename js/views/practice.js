@@ -86,6 +86,7 @@
 
       function renderSetup() {
         cleanup();
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') window.SCRATCH.attach(null);
         container.innerHTML =
           '<div class="panel">' +
           '<div class="badge real" style="margin-bottom:8px">Chế độ Luyện tốc độ (trộn dạng)</div>' +
@@ -154,6 +155,7 @@
 
       function renderSummary() {
         cleanup();
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') window.SCRATCH.attach(null);
         var right = session.results.filter(function (r) { return r.correct; }).length;
         var methodRight = session.results.filter(function (r) { return r.step1Ok; }).length;
         container.innerHTML =
@@ -235,6 +237,15 @@
 
         container.innerHTML = html;
         RENDER.wireFolds(container);
+
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+          window.SCRATCH.attach({
+            qid: 'luyen:' + q.qid,
+            topicId: q.tid,
+            phan: q.phan,
+            text: (q.text || '') + (q.cho_them ? '\n\n' + q.cho_them : '')
+          });
+        }
 
         activeTimer = TIMER.createRingTimer(container.querySelector('#luyen-timer'), session.paceSec, session.qStartTs, {
           label: 'Nhịp ' + TIMER.fmtSec(session.paceSec)
@@ -332,6 +343,9 @@
 
             var nx = container.querySelector('#btn-next-luyen');
             if (nx) nx.removeAttribute('hidden');
+            if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
+              window.SCRATCH.onAnswered();
+            }
             syncHot();
           };
         });

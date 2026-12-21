@@ -588,6 +588,17 @@
         };
       });
 
+      // Scratchpad integration
+      var mainText = (de.text || '') + (de.cho_them ? '\n\n' + de.cho_them : '');
+      function attachMainScratch() {
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+          window.SCRATCH.attach({ qid: t.id + ':de', topicId: t.id, phan: t.phan, text: mainText });
+        }
+      }
+      attachMainScratch();
+      var secDeEl = container.querySelector('#sec-de');
+      if (secDeEl) secDeEl.addEventListener('pointerdown', attachMainScratch);
+
       // Main choices
       container.querySelectorAll('#main-choices .choice-btn').forEach(function (btn) {
         btn.onclick = function () {
@@ -618,6 +629,9 @@
             (de.ghi_chu ? '<div class="muted prose-limit" style="margin-top:6px">' + RENDER.foldText(de.ghi_chu, { limit: 220, key: t.id + ':ghichu' }) + '</div>' : '') +
             '</div>';
           revealSolution(fbHTML);
+          if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
+            window.SCRATCH.onAnswered();
+          }
           if (!isOk) {
             renderCausePicker(container.querySelector('#main-feedback'), lastAttemptTs);
           }
@@ -630,6 +644,9 @@
           if (mainTimer) mainTimer.stop();
           STORE.markSkipped(t.id);
           revealSolution('<div class="panel-soft"><span class="badge warn">Đã bỏ qua · Ghi nhận chưa làm</span> <b>Đáp án: ' + RENDER.esc(de.dap_an) + '</b></div>');
+          if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
+            window.SCRATCH.onAnswered();
+          }
         };
       }
 
@@ -643,6 +660,13 @@
         var btConf = 'hoi';
         var btAnswered = false;
         var card = container.querySelector('#bt-card-' + j);
+        function attachBtScratch() {
+          if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+            window.SCRATCH.attach({ qid: t.id + ':bt:' + j, topicId: t.id, phan: t.phan, text: bt.de || bt.text || '' });
+          }
+        }
+        card.addEventListener('pointerdown', attachBtScratch);
+        card.addEventListener('focusin', attachBtScratch);
         card.querySelectorAll('[data-bt-c]').forEach(function (cb) {
           cb.onclick = function () {
             btConf = cb.getAttribute('data-val');
@@ -655,6 +679,7 @@
           ob.onclick = function () {
             if (btAnswered) return;
             btAnswered = true;
+            attachBtScratch();
             var opt = ob.getAttribute('data-opt');
             var r = vt.stop();
             var ok = opt === String(bt.dap_an || '').trim();
@@ -679,6 +704,9 @@
                 ? RENDER.stepStrip(bt.loi_giai, { keyPrefix: t.id + ':btlg:' + j })
                 : '');
             RENDER.wireFolds(fb);
+            if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
+              window.SCRATCH.onAnswered();
+            }
             if (!ok) renderCausePicker(fb, rec.ts);
           };
         });

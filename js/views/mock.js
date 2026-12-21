@@ -172,6 +172,7 @@
 
       function renderLobby() {
         cleanup();
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') window.SCRATCH.attach(null);
         var history = STORE.getState().mocks || [];
         var html =
           '<div class="panel">' +
@@ -276,6 +277,15 @@
 
         var clockEl = container.querySelector('#mock-clock');
         RENDER.wireFolds(container);
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
+          window.SCRATCH.attach({
+            qid: 'mock:' + exam.startTs + ':' + exam.curIdx,
+            topicId: q.tid,
+            phan: q.phan,
+            text: (q.text || '') + (q.cho_them ? '\n\n' + q.cho_them : ''),
+            isMock: true
+          });
+        }
         var paceEl = container.querySelector('#mock-pace');
         var barEl = container.querySelector('#mock-bar');
         countdown = TIMER.createCountdown(4800, exam.startTs, function (t) {
@@ -363,6 +373,7 @@
 
       function renderResult(rec) {
         cleanup();
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') window.SCRATCH.attach(null);
         var actionPresets = [
           'Đọc gạch chân từ khóa trước khi đặt công thức',
           'Quá 3 phút không ra hướng → đánh dấu, nhảy câu khác ngay',
