@@ -324,27 +324,60 @@
     }
   }
 
-  // lấy các lựa chọn A-D đang hiện trên trang (chỉ đọc, không bấm được) để đề luôn đủ trên giấy nháp
+  // các nút A-D thật đang hiện trên trang (của câu hiện tại)
+  function realChoiceBtns() {
+    var m = /:bt:(\d+)$/.exec((currentCtx && currentCtx.qid) || '');
+    if (m) return document.querySelectorAll('.choice-btn[data-bt="' + m[1] + '"]');
+    var list = document.querySelector('.choice-list');
+    return list ? list.querySelectorAll('.choice-btn') : [];
+  }
+
+  var pinSel = '';
   function pinChoicesHTML() {
-    var m = /:bt:(\d+)$/.exec(currentCtx.qid || '');
-    var btns = m
-      ? document.querySelectorAll('.choice-btn[data-bt="' + m[1] + '"]')
-      : (document.querySelector('.choice-list') ? document.querySelector('.choice-list').querySelectorAll('.choice-btn') : []);
     var out = '';
-    Array.prototype.forEach.call(btns, function (b) {
+    Array.prototype.forEach.call(realChoiceBtns(), function (b) {
       var k = b.querySelector('b');
       var v = b.querySelector('span');
       if (!k || !v) return;
-      out += '<div class="pin-choice"><b>' + k.innerHTML + '</b><span>' + v.innerHTML + '</span></div>';
+      var opt = b.getAttribute('data-opt') || k.textContent.trim();
+      var done = b.classList.contains('is-picked') || b.classList.contains('is-correct') || b.classList.contains('is-wrong');
+      out += '<button type="button" class="pin-choice' + (b.classList.contains('is-picked') ? ' is-sel' : '') + '" data-pin-opt="' + opt + '"' + (done ? ' disabled' : '') + '><b>' + k.innerHTML + '</b><span>' + v.innerHTML + '</span></button>';
     });
-    return out ? '<div class="pin-choices">' + out + '</div>' : '';
+    return out ? '<div class="pin-choices">' + out + '</div><div class="pin-commit" hidden><button type="button" class="pin-commit-btn" data-pin-commit>Chốt đáp án</button></div>' : '';
   }
+
+  function pinPick(opt) {
+    pinSel = opt;
+    pinBody.querySelectorAll('.pin-choice').forEach(function (b) {
+      b.classList.toggle('is-sel', b.getAttribute('data-pin-opt') === opt);
+    });
+    var cm = pinBody.querySelector('.pin-commit');
+    if (!cm) return;
+    var real = null;
+    Array.prototype.forEach.call(realChoiceBtns(), function (b) { if (b.getAttribute('data-opt') === opt) real = b; });
+    if (currentCtx && currentCtx.isMock) { if (real) real.click(); cm.hidden = true; return; } // thi thử: chọn lại thoải mái
+    cm.hidden = false;
+    cm.querySelector('button').textContent = 'Chốt đáp án ' + opt;
+  }
+
+  pinBody.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-pin-opt]');
+    if (c && !c.disabled) { pinPick(c.getAttribute('data-pin-opt')); return; }
+    var k = e.target.closest && e.target.closest('[data-pin-commit]');
+    if (k && pinSel) {
+      var real = null;
+      Array.prototype.forEach.call(realChoiceBtns(), function (b) { if (b.getAttribute('data-opt') === pinSel) real = b; });
+      pinSel = '';
+      if (real) real.click(); // chạy đúng luồng chấm điểm bình thường (view sẽ tự cất nháp)
+    }
+  });
 
   function renderPinCardContent() {
     if (!currentCtx) {
       pinBody.innerHTML = '';
       return;
     }
+    pinSel = '';
     var txt = currentCtx.text || '';
     var head = (window.RENDER && typeof window.RENDER.para === 'function') ? window.RENDER.para(txt) : '';
     if (!head) pinBody.textContent = txt;
