@@ -13,17 +13,12 @@
     var stopElapsed = 0;
     var rafId = null;
     var ivId = null;
-    var R = 16;
-    var C = 2 * Math.PI * R;
 
     container.innerHTML =
       '<div class="timer-wrap" aria-live="off">' +
-      '<svg class="timer-ring" viewBox="0 0 42 42" aria-hidden="true">' +
-      '<circle class="track" cx="21" cy="21" r="' + R + '"></circle>' +
-      '<circle class="prog" cx="21" cy="21" r="' + R + '" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="0"></circle>' +
-      '</svg>' +
-      '<div><div class="timer-num"></div><div class="muted" style="font-size:12px;line-height:1.1">' +
-      (opts.label || ('Nhịp ' + fmtSec(limitSec))) + '</div></div></div>';
+      '<div class="timer-top"><b class="timer-num"></b><span class="muted">' +
+      (opts.label || ('Nhịp ' + fmtSec(limitSec))) + '</span></div>' +
+      '<div class="tbar"><i class="prog"></i></div></div>';
 
     var wrap = container.querySelector('.timer-wrap');
     var prog = container.querySelector('.prog');
@@ -37,16 +32,12 @@
     function update() {
       var el = getElapsed();
       var rem = limitSec - el;
-      if (rem >= 0) {
-        wrap.classList.remove('is-overtime');
-        num.textContent = fmtSec(Math.ceil(rem));
-        var ratio = Math.min(1, el / limitSec);
-        prog.style.strokeDashoffset = (C * ratio).toFixed(2);
-      } else {
-        wrap.classList.add('is-overtime');
-        num.textContent = '+' + fmtSec(Math.floor(-rem));
-        prog.style.strokeDashoffset = '0';
-      }
+      var left = Math.max(0, Math.min(1, rem / limitSec));
+      prog.style.width = (left * 100).toFixed(1) + '%';
+      wrap.classList.toggle('is-overtime', rem < 0);
+      wrap.classList.toggle('is-warn', rem >= 0 && left < 0.35 && left >= 0.15);
+      wrap.classList.toggle('is-danger', rem >= 0 && left < 0.15);
+      num.textContent = rem >= 0 ? fmtSec(Math.ceil(rem)) : '+' + fmtSec(Math.floor(-rem));
       if (opts.onTick) opts.onTick(el, rem >= 0);
     }
 
@@ -129,7 +120,13 @@
     };
   }
 
+  function barClass(remSec, limitSec) {
+    var f = remSec / limitSec;
+    return f < 0 ? 'is-overtime' : f < 0.15 ? 'is-danger' : f < 0.35 ? 'is-warn' : '';
+  }
+
   window.TIMER = {
+    barClass: barClass,
     fmtSec: fmtSec,
     createRingTimer: createRingTimer,
     createCountdown: createCountdown

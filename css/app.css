@@ -514,44 +514,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   }
 }
 
-/* ===== Ring Timer ===== */
-.timer-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--ssoft);
-  border-radius: var(--radius-pill);
-  padding: 6px 14px 6px 8px;
-}
-
-.timer-ring {
-  width: 42px;
-  height: 42px;
-  transform: rotate(-90deg);
-}
-
-.timer-ring .track {
-  fill: none;
-  stroke: var(--sline);
-  stroke-width: 4;
-}
-
-.timer-ring .prog {
-  fill: none;
-  stroke: var(--acc);
-  stroke-width: 4;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.2s linear, stroke 0.2s ease;
-}
-
-.timer-wrap.is-overtime {
-  background: color-mix(in srgb, var(--c-bad) 16%, var(--spanel));
-  color: var(--c-bad);
-}
-
-.timer-wrap.is-overtime .prog {
-  stroke: var(--c-bad);
-}
+/* ===== Bar Timer ===== */
+.timer-wrap { display: block; width: 100%; min-width: 180px; }
+.timer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.tbar { height: 14px; background: var(--sline); border-radius: 99px; overflow: hidden; }
+.tbar > i { display: block; height: 100%; width: 100%; background: var(--c-ok); border-radius: 99px; transition: width 0.25s linear, background 0.3s; }
+.is-warn .tbar > i, .tbar.is-warn > i { background: #f5a623; }
+.is-danger .tbar > i, .tbar.is-danger > i { background: var(--c-bad); animation: tpulse 0.6s ease-in-out infinite alternate; }
+.is-overtime .tbar > i, .tbar.is-overtime > i { background: var(--c-bad); width: 100% !important; animation: tpulse 0.4s ease-in-out infinite alternate; }
+.is-warn .timer-num, .is-danger .timer-num, .is-overtime .timer-num { color: var(--c-bad); }
+.timer-stick { position: sticky; top: 0; z-index: 20; }
+@keyframes tpulse { from { opacity: 1; } to { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .tbar > i { animation: none !important; } }
 
 .timer-num {
   font-size: 16px;
@@ -919,3 +893,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     animation: none !important;
   }
 }
+
+#luyen-timer, #drill-timer, #main-ring-timer, [id^="bt-timer-"] { flex: 1 1 100%; min-width: 0; }

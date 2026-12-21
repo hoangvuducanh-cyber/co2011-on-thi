@@ -221,7 +221,8 @@
         var answeredCount = exam.questions.filter(function (x) { return !!x.picked; }).length;
 
         container.innerHTML =
-          '<div class="panel" style="margin-bottom:14px">' +
+          '<div class="panel timer-stick" style="margin-bottom:14px">' +
+          '<div id="mock-bar" class="tbar" style="height:18px;margin-bottom:8px"><i></i></div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<div>' +
           '<span class="badge real">Câu ' + (exam.curIdx + 1) + '/' + exam.questions.length + '</span> ' +
@@ -270,10 +271,15 @@
 
         var clockEl = container.querySelector('#mock-clock');
         var paceEl = container.querySelector('#mock-pace');
+        var barEl = container.querySelector('#mock-bar');
         countdown = TIMER.createCountdown(4800, exam.startTs, function (t) {
           if (clockEl) {
             clockEl.textContent = t.onTime ? TIMER.fmtSec(Math.ceil(t.remainSec)) : ('+' + TIMER.fmtSec(Math.floor(-t.remainSec)));
             clockEl.style.color = t.onTime ? '' : 'var(--c-bad)';
+          }
+          if (barEl) {
+            barEl.className = 'tbar ' + TIMER.barClass(t.remainSec, 4800);
+            barEl.firstChild.style.width = (Math.max(0, Math.min(1, t.remainSec / 4800)) * 100).toFixed(1) + '%';
           }
           if (paceEl) {
             var expectedSec = (exam.curIdx + 1) * 192;
