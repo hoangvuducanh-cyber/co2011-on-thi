@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "Ngân hàng tự soạn aut-50 (chưa có đề thật)",
-    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã brute force $p = 1..6$: chỉ C hợp lệ; $i = 0$ cũng ra khỏi $L$."
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã brute force $p = 1..6$: chỉ C hợp lệ; $i = 0$ cũng ra khỏi $L$.",
+    "sai": {
+      "A": "độ dài $4$ không chắc $\\ge p$ với mọi $p$ trong Bổ đề bơm",
+      "B": "$p$ ký tự đầu là $abab\\dots$ nên $y$ có thể lẫn cả $a$ và $b$",
+      "D": "chuỗi $a^p b^{p+1}$ không hề thuộc $L=\\{a^n b^n\\}$"
+    },
+    "doc_de": "Bổ đề bơm chứng minh $a^n b^n$ không chính quy → chọn $w\\in L$, $|w|\\ge p$ và $p$ chữ đầu toàn $a$."
   },
   "nhan_dang": [
     "Đề ghi 'Bổ đề bơm', 'không chính quy' hoặc 'chọn chuỗi $w$'.",
@@ -137,7 +143,13 @@
         "Độ dài sau bơm: $q + (i-1)k$.",
         "$i=q+1 \\Rightarrow q + qk = q(1+k)$, với $1+k\\ge 2, q\\ge 2$: hợp số.",
         "Loại A,B,D: $(q,k)=(7,4)$ với $i=2, 0$ ra $11, 3$; $(5,2)$ với $i=q$ ra $13$."
-      ]
+      ],
+      "sai": {
+        "A": "với $(q,k)=(7,4)$, bơm $i=0$ ra độ dài $3$ vẫn là số nguyên tố",
+        "B": "với $(q,k)=(7,4)$, bơm $i=2$ ra độ dài $11$ vẫn là số nguyên tố",
+        "D": "với $(q,k)=(5,2)$, bơm $i=5$ ra độ dài $13$ vẫn là số nguyên tố"
+      },
+      "doc_de": "Bơm $L=\\{a^q\\mid q\\text{ nguyên tố}\\}$ → viết độ dài $q+(i-1)k$ rồi chọn $i$ để đặt $q$ làm nhân tử chung."
     },
     {
       "de": "Để chứng minh $L = \\{a^{n^2} \\mid n \\ge 1\\}$ không chính quy, chọn $w = a^{p^2}$, bơm $i = 2$. Vì sao $xy^2 z \\notin L$?",
@@ -153,7 +165,13 @@
         "$|xy^2z| = p^2 + k$ với $1 \\le k \\le p$.",
         "$p^2 < p^2 + k \\le p^2 + p < p^2 + 2p + 1 = (p+1)^2$.",
         "B sai ($p=3,k=1 \\to 10$ chẵn); C sai công thức ($+k$); D sai ($p^2+k \\le 2p^2$)."
-      ]
+      ],
+      "sai": {
+        "B": "sai phản ví dụ: $p=3, k=1$ cho $3^2+1=10$ là số chẵn",
+        "C": "sai công thức độ dài: bơm $i=2$ cộng thêm $k$, không phải $2k$",
+        "D": "sai bất đẳng thức: $p^2+k\\le p^2+p\\le 2p^2$ với mọi $p\\ge1$"
+      },
+      "doc_de": "Bơm $L=\\{a^{n^2}\\}$ với $w=a^{p^2}, i=2$ → chặn $|xy^2z|=p^2+k$ giữa hai số chính phương $p^2$ và $(p+1)^2$."
     }
   ],
   "the_on": {

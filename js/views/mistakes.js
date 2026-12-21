@@ -14,11 +14,11 @@
 
   function render(container, ctx) {
     container.setAttribute('data-skin', 'card');
-    var activeTimer = null;
+    var playHandle = null;
     var cleanup = function () {
-      if (activeTimer) {
-        activeTimer.destroy();
-        activeTimer = null;
+      if (playHandle) {
+        playHandle.destroy();
+        playHandle = null;
       }
     };
 
@@ -36,8 +36,6 @@
       allData.bank.forEach(function (q) { qMap[q.qid] = q; });
       var tMap = {};
       allData.topics.forEach(function (t) { tMap[t.id] = t; });
-
-      var drill = { active: false, list: [], idx: 0, conf: 'hoi', answered: false, qStartTs: Date.now() };
 
       function renderOverview() {
         cleanup();
@@ -118,13 +116,22 @@
         var btnDrill = container.querySelector('#btn-start-drill');
         if (btnDrill) {
           btnDrill.onclick = function () {
-            drill.list = active.map(function (m) { return qMap[m.qid]; }).filter(Boolean);
-            drill.idx = 0;
-            drill.active = true;
-            drill.answered = false;
-            drill.conf = 'hoi';
-            drill.qStartTs = Date.now();
-            renderDrill();
+            var drillList = active.map(function (m) {
+              var raw = qMap[m.qid];
+              if (!raw) return null;
+              var sh = RENDER.shuffleOptions(raw.lua_chon, raw.dap_an, raw.sai);
+              return Object.assign({}, raw, {
+                lua_chon: sh.lua_chon,
+                dap_an: sh.dap_an,
+                sai: sh.sai,
+                scratchQid: 'solo:' + raw.qid,
+                label: 'Ôn lỗi',
+                badgeCls: 'badge bad',
+                topic: tMap[raw.tid] || null
+              });
+            }).filter(Boolean);
+            if (!drillList.length) return;
+            startDrill(drillList);
           };
         }
 
@@ -173,115 +180,39 @@
         }
       }
 
-      function renderDrill() {
+      function renderDrillSummary(summary) {
         cleanup();
-        if (!drill.list.length || drill.idx >= drill.list.length) {
-          drill.active = false;
-          return renderOverview();
-        }
-        var raw = drill.list[drill.idx];
-        var sh = RENDER.shuffleOptions(raw.lua_chon, raw.dap_an);
-        var q = Object.assign({}, raw, { lua_chon: sh.lua_chon, dap_an: sh.dap_an });
-        drill.answered = false;
-        drill.qStartTs = Date.now();
-
+        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') window.SCRATCH.attach(null);
         container.innerHTML =
-          '<div class="panel">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-          '<span class="badge bad">Ôn lỗi câu ' + (drill.idx + 1) + '/' + drill.list.length + ' · #' + q.so + ' ' + RENDER.esc(q.ten) + '</span>' +
-          '<div id="drill-timer"></div>' +
+          '<div class="panel result-hero">' +
+          '<div class="badge ok">Hoàn thành lượt ôn lỗi</div>' +
+          '<h1 class="page-title" style="margin-top:8px">Đúng ' + summary.ok + '/' + summary.total + ' câu lỗi</h1>' +
+          '<div class="result-kpis">' +
+          '<div class="result-kpi"><b>' + summary.ok + '/' + summary.total + '</b><span>Câu vượt lỗi</span></div>' +
+          '<div class="result-kpi"><b>' + summary.avgSec.toFixed(1) + 's</b><span>TB/câu</span></div>' +
+          '<div class="result-kpi"><b>+' + summary.xp + '</b><span>XP</span></div>' +
           '</div>' +
-          '<div class="q-text" style="margin-top:12px">' + RENDER.para(q.text) + '</div>' +
-          (q.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(q.cho_them) + '</div>' : '') +
-          '<div class="choice-list" id="drill-choices" data-qid="solo:' + RENDER.esc(q.qid) + '">' +
-          q.lua_chon.map(function (c) {
-            var p = RENDER.letter(c);
-            return '<button type="button" class="choice-btn" data-opt="' + RENDER.esc(p[0]) + '">' +
-              '<b>' + RENDER.esc(p[0]) + '</b><span>' + RENDER.rich(p[1]) + '</span></button>';
-          }).join('') +
-          '</div>' +
-          '<div class="conf-row" id="drill-conf">' +
-          '<span class="muted">Độ chắc:</span>' +
-          '<button type="button" class="pill-btn" data-conf="chac" aria-pressed="false">Chắc</button>' +
-          '<button type="button" class="pill-btn" data-conf="hoi" aria-pressed="true">Hơi chắc</button>' +
-          '<button type="button" class="pill-btn" data-conf="doan" aria-pressed="false">Đoán</button>' +
-          '</div>' +
-          '<div id="drill-fb" style="margin-top:12px"></div>' +
-          '<div class="btn-row" style="margin-top:14px;justify-content:space-between">' +
-          '<button type="button" class="pill-btn" id="btn-back-solo">Quay lại Sổ lỗi</button>' +
-          '<button type="button" class="pill-btn pri" id="btn-next-drill" hidden>Câu lỗi tiếp ▶</button>' +
-          '</div>' +
-          '</div>';
+          '<div class="btn-row" style="margin-top:16px">' +
+          '<button type="button" class="pill-btn pri" id="btn-back-solo-sum">Quay lại Sổ lỗi</button>' +
+          '<a class="pill-btn" href="#home">Về Trang chủ</a>' +
+          '</div></div>';
+        container.querySelector('#btn-back-solo-sum').onclick = renderOverview;
+      }
 
-        RENDER.wireFolds(container);
-        if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
-          window.SCRATCH.attach({
-            qid: 'solo:' + q.qid,
-            topicId: q.tid,
-            phan: q.phan,
-            text: q.text || ''
-          });
-        }
-        activeTimer = TIMER.createRingTimer(container.querySelector('#drill-timer'), 192, drill.qStartTs, { label: 'Nhịp 3:12' });
-
-        container.querySelector('#btn-back-solo').onclick = function () {
-          drill.active = false;
-          renderOverview();
-        };
-        container.querySelectorAll('#drill-conf [data-conf]').forEach(function (cb) {
-          cb.onclick = function () {
-            drill.conf = cb.getAttribute('data-conf');
-            container.querySelectorAll('#drill-conf [data-conf]').forEach(function (x) {
-              x.setAttribute('aria-pressed', String(x === cb));
-            });
-          };
+      function startDrill(drillList) {
+        cleanup();
+        playHandle = PLAY.run({
+          container: container,
+          questions: drillList,
+          mode: 'solo',
+          paceSec: 192,
+          maxHearts: 0,
+          askConf: STORE.getAskConf(),
+          vmap: vmap,
+          onExit: renderOverview,
+          onOpenBikip: window.VIEWS.topic && window.VIEWS.topic.openBikipDrawer,
+          onFinish: renderDrillSummary
         });
-        container.querySelectorAll('#drill-choices [data-opt]').forEach(function (b) {
-          b.onclick = function () {
-            if (drill.answered) return;
-            drill.answered = true;
-            var opt = b.getAttribute('data-opt');
-            var tRes = activeTimer.stop();
-            var ok = opt === q.dap_an;
-            STORE.recordAttempt({
-              qid: q.qid,
-              tid: q.tid,
-              correct: ok,
-              onTime: tRes.onTime,
-              conf: drill.conf,
-              sec: tRes.elapsedSec
-            });
-            container.querySelectorAll('#drill-choices [data-opt]').forEach(function (x) {
-              var o = x.getAttribute('data-opt');
-              if (o === q.dap_an) x.classList.add('is-correct');
-              else if (o === opt && !ok) x.classList.add('is-wrong');
-            });
-            var fb = container.querySelector('#drill-fb');
-            var t = tMap[q.tid];
-            var steps = (q.loi_giai && q.loi_giai.length) ? q.loi_giai : (t && t.buoc ? t.buoc.map(function (b) { return b.y; }) : []);
-            fb.innerHTML =
-              '<div class="badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Đúng! Đã cộng 1 lần vượt lỗi cho phiên này.' : 'Vẫn nhầm · Đáp án ' + RENDER.esc(q.dap_an)) + '</div> ' +
-              '<span class="badge">' + TIMER.fmtSec(tRes.elapsedSec) + '</span>' +
-              '<div class="panel-soft" style="margin-top:8px">' +
-              (steps.length
-                ? '<div style="font-weight:800;margin-bottom:4px">Lời giải từng bước:</div>' +
-                  RENDER.stepStrip(steps, { keyPrefix: 'solo:lg:' + q.qid })
-                : '') +
-              '<div class="solo-vid-slot" style="margin-top:8px"></div>' +
-              '<div class="btn-row" style="margin-top:8px"><a class="pill-btn" href="#' + RENDER.esc(q.tid) + '">Xem lại dạng #' + q.so + '</a></div>' +
-              '</div>';
-            RENDER.wireFolds(fb);
-            RENDER.renderVideoToggle(fb.querySelector('.solo-vid-slot'), q.tid, vmap);
-            container.querySelector('#btn-next-drill').removeAttribute('hidden');
-            if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
-              window.SCRATCH.onAnswered();
-            }
-          };
-        });
-        container.querySelector('#btn-next-drill').onclick = function () {
-          drill.idx += 1;
-          renderDrill();
-        };
       }
 
       renderOverview();

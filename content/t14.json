@@ -21,7 +21,13 @@
     ],
     "dap_an": "D",
     "nguon": "quiz 15 câu, câu 7 (chưa có đề thật)",
-    "ghi_chu": "File quiz không có key; D do tự giải: $P(\\lambda)=(\\lambda-2)(\\lambda-1)(\\lambda+1)$."
+    "ghi_chu": "File quiz không có key; D do tự giải: $P(\\lambda)=(\\lambda-2)(\\lambda-1)(\\lambda+1)$.",
+    "sai": {
+      "A": "$|\\lambda|=1$ nhỏ hơn trị riêng trội $|\\lambda|=2$",
+      "B": "$|\\lambda|=|-1|=1$ nhỏ hơn trị riêng trội $|\\lambda|=2$",
+      "C": "$-2$ không phải nghiệm của $P(\\lambda)$: $P(-2)=-12\\ne0$"
+    },
+    "doc_de": "Sai phân bậc $3$ hỏi 'thống trị' dài hạn → giải $P(\\lambda)=0$, chọn nghiệm có $|\\lambda|$ lớn nhất."
   },
   "nhan_dang": [
     "Phương trình chứa $x_{n+3}, x_{n+2}, x_{n+1}$ (nhiều kỳ trước quyết định kỳ sau)",
@@ -125,7 +131,13 @@
         "$P(\\lambda)=\\lambda^3-7\\lambda+6$.",
         "$P(1)=0\\Rightarrow P(\\lambda)=(\\lambda-1)(\\lambda-2)(\\lambda+3)$.",
         "Nghiệm $1, 2, -3$; $|-3|$ lớn nhất → chọn C."
-      ]
+      ],
+      "sai": {
+        "A": "$|2|=2$ vẫn nhỏ hơn nghiệm $|-3|=3$",
+        "B": "$|1|=1$ nhỏ nhất trong ba nghiệm $1, 2, -3$",
+        "D": "lấy nhầm hệ số $7$ trong phương trình làm nghiệm đặc trưng"
+      },
+      "doc_de": "Sai phân $x_{n+3}=7x_{n+1}-6x_n$ hỏi dài hạn → lập $\\lambda^3-7\\lambda+6=0$, so trị tuyệt đối $3$ nghiệm."
     },
     {
       "de": "Phương trình $x_{n+3}=2x_{n+2}-x_n$ có đa thức đặc trưng nào?",
@@ -139,7 +151,13 @@
       "loi_giai": [
         "Thay $x_n=\\lambda^n$: $\\lambda^3=2\\lambda^2-1$.",
         "Chuyển vế trái: $\\lambda^3-2\\lambda^2+1=0$ → chọn B."
-      ]
+      ],
+      "sai": {
+        "A": "quên đổi dấu $-x_n$ thành $+1$ khi chuyển vế sang trái",
+        "C": "chuyển vế sai dấu cả hai hạng tử bên vế phải",
+        "D": "nhầm $x_{n+2}$ thành bậc $1$ ($\\lambda$) thay vì $\\lambda^2$"
+      },
+      "doc_de": "Hỏi đa thức đặc trưng từ $x_{n+3}=2x_{n+2}-x_n$ → thay $x_{n+k}\\to\\lambda^k$ rồi chuyển hết sang vế trái."
     }
   ],
   "the_on": {

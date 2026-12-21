@@ -22,7 +22,13 @@
     ],
     "dap_an": "C",
     "nguon": "HK241 cuối kỳ, bản VIE mã 4111 câu 16 (bản EN mã 4101 câu 4). Key chính thức: C",
-    "ghi_chu": "Đề in 'Câu hỏi ??' (lỗi tham chiếu của đề), ý đúng là hệ ở câu 15. Cùng cụm 15–17 với dạng 1."
+    "ghi_chu": "Đề in 'Câu hỏi ??' (lỗi tham chiếu của đề), ý đúng là hệ ở câu 15. Cùng cụm 15–17 với dạng 1.",
+    "sai": {
+      "A": "đảo ngược hai hệ số: $b=0{,}55$ và $r=0{,}2$",
+      "B": "lấy nhầm $25\\%$ hồi phục làm phần cộng thêm vào tỉ lệ nhiễm",
+      "D": "quên trừ $0{,}2P_n$ khi thế $H_n=1-P_n$ nên giữ $r=0{,}75$"
+    },
+    "doc_de": "Hai nhóm đổi qua lại, tổng cố định, hỏi $P_{n+1}$ theo $P_n$ → thế $H=1-P$ vào $I_{n+1}$."
   },
   "nhan_dang": [
     "Hai nhóm đổi qua lại, tổng dân số giữ nguyên",
@@ -130,7 +136,13 @@
         "$P_{n+1}=0{,}9P_n+0{,}3(1-P_n)$",
         "$=0{,}3+(0{,}9-0{,}3)P_n=0{,}3+0{,}6P_n$",
         "Chọn A. Thử: $P_n=0\\to0{,}3$, $P_n=1\\to0{,}9$."
-      ]
+      ],
+      "sai": {
+        "B": "quên trừ $0{,}3P_n$ khi thế $H=1-P$ nên $r$ còn $0{,}9$",
+        "C": "lấy nhầm $10\\%$ hồi phục làm hệ số tự do $b=0{,}1$",
+        "D": "đảo hai hệ số: $b=0{,}9$ (giữ nhiễm) và $r=0{,}3$ (mới nhiễm)"
+      },
+      "doc_de": "Hệ $2$ nhóm dân số cố định hỏi $P_{n+1}$ → viết $P_{n+1}=(1-\\text{ra})P_n+\\text{vào}(1-P_n)$."
     },
     {
       "de": "Lớp $60$ em. Mỗi tuần $15\\%$ em học trực tuyến chuyển về lớp, $40\\%$ em học tại lớp chuyển sang trực tuyến. $P_n$: tỉ lệ trực tuyến. Khi đó",
@@ -145,7 +157,13 @@
         "Trực tuyến ở lại $85\\%$, lớp sang trực tuyến $40\\%$",
         "$P_{n+1}=0{,}85P_n+0{,}4(1-P_n)=0{,}4+0{,}45P_n$",
         "Chọn A. Số $60$ triệt tiêu khi chia $N$."
-      ]
+      ],
+      "sai": {
+        "B": "quên trừ $0{,}4P_n$ khi thế $(1-P_n)$ nên giữ $r=0{,}85$",
+        "C": "nhầm $15\\%$ chuyển về lớp thành hệ số tự do $b=0{,}15$",
+        "D": "tính sai hệ số góc $0{,}85-0{,}4=0{,}45$ thành $0{,}55$"
+      },
+      "doc_de": "Cho $60$ em nhưng hỏi tỉ lệ $P_{n+1}$ → tổng $60$ triệt tiêu; dùng $0{,}85P_n+0{,}4(1-P_n)$."
     }
   ],
   "the_on": {

@@ -22,7 +22,13 @@
     ],
     "dap_an": "C",
     "nguon": "HK241 cuối kỳ, bản VIE mã 4111 câu 17 (bản EN mã 4101 câu 5). Key chính thức: C",
-    "ghi_chu": "Đề in 'Câu hỏi 24' (lỗi đánh số của đề), ý đúng là hệ ở câu 16. Dùng câu này làm câu chuẩn. Câu thỏ săn (HK241 câu 2) lệch key (EN 60, VIE 70) nên không dùng."
+    "ghi_chu": "Đề in 'Câu hỏi 24' (lỗi đánh số của đề), ý đúng là hệ ở câu 16. Dùng câu này làm câu chuẩn. Câu thỏ săn (HK241 câu 2) lệch key (EN 60, VIE 70) nên không dùng.",
+    "sai": {
+      "A": "số nhiễu, không theo cách tính nào",
+      "B": "tính nhầm sang tỉ lệ người khỏe $H^* = 1 - P^* \\approx 55{,}56\\%$",
+      "D": "số nhiễu, không theo cách tính nào"
+    },
+    "doc_de": "Thấy 'trong dài hạn' ($n\\to\\infty$) với $P_{n+1}=0{,}2+0{,}55P_n$ → dạng 1; giải $x^*=b/(1-r)$ sau khi kiểm $|r|<1$."
   },
   "nhan_dang": [
     "Hỏi 'trong dài hạn' hay $n\\to\\infty$ của tỉ lệ, số lượng",
@@ -136,7 +142,13 @@
         "$P_{n+1}=0{,}9P_n+0{,}3(1-P_n)=0{,}3+0{,}6P_n$",
         "$x^*=\\dfrac{0{,}3}{1-0{,}6}=0{,}75$",
         "Chọn C. Bẫy: $0{,}3/0{,}6=50\\%$ (chia $r$)."
-      ]
+      ],
+      "sai": {
+        "A": "chia cho $r$ thay vì $1-r$: $0{,}3/0{,}6=50\\%$",
+        "B": "lấy nhầm hệ số $r=0{,}6$ làm điểm cân bằng",
+        "D": "lấy $0{,}3/(1-0{,}1)$ hoặc $0{,}1/0{,}3=33{,}33\\%$"
+      },
+      "doc_de": "Hai nhóm đổi qua lại, hỏi 'trong dài hạn' → lập $P_{n+1}=0{,}3+0{,}6P_n$ rồi tính $x^*=b/(1-r)$."
     },
     {
       "de": "Cho $a_{n+1}=-a_n+3$ và $a_0=0$. Khi $n\\to\\infty$ thì $a_n$",
@@ -151,7 +163,13 @@
         "$r=-1$, $|r|=1$ → không hội tụ",
         "$a_1=3$, $a_2=0$, $a_3=3$, $\\dots$",
         "Chọn D. Bẫy: $x^*=\\dfrac{3}{2}=1{,}5$ chỉ là điểm giữa."
-      ]
+      ],
+      "sai": {
+        "A": "tính $x^*=3/(1+1)=1{,}5$ nhưng quên kiểm $|r|<1$",
+        "B": "chỉ tính $a_1=3$ rồi ngộ nhận dãy dừng ở $3$",
+        "C": "chỉ nhìn $a_0=a_2=0$ mà bỏ qua số hạng lẻ bằng $3$"
+      },
+      "doc_de": "Cho $a_{n+1}=ra_n+b$ hỏi $n\\to\\infty$ → kiểm $|r|<1$ trước khi dùng $x^*=b/(1-r)$."
     }
   ],
   "the_on": {

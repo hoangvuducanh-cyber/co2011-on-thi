@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "chưa có đề thật. Luật bình phương Lanchester, Giordano–Fox–Horton §12.3, số liệu do mình đặt",
-    "ghi_chu": "Câu và $4$ lựa chọn tự đặt theo sách; key do verify tính."
+    "ghi_chu": "Câu và $4$ lựa chọn tự đặt theo sách; key do verify tính.",
+    "sai": {
+      "A": "so quân $600>500$ rồi trừ thẳng $600-500=100$, quên chênh lệch hỏa lực $0{,}4$ vs $0{,}1$",
+      "B": "tính tuyến tính $500-(0{,}1/0{,}4)\\cdot 600=350$ thay vì luật bình phương",
+      "D": "đoán ngược bên thắng ($0{,}1\\cdot600^2 < 0{,}4\\cdot500^2$ nên $Y$ thắng)"
+    },
+    "doc_de": "Lanchester $\\dot{x}=-by, \\dot{y}=-ax$ → tính bất biến $K=ay^2-bx^2$, dấu $K$ cho biết bên thắng."
   },
   "nhan_dang": [
     "Hệ $\\frac{dx}{dt} = -b\\,y$ và $\\frac{dy}{dt} = -a\\,x$.",
@@ -133,7 +139,13 @@
         "Không thua khi $a x_0^2 \\ge b y_0^2$.",
         "$x_0^2 \\ge \\frac{0{,}4}{0{,}1}\\cdot 500^2 = 1000000$.",
         "$x_0 \\ge 1000$."
-      ]
+      ],
+      "sai": {
+        "A": "nghịch đảo tỉ số $\\sqrt{0{,}1/0{,}4}=0{,}5$ rồi tính $500\\cdot0{,}5=250$",
+        "C": "lấy bằng quân địch $500$, quên nhân thêm $\\sqrt{b/a}=2$",
+        "D": "quên lấy căn bậc $2$, nhân thẳng $(0{,}4/0{,}1)\\cdot500=2000$"
+      },
+      "doc_de": "Hỏi quân $X$ tối thiểu để không thua → đặt $ax_0^2 \\ge by_0^2$ rồi lấy căn bậc $2$."
     },
     {
       "de": "$a = b = 0{,}2$. $X$ có $1000$ người, $Y$ có $600$ người. Khi $Y$ bị tiêu diệt, $X$ còn:",
@@ -148,7 +160,13 @@
         "$a = b \\Rightarrow K = 0{,}2\\cdot(1000^2 - 600^2) = 128000$.",
         "$x_{\\text{cuối}} = \\sqrt{K/a} = \\sqrt{640000}$.",
         "$x_{\\text{cuối}} = 800$."
-      ]
+      ],
+      "sai": {
+        "A": "trừ tuyến tính $1000-600=400$ thay vì dùng luật bình phương",
+        "B": "nhầm số quân của $Y$ ($600$) làm số quân còn lại của $X$",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Hai bên bằng hỏa lực ($a=b$) → áp dụng nhanh định lý Pytago ngược $x_{\\text{cuối}}=\\sqrt{x_0^2-y_0^2}$."
     }
   ],
   "the_on": {

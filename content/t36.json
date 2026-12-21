@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "chưa có đề thật; câu kinh điển Sipser §1.1 và Linz Ch 2 §2.1, tự đặt $4$ lựa chọn; cùng ngôn ngữ với aut-17",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata.",
+    "sai": {
+      "A": "thiếu trạng thái chết khi gặp '$11$', DFA đầy đủ cần ít nhất $3$ nút",
+      "C": "thừa $1$ trạng thái; chỉ cần: chưa thấy $1$, vừa thấy $1$, và nút chết",
+      "D": "đếm dư quá nhiều trạng thái không cần thiết"
+    },
+    "doc_de": "Thiết kế DFA đầy đủ cấm '$11$' → đếm số ký tự $1$ cuối ($0$, $1$) cộng thêm $1$ trạng thái chết."
   },
   "nhan_dang": [
     "Cho ngôn ngữ bằng lời (mod, chứa, không chứa, kết thúc), hỏi DFA hoặc số nút.",
@@ -117,7 +123,13 @@
       "loi_giai": [
         "Nhớ $3$ mức: chưa khớp, vừa đọc $a$, vừa đọc $ab$.",
         "Không cần nút chết vì chuỗi luôn có thể kết bằng $ab$ về sau."
-      ]
+      ],
+      "sai": {
+        "A": "không cần nút chết vì mọi tiền tố vẫn có thể kết thúc bằng '$ab$'",
+        "B": "đếm dư trạng thái cho mẫu dài $2$ ký tự '$ab$'",
+        "D": "$2$ nút không đủ nhớ $3$ mức: nền, vừa đọc '$a$', vừa xong '$ab$'"
+      },
+      "doc_de": "DFA đầy đủ nhận chuỗi kết thúc bằng '$ab$' → nhớ $3$ mức khớp hậu tố của '$ab$': $\\varepsilon, a, ab$."
     },
     {
       "de": "$L = \\{w \\in \\{0,1\\}^* : \\text{số } 0 \\text{ chẵn và số } 1 \\text{ chia hết cho } 3\\}$. DFA tối thiểu có bao nhiêu trạng thái?",
@@ -131,7 +143,13 @@
       "loi_giai": [
         "Nhớ cặp $(\\#0 \\bmod 2,\\ \\#1 \\bmod 3)$: $2\\times 3 = 6$ cặp.",
         "Cả $6$ cặp đều đạt được và phân biệt được."
-      ]
+      ],
+      "sai": {
+        "B": "bỏ sót một cặp trạng thái dư của $(\\#0\\bmod 2,\\ \\#1\\bmod 3)$",
+        "C": "nhầm số dư theo modulo thành $2\\times4$ hoặc $2^3=8$",
+        "D": "chỉ đếm theo $\\#1\\bmod 3$ mà quên theo dõi tính chẵn lẻ của số $0$"
+      },
+      "doc_de": "Nhận đồng thời $\\#0$ chẵn và $\\#1\\equiv0\\pmod 3$ → tích hai DFA độc lập nên cần $2\\times3$ nút."
     }
   ],
   "the_on": {

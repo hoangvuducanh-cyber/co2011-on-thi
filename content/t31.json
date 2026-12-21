@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "chưa có đề thật. Bài kinh điển: Stewart, Calculus, §9.3 (bể $5000$ L, $0{,}03$ kg/L, $25$ L/phút). Bốn lựa chọn tự đặt.",
-    "ghi_chu": "Nhiễu C bỏ phần chảy ra; D là giới hạn dài hạn."
+    "ghi_chu": "Nhiễu C bỏ phần chảy ra; D là giới hạn dài hạn.",
+    "sai": {
+      "A": "số nhiễu, không theo cách tính nào",
+      "C": "quên lượng muối chảy ra, tính thẳng $20+0{,}75\\cdot30=42{,}5$ kg",
+      "D": "$150$ kg là giới hạn khi $t\\to\\infty$ ($5000\\cdot0{,}03$), không phải tại $30$ phút"
+    },
+    "doc_de": "Bể pha trộn chảy vào=ra → lập $dy/dt=\\text{vào}-\\frac{q}{V}y$, đưa về $y^*+(y_0-y^*)e^{-qt/V}$."
   },
   "nhan_dang": [
     "\"Bể\", \"nồng độ\", \"chảy vào, chảy ra cùng tốc độ\".",
@@ -119,7 +125,13 @@
       "loi_giai": [
         "$\\frac{dy}{dt} = 1 - \\frac{y}{50}$, $y^* = 50$, $y(0) = 0$.",
         "$y = 50(1 - e^{-t/50}) \\Rightarrow y(50) = 50(1 - e^{-1}) = 31{,}6$."
-      ]
+      ],
+      "sai": {
+        "A": "lấy một nửa giới hạn $50\\cdot0{,}5=25$ kg thay vì $50(1-e^{-1})$",
+        "C": "tính nhầm phần $100e^{-1}\\approx36{,}8$ thay vì $50(1-e^{-1})$",
+        "D": "$50$ kg là giới hạn dài hạn khi $t\\to\\infty$, chưa đạt tại $t=50$ phút"
+      },
+      "doc_de": "Bể $100$ L nước sạch, vào $2$ L/phút $\\times 0{,}5$ kg/L → giải $y(t)=50(1-e^{-t/50})$ tại $t=50$."
     },
     {
       "de": "Cùng bể trên, sau bao lâu thì có $25$ kg muối?",
@@ -133,7 +145,13 @@
       "loi_giai": [
         "$50(1 - e^{-t/50}) = 25 \\Rightarrow e^{-t/50} = \\frac{1}{2}$.",
         "$t = 50\\ln 2 = 34{,}7$ phút."
-      ]
+      ],
+      "sai": {
+        "A": "quên lượng chảy ra, lấy $25$ kg chia tốc độ vào $1$ kg/phút",
+        "B": "chỉ lấy hằng số thời gian $V/q=50$ phút, quên nhân $\\ln 2$",
+        "D": "quên chia cho tốc độ chảy $2$ L/phút: tính $100\\ln 2\\approx69{,}3$ phút"
+      },
+      "doc_de": "Hỏi lúc đạt $25$ kg (nửa mức bão hòa $50$ kg) → giải $1-e^{-t/50}=0{,}5\\Rightarrow t=50\\ln 2$."
     }
   ],
   "the_on": {

@@ -21,7 +21,13 @@
     ],
     "dap_an": "D",
     "nguon": "chưa có đề thật; quiz 15 câu, câu 5 (key tự giải; thứ tự a–d của quiz đổi thành A–D)",
-    "ghi_chu": "Quiz không kèm key. $p=33{,}351\\to$ D. Câu 11 quiz (trả kỳ cuối) xem biến thể 1."
+    "ghi_chu": "Quiz không kèm key. $p=33{,}351\\to$ D. Câu 11 quiz (trả kỳ cuối) xem biến thể 1.",
+    "sai": {
+      "A": "đáp án đúng đã là $33{,}35$ USD ở D",
+      "B": "số nhiễu, không theo cách tính nào",
+      "C": "số nhiễu, không theo cách tính nào"
+    },
+    "doc_de": "Vay $500$, lãi $24\\%$/năm gộp tháng trong $18$ tháng → dùng $r=1{,}02$, giải $p=500\\cdot0{,}02/(1-1{,}02^{-18})$."
   },
   "nhan_dang": [
     "Cho khoản vay, lãi năm gộp tháng, số tháng → hỏi khoản trả đều $p$.",
@@ -120,7 +126,13 @@
         "$a_{n+1}=1{,}02a_n-50$, $a_0=1000$. Sau $25$ kỳ còn $39{,}09$.",
         "Tháng $26$: nhân $1{,}02$ thành $39{,}87$ USD rồi trả hết.",
         "Xung đột: bỏ lãi tháng cuối ra $39{,}09$ (A); tính đúng lãi ra $39{,}87$ (C)."
-      ]
+      ],
+      "sai": {
+        "A": "quên nhân lãi $2\\%$ của tháng cuối cùng ($39{,}09\\cdot1{,}02=39{,}87$ USD)",
+        "B": "số nhiễu, không theo cách tính nào",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Trả nợ đều $50$/tháng, hỏi kỳ CUỐI → lặp tới kỳ $25$ còn $39{,}09$, nhớ nhân $1{,}02$ trước khi trả."
     },
     {
       "de": "Vay $2000$ USD, lãi $12\\%$/năm gộp tháng, trả đều trong $12$ tháng. Khoản trả mỗi tháng?",
@@ -135,7 +147,13 @@
         "$r=1{,}01$, $a_{12}=0$.",
         "$p=\\dfrac{2000\\cdot0{,}01}{1-1{,}01^{-12}}=177{,}70$.",
         "A $=2000/12$ (bỏ lãi); C $=2240/12$ (lãi đơn)."
-      ]
+      ],
+      "sai": {
+        "A": "lấy $2000/12$, quên tính lãi hàng tháng",
+        "C": "tính lãi đơn cả năm $2240/12$ thay vì dư nợ giảm dần",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Vay $2000$, lãi $12\\%$/năm gộp tháng, trả $12$ kỳ → dùng $r=1{,}01$, tính $p=2000\\cdot0{,}01/(1-1{,}01^{-12})$."
     }
   ],
   "the_on": {

@@ -137,10 +137,16 @@
           tagHtml = '<span class="badge warn">Lung lay</span>';
         }
 
+        var stStars = avail ? STORE.getTopicStars(item.id) : 0;
+        var starsHtml = stStars > 0
+          ? '<div class="tile-stars" aria-label="Đạt ' + stStars + ' trên 3 sao">' + '★'.repeat(stStars) + '☆'.repeat(3 - stStars) + '</div>'
+          : '';
+
         html +=
           '<a class="' + cls + '" href="#' + RENDER.esc(item.id) + '">' +
           '<div class="tile-top"><span class="tile-num">#' + String(item.so).padStart(2, '0') + '</span>' + tagHtml + '</div>' +
           '<div class="tile-name">' + RENDER.esc(item.ten) + '</div>' +
+          starsHtml +
           '</a>';
       });
       html += '</div>';

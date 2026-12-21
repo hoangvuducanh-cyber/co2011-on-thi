@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật; ngân hàng tự soạn aut-21 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata.",
+    "sai": {
+      "B": "đảo chiều vòng về $q_0$: phải là $ab$ ($q_0\\xrightarrow{a}q_1\\xrightarrow{b}q_0$) chứ không phải $ba$",
+      "C": "xóa $q_1$ mà mất đường $ab$ về $q_0$, nên thiếu chuỗi $abaa$",
+      "D": "thiếu $(a+b)^*$ ở đuôi vì $q_2$ có vòng tự lặp $a, b$"
+    },
+    "doc_de": "Khử trạng thái $q_1$ trong DFA → nối mọi cặp vào-ra qua $q_1$, nhớ đường vòng $q_0\\to q_1\\to q_0$."
   },
   "nhan_dang": [
     "Cho automata tìm regex; hoặc hỏi cặp regex nào KHÔNG tương đương.",
@@ -115,7 +121,13 @@
       "loi_giai": [
         "Thử $10$: $(0^*1^*)^*$ nhận ($1$ rồi $0$), $0^*1^*$ không.",
         "A, B, C đều trùng ngôn ngữ."
-      ]
+      ],
+      "sai": {
+        "A": "cả hai đều mô tả chuỗi rỗng hoặc kết thúc bằng $1$",
+        "B": "cả hai đều mô tả chuỗi chứa ít nhất một ký tự $0$",
+        "C": "cả hai đều sinh chuỗi $0(10)^*$: xen kẽ $0,1$ và đầu cuối là $0$"
+      },
+      "doc_de": "Hỏi cặp regex KHÔNG tương đương → thử nhanh các chuỗi ngắn $0, 1, 01, 10$ xem hai vế có khác nhau."
     },
     {
       "de": "Đồng nhất thức nào sau đây SAI ($\\emptyset$ rỗng, $\\varepsilon$ chuỗi rỗng)?",
@@ -129,7 +141,13 @@
       "loi_giai": [
         "$R\\varepsilon = R$ vì nối thêm $\\varepsilon$ không đổi.",
         "Thử $R = a$: $a\\varepsilon = a \\neq \\varepsilon$."
-      ]
+      ],
+      "sai": {
+        "A": "đúng vì $0$ lần lặp tập rỗng $\\emptyset^0$ theo định nghĩa bằng $\\{\\varepsilon\\}$",
+        "B": "đúng vì nối bất kỳ ngôn ngữ nào với tập rỗng $\\emptyset$ đều ra $\\emptyset$",
+        "C": "đúng vì hợp của ngôn ngữ $R$ với tập rỗng $\\emptyset$ vẫn là $R$"
+      },
+      "doc_de": "Phân biệt $\\emptyset$ (tập rỗng) và $\\varepsilon$ (chuỗi rỗng) → thử thay $R=a$ vào từng đồng nhất thức."
     }
   ],
   "the_on": {

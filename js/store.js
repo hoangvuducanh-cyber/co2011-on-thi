@@ -27,6 +27,9 @@
       attempts: [],
       skipped: {},
       mocks: [],
+      stars: {},
+      xp: 0,
+      askConf: true,
       session: {
         route: 'home',
         hotData: {}
@@ -220,6 +223,38 @@
     save();
   }
 
+  function getTopicStars(tid) {
+    return Number((state.stars && state.stars[tid]) || 0);
+  }
+
+  function setTopicStars(tid, n) {
+    if (!tid) return 0;
+    state.stars = state.stars || {};
+    var val = Math.max(Number(state.stars[tid]) || 0, Math.min(3, Math.max(0, Number(n) || 0)));
+    state.stars[tid] = val;
+    save();
+    return val;
+  }
+
+  function getXp() {
+    return Number(state.xp || 0);
+  }
+
+  function addXp(delta) {
+    state.xp = (Number(state.xp) || 0) + Math.max(0, Number(delta) || 0);
+    save();
+    return state.xp;
+  }
+
+  function getAskConf() {
+    return state.askConf !== false;
+  }
+
+  function setAskConf(val) {
+    state.askConf = !!val;
+    save();
+  }
+
   function exportCode() {
     var payload = {
       v: 1,
@@ -228,7 +263,10 @@
       a4Pinned: state.a4Pinned,
       attempts: state.attempts,
       skipped: state.skipped,
-      mocks: state.mocks
+      mocks: state.mocks,
+      stars: state.stars || {},
+      xp: Number(state.xp || 0),
+      askConf: state.askConf !== false
     };
     var json = JSON.stringify(payload);
     return btoa(unescape(encodeURIComponent(json)));
@@ -253,6 +291,9 @@
     state.attempts = parsed.attempts;
     state.skipped = parsed.skipped || {};
     state.mocks = Array.isArray(parsed.mocks) ? parsed.mocks : [];
+    if (parsed.stars && typeof parsed.stars === 'object') state.stars = parsed.stars;
+    if (typeof parsed.xp === 'number') state.xp = parsed.xp;
+    if (typeof parsed.askConf === 'boolean') state.askConf = parsed.askConf;
     save();
     return state;
   }
@@ -280,6 +321,12 @@
     toggleA4Pin: toggleA4Pin,
     saveMock: saveMock,
     updateMockWrapper: updateMockWrapper,
+    getTopicStars: getTopicStars,
+    setTopicStars: setTopicStars,
+    getXp: getXp,
+    addXp: addXp,
+    getAskConf: getAskConf,
+    setAskConf: setAskConf,
     exportCode: exportCode,
     importCode: importCode
   };

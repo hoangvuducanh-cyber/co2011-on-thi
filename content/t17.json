@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "quiz 15 câu, câu 8; chưa có đề thật",
-    "ghi_chu": "Quiz gốc gắn nhãn a–d, đổi thành A–D. Key tự giải."
+    "ghi_chu": "Quiz gốc gắn nhãn a–d, đổi thành A–D. Key tự giải.",
+    "sai": {
+      "B": "đó là vai trò của $d$ trong $+dxy$, không phải $c$ đứng với $-cy$",
+      "C": "đó là ý nghĩa của $a$ trong $+ax$ ở phương trình con mồi $x$",
+      "D": "đó là ý nghĩa của $b$ trong $-bxy$ (tương tác giữa $x$ và $y$)"
+    },
+    "doc_de": "Lotka-Volterra $x'=ax-bxy, y'=-cy+dxy$ hỏi ý nghĩa $c$ → nhìn dấu trừ ở $-cy$: tỉ lệ chết của thú."
   },
   "nhan_dang": [
     "Hai phương trình $\\dfrac{dx}{dt}, \\dfrac{dy}{dt}$ đều chứa tích $xy$",
@@ -133,7 +139,13 @@
         "$\\dfrac{dx}{dt}=x(3-1{,}5y)=0\\Rightarrow y=2$",
         "$\\dfrac{dy}{dt}=y(-2+0{,}5x)=0\\Rightarrow x=4$",
         "Điểm cân bằng dương: $(4;2)$"
-      ]
+      ],
+      "sai": {
+        "B": "đảo ngược hai tọa độ $x^*$ và $y^*$ ($x^*=4$, còn $y^*=2$)",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "$(0;0)$ là điểm cân bằng tầm thường khi cả hai loài tuyệt chủng"
+      },
+      "doc_de": "Hỏi cân bằng dương Lotka-Volterra → giải $3-1{,}5y=0$ ra $y^*$, giải $-2+0{,}5x=0$ ra $x^*$."
     },
     {
       "de": "Ở ví dụ $a=1$, $b=0{,}5$, $c=0{,}75$, $d=0{,}25$, cho $a$ tăng gấp đôi. Điểm cân bằng (khác $0$) đổi thế nào?",
@@ -148,7 +160,13 @@
         "$x^*=\\dfrac{c}{d}=3$ không phụ thuộc $a$ → giữ nguyên",
         "$y^*=\\dfrac{a}{b}$ tăng từ $2$ lên $4$ (gấp đôi)",
         "Mồi sinh nhanh hơn → nuôi được nhiều thú hơn"
-      ]
+      ],
+      "sai": {
+        "A": "nhầm ngược công thức: $x^*=c/d$ không chứa $a$, còn $y^*=a/b$",
+        "C": "$x^*=c/d$ không phụ thuộc vào $a$ nên giữ nguyên",
+        "D": "khi $a$ tăng gấp đôi thì $y^*=a/b$ tăng gấp đôi theo"
+      },
+      "doc_de": "Hỏi điểm cân bằng đổi thế nào khi $a$ gấp đôi → nhớ $x^*=c/d$ và $y^*=a/b$."
     }
   ],
   "the_on": {

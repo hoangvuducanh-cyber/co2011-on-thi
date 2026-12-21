@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "HK233 mã 2331 câu 24",
-    "ghi_chu": "Đề HK233 không có key chính thức. C là tự giải: $30{,}16$ tháng → làm tròn lên $31$ vì hỏi lúc \"đạt\"."
+    "ghi_chu": "Đề HK233 không có key chính thức. C là tự giải: $30{,}16$ tháng → làm tròn lên $31$ vì hỏi lúc \"đạt\".",
+    "sai": {
+      "A": "$2$ năm là $24$ tháng, chưa đạt $10000$ con (cần $30{,}16$ tháng)",
+      "B": "số nhiễu, không theo cách tính nào",
+      "D": "đáp án đúng là $31$ tháng ở C ($30{,}16$ làm tròn lên)"
+    },
+    "doc_de": "'Tăng theo hàm mũ' biết $2$ mốc → lập $P(t)=1000\\cdot2{,}5^t$, giải $t$ rồi đổi tháng và làm tròn lên."
   },
   "de_khac": [
     {
@@ -37,7 +43,13 @@
       "loi_giai": [
         "$y=y_0 e^{kt}$, $2=e^{20k}$",
         "$k=\\dfrac{\\ln 2}{20}=0{,}0347$"
-      ]
+      ],
+      "sai": {
+        "A": "số nhiễu, không theo cách tính nào",
+        "B": "chia nhầm cho $10$ thay vì $20$: $\\ln(2)/10\\approx0{,}069$",
+        "C": "bấm $\\log_{10}(2)=0{,}301$ và quên chia $20$ năm"
+      },
+      "doc_de": "Cho $dy/dt=ky$ và gấp đôi mỗi $20$ năm → thế $e^{20k}=2$, suy ra $k=(\\ln 2)/20$."
     },
     {
       "text": "Giả sử phương trình phân rã của một chất phóng xạ được biết đến là $y=y_0 e^{-0{,}03t}$, với $t$ là số ngày. Hỏi sẽ mất bao lâu để lượng chất phân hủy chỉ còn $40\\%$ khối lượng gốc của nó?",
@@ -52,7 +64,13 @@
       "loi_giai": [
         "$e^{-0{,}03t}=0{,}4$",
         "$t=\\dfrac{\\ln(0{,}4)}{-0{,}03}=30{,}54$"
-      ]
+      ],
+      "sai": {
+        "B": "số nhiễu, không theo cách tính nào",
+        "C": "quên lấy $\\ln$ của $0{,}4$, chia thẳng $0{,}4/0{,}03=13{,}3$",
+        "D": "đáp án đúng là $30{,}5$ ngày ở A"
+      },
+      "doc_de": "Cho $y=y_0e^{-0{,}03t}$ hỏi lúc còn $40\\%$ → giải $e^{-0{,}03t}=0{,}4$, lấy $\\ln(0{,}4)/(-0{,}03)$."
     },
     {
       "text": "Trong một đợt dịch bệnh, giả sử số người bị nhiễm bệnh bất cứ lúc nào cũng tăng theo thời gian liên tục. Nếu $500$ người bị nhiễm khi dịch bệnh được phát hiện lần đầu tiên và $1000$ người bị nhiễm $10$ ngày sau đó, thì có khoảng bao nhiêu người bị nhiễm $15$ ngày sau khi dịch bệnh được phát hiện lần đầu tiên?",
@@ -67,7 +85,13 @@
       "loi_giai": [
         "Gấp đôi mỗi $10$ ngày: $P=500\\cdot2^{t/10}$",
         "$P(15)=500\\cdot2^{1{,}5}=1414{,}2\\approx1415$"
-      ]
+      ],
+      "sai": {
+        "A": "số nhiễu, không theo cách tính nào",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "đáp án đúng là $1415$ ở B ($500\\cdot2^{1{,}5}\\approx1414{,}2$)"
+      },
+      "doc_de": "Tăng liên tục gấp đôi mỗi $10$ ngày → viết $P(t)=500\\cdot2^{t/10}$ rồi thay $t=15$."
     },
     {
       "text": "Lượng dự trữ dầu của một quốc gia giảm theo tỷ lệ không đổi, $k>0$, biết $\\dfrac{dN}{dt}=-kN$ trong đó $N(t)$ là số thùng dầu còn lại sau $t$ năm. Hỏi sau bao lâu lượng dữ trữ dầu giảm xuống còn một nửa mức hiện tại?",
@@ -82,7 +106,13 @@
       "loi_giai": [
         "$N=N_0 e^{-kt}=\\dfrac{N_0}{2}$",
         "$t=\\dfrac{\\ln 2}{k}$"
-      ]
+      ],
+      "sai": {
+        "A": "nhân $k$ thay vì chia $k$ khi giải $-kt=-\\ln 2$",
+        "B": "số nhiễu, không theo cách tính nào",
+        "D": "đáp án đúng là $\\ln(2)/k$ ở C"
+      },
+      "doc_de": "Cho $dN/dt=-kN$ hỏi thời gian giảm còn một nửa → giải $e^{-kt}=1/2$ lấy $\\ln$."
     },
     {
       "text": "Trong thành phố Công Nghệ, TS.Sáng Tạo bắt đầu với một quần thể $1000$ vi khuẩn, số lượng này tăng gấp ba mỗi $6$ giờ. Trong khi đó, TS.Tiến Bộ bắt đầu với một quần thể khác gồm $3375$ vi khuẩn và số lượng này tăng gấp đôi mỗi $6$ giờ. Họ so sánh xem quần thể của ai đạt số lượng cao nhất trong một khung thời gian nhất định. Phát biểu nào sau đây là đúng?",
@@ -97,7 +127,13 @@
       "loi_giai": [
         "Bằng nhau tại $18$ giờ: $1000\\cdot27=3375\\cdot8=27000$",
         "Tại $15$ giờ: $15588$ (Sáng Tạo) $< 19092$ (Tiến Bộ) → C đúng"
-      ]
+      ],
+      "sai": {
+        "A": "Tiến Bộ sau $30$ giờ chỉ đạt $3375\\cdot2^5=108000 < 200000$",
+        "B": "sau $18$ giờ Tiến Bộ cũng đạt $3375\\cdot8=27000$, không phải $100000$",
+        "D": "sau $24$ giờ $81000$ là Sáng Tạo, Tiến Bộ chỉ đạt $54000$"
+      },
+      "doc_de": "So $2$ quần thể tăng theo chu kỳ $6$ giờ → viết $1000\\cdot3^{t/6}$ và $3375\\cdot2^{t/6}$ để thay các mốc."
     },
     {
       "text": "Một doanh nghiệp vận tải có $9$ xe buýt và $840$ khách hàng. Doanh nghiệp dự tính mỗi xe có thể phục vụ tối đa $100$ khách hàng. Biết rằng lượng khách hàng đi xe buýt chiếm $5\\%$ dân số khu vực và dân số thì tăng liên tục theo một tỉ lệ cố định và sẽ tăng gấp đôi sau $5$ năm. Đâu là số lượng xe buýt mà hãng phải bổ sung sau $100$ tháng để phục vụ đầy đủ các khách hàng?",
@@ -112,7 +148,13 @@
       "loi_giai": [
         "Khách $=840\\cdot2^{100/60}=2666{,}8\\Rightarrow$ cần $27$ xe",
         "Bổ sung: $27-9=18$"
-      ]
+      ],
+      "sai": {
+        "B": "$27$ là tổng số xe cần có, quên trừ $9$ xe đang có sẵn",
+        "C": "tính tăng tuyến tính $840(1+100/60)=2240$ nên ra $23-9=14$ xe",
+        "D": "lấy $840\\cdot(100/60)=1400$ khách nên ra $14-9=5$ xe"
+      },
+      "doc_de": "Tăng gấp đôi mỗi $60$ tháng, hỏi xe BỔ SUNG sau $100$ tháng → tính $840\\cdot2^{100/60}$, chia $100$ rồi trừ $9$."
     },
     {
       "text": "Giả sử quần thể cá tăng theo hàm mũ. Một cái ao ban đầu nuôi $500$ con cá. Biết rằng sau $6$ tháng, trong ao có $1000$ con cá. Người chủ sẽ cho phép bạn bè và hàng xóm câu cá trên ao của mình sau khi số lượng cá đạt $10.000$ con. Khi nào bạn bè của chủ sở hữu sẽ được phép câu cá?",
@@ -127,7 +169,13 @@
       "loi_giai": [
         "Gấp đôi mỗi $6$ tháng: $500\\cdot2^{m/6}=10000$",
         "$m=6\\log_2(20)=25{,}93$ → làm tròn lên $26$"
-      ]
+      ],
+      "sai": {
+        "A": "$2$ năm là $24$ tháng, vẫn nhỏ hơn mốc $25{,}93$ tháng",
+        "B": "làm tròn xuống từ $25{,}93$ tháng nên chưa đủ $10000$ cá",
+        "D": "làm tròn dư lên $27$ tháng, thực ra $26$ tháng đã vượt $10000$"
+      },
+      "doc_de": "Hàm mũ gấp đôi mỗi $6$ tháng → lập $500\\cdot2^{m/6}=10000$, tìm $m$ rồi làm tròn lên."
     },
     {
       "text": "Giả sử một quần thể loài nào đó đang tăng trưởng với tốc độ liên tục để số lượng tăng lên được gấp ba cứ sau $20$ năm. Hỏi phải mất bao lâu để số lượng cá thể của loài đó tăng gấp đôi?",
@@ -142,7 +190,13 @@
       "loi_giai": [
         "$e^{20k}=3\\Rightarrow k=\\dfrac{\\ln 3}{20}$",
         "$t=\\dfrac{\\ln 2}{k}=\\dfrac{20\\ln 2}{\\ln 3}=12{,}62$"
-      ]
+      ],
+      "sai": {
+        "A": "tính tỷ lệ tuyến tính $20\\cdot(2/3)=13{,}3$ năm thay vì hàm mũ",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Gấp ba mỗi $20$ năm, hỏi lúc gấp đôi → viết $3^{t/20}=2$ suy ra $t=20\\ln 2/\\ln 3$."
     }
   ],
   "nhan_dang": [
@@ -244,7 +298,13 @@
       "loi_giai": [
         "$r^{20}=2\\Rightarrow r=2^{1/20}=1{,}03526$",
         "$1+\\dfrac{\\ln 2}{20}=1{,}0347$ là $1+k$ (sai dạng)"
-      ]
+      ],
+      "sai": {
+        "A": "tính nhầm $1+k=1+(\\ln 2)/20$ thay vì $e^k=2^{1/20}$",
+        "C": "chia thẳng $1/20=0{,}05$ như lãi đơn thay vì $2^{1/20}-1$",
+        "D": "tính $1+(\\ln 2)/10$ (sai cả dạng lẫn chu kỳ $10$ năm)"
+      },
+      "doc_de": "Đổi tăng liên tục sang rời rạc $P(n+1)=rP(n)$ → đặt $r^{20}=2$ nên $r=2^{1/20}$."
     },
     {
       "de": "Quần thể $X$ có $2000$ con, gấp ba mỗi $3$ giờ. Quần thể $Y$ có $6750$ con, gấp đôi mỗi $3$ giờ. Hai quần thể bằng nhau lúc nào?",
@@ -258,7 +318,13 @@
       "loi_giai": [
         "$2000\\cdot3^m=6750\\cdot2^m\\Rightarrow\\left(\\dfrac{3}{2}\\right)^m=3{,}375=1{,}5^3$",
         "$m=3$ chu kỳ $=9$ giờ (cùng bằng $54000$)"
-      ]
+      ],
+      "sai": {
+        "A": "nhầm $m=2$ chu kỳ ($6$ giờ), khi đó $X=18000 < Y=27000$",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Hai quần thể cùng chu kỳ $3$ giờ → đặt $2000\\cdot3^m=6750\\cdot2^m$, giải $(3/2)^m$ rồi nhân $3$."
     }
   ],
   "the_on": {

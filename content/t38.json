@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "Ngân hàng tự soạn aut-38 (chưa có đề thật)",
-    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã kiểm độ dài $\\le 12$: chỉ C ra đúng $a^n b^n$."
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã kiểm độ dài $\\le 12$: chỉ C ra đúng $a^n b^n$.",
+    "sai": {
+      "A": "phép hợp giữ mọi chuỗi trong $a^*b^*$ như '$a$' dù không thuộc $a^nb^n$",
+      "B": "phép hiệu để lọt chuỗi như '$ba$' ($ba\\in L$ và $ba\\notin a^*b^*$)",
+      "D": "chỉ cần giao với $a^*b^*$ (chính quy) để lọc bỏ chuỗi sai thứ tự"
+    },
+    "doc_de": "Chứng minh $L$ không chính quy bằng tính chất đóng → giao $L$ với $a^*b^*$ để thu về $L_0=\\{a^n b^n\\}$."
   },
   "nhan_dang": [
     "Cho $1$ ngôn ngữ không chính quy đã biết, hỏi ngôn ngữ khác.",
@@ -133,7 +139,13 @@
         "Chính quy đóng dưới bù: $\\Sigma^* \\setminus L' = L$.",
         "A sai: $L'\\cap a^*b^*=\\{a^m b^n\\mid m\\neq n\\}\\neq L_0$.",
         "C sai (hợp chứa '$a$'); D sai (hiệu chỉ chứa chuỗi không cân bằng)."
-      ]
+      ],
+      "sai": {
+        "A": "$L'\\cap a^*b^*$ là $\\{a^mb^n\\mid m\\ne n\\}$, không phải $\\{a^nb^n\\}$",
+        "C": "hợp $L'\\cup a^*b^*$ chứa cả chuỗi $a\\ne b$ lẫn $a^nb^n$, không bằng $L$",
+        "D": "$L'\\setminus a^*b^*$ chỉ chứa chuỗi không có dạng $a^*b^*$, không bằng $L$"
+      },
+      "doc_de": "Thấy $L'$ là phần bù của ngôn ngữ không chính quy $L$ → dùng ngay tính đóng dưới phép BÙ."
     },
     {
       "de": "Biết $\\{a^n b^n\\}$ không chính quy. Để chứng minh $L = \\{a^n b^m c^{n+m} \\mid n, m \\ge 0\\}$ không chính quy bằng tính chất đóng, giao $L$ với ngôn ngữ chính quy nào?",
@@ -149,7 +161,13 @@
         "A: $L \\cap a^*b^* = \\{\\varepsilon\\}$ (chính quy); C cũng chỉ còn $\\{\\varepsilon\\}$.",
         "D: phép hợp không đưa về ngôn ngữ đã biết."
       ],
-      "nguon": "Biến thể từ aut-54 (đổi cách hỏi), tự soạn"
+      "nguon": "Biến thể từ aut-54 (đổi cách hỏi), tự soạn",
+      "sai": {
+        "A": "$L\\cap a^*b^*$ ép $n+m=0$ nên chỉ còn $\\{\\varepsilon\\}$ (chính quy)",
+        "C": "$L\\cap c^*$ ép $n=m=0$ nên chỉ còn $\\{\\varepsilon\\}$ (chính quy)",
+        "D": "phép hợp không lọc bỏ các biến thừa để quy về $\\{a^n c^n\\}$"
+      },
+      "doc_de": "Chứng minh $a^n b^m c^{n+m}$ không chính quy → giao với $a^*c^*$ để ép $m=0$, thu về $a^n c^n$."
     }
   ],
   "the_on": {

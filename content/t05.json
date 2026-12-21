@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "HK231 mã 1821 câu 17",
-    "ghi_chu": "Khớp key chính thức C. Cùng dạng: HK233 câu 22 ($75\\%/25\\%$), HK241 câu 3–5 ($44{,}44\\%$)."
+    "ghi_chu": "Khớp key chính thức C. Cùng dạng: HK233 câu 22 ($75\\%/25\\%$), HK241 câu 3–5 ($44{,}44\\%$).",
+    "sai": {
+      "A": "chép nguyên tỉ lệ chuyển của VietJet Air ($60\\%, 40\\%$) làm kết quả",
+      "B": "số nhiễu, không theo cách tính nào",
+      "D": "kết quả đúng đã là $66{,}67\\%$ và $33{,}33\\%$ ở C"
+    },
+    "doc_de": "Markov $2$ hãng không khách mới, hỏi 'về lâu dài' → tính $\\text{vào}/(\\text{vào}+\\text{ra})=0{,}4/(0{,}2+0{,}4)$."
   },
   "nhan_dang": [
     "Hai nhóm đổi qua lại, cho $\\%$ ở lại hoặc chuyển, hỏi \"về lâu dài\".",
@@ -124,7 +130,13 @@
         "$v'=0{,}9v+0{,}3(1-v)=0{,}6v+0{,}3$.",
         "$v^*=\\dfrac{0{,}3}{1-0{,}6}=0{,}75$.",
         "$\\dfrac{\\text{vào}}{\\text{vào}+\\text{ra}}=\\dfrac{0{,}3}{0{,}1+0{,}3}=75\\%$, VietJet $25\\%$."
-      ]
+      ],
+      "sai": {
+        "A": "nhầm hệ số $r=0{,}6$ và $1-r=0{,}4$ thành tỉ lệ dài hạn",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "kết quả đúng đã là $75\\%$ và $25\\%$ ở B"
+      },
+      "doc_de": "Markov $2$ hãng giữ nguyên tổng khách → lấy tỉ lệ vào chia tổng (vào $+$ ra): $0{,}3/(0{,}1+0{,}3)$."
     },
     {
       "de": "$25\\%$ số người nhiễm bệnh hồi phục mỗi tháng, $20\\%$ số người khỏe mạnh trở nên nhiễm bệnh, dân số không đổi. Trong dài hạn tỉ lệ dân số nhiễm bệnh là:",
@@ -139,7 +151,13 @@
       "loi_giai": [
         "Vào nhiễm: $0{,}2$ (từ khỏe). Ra khỏi nhiễm: $0{,}25$.",
         "$P^*=\\dfrac{\\text{vào}}{\\text{vào}+\\text{ra}}=\\dfrac{0{,}2}{0{,}2+0{,}25}=0{,}4444$."
-      ]
+      ],
+      "sai": {
+        "A": "số nhiễu, không theo cách tính nào",
+        "B": "tính nhầm sang tỉ lệ người khỏe $H^*=0{,}25/(0{,}2+0{,}25)$",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Hai nhóm đổi qua lại, hỏi tỉ lệ nhiễm dài hạn → tính $0{,}2/(0{,}2+0{,}25)$."
     },
     {
       "de": "Cùng dữ kiện bệnh ($25\\%$ hồi phục, $20\\%$ nhiễm, dân số cố định). Với $P_n=\\dfrac{I_n}{H_n+I_n}$, ta có:",
@@ -155,7 +173,13 @@
         "$I'=0{,}75I+0{,}2H$ và $H=1-P$ (chia tổng dân số).",
         "$P'=0{,}75P+0{,}2(1-P)=0{,}2+0{,}55P$.",
         "Thử nhanh: $P=0\\Rightarrow P'=0{,}2$ (đúng: $20\\%$ khỏe nhiễm)."
-      ]
+      ],
+      "sai": {
+        "A": "đảo ngược hai hệ số: $b=0{,}55$ và $r=0{,}2$",
+        "B": "lấy nhầm $25\\%$ hồi phục làm phần cộng thêm vào tỉ lệ nhiễm",
+        "D": "quên trừ $0{,}2P_n$ khi thế $H=1-P$ nên giữ $r=0{,}75$"
+      },
+      "doc_de": "Hỏi $P_{n+1}$ từ dữ kiện $2$ nhóm → thay $H=1-P$ vào $P_{n+1}=0{,}75P_n+0{,}2H$."
     }
   ],
   "the_on": {

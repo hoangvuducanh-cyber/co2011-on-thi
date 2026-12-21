@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Dạng 'competitive hunters' của Giordano–Fox–Horton §12.2, hệ số do mình đặt",
-    "ghi_chu": "Hệ cạnh tranh có tự kìm logistic, số tự đặt; key do verify tính."
+    "ghi_chu": "Hệ cạnh tranh có tự kìm logistic, số tự đặt; key do verify tính.",
+    "sai": {
+      "B": "$(5;0)$ là nghiệm biên khi loài $Y$ tuyệt chủng ($y=0$), không cùng tồn tại",
+      "C": "đảo ngược hai tọa độ $x^*$ và $y^*$ ($x^*=2$, còn $y^*=6$)",
+      "D": "$(3;4)$ chỉ thỏa $2x+y=10$, không thỏa $x+y=8$"
+    },
+    "doc_de": "Hệ hai loài cạnh tranh hỏi cùng tồn tại ($x>0, y>0$) → giải hệ $10-2x-y=0$ và $8-x-y=0$."
   },
   "nhan_dang": [
     "Hệ $\\frac{dx}{dt}, \\frac{dy}{dt}$ có cả $-x$ và $-y$ trong ngoặc.",
@@ -131,7 +137,13 @@
         "$2x+3y=6$ và $x+y=4$ cắt tại $y=-2$ (không dương).",
         "Cân bằng trục: $(3; 0)$ và $(0; 4)$.",
         "Tại $(3;0)$: hệ số $\\frac{dy}{dt}$ là $8-6=2>0 \\Rightarrow Y$ xâm nhập, $(0;4)$ bền, $Y$ thắng."
-      ]
+      ],
+      "sai": {
+        "A": "tại $(3;0)$ có $dy/dt>0$ nên $Y$ xâm nhập được, $X$ không giữ nổi",
+        "C": "hai đường cân bằng cắt tại $y=-2<0$, không có điểm cùng tồn tại dương",
+        "D": "mọi quỹ đạo dương đều tiến về $(0;4)$ bất kể xuất phát ở đâu"
+      },
+      "doc_de": "Hệ cạnh tranh hỏi loài thắng dài hạn → kiểm xem có nghiệm dương không và xét ổn định ở $(3;0), (0;4)$."
     },
     {
       "de": "$\\frac{dx}{dt} = x(9 - x - 2y)$, $\\frac{dy}{dt} = y(6 - x - y)$. Điểm cân bằng $(3; 3)$ thuộc loại nào?",
@@ -146,7 +158,13 @@
         "$J = \\begin{pmatrix}-3 & -6\\\\ -3 & -3\\end{pmatrix}$.",
         "$\\det J = 9 - 18 = -9 < 0$.",
         "Định thức âm $\\Rightarrow$ yên ngựa."
-      ]
+      ],
+      "sai": {
+        "A": "tại $(3;3)$ có $\\det J = 9-18 = -9 < 0$ nên không bền",
+        "C": "nút nguồn cần $\\det J>0$, còn $\\det J=-9<0$ là yên ngựa",
+        "D": "xoắn ốc bền đòi hỏi $\\det J>0$, ở đây $\\det J=-9<0$"
+      },
+      "doc_de": "Hỏi loại cân bằng $(3;3)$ của hệ $2$ loài → tính ma trận Jacobi $J$ tại $(3;3)$ và kiểm dấu $\\det J$."
     }
   ],
   "the_on": {

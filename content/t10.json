@@ -21,7 +21,13 @@
     ],
     "dap_an": "D",
     "nguon": "chưa có đề thật; quiz 15 câu, câu 1 (key tự giải; thứ tự a–d của quiz đổi thành A–D)",
-    "ghi_chu": "Quiz không kèm key. $d=0{,}88$ tính từ $r=1+k$."
+    "ghi_chu": "Quiz không kèm key. $d=0{,}88$ tính từ $r=1+k$.",
+    "sai": {
+      "A": "nhớ máy móc $r=1+0{,}12$ thay vì trừ lượng loại bỏ $12\\%$",
+      "B": "lấy dấu âm của tỉ lệ mất đi làm $r$, làm dãy đổi dấu",
+      "C": "bê nguyên $12\\%$ (phần mất đi) thay vì phần còn lại $1-0{,}12$"
+    },
+    "doc_de": "Cho $a_{n+1}=ra_n+b$ và 'loại bỏ $12\\%$' → tính phần giữ lại $r=1-0{,}12$."
   },
   "nhan_dang": [
     "Cho $a_{n+1}=r\\,a_n+b$, hỏi $r$ từ mô tả chữ",
@@ -121,7 +127,13 @@
         "Tăng $7\\%\\Rightarrow k=+0{,}07$.",
         "$r=1+0{,}07=1{,}07$.",
         "$-30$ là $b$, không phải $r$."
-      ]
+      ],
+      "sai": {
+        "B": "bê nguyên tỉ lệ tăng $7\\%$, quên cộng $1$ phần vốn cũ",
+        "C": "tính nhầm $1-0{,}07$ như giảm $7\\%$ thay vì tăng $7\\%$",
+        "D": "nhầm hằng số đánh bắt $b=-30$ thành hệ số nhân $r$"
+      },
+      "doc_de": "Hỏi hệ số $r$ với 'tăng $7\\%$' và đánh bắt $30$ → $r=1+0{,}07$, bỏ qua $b=-30$."
     },
     {
       "de": "Gửi tiết kiệm lãi $12\\%$/năm, gộp lãi hàng tháng, $a_n$ là số tiền sau $n$ tháng (không gửi thêm). Hệ số $r$ mỗi tháng bằng:",
@@ -136,7 +148,13 @@
         "Lãi tháng $=\\dfrac{12\\%}{12}=1\\%$.",
         "$r=1+0{,}01=1{,}01$.",
         "$1{,}12$ là hệ số cả năm."
-      ]
+      ],
+      "sai": {
+        "A": "quên chia lãi năm $12\\%$ cho $12$ tháng",
+        "C": "chỉ lấy lãi suất tháng $1\\%$, quên cộng $1$ phần gốc",
+        "D": "chia nhầm $1\\%$ thêm $100$ thành $0{,}01\\%$"
+      },
+      "doc_de": "Lãi $12\\%$/năm gộp HÀNG THÁNG, hỏi $r$ mỗi tháng → chia $12$ trước: $r=1+0{,}12/12$."
     }
   ],
   "the_on": {

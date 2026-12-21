@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Rosen §13.2 (Finite-State Machines with Output), số liệu tự đặt",
-    "ghi_chu": "Chuỗi $w = 10101$ có hai lần $101$ (bit $3$ và $5$) để kiểm tra chồng lấn."
+    "ghi_chu": "Chuỗi $w = 10101$ có hai lần $101$ (bit $3$ và $5$) để kiểm tra chồng lấn.",
+    "sai": {
+      "B": "quên giữ hậu tố $1$ ($s_2\\to s_1$, không về $s_0$) nên mất khớp cuối",
+      "C": "thêm nhầm bit $0$ đầu của Moore (Mealy chỉ xuất đúng $|w|=5$ bit)",
+      "D": "xuất sai vị trí '$101$' (chỉ xuất $1$ tại bit thứ $3$ và $5$)"
+    },
+    "doc_de": "Máy Mealy xuất trên CUNG → xuất đúng $|w|$ bit; với '$10101$' chú ý chồng lấn tại bit cuối."
   },
   "nhan_dang": [
     "Nhãn cung dạng vào/ra (vd $1/0$) là máy Mealy.",
@@ -122,7 +128,13 @@
         "Đầu $q_0(0)$; đọc $1\\to q_1(0), 0\\to q_2(0), 1\\to q_3(1), 1\\to q_1(0)$.",
         "Ghép $5$ bit: $00010$ (độ dài $|w|+1 = 5$).",
         "Loại B ($4$ bit); loại D ($2$ bit $1$ dù $1011$ chỉ có một $101$)."
-      ]
+      ],
+      "sai": {
+        "B": "bỏ quên bit đầu của $q_0(0)$; máy Moore luôn xuất $|w|+1=5$ bit",
+        "C": "từ $q_3$ đọc $1$ sang $q_1(0)$ nên bit cuối là $0$, không phải $1$",
+        "D": "thiếu bit đầu $q_0$ và xuất dư $1$ dù '$1011$' chỉ chứa một '$101$'"
+      },
+      "doc_de": "Máy Moore xuất theo TRẠNG THÁI → luôn ghi bit của $q_0$ trước nên độ dài đầu ra là $|w|+1$."
     },
     {
       "de": "Đổi máy Mealy $3$ nút phát hiện $101$ sang máy Moore tương đương cần tối thiểu bao nhiêu trạng thái?",
@@ -137,7 +149,13 @@
         "$s_0, s_2$ chỉ có cung vào xuất $0 \\Rightarrow$ mỗi nút $1$ bản.",
         "$s_1$ có cung vào xuất $0$ (từ $s_0, s_1$) và $1$ (từ $s_2$) $\\Rightarrow$ tách $2$ nút.",
         "Tổng số trạng thái Moore: $1 + 2 + 1 = 4$."
-      ]
+      ],
+      "sai": {
+        "A": "quên tách $s_1$ dù các cung vào $s_1$ có hai đầu ra $0, 1$",
+        "C": "$s_0, s_2$ chỉ có cung vào xuất $0$ nên không tách thành $5$ nút",
+        "D": "nhân máy móc $3\\times2=6$ nút thay vì chỉ tách $s_1$ thành $2$ nút"
+      },
+      "doc_de": "Đổi Mealy sang Moore → mỗi trạng thái $s$ tách theo số giá trị đầu ra khác nhau trên các cung VÀO $s$."
     }
   ],
   "the_on": {

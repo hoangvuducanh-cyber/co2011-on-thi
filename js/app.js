@@ -18,12 +18,17 @@
 
   function parseRoute(hashStr) {
     var clean = String(hashStr || location.hash || '').replace(/^#/, '').trim();
-    if (!clean || !/^[a-z0-9-]+$/i.test(clean)) return 'home';
-    return clean;
+    if (!clean) return 'home';
+    var tm = /^(t\d{2})(?:\/(q\/\d+|ket-qua))?$/i.exec(clean);
+    if (tm) {
+      return tm[1].toLowerCase() + (tm[2] ? '/' + tm[2].toLowerCase() : '');
+    }
+    if (/^[a-z0-9-]+$/i.test(clean)) return clean.toLowerCase();
+    return 'home';
   }
 
   function updateNavHighlight(route) {
-    var isTopic = /^t\d{2}$/.test(route);
+    var isTopic = /^t\d{2}(\/|$)/.test(route);
     var navKey = isTopic ? 'topic' : route;
     var lastTopic = STORE.getState().lastTopic || 't07';
 
@@ -68,8 +73,10 @@
         isCancelled: function () { return myToken !== activeRenderToken; }
       };
 
-      if (/^t\d{2}$/.test(r)) {
-        ctx.tid = r;
+      var tm = /^(t\d{2})(?:\/(.*))?$/.exec(r);
+      if (tm) {
+        ctx.tid = tm[1];
+        ctx.subRoute = tm[2] || '';
         currentCleanup = VIEWS.topic.render(appEl, ctx);
       } else if (VIEWS[r] && typeof VIEWS[r].render === 'function') {
         currentCleanup = VIEWS[r].render(appEl, ctx);

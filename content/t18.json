@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "quiz 15 câu, câu 9; chưa có đề thật",
-    "ghi_chu": "Quiz chỉ cho hệ SIR ở câu 10 và gắn nhãn a–d; web ghép hệ vào đề và đổi thành A–D. Key tự giải."
+    "ghi_chu": "Quiz chỉ cho hệ SIR ở câu 10 và gắn nhãn a–d; web ghép hệ vào đề và đổi thành A–D. Key tự giải.",
+    "sai": {
+      "A": "đảo ngược phân số: $\\alpha S-\\beta=0$ suy ra $S=\\beta/\\alpha$",
+      "C": "$N-\\beta/\\alpha$ là tổng số đã nhiễm $I+R$ tại đỉnh, không phải $S_{\\text{peak}}$",
+      "D": "giải $\\alpha SI-\\beta I=0$ không hề chứa tổng dân số $N$"
+    },
+    "doc_de": "SIR hỏi $S_{\\text{peak}}$ tại đỉnh dịch → đặt $dI/dt=0$ rồi rút gọn $I$ để tìm $S$."
   },
   "nhan_dang": [
     "Có $\\dfrac{dS}{dt}=-\\alpha SI$ và $\\dfrac{dI}{dt}=\\alpha SI-\\beta I$ ($\\alpha$: lây, $\\beta$: khỏi)",
@@ -141,7 +147,13 @@
         "$\\dfrac{dI}{dS}=\\dfrac{\\alpha SI-\\beta I}{-\\alpha SI}$",
         "Rút gọn $I$: $\\dfrac{\\alpha S-\\beta}{-\\alpha S}$",
         "Tách thành $-1+\\dfrac{\\beta}{\\alpha S}$"
-      ]
+      ],
+      "sai": {
+        "A": "quên chia mẫu số cho $\\alpha S$, chỉ mới rút gọn $I$",
+        "C": "rút gọn sai $\\alpha SI/(-\\alpha SI)$ thành $-S$ và sai mẫu số",
+        "D": "đảo ngược tỷ số $dS/dI$ và sai dấu khi tách phân thức"
+      },
+      "doc_de": "Hỏi phương trình quỹ đạo pha $dI/dS$ của SIR → lấy $(dI/dt)/(dS/dt)$ rồi rút gọn $I$."
     },
     {
       "de": "Thêm tỉ lệ sinh $=$ tử vong $\\mu$ ($N$ không đổi), và tỉ lệ $p$ trẻ sinh ra được tiêm vắc-xin vào thẳng $R$. Phương trình của $S$ là:",
@@ -156,7 +168,13 @@
         "Vào $S$: trẻ sinh chưa tiêm $\\mu N(1-p)$",
         "Ra khỏi $S$: lây $\\alpha SI$ và tử $\\mu S$",
         "Kiểm: $\\dfrac{dS}{dt}+\\dfrac{dI}{dt}+\\dfrac{dR}{dt}=0\\Rightarrow N$ không đổi"
-      ]
+      ],
+      "sai": {
+        "A": "trừ nhầm $pS$ ở nhóm $S$ thay vì lọc $p$ từ trẻ sinh $\\mu N$",
+        "B": "quên số hạng tử vong $-\\mu S$ làm tổng dân số không bảo toàn",
+        "D": "thiếu số hạng sinh nở $+\\mu N(1-p)$ làm dân số giảm dần"
+      },
+      "doc_de": "SIR thêm sinh tử $\\mu$ và tiêm vắc-xin $p$ → vào $S$ là $\\mu N(1-p)$, ra khỏi $S$ là $\\alpha SI+\\mu S$."
     },
     {
       "de": "$\\alpha=0{,}002$; $\\beta=0{,}5$; $N=1000$; ban đầu $S=900$, $I=100$. Số người nhiễm cao nhất gần nhất với:",
@@ -171,7 +189,13 @@
         "$\\dfrac{\\beta}{\\alpha}=\\dfrac{0{,}5}{0{,}002}=250$",
         "$\\dfrac{\\alpha S_0}{\\beta}=3{,}6\\Rightarrow\\ln 3{,}6\\approx1{,}281$",
         "$I_{\\max}=1000-250\\cdot2{,}281\\approx430$"
-      ]
+      ],
+      "sai": {
+        "B": "$250=\\beta/\\alpha$ là $S_{\\text{peak}}$ chứ không phải $I_{\\max}$",
+        "C": "$570\\approx250(1+\\ln 3{,}6)$ là tổng $S+R$ tại đỉnh, quên lấy $N$ trừ đi",
+        "D": "lấy luôn tổng dân số $N=1000$, vô lý vì chưa chắc mọi người cùng nhiễm"
+      },
+      "doc_de": "SIR hỏi $I_{\\max}$ → tính $S^*=\\beta/\\alpha$, áp dụng $I_{\\max}=N-S^*(1+\\ln(S_0/S^*))$."
     }
   ],
   "the_on": {

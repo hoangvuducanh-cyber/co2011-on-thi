@@ -445,7 +445,9 @@
       dap_an: String(raw.dap_an || '').trim(),
       nguon: raw.nguon || '',
       ghi_chu: raw.ghi_chu || '',
-      loi_giai: Array.isArray(raw.loi_giai) ? raw.loi_giai : []
+      loi_giai: Array.isArray(raw.loi_giai) ? raw.loi_giai : [],
+      sai: (raw.sai && typeof raw.sai === 'object') ? raw.sai : null,
+      doc_de: raw.doc_de || ''
     };
   }
 
@@ -783,23 +785,31 @@
     return copy;
   }
 
-  function shuffleOptions(luaChon, ansLetter) {
+  function shuffleOptions(luaChon, ansLetter, saiMap) {
     var parsed = (luaChon || []).map(function (item) {
       var p = letter(item);
       return { origLetter: p[0], body: p[1], isAns: p[0] === ansLetter };
     });
     if (parsed.length < 2) {
-      return { lua_chon: luaChon.slice(), dap_an: ansLetter };
+      return {
+        lua_chon: luaChon.slice(),
+        dap_an: ansLetter,
+        sai: (saiMap && typeof saiMap === 'object') ? Object.assign({}, saiMap) : null
+      };
     }
     var mixed = shuffleArray(parsed);
     var letters = ['A', 'B', 'C', 'D'];
     var newAns = ansLetter;
+    var newSai = (saiMap && typeof saiMap === 'object') ? {} : null;
     var out = mixed.map(function (item, idx) {
-      var l = letters[idx] || String.fromCharCode(65 + idx);
+      var l = letters[idx] || String(65 + idx);
       if (item.isAns) newAns = l;
+      else if (newSai && item.origLetter && saiMap[item.origLetter]) {
+        newSai[l] = saiMap[item.origLetter];
+      }
       return l + '. ' + item.body;
     });
-    return { lua_chon: out, dap_an: newAns };
+    return { lua_chon: out, dap_an: newAns, sai: newSai };
   }
 
   function formatSecClock(sec) {

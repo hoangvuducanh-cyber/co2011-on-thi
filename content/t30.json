@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "chưa có đề thật. Bài kinh điển: Stewart, Calculus, §3.8, bài soda $72^\\circ\\text{F}$ và tủ lạnh $44^\\circ\\text{F}$. Bốn lựa chọn tự đặt.",
-    "ghi_chu": "Nhiễu A, B, D từ ba lỗi: tuyến tính, quên $T_a$, lấy tỉ số sai."
+    "ghi_chu": "Nhiễu A, B, D từ ba lỗi: tuyến tính, quên $T_a$, lấy tỉ số sai.",
+    "sai": {
+      "A": "tính nguội tuyến tính $72-11=61\\to61-11=50{,}0^\\circ\\text{F}$",
+      "B": "quên trừ nhiệt độ phòng $T_a=44$: tính $72\\cdot(61/72)^2=51{,}7^\\circ\\text{F}$",
+      "D": "lấy tỉ số $61/72$ thay vì $17/28$: $44+28(61/72)^2=64{,}1^\\circ\\text{F}$"
+    },
+    "doc_de": "Làm nguội Newton → lấy chênh lệch $\\Delta T = T - T_a$ rồi nhân cùng tỉ số sau mỗi khoảng thời gian bằng nhau."
   },
   "nhan_dang": [
     "\"Làm nguội\", \"tốc độ đổi nhiệt tỉ lệ chênh lệch với môi trường\".",
@@ -116,7 +122,13 @@
       "loi_giai": [
         "Chênh lệch: $70$ rồi $50$, tỉ số $\\frac{5}{7}$.",
         "Sau $20$ phút: chênh $70\\cdot\\left(\\frac{5}{7}\\right)^2 = 35{,}7 \\Rightarrow T = 55{,}7^\\circ\\text{C}$."
-      ]
+      ],
+      "sai": {
+        "A": "tính giảm tuyến tính $20^\\circ\\text{C}$ mỗi $10$ phút: $70-20=50{,}0^\\circ\\text{C}$",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Cà phê $90^\\circ\\text{C}$, phòng $20^\\circ\\text{C}$, sau $10$ phút còn $70^\\circ\\text{C}$ → chênh lệch nhân $5/7$ mỗi $10$ phút."
     },
     {
       "de": "Cùng cà phê trên, sau bao lâu thì nhiệt độ còn $40^\\circ\\text{C}$?",
@@ -130,7 +142,13 @@
       "loi_giai": [
         "Chênh lệch cần $20$: $70\\cdot\\left(\\frac{5}{7}\\right)^{t/10} = 20$.",
         "$t = 10\\cdot\\frac{\\ln 3{,}5}{\\ln 1{,}4} = 37{,}2$ phút."
-      ]
+      ],
+      "sai": {
+        "A": "số nhiễu, không theo cách tính nào",
+        "B": "số nhiễu, không theo cách tính nào",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Hỏi lúc nhiệt độ còn $40^\\circ\\text{C}$ → giải chênh lệch $70\\cdot(5/7)^{t/10}=40-20=20$."
     }
   ],
   "the_on": {

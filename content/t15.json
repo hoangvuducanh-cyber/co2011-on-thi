@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "quiz 15 câu, câu 14 (chưa có đề thật)",
-    "ghi_chu": "File quiz không có key; B do tự giải: $\\lambda^2-\\lambda-2=0$, trị riêng trội $2$."
+    "ghi_chu": "File quiz không có key; B do tự giải: $\\lambda^2-\\lambda-2=0$, trị riêng trội $2$.",
+    "sai": {
+      "A": "cộng sai cột $1$ ($1+0{,}5=1{,}5$); chỉ đúng nếu mọi cột có cùng tổng",
+      "C": "lấy trung bình hai trị riêng $(2-1)/2=0{,}5<1$ là vô nghĩa",
+      "D": "trị riêng trội bằng $2>1$ nên tăng gấp đôi, không đứng yên"
+    },
+    "doc_de": "Ma trận Leslie hỏi dài hạn → tính trị riêng $\\det(L-\\lambda I)=0$, lấy $\\lambda$ có $|\\lambda|$ lớn nhất."
   },
   "nhan_dang": [
     "Ma trận vuông $2\\times2$: hàng $1$ sinh sản, hàng $2$ sống sót (hoặc chữ \"Leslie\")",
@@ -122,7 +128,13 @@
         "$\\det(L-\\lambda I)=(2-\\lambda)(-\\lambda)-3=\\lambda^2-2\\lambda-3$.",
         "$(\\lambda-3)(\\lambda+1)=0\\Rightarrow\\lambda=3$ và $-1$.",
         "Trị riêng trội $3\\Rightarrow$ tăng gấp ba → chọn C."
-      ]
+      ],
+      "sai": {
+        "A": "giải sai phương trình $\\lambda^2-2\\lambda-3=0$, nghiệm dương là $3$ chứ không phải $1{,}5$",
+        "B": "chỉ nhìn phần tử góc trên trái $2$ làm trị riêng trội",
+        "D": "chỉ khi trị riêng trội $<1$ mới suy giảm; ở đây $\\lambda=3$"
+      },
+      "doc_de": "Ma trận Leslie $2\\times2$ hỏi xu hướng dài hạn → giải $\\lambda^2-2\\lambda-3=0$ tìm nghiệm dương lớn nhất."
     },
     {
       "de": "Ma trận Leslie $L=\\begin{pmatrix}0{,}5&0{,}5\\\\1&0\\end{pmatrix}$. Về dài hạn, tổng số cá thể thay đổi thế nào?",
@@ -137,7 +149,13 @@
         "$\\det(L-\\lambda I)=\\lambda^2-0{,}5\\lambda-0{,}5=0$.",
         "Nghiệm $1$ và $-0{,}5$.",
         "Trị riêng trội $=1\\Rightarrow$ tổng giữ nguyên → chọn C."
-      ]
+      ],
+      "sai": {
+        "A": "giải sai $\\lambda^2-0{,}5\\lambda-0{,}5=0$, nghiệm dương chỉ bằng $1$",
+        "B": "lấy nhầm tổng cột $1$ ($0{,}5+1=1{,}5$) làm trị riêng trội",
+        "D": "quên dấu trừ trước $0{,}5$ khi khai triển định thức nên tưởng $\\lambda<1$"
+      },
+      "doc_de": "Ma trận Leslie hỏi dài hạn → giải $\\lambda^2-0{,}5\\lambda-0{,}5=0$, kiểm $\\lambda=1$."
     }
   ],
   "the_on": {

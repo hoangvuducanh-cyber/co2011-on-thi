@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "chưa có đề thật; ngân hàng tự soạn aut-42 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata.",
+    "sai": {
+      "A": "$C, D, E$ cùng nhận và đều chuyển $0\\to E, 1\\to F$ nên gộp chung",
+      "B": "$A,B\\notin F$, đọc $0$ đổi cho nhau, đọc $1$ vào $\\{C,D,E\\}$ nên tương đương",
+      "D": "$F$ là nút chết, còn $A,B$ đọc $1$ sang nhóm nhận nên tách riêng"
+    },
+    "doc_de": "Tối thiểu hóa DFA → tách $F$ và $Q\\setminus F$ trước, rồi kiểm từng cặp chuyển sang cùng nhóm không."
   },
   "nhan_dang": [
     "Cho bảng chuyển, hỏi các lớp tương đương hoặc số nút DFA tối tiểu.",
@@ -112,7 +118,13 @@
       "loi_giai": [
         "Từ $q_0$ chỉ tới $q_0, q_1$; loại $q_2, q_3$.",
         "$q_0 \\notin F$, $q_1 \\in F \\Rightarrow$ khác nhau, còn $2$."
-      ]
+      ],
+      "sai": {
+        "B": "$q_2, q_3$ không tới được từ $q_0$ nên phải loại bỏ trước",
+        "C": "cả $q_2$ và $q_3$ đều cô lập khỏi $q_0$, không thể chỉ loại $q_2$",
+        "D": "$q_0\\notin F$ còn $q_1\\in F$ nên hai trạng thái phân biệt ngay bước đầu"
+      },
+      "doc_de": "Tối thiểu hóa DFA → bước $1$ luôn lọc trạng thái không đạt được từ $q_0$, rồi mới chia phân hoạch."
     },
     {
       "de": "$L = \\{w \\in \\{0,1\\}^* : |w| \\ge 2 \\text{ và ký tự đầu bằng ký tự cuối}\\}$. DFA tối tiểu có bao nhiêu trạng thái?",
@@ -126,7 +138,13 @@
       "loi_giai": [
         "$1$ nút đầu; mỗi chữ đầu $c\\in\\{0,1\\}$ có $2$ nút: 'cuối $=c$' (nhận) và 'khác $c$ / mới $1$ chữ'.",
         "Tổng: $1 + 2 + 2 = 5$ trạng thái."
-      ]
+      ],
+      "sai": {
+        "A": "đếm dư trạng thái 'mới $1$ chữ' dù giống hệt trạng thái 'cuối khác đầu'",
+        "B": "vẫn đếm dư một trạng thái tương đương chưa gộp",
+        "D": "$4$ nút không đủ phân biệt trạng thái đầu và hai nhánh đầu $0, 1$"
+      },
+      "doc_de": "Hỏi số nút DFA tối tiểu từ mô tả ngôn ngữ → xác định tập lớp tương đương Myhill-Nerode."
     }
   ],
   "the_on": {

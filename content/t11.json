@@ -21,7 +21,13 @@
     ],
     "dap_an": "D",
     "nguon": "chưa có đề thật; quiz 15 câu, câu 6 (key tự giải; thứ tự a–d của quiz đổi thành A–D)",
-    "ghi_chu": "Quiz không kèm key. $d=4\\cdot3^{100}-2$ khớp $u_0=2$, $u_1=10$."
+    "ghi_chu": "Quiz không kèm key. $d=4\\cdot3^{100}-2$ khớp $u_0=2$, $u_1=10$.",
+    "sai": {
+      "A": "nhân $3^{100}$ với $u_0=2$ thay vì $u_0-x^*=2-(-2)=4$",
+      "B": "nhầm điểm cân bằng $x^*=-2$ thành $-4$ (lấy luôn $-b$)",
+      "C": "đáp án đúng đã là $4\\cdot3^{100}-2$ ở D (khớp $u_0=2, u_1=10$)"
+    },
+    "doc_de": "Cho $u_n=3u_{n-1}+4$ hỏi $u_{100}$ → tìm $x^*=4/(1-3)=-2$, dùng $u_n=x^*+(u_0-x^*)r^n$."
   },
   "nhan_dang": [
     "Cho $u_n$ theo $u_{n-1}$ và hỏi số hạng rất lớn như $u_{100}$",
@@ -123,7 +129,13 @@
         "$x^*=\\dfrac{3}{1-2}=-3$, $d_0=1-(-3)=4$.",
         "$u_n=-3+4\\cdot2^n$.",
         "$u_{10}=4\\cdot2^{10}-3=4093$ ($u_1=5$ khớp)."
-      ]
+      ],
+      "sai": {
+        "B": "lấy nhầm hệ số nhân trước $2^{10}$ bằng $b=3$ thay vì $u_0-x^*=4$",
+        "C": "tính sai dấu cân bằng thành $x^*=+3$ (thay $u_0=1$ ra $7\\ne1$)",
+        "D": "nhân $2^{10}$ với $u_0=1$ và cộng thẳng $b=3$"
+      },
+      "doc_de": "Cho $u_n=2u_{n-1}+3$, $u_0=1$ → tính $x^*=-3$ trước, kiểm $u_0, u_1=5$ để loại đáp án."
     },
     {
       "de": "Cho $u_n=0{,}5u_{n-1}+4$ với $u_0=2$. Khi $n$ rất lớn, $u_n$ tiến tới:",
@@ -138,7 +150,13 @@
         "$x^*=\\dfrac{4}{1-0{,}5}=8$, $d_0=2-8=-6$.",
         "$u_n=8-6\\cdot0{,}5^n$; $|r|=0{,}5<1\\Rightarrow0{,}5^n\\to0$.",
         "$u_n\\to8$ (từ dưới lên)."
-      ]
+      ],
+      "sai": {
+        "A": "lấy luôn hằng số $b=4$, quên chia cho $1-0{,}5$",
+        "C": "tưởng dãy tăng mãi nhưng thực ra $|r|=0{,}5<1$ nên hội tụ",
+        "D": "chỉ thấy $0{,}5^n\\to0$ mà quên phần điểm cân bằng $x^*=8$"
+      },
+      "doc_de": "Cho $u_n=0{,}5u_{n-1}+4$ hỏi $n\\to\\infty$ → vì $|0{,}5|<1$ nên $u_n\\to x^*=4/(1-0{,}5)$."
     }
   ],
   "the_on": {

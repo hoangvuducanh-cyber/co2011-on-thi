@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "chưa có đề thật; dạng kinh điển Elaydi Ch. 1 (định lý ổn định điểm cố định), số liệu tự đặt",
-    "ghi_chu": "Hàm $f(x)=\\dfrac{x^2+2}{3}$ tự đặt để có hai điểm cố định $1$ và $2$."
+    "ghi_chu": "Hàm $f(x)=\\dfrac{x^2+2}{3}$ tự đặt để có hai điểm cố định $1$ và $2$.",
+    "sai": {
+      "A": "$f'(2)=4/3>1$ nên $x=2$ không ổn định, chỉ $x=1$ ổn định",
+      "C": "đảo ngược kết quả: $|f'(1)|=2/3<1$ ổn định, $|f'(2)|=4/3>1$ bất ổn",
+      "D": "tại $x=1$ có $|f'(1)|=2/3<1$ nên ổn định"
+    },
+    "doc_de": "Sai phân phi tuyến hỏi ổn định → giải $x=f(x)$ tìm điểm cố định rồi kiểm $|f'(x^*)|<1$."
   },
   "nhan_dang": [
     "Hàm phi tuyến $x_{n+1}=f(x_n)$, hỏi điểm cân bằng nào ổn định",
@@ -120,7 +126,13 @@
         "$x=2x-x^2\\Rightarrow x^2-x=0\\Rightarrow x=0$ hoặc $1$.",
         "$f'(x)=2-2x$.",
         "$|f'(0)|=2>1$ (không ổn định); $|f'(1)|=0<1$ (ổn định) → B."
-      ]
+      ],
+      "sai": {
+        "A": "$f'(0)=2$ nên $|f'(0)|=2>1$, $x=0$ không ổn định",
+        "C": "tại $x=0$ có $|f'(0)|=2>1$ nên không ổn định",
+        "D": "$f'(1)=2-2(1)=0<1$ nên $x=1$ ổn định"
+      },
+      "doc_de": "Cho $x_{n+1}=2x_n-x_n^2$ hỏi ổn định → giải $x=2x-x^2$, tính $f'(x)=2-2x$ và xét $|f'(x^*)|<1$."
     },
     {
       "de": "Cho $x_{n+1}=x_n^3$. Điểm cân bằng nào ổn định?",
@@ -135,7 +147,13 @@
         "$x=x^3\\Rightarrow x(x^2-1)=0\\Rightarrow x=0, 1, -1$.",
         "$f'(x)=3x^2$.",
         "$|f'(0)|=0<1$; $|f'(\\pm1)|=3>1$ → chọn A."
-      ]
+      ],
+      "sai": {
+        "B": "$|f'(1)|=3>1$ nên $x=1$ không ổn định, còn $|f'(0)|=0<1$",
+        "C": "$|f'(1)|=3>1$ nên loại $x=1$",
+        "D": "tại $\\pm1$ có $|f'(\\pm1)|=3>1$ nên đều không ổn định"
+      },
+      "doc_de": "Cho $x_{n+1}=x_n^3$ hỏi ổn định → giải $x=x^3$ ra $0, \\pm1$ rồi tính $|f'(x)|=3x^2$."
     }
   ],
   "the_on": {

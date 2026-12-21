@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "chưa có đề thật; ngân hàng tự soạn aut-07 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata.",
+    "sai": {
+      "A": "$q_0\\xrightarrow{\\varepsilon}q_1\\xrightarrow{b}q_2\\xrightarrow{\\varepsilon}q_3$ nên $b\\in L(N)$",
+      "B": "$q_0$ đọc $aa$, sang $q_1\\leftrightarrow q_2$ lặp $b$ hai lần, qua $q_3$ đọc $a$",
+      "D": "lặp $q_1\\xrightarrow{b}q_2\\xrightarrow{\\varepsilon}q_1$ ba lần rồi sang $q_3$ đọc $aa$"
+    },
+    "doc_de": "$\\varepsilon$-NFA hỏi chuỗi KHÔNG thuộc $L(N)$ → nhớ đóng $\\varepsilon$ trước và sau mỗi chữ cái."
   },
   "nhan_dang": [
     "Cho danh sách cung (có $\\varepsilon$), hỏi chuỗi nào KHÔNG thuộc $L(N)$.",
@@ -126,7 +132,13 @@
         "Sau $0$: $\\{q_0,q_1\\}$.",
         "Sau $0$ nữa: $q_0\\to\\{q_0,q_1\\}$, $q_1\\to\\emptyset \\Rightarrow \\{q_0,q_1\\}$.",
         "Sau $1$: $q_0\\to\\{q_0\\}$, $q_1\\to\\{q_2\\} \\Rightarrow \\{q_0,q_2\\}$."
-      ]
+      ],
+      "sai": {
+        "A": "quên giữ nhánh $q_0\\xrightarrow{0}q_0\\xrightarrow{0}q_0\\xrightarrow{1}q_0$",
+        "B": "từ $\\{q_0,q_1\\}$ đọc $1$ không quay lại $q_1$ vì $\\delta(q_0,1)=\\{q_0\\}$",
+        "C": "bỏ sót nhánh $q_0\\xrightarrow{0}q_1\\xrightarrow{1}q_2$"
+      },
+      "doc_de": "NFA tính $\\delta^*(\\{q_0\\},001)$ → đi từng ký tự và luôn giữ hợp mọi trạng thái đích."
     },
     {
       "de": "DFA $M = (\\{r_0,r_1,r_2\\},\\{0,1\\},\\delta,r_0,\\{r_1\\})$, $\\delta(r_0,0)=r_0$, $\\delta(r_0,1)=r_1$, $\\delta(r_1,0)=r_2$, $\\delta(r_1,1)=r_0$, $\\delta(r_2,0)=r_1$, $\\delta(r_2,1)=r_2$. Chuỗi nhị phân $w \\neq \\varepsilon$ đọc từ bit cao. $L(M)$ là tập nào?",
@@ -140,7 +152,13 @@
       "loi_giai": [
         "$\\delta(r_k,b)=r_{(2k+b)\\bmod 3}$: thêm bit $b$ cho số mới $= 2\\cdot\\text{cũ} + b$.",
         "Trạng thái $r_k$ là số dư $k$; nhận $r_1$ nên chia $3$ dư $1$."
-      ]
+      ],
+      "sai": {
+        "A": "từ $r_1$ đọc $0$ sang $r_2$, không đếm số bit $1$",
+        "C": "trạng thái nhận là $r_1$ (dư $1$), không phải $r_2$ (dư $2$)",
+        "D": "trạng thái nhận là $r_1$ (dư $1$), không phải $r_0$ (chia hết $3$)"
+      },
+      "doc_de": "DFA $r_0,r_1,r_2$ đọc nhị phân từ bit cao → kiểm quy luật $\\delta(r_k,b)=r_{(2k+b)\\bmod 3}$."
     }
   ],
   "the_on": {

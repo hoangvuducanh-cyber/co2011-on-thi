@@ -21,7 +21,13 @@
     ],
     "dap_an": "C",
     "nguon": "HK233 mã 2331 câu 15",
-    "ghi_chu": "Đề HK233 không có key chính thức. $C=45$ do tự giải (`verify/t06.py` kiểm bằng hai cách)."
+    "ghi_chu": "Đề HK233 không có key chính thức. $C=45$ do tự giải (`verify/t06.py` kiểm bằng hai cách).",
+    "sai": {
+      "A": "số nhiễu, không theo cách tính nào",
+      "B": "số nhiễu, không theo cách tính nào",
+      "D": "giữ nguyên giá trị đầu $K(1)=25$, quên cộng tích phân từ $1$ đến $4$"
+    },
+    "doc_de": "Cho $dK/dt=f(t)$ và $K(1)$ → lấy nguyên hàm $2t^{3/2}+2t+C$, tìm $C$ từ $K(1)=25$."
   },
   "nhan_dang": [
     "Vế phải chỉ phụ thuộc $t$: $\\dfrac{dK}{dt}=f(t)$",
@@ -129,7 +135,13 @@
         "$P=2t^2+3t+C$",
         "$P(2)=8+6+C=20\\Rightarrow C=6$",
         "$P(5)=50+15+6=71$"
-      ]
+      ],
+      "sai": {
+        "A": "quên hạng tử $3t$ khi thế $t=5$ vào $2t^2+6$: $50+6=56$",
+        "B": "quên cộng hằng số $C=6$, chỉ tính $2(5)^2+3(5)=65$",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "ODE tách biến $dP/dt=4t+3$, biết $P(2)=20$ → tính $P(5)=20+\\int_2^5(4t+3)\\,dt$."
     },
     {
       "de": "Với $\\dfrac{dK}{dt}=3\\sqrt{t}+2$, vốn tăng thêm bao nhiêu từ $t=1$ đến $t=4$?",
@@ -143,7 +155,13 @@
       "loi_giai": [
         "Lượng tăng thêm $=\\int_1^4 f(t)\\,dt$",
         "$\\Big[2t^{3/2}+2t\\Big]_1^4=24-4=20$"
-      ]
+      ],
+      "sai": {
+        "B": "quên trừ cận dưới $F(1)=4$, chỉ lấy nguyên hàm tại $t=4$ là $24$",
+        "C": "tính tổng vốn $K(4)=45$ chứ không phải phần tăng thêm $K(4)-K(1)$",
+        "D": "thế thẳng $t=4$ vào đạo hàm $3\\sqrt{4}+2=8$ thay vì lấy tích phân"
+      },
+      "doc_de": "Hỏi vốn TĂNG THÊM từ $t=1$ đến $t=4$ → lấy tích phân xác định $\\int_1^4(3\\sqrt{t}+2)\\,dt$."
     }
   ],
   "the_on": {

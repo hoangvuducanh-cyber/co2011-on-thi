@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Elaydi Ch 2 (§2.2); Rosen §8.2, số liệu tự đặt",
-    "ghi_chu": "Bài mẫu chuẩn cho bậc $2$ hệ số hằng, hai nghiệm thực phân biệt."
+    "ghi_chu": "Bài mẫu chuẩn cho bậc $2$ hệ số hằng, hai nghiệm thực phân biệt.",
+    "sai": {
+      "B": "sai hệ số: thử $n=1$ ra $3+2=5\\ne 4$",
+      "C": "nhầm hệ số của $3^n$ và $2^n$: thử $n=1$ ra $6-6=0\\ne 4$",
+      "D": "dùng nhầm dạng nghiệm kép $(c_1+c_2n)2^n$ dù có hai nghiệm phân biệt $2, 3$"
+    },
+    "doc_de": "Sai phân bậc $2$ cho $a_0, a_1$ → giải $\\lambda^2-5\\lambda+6=0$, hoặc thử $n=0,1$ trực tiếp vào đáp án."
   },
   "nhan_dang": [
     "Hệ thức có cả $a_{n-1}$ và $a_{n-2}$ (hoặc $a_{n+2}, a_{n+1}, a_n$).",
@@ -128,7 +134,13 @@
         "$\\lambda^2 - 4\\lambda + 4 = 0 \\Rightarrow$ nghiệm kép $\\lambda = 2$.",
         "$a_n = (c_1 + c_2 n)2^n$: $n=0\\Rightarrow c_1=1$; $n=1\\Rightarrow (1+c_2)2=6\\Rightarrow c_2=2$.",
         "Kiểm $n=2$: $(1+4)\\cdot 4 = 20 = 4\\cdot 6 - 4\\cdot 1$."
-      ]
+      ],
+      "sai": {
+        "B": "thay $n=1$ ra $(1+3)\\cdot2=8\\ne6$ (giải sai $c_2$)",
+        "C": "dùng nhầm dạng nghiệm phân biệt $2, 4$ thay vì nghiệm kép $\\lambda=2$",
+        "D": "thay $n=0$ đã ra $2\\ne1$ (nhầm $c_1=2$)"
+      },
+      "doc_de": "Sai phân bậc $2$ nghiệm kép $\\lambda=2$ → viết $a_n=(c_1+c_2n)2^n$ rồi thế $a_0, a_1$."
     },
     {
       "de": "Cho $a_n = 2a_{n-1} - 2a_{n-2}$ với $a_0 = 1$, $a_1 = 1$ (nghiệm $\\lambda = 1 \\pm i$). Giá trị $a_4$ bằng:",
@@ -143,7 +155,13 @@
         "$\\lambda = 1\\pm i = \\sqrt{2}(\\cos\\frac{\\pi}{4} \\pm i\\sin\\frac{\\pi}{4})$.",
         "$a_n = (\\sqrt{2})^n\\cos\\frac{n\\pi}{4} \\Rightarrow a_4 = 4\\cos\\pi = -4$.",
         "Tính tay: $a_2 = 0, a_3 = -2, a_4 = 2(-2) - 2(0) = -4$."
-      ]
+      ],
+      "sai": {
+        "B": "quên dấu âm của $\\cos\\pi=-1$ khi tính $(\\sqrt{2})^4\\cos\\pi$",
+        "C": "nhầm sang $a_2=0$ hoặc sai góc thành $\\cos(n\\pi/2)$",
+        "D": "lấy nhầm mô-đun $|\\lambda|=2$ thay vì $\\sqrt{2}$ nên ra $2^4=16$"
+      },
+      "doc_de": "Hỏi $a_4$ từ $a_n=2a_{n-1}-2a_{n-2}$ với $a_0=1, a_1=1$ → tính tay trực tiếp $a_2, a_3, a_4$ cho nhanh."
     }
   ],
   "the_on": {

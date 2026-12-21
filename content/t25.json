@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "Ngân hàng tự soạn aut-34 (chưa có đề thật)",
-    "ghi_chu": "Đề tự soạn, không phải đề thật. Bẫy $\\bmod 2 \\times \\bmod 4$ làm đủ ở đây."
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Bẫy $\\bmod 2 \\times \\bmod 4$ làm đủ ở đây.",
+    "sai": {
+      "B": "số nhiễu, không theo cách tính nào",
+      "C": "lấy $2\\times4=8$ nhưng quên $4$ ô lệch chẵn-lẻ không tới được",
+      "D": "tính nhầm $\\gcd(2,4)=2$ thay vì $\\text{BCNN}(2,4)=4$"
+    },
+    "doc_de": "DFA tích $M_1\\times M_2$ cùng đọc $1$ chuỗi → trạng thái đạt được có hai thành phần đồng bộ theo độ dài."
   },
   "de_phu": {
     "text": "Một bài toán lập lịch $T = 5$ ngày dùng ràng buộc chính quy (chuyển sang ILP dạng đường đi ngắn nhất trên layered DAG) với bảng chữ cái $\\{0 = \\text{nghỉ}, 1 = \\text{trực}\\}$ thỏa đồng thời $2$ quy tắc: không trực $2$ ngày liên tiếp (cấm '$11$') và không nghỉ $3$ ngày liên tiếp (cấm '$000$').\nChi phí khi trực ở các ngày $1..5$ lần lượt là $c = (3, 5, 8, 4, 6)$, chi phí ngày nghỉ bằng $0$. Giá trị chi phí TỐI THIỂU của bài toán ILP trên bằng bao nhiêu?",
@@ -185,7 +191,13 @@
         "DFA đầy đủ tối tiểu: $3$ trạng thái đếm số $1$ liên tiếp ($0, 1, 2$) + $1$ nút chết $= 4$.",
         "$T = 4$: $2^4 = 16$ chuỗi, trừ $3$ chuỗi chứa $111$ ($1110, 0111, 1111$) còn $13$."
       ],
-      "nguon": "Ngân hàng tự soạn aut-57 (chưa có đề thật)"
+      "nguon": "Ngân hàng tự soạn aut-57 (chưa có đề thật)",
+      "sai": {
+        "A": "thiếu trạng thái chết khi gặp '$111$', DFA đầy đủ phải có $4$ nút",
+        "C": "trừ thiếu $1$ chuỗi cấm; trong $16$ chuỗi có $3$ chuỗi chứa '$111$'",
+        "D": "thiếu trạng thái chết ($3$ nút) và trừ nhầm thành $12$ lịch"
+      },
+      "doc_de": "Cấm '$111$' trong $T=4$ ngày → DFA đầy đủ gồm $3$ nút đếm $1$ liên tiếp $+$ $1$ nút chết."
     },
     {
       "lua_chon": [
@@ -202,7 +214,13 @@
         "B, C, D thiếu bảo toàn luồng nên đường đi nhảy cóc giữa các trạng thái.",
         "Ngân hàng dùng $y_{t,q,a}$ ($t=1..T$); bài giảng dùng $x_{t,q,a}$ ($t=0..T-1$)."
       ],
-      "nguon": "Ngân hàng tự soạn aut-58 (chưa có đề thật)"
+      "nguon": "Ngân hàng tự soạn aut-58 (chưa có đề thật)",
+      "sai": {
+        "B": "thiếu bảo toàn luồng tại từng $q$, đường đi dễ nhảy cóc",
+        "C": "ràng buộc yếu và gắn $x_{t,a}$ sai vào $q_0$ thay vì tổng theo $q\\in Q$",
+        "D": "thiếu bảo toàn luồng vào-ra và không neo điểm đầu $q_0$"
+      },
+      "doc_de": "Chuyển DFA sang ILP trên layered DAG → kiểm đủ $3$ nhóm: nguồn $q_0$, bảo toàn vào=ra, đích $F$."
     },
     {
       "lua_chon": [
@@ -218,7 +236,13 @@
         "Tầng $2\\to 3$: $1$ cạnh; $1\\to 2$: $2$ cạnh; $0\\to 1$: $2$ cạnh. Tổng $5$.",
         "B quên cắt ngược, C là $18$ cạnh thô, D đếm nhầm cạnh về $q_0$."
       ],
-      "nguon": "Ngân hàng tự soạn aut-59 (chưa có đề thật)"
+      "nguon": "Ngân hàng tự soạn aut-59 (chưa có đề thật)",
+      "sai": {
+        "B": "quên cắt tỉa ngược từ $(3,q_1)$ nên giữ cả các cạnh ngõ cụt",
+        "C": "đếm toàn bộ $3\\times3\\times2=18$ cạnh thô chưa cắt tỉa",
+        "D": "đếm dư cạnh đi tới $q_0$ ở tầng cuối dù $F=\\{q_1\\}$"
+      },
+      "doc_de": "Hỏi số cung sau cắt tỉa cho $T=3$ → liệt kê mọi chuỗi hợp lệ rồi đếm cạnh trên chúng."
     },
     {
       "de": "Một bài toán lập lịch $T = 5$ ngày dùng ràng buộc chính quy (ILP dạng đường đi ngắn nhất trên đồ thị phân tầng), cấm '$11$' và cấm '$000$'. Chi phí trực các ngày $1..5$ là $c = (4, 2, 9, 3, 5)$, ngày nghỉ tốn $0$. Chi phí tối thiểu là bao nhiêu?",
@@ -234,7 +258,13 @@
         "Chi phí lần lượt: $9, 7, 5, 7, 13, 14, 18$. Nhỏ nhất $01010$: $2 + 3 = 5$.",
         "A sai ($10000$ chứa $000$); B hợp lệ nhưng đắt hơn ($7$)."
       ],
-      "nguon": "Biến thể của aut-60 (đổi chi phí), tự soạn"
+      "nguon": "Biến thể của aut-60 (đổi chi phí), tự soạn",
+      "sai": {
+        "A": "lịch $10000$ chứa chuỗi cấm '$000$' ở ba ngày cuối",
+        "B": "lịch $10010$ hợp lệ nhưng tốn $4+3=7$, đắt hơn $01010$ ($5$)",
+        "D": "lịch $00100$ hợp lệ nhưng chỉ trực ngày $3$ tốn tới $9$"
+      },
+      "doc_de": "Tìm lịch $T=5$ chi phí nhỏ nhất cấm '$11$' và '$000$' → liệt kê lịch hợp lệ rồi tính tổng $c$."
     },
     {
       "lua_chon": [
@@ -249,7 +279,13 @@
         "$w = ababbab$ có $3$ chữ $a$ (lẻ) và $4$ chữ $b$ ($4\\bmod 3 = 1$) $\\Rightarrow (p_1, q_1)$.",
         "Số $a$ và $b$ độc lập nên đạt đủ $2 \\times 3 = 6$ ô."
       ],
-      "nguon": "Ngân hàng tự soạn aut-33 (chưa có đề thật)"
+      "nguon": "Ngân hàng tự soạn aut-33 (chưa có đề thật)",
+      "sai": {
+        "B": "đếm sai $3$ chữ $a$ là chẵn ($p_0$); đúng phải là lẻ ($p_1$)",
+        "C": "tính sai $4\\bmod 3=1$ thành $2$ và thiếu $1$ ô đạt được",
+        "D": "số $a$ và $b$ độc lập nên đạt đủ $2\\times3=6$ ô, không phải $5$"
+      },
+      "doc_de": "Tích $M_1\\times M_2$ chạy $w=ababbab$ → đếm riêng số $a\\bmod 2$ và số $b\\bmod 3$."
     },
     {
       "lua_chon": [
@@ -264,7 +300,13 @@
         "$w \\in L(M_1) \\setminus L(M_2) \\iff M_1$ ở $F_1$ và $M_2$ ngoài $F_2$.",
         "Vậy $F = F_1 \\times (Q_2 \\setminus F_2)$."
       ],
-      "nguon": "Ngân hàng tự soạn aut-32 (chưa có đề thật)"
+      "nguon": "Ngân hàng tự soạn aut-32 (chưa có đề thật)",
+      "sai": {
+        "A": "đây là tập nhận của phép giao $L(M_1)\\cap L(M_2)$",
+        "B": "đây là tập nhận của phép hợp $L(M_1)\\cup L(M_2)$",
+        "C": "đây là tập nhận giao hai phần bù $\\overline{L(M_1)}\\cap\\overline{L(M_2)}$"
+      },
+      "doc_de": "DFA tích cho hiệu $L(M_1)\\setminus L(M_2)$ → cần $M_1$ nằm trong $F_1$ và $M_2$ ngoài $F_2$."
     }
   ],
   "the_on": {

@@ -21,7 +21,13 @@
     ],
     "dap_an": "D",
     "nguon": "chưa có đề thật; ngân hàng tự soạn aut-26 (D:\\261\\onck\\mhh\\data\\automata-bank.json), tự kiểm bằng máy, chưa có đề thật",
-    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata."
+    "ghi_chu": "Không phải đề thật: đề cuối kỳ HK231, HK233, HK241 có $0$ câu Automata.",
+    "sai": {
+      "A": "bỏ sót $2$ tập trạng thái đạt được; đếm đủ là $6$ tính cả $\\emptyset$",
+      "B": "quên đếm trạng thái chết $\\emptyset=\\delta(\\{q_0\\},b)$ nên chỉ ra $5$",
+      "C": "$2^3=8$ là tổng số tập con, không phải số tập đạt được từ $\\{q_0\\}$"
+    },
+    "doc_de": "NFA sang DFA bằng subset construction → liệt kê dần từ $\\{q_0\\}$ bằng BFS, tính cả $\\emptyset$."
   },
   "nhan_dang": [
     "Cho NFA, hỏi số trạng thái, số trạng thái nhận hoặc ô của DFA.",
@@ -119,7 +125,13 @@
         "$\\{q_0\\} \\xrightarrow{0} \\{q_0,q_1\\} \\xrightarrow{0} \\{q_0,q_1,q_2\\}$; $\\xrightarrow{1} \\{q_0,q_2\\}$.",
         "Đạt được: $\\{q_0\\}, \\{q_0,q_1\\}, \\{q_0,q_1,q_2\\}, \\{q_0,q_2\\}$ ($4$ nút).",
         "Hai tập cuối chứa $q_2 \\Rightarrow 2$ nhận."
-      ]
+      ],
+      "sai": {
+        "B": "quên tính $\\{q_0,q_1,q_2\\}$ cũng là trạng thái nhận vì chứa $q_2$",
+        "C": "$8$ và $4$ đếm cả $2^3$ tập con, gồm tập không đạt được",
+        "D": "bỏ sót một tập đạt được khi mở từ $\\{q_0,q_1\\}$"
+      },
+      "doc_de": "Subset construction hỏi số nút và nút nhận → mở BFS từ $\\{q_0\\}$ rồi đếm tập có giao $F\\ne\\emptyset$."
     },
     {
       "de": "NFA $N = (\\{q_0,q_1,q_2\\},\\{0,1\\},\\delta,q_0,\\{q_1,q_2\\})$: $\\delta(q_0,0)=\\{q_0,q_1\\}$, $\\delta(q_0,1)=\\{q_0\\}$, $\\delta(q_1,0)=\\{q_1,q_2\\}$, $\\delta(q_1,1)=\\{q_0\\}$, $\\delta(q_2,0)=\\{q_2\\}$, $\\delta(q_2,1)=\\{q_0\\}$. Gọi $s_{\\mathrm{sub}}$ là số nút DFA từ tập con, $s_{\\min}$ là số nút DFA tối tiểu. $(s_{\\mathrm{sub}}, s_{\\min})$ là?",
@@ -133,7 +145,13 @@
       "loi_giai": [
         "Đạt được: $\\{q_0\\}, \\{q_0,q_1\\}, \\{q_0,q_1,q_2\\} \\Rightarrow 3$ nút.",
         "Hai tập sau đều nhận và chuyển giống nhau theo $0, 1 \\Rightarrow$ gộp còn $2$."
-      ]
+      ],
+      "sai": {
+        "A": "hai tập $\\{q_0,q_1\\}$ và $\\{q_0,q_1,q_2\\}$ đều nhận và chuyển giống nhau nên gộp còn $2$",
+        "B": "từ $\\{q_0\\}$ chỉ đạt được $3$ tập, không tới $4$ tập",
+        "D": "từ $\\{q_0\\}$ tới được $3$ tập phân biệt $\\{q_0\\}, \\{q_0,q_1\\}, \\{q_0,q_1,q_2\\}$"
+      },
+      "doc_de": "Hỏi cặp $(s_{\\mathrm{sub}}, s_{\\min})$ → tạo các tập đạt được trước, rồi kiểm xem hai tập nhận có chuyển giống nhau."
     }
   ],
   "the_on": {

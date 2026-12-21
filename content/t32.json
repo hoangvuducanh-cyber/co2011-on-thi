@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Dạng Euler của Giordano–Fox–Horton §11.5 và §12.5, số liệu do mình đặt",
-    "ghi_chu": "Câu và $4$ lựa chọn tự đặt theo giáo trình; key do verify lặp Euler."
+    "ghi_chu": "Câu và $4$ lựa chọn tự đặt theo giáo trình; key do verify lặp Euler.",
+    "sai": {
+      "B": "$4{,}72\\approx2+e$ là nghiệm đúng của ODE, không phải xấp xỉ Euler $2$ bước",
+      "C": "chỉ đi $1$ bước dài $h=1$: $y(1)\\approx2+1\\cdot(2-0)=4{,}00$",
+      "D": "quên tăng $t=0{,}5$ ở bước thứ $2$: tính $3+0{,}5(3-0)=4{,}5$"
+    },
+    "doc_de": "Phương pháp Euler giải số ODE → lặp $y_{k+1}=y_k+h\\cdot f(t_k,y_k)$, nhớ tăng $t_k$ mỗi bước."
   },
   "nhan_dang": [
     "Cho $\\frac{dy}{dt} = f(t, y)$, điều kiện đầu và bước $h$.",
@@ -129,7 +135,13 @@
         "$y_1 = 1 + 0{,}1\\cdot(-2\\cdot 1) = 0{,}8$.",
         "$y_2 = 0{,}8 + 0{,}1\\cdot(-2\\cdot 0{,}8) = 0{,}64$.",
         "Nghiệm đúng $e^{-0{,}4} \\approx 0{,}67$ là bẫy."
-      ]
+      ],
+      "sai": {
+        "B": "$e^{-0{,}4}\\approx0{,}67$ là nghiệm giải tích đúng, không phải kết quả Euler $2$ bước",
+        "C": "$0{,}80$ mới là giá trị sau bước $1$ tại $t=0{,}1$, chưa đi tới $0{,}2$",
+        "D": "đi $1$ bước dài $h=0{,}2$ từ $t=0$: $1+0{,}2(-2)=0{,}60$"
+      },
+      "doc_de": "Euler $h=0{,}1$ tới $t=0{,}2$ → chạy đúng $2$ bước $y_{k+1}=y_k+0{,}1(-2y_k)=0{,}8y_k$."
     },
     {
       "de": "$\\frac{dy}{dt} = t + y$, $y(0) = 1$, Euler với $h = 0{,}2$. Giá trị xấp xỉ $y(0{,}4)$ là:",
@@ -144,7 +156,13 @@
         "$y_1 = 1 + 0{,}2\\cdot(0 + 1) = 1{,}2$.",
         "$y_2 = 1{,}2 + 0{,}2\\cdot(0{,}2 + 1{,}2) = 1{,}48$.",
         "Nghiệm đúng $2e^{0{,}4} - 0{,}4 - 1 \\approx 1{,}58$ là bẫy."
-      ]
+      ],
+      "sai": {
+        "A": "$1{,}20$ mới là giá trị sau bước $1$ tại $t=0{,}2$, chưa đi tới $0{,}4$",
+        "C": "$1{,}58$ là nghiệm giải tích đúng $2e^{0{,}4}-0{,}4-1$, không phải Euler",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Euler cho $dy/dt=t+y$, $h=0{,}2$ tới $0{,}4$ → bước $1$ dùng $(0;1)$, bước $2$ dùng $(0{,}2;1{,}2)$."
     }
   ],
   "the_on": {

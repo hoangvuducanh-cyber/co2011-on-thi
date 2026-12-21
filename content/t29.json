@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "chưa có đề thật. Dạng bài thuốc lặp của Giordano–Fox–Horton §1.1, số liệu do mình đặt",
-    "ghi_chu": "Không có đề gốc nên số liệu và $4$ lựa chọn tự đặt. Key do verify tính."
+    "ghi_chu": "Không có đề gốc nên số liệu và $4$ lựa chọn tự đặt. Key do verify tính.",
+    "sai": {
+      "A": "$150$ mg là lượng thuốc ĐÁY ngay trước liều kế ($250-100$), không phải sau liều",
+      "C": "chia cho $r=0{,}6$ thay vì $1-r=0{,}4$: $100/0{,}6\\approx166{,}7$",
+      "D": "chỉ lấy liều uống $100$ mg mà quên thuốc tích lũy từ các liều trước"
+    },
+    "doc_de": "Liều thuốc lặp $100$ mg, thải $40\\%$ → giữ lại $r=0{,}6$, mức sau liều dài hạn $a^*=b/(1-r)$."
   },
   "nhan_dang": [
     "Uống/tiêm cùng liều đều đặn, cơ thể thải phần trăm cố định.",
@@ -127,7 +133,13 @@
         "$a^* = \\frac{b}{1-r} \\Rightarrow b = a^*(1-r)$.",
         "$b = 200 \\times 0{,}4 = 80$.",
         "Kiểm tra: $0{,}6 \\times 200 + 80 = 200$."
-      ]
+      ],
+      "sai": {
+        "B": "nhân nhầm với phần còn lại $r=0{,}6$ ($200\\cdot0{,}6=120$) thay vì phần thải $0{,}4$",
+        "C": "lấy luôn mức ổn định $a^*=200$ làm liều uống mỗi kỳ",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Muốn ổn định $a^*=200$ mg khi thải $40\\%$ → liều duy trì phải bù đúng phần thải: $b=0{,}4\\cdot a^*$."
     },
     {
       "de": "Với $100$ mg mỗi $6$ giờ, thải $40\\%$, $a_1 = 100$. Từ liều nào mức sau liều đạt ít nhất $90\\%$ của $a^*$?",
@@ -142,7 +154,13 @@
         "$a_n = 250 - 150\\cdot 0{,}6^{n-1} \\ge 225$.",
         "$0{,}6^{n-1} \\le \\frac{1}{6} \\Rightarrow n - 1 \\ge 3{,}51 \\Rightarrow n \\ge 5$.",
         "Kiểm tra: $a_4 = 217{,}6 < 225 \\le a_5 = 230{,}56$."
-      ]
+      ],
+      "sai": {
+        "A": "tính nhầm $a_4=250-150\\cdot0{,}6^3=217{,}6<225$ (chưa đạt $90\\%$)",
+        "C": "lấy sai số mũ $n$ thay vì $n-1$ trong $250-150\\cdot0{,}6^{n-1}$ nên bị lệch $1$ liều",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Hỏi từ liều thứ mấy đạt $\\ge90\\%$ của $a^*$ → dùng $a_n=a^*-(a^*-a_1)r^{n-1}$ (lưu ý mũ $n-1$)."
     }
   ],
   "the_on": {

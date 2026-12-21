@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "chưa có đề thật. Giordano–Fox–Horton Ch 11; Elaydi, số liệu tự đặt",
-    "ghi_chu": "Bài mẫu có đủ cân bằng ổn định và bất ổn trên cùng đường pha."
+    "ghi_chu": "Bài mẫu có đủ cân bằng ổn định và bất ổn trên cùng đường pha.",
+    "sai": {
+      "B": "ngược dấu $f(y)$: $(0,2)$ âm, $(2,4)$ dương nên $0, 4$ hút và $2$ đẩy",
+      "C": "điều kiện $|f'(y^*)|>1$ dùng cho sai phân rời rạc, không dùng cho ODE",
+      "D": "tại $y=2$, $f(y)$ đổi từ $-$ sang $+$ nên bất ổn"
+    },
+    "doc_de": "ODE tự trị $dy/dt=f(y)$ hỏi phân loại cân bằng → xét dấu $f(y)$ quanh từng nghiệm để vẽ mũi tên."
   },
   "nhan_dang": [
     "ODE tự trị không chứa $t$ ở vế phải: $\\frac{dy}{dt} = f(y)$.",
@@ -130,7 +136,13 @@
         "$y(0) = 1{,}5 \\in (0, 2)$.",
         "Trên $(0, 2)$ có $\\frac{dy}{dt} < 0$ nên $y(t)$ giảm đơn điệu.",
         "Bị chặn dưới bởi cân bằng $0 \\Rightarrow \\lim_{t\\to\\infty} y(t) = 0$."
-      ]
+      ],
+      "sai": {
+        "B": "$y=2$ là cân bằng bất ổn nên đẩy $y(t)$ đi xa dù $1{,}5$ gần $2$",
+        "C": "từ $y(0)=1{,}5<2$, $y(t)$ giảm dần về $0$ chứ không vượt qua $2$ lên $4$",
+        "D": "$y=0$ là rào chắn cân bằng nên $y(t)$ bị chặn lại tại $0$"
+      },
+      "doc_de": "ODE tự trị $dy/dt=f(y)$ cho $y(0)=1{,}5$ → tính dấu $f(1{,}5)$ xem $y(t)$ tăng hay giảm tới nghiệm gần nhất."
     },
     {
       "de": "Cho $\\frac{dy}{dt} = (y - 1)(y - 3)^2$. Phân loại hai điểm cân bằng $y = 1$ và $y = 3$ lần lượt là:",
@@ -145,7 +157,13 @@
         "Dấu $f(y)$: $(-)$ trên $(-\\infty,1)$, $(+)$ trên $(1,3)$, $(+)$ trên $(3,\\infty)$.",
         "Tại $y=1$: $\\leftarrow\\bullet\\to \\Rightarrow$ bất ổn ($f'(1)=4>0$).",
         "Tại $y=3$: $\\to\\bullet\\to$ (bội chẵn, không đổi dấu) $\\Rightarrow$ bán ổn định."
-      ]
+      ],
+      "sai": {
+        "B": "$f'(1)=4>0$ nên $1$ bất ổn; quanh $3$ giữ nguyên dấu nên bán ổn định",
+        "C": "$3$ là nghiệm bội chẵn ($f(y)\\ge0$ quanh $3$) nên chỉ bán ổn định",
+        "D": "tại $y=1$ nghiệm bội lẻ đổi dấu $-$ sang $+$ nên bất ổn"
+      },
+      "doc_de": "Hỏi phân loại từ $(y-1)(y-3)^2$ → nghiệm bội chẵn $(y-3)^2$ giữ nguyên dấu hai bên nên là bán ổn định."
     }
   ],
   "the_on": {

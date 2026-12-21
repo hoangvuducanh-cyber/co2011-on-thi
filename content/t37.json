@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "Tự đặt theo Linz Ch 3 §3.3 (chưa có đề thật)",
-    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã kiểm mọi chuỗi dài $\\le 8$."
+    "ghi_chu": "Đề tự soạn, không phải đề thật. Đã kiểm mọi chuỗi dài $\\le 8$.",
+    "sai": {
+      "B": "chuỗi dẫn xuất chỉ dừng khi chuyển qua $A\\to bB$ rồi $B\\to\\varepsilon$ ở cuối",
+      "C": "vòng $S\\to aS\\mid bS$ sinh tiền tố tùy ý trước '$ab$', không phải ở đầu",
+      "D": "luật cuối sinh '$a$' rồi '$b$' nên kết thúc là '$ab$', không phải '$ba$'"
+    },
+    "doc_de": "Văn phạm tuyến tính phải $G$ → đổi mỗi luật $X\\to cY$ thành cung NFA $X\\xrightarrow{c}Y$ rồi đọc ngôn ngữ."
   },
   "nhan_dang": [
     "Luật dạng $A \\to aB$, $A \\to a$, $A \\to \\varepsilon$ hoặc ngược lại.",
@@ -136,7 +142,13 @@
         "Cạnh $p\\xrightarrow{c}q$ thành luật $p\\to cq$; nút nhận $E$ thêm $E\\to\\varepsilon$.",
         "$E\\xrightarrow{b}E, E\\xrightarrow{a}O, O\\xrightarrow{b}O, O\\xrightarrow{a}E$ khớp A.",
         "B nhận số $a$ lẻ; C nhận mọi chuỗi; D đếm chữ $b$."
-      ]
+      ],
+      "sai": {
+        "B": "đặt $\\varepsilon$ ở $O$ thay vì $E$ nên nhận chuỗi có số chữ $a$ lẻ",
+        "C": "$E\\to aE\\mid bE\\mid\\varepsilon$ nhận mọi chuỗi trên $\\{a,b\\}^*$, không đếm chẵn lẻ",
+        "D": "đổi nhầm vai trò hai chữ cái $a$ và $b$ (đếm số chữ $b$ chẵn)"
+      },
+      "doc_de": "Đổi DFA $E,O$ sang văn phạm chính quy → cạnh $p\\xrightarrow{c}q$ viết $p\\to cq$, nút nhận thêm $\\to\\varepsilon$."
     },
     {
       "de": "Văn phạm tuyến tính trái $G$: $S \\to Sa \\mid Sb \\mid ab$. $L(G)$ là gì?",
@@ -151,7 +163,13 @@
         "Biến $S$ ở đầu: $S \\Rightarrow Sa \\Rightarrow aba$, thêm chữ vào bên phải.",
         "Chuỗi nền $ab$ luôn ở đầu $\\Rightarrow L = ab(a+b)^*$.",
         "Đọc nhầm thành tuyến tính phải sẽ ra A (sai)."
-      ]
+      ],
+      "sai": {
+        "A": "nhầm sang tuyến tính phải; biến $S$ bên trái nên $a, b$ thêm vào ĐUÔI",
+        "C": "chỉ cho chuỗi bắt đầu bằng $ab$, không thêm ký tự vào trước $ab$",
+        "D": "còn hai luật đệ quy $S\\to Sa\\mid Sb$ nên ngôn ngữ có vô hạn chuỗi"
+      },
+      "doc_de": "Văn phạm tuyến tính TRÁI ($S\\to Sa\\mid Sb\\mid ab$) → chuỗi nền $ab$ sinh ra đầu tiên, mở rộng về bên phải."
     }
   ],
   "the_on": {

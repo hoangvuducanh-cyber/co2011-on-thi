@@ -21,7 +21,13 @@
     ],
     "dap_an": "D",
     "nguon": "chưa có đề thật (quiz 15 câu, câu 3)",
-    "ghi_chu": "Quiz ghi a–d, chuyển thành A–D. Key tự giải D."
+    "ghi_chu": "Quiz ghi a–d, chuyển thành A–D. Key tự giải D.",
+    "sai": {
+      "A": "mũ thực âm $e^{-kt}$ đơn điệu giảm về $0$, không dao động",
+      "B": "$y_0$ chỉ là giá trị tại $t=0$, về sau giảm dần về $0$",
+      "C": "$k$ là tốc độ phân rã, không phải điểm cân bằng của nghiệm"
+    },
+    "doc_de": "ODE $dy/dt=-ky$ ($k>0$) hỏi $t\\to\\infty$ → vì $e^{-kt}\\to0$ nên mọi $y_0$ đều về $0$."
   },
   "nhan_dang": [
     "Phương trình $\\dfrac{dy}{dt}=-ky$ với $k>0$",
@@ -123,7 +129,13 @@
       "loi_giai": [
         "$-3y+6=-3(y-2)$ → cân bằng $y=2$",
         "Độ lệch $y-2\\to0\\Rightarrow y\\to2$"
-      ]
+      ],
+      "sai": {
+        "A": "bỏ quên hằng số cộng $+6$ khi tìm điểm cân bằng",
+        "C": "lấy luôn hệ số $+6$, quên chia cho $3$ khi giải $-3y+6=0$",
+        "D": "lấy nhầm giá trị đầu $y(0)=10$ làm giới hạn khi $t\\to\\infty$"
+      },
+      "doc_de": "Cho $dy/dt=-3y+6$ hỏi $t\\to\\infty$ → giải $-3y+6=0$ để tìm cân bằng hút $y^*$."
     },
     {
       "de": "Cho $\\dfrac{dy}{dt}=-0{,}5y$, $y(0)=8$. Sau bao lâu thì $y=1$?",
@@ -137,7 +149,13 @@
       "loi_giai": [
         "$8e^{-0{,}5t}=1\\Rightarrow e^{-0{,}5t}=\\dfrac{1}{8}$",
         "$t=\\dfrac{\\ln 8}{0{,}5}=4{,}16$"
-      ]
+      ],
+      "sai": {
+        "A": "quên chia cho $0{,}5$: chỉ bấm $\\ln 8\\approx2{,}08$",
+        "C": "lấy nhầm giá trị đầu $y(0)=8$ hoặc tính $4/0{,}5=8$",
+        "D": "quên lấy $\\ln$, chia thẳng $8/0{,}5=16$"
+      },
+      "doc_de": "Cho $dy/dt=-0{,}5y$, $y(0)=8$, hỏi lúc $y=1$ → giải $8e^{-0{,}5t}=1\\Rightarrow t=(\\ln 8)/0{,}5$."
     }
   ],
   "the_on": {

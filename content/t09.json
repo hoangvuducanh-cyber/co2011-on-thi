@@ -21,7 +21,13 @@
     ],
     "dap_an": "A",
     "nguon": "HK241 mã 4111 câu 25 (mã 4101 câu 21)",
-    "ghi_chu": "Key khớp EN và VIE. Nghiệm đúng $80$ (không có trong đáp án) → chọn gần nhất ($75$). \"$50$ cá thể\" là nhiễu."
+    "ghi_chu": "Key khớp EN và VIE. Nghiệm đúng $80$ (không có trong đáp án) → chọn gần nhất ($75$). \"$50$ cá thể\" là nhiễu.",
+    "sai": {
+      "B": "lấy nhầm số cá thể hiện tại $P_0=50$ làm điểm cân bằng",
+      "C": "số nhiễu, không theo cách tính nào",
+      "D": "bỏ qua di cư $-0{,}1P$, lấy luôn sức chứa $K=100$"
+    },
+    "doc_de": "Logistic có thêm $-mP$ hỏi cân bằng → giải $r(1-P/K)-m=0$ tức $P^*=K(1-m/r)$."
   },
   "nhan_dang": [
     "$\\dfrac{dP}{dt}=rP\\left(1-\\dfrac{P}{K}\\right)$ trừ thêm $mP$ hoặc hằng số $H$",
@@ -124,7 +130,13 @@
       "loi_giai": [
         "$P^*=K\\left(1-\\dfrac{m}{r}\\right)=200\\left(1-\\dfrac{0{,}06}{0{,}3}\\right)$",
         "$=200\\cdot0{,}8=160$"
-      ]
+      ],
+      "sai": {
+        "A": "số nhiễu, không theo cách tính nào",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "bỏ qua di cư $-0{,}06P$, lấy luôn sức chứa $K=200$"
+      },
+      "doc_de": "Cho $rP(1-P/K)-mP$ hỏi cân bằng dương → chia bỏ $P$, giải $P^*=K(1-m/r)$."
     },
     {
       "de": "Thu hoạch cố định mỗi năm: $\\dfrac{dP}{dt}=0{,}4P\\left(1-\\dfrac{P}{100}\\right)-6$. Điểm cân bằng ổn định (lớn hơn) gần nhất là",
@@ -139,7 +151,13 @@
         "$0{,}4P-0{,}004P^2-6=0\\Rightarrow P^2-100P+1500=0$",
         "$P=50\\pm\\sqrt{1000}=18{,}4$ hoặc $81{,}6$",
         "Ổn định là nghiệm lớn $81{,}6$ (đạo hàm đổi dấu $+$ sang $-$)"
-      ]
+      ],
+      "sai": {
+        "A": "đây là nghiệm nhỏ không ổn định (đạo hàm đổi dấu từ $-$ sang $+$)",
+        "B": "nhầm đỉnh parabol $K/2=50$ (tăng trưởng cực đại) làm điểm cân bằng",
+        "D": "bỏ qua thu hoạch $-6$, lấy sức chứa $K=100$"
+      },
+      "doc_de": "Logistic trừ hằng số thu hoạch $H$ → giải phương trình bậc $2$, chọn nghiệm lớn ổn định."
     }
   ],
   "the_on": {

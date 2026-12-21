@@ -21,7 +21,13 @@
     ],
     "dap_an": "B",
     "nguon": "HK241 mã 4101 câu 7 (bản VIE 4111 câu 5)",
-    "ghi_chu": "Khớp key chính thức B. Tổng sai số: A $17{,}55$; B $16{,}70$; C $48{,}99$; D $20{,}27$."
+    "ghi_chu": "Khớp key chính thức B. Tổng sai số: A $17{,}55$; B $16{,}70$; C $48{,}99$; D $20{,}27$.",
+    "sai": {
+      "A": "cộng sai số có dấu ra $+9{,}23$ gần $0$, thực ra $\\sum|d_t|=17{,}55$",
+      "C": "chỉ thử $t=1$ thấy sát nhất ($1{,}63$), nhưng $\\sum|d_t|=48{,}99$",
+      "D": "làm tròn $e^{0{,}2}\\approx1{,}2$, thực tế $e^{0{,}2}\\approx1{,}2214$ cho $\\sum|d_t|=20{,}27$"
+    },
+    "doc_de": "Cho bảng $(t,y_t)$ và $4$ hàm mũ → đổi $e^{kt}$ sang $r^t$ rồi tính tổng $|\\hat{y}_t-y_t|$."
   },
   "nhan_dang": [
     "Cho bảng $(t,y_t)$ và $4$ công thức, hỏi tổng sai số tuyệt đối nhỏ nhất.",
@@ -120,7 +126,13 @@
         "Cơ số: A $1{,}10$; B $1{,}15$; C $e^{0{,}12}\\approx1{,}1275$; D $e^{0{,}15}\\approx1{,}1618$.",
         "Tổng $|d_t|$: A $15{,}90$; B $19{,}34$; C $6{,}54$; D $28{,}00$.",
         "Nhỏ nhất là C."
-      ]
+      ],
+      "sai": {
+        "A": "chỉ khớp đúng tại $t=1$ ($110$), tổng sai số lên tới $15{,}90$",
+        "B": "tăng $15\\%$/năm quá nhanh, tổng $|d_t|=19{,}34$ lớn hơn $6{,}54$",
+        "D": "cơ số $e^{0{,}15}\\approx1{,}1618$ quá lớn, tổng $|d_t|=28{,}00$"
+      },
+      "doc_de": "Bảng $3$ mốc cùng $4$ mô hình → đổi $e^k$ sang cơ số rồi cộng $|\\hat{y}_t-y_t|$."
     },
     {
       "de": "Viết $P(t)=100e^{0.2t}$ thành dạng $100\\cdot r^t$. Cơ số $r$ gần nhất là:",
@@ -135,7 +147,13 @@
         "$r=e^{0{,}2}$.",
         "$e^{0{,}2}=1+0{,}2+0{,}02+0{,}00133+\\dots\\approx1{,}2214$.",
         "Chọn B (A là lỗi làm tròn $1{,}2$)."
-      ]
+      ],
+      "sai": {
+        "A": "lấy xấp xỉ bậc nhất $1+0{,}2=1{,}2$ thay vì $e^{0{,}2}$",
+        "C": "số nhiễu, không theo cách tính nào",
+        "D": "số nhiễu, không theo cách tính nào"
+      },
+      "doc_de": "Đổi $e^{0{,}2t}$ thành $r^t$ → bấm $r=e^{0{,}2}$ hoặc khai triển $1+0{,}2+0{,}2^2/2+\\dots$"
     }
   ],
   "the_on": {
