@@ -144,6 +144,17 @@
     return turns;
   }
 
+  // ≥ 60% điểm của nét nằm trong khung nét gạch (nới 10px): gạch đè lên nét nào thì xóa nét đó, không xóa nét dài chỉ bị cắt ngang
+  function mostlyInside(stroke, scratchPts) {
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    scratchPts.forEach(function (q) { minX = Math.min(minX, q[0]); maxX = Math.max(maxX, q[0]); minY = Math.min(minY, q[1]); maxY = Math.max(maxY, q[1]); });
+    var pts = stroke.p || [];
+    if (!pts.length) return false;
+    var inside = 0;
+    pts.forEach(function (q) { if (q[0] >= minX - 10 && q[0] <= maxX + 10 && q[1] >= minY - 10 && q[1] <= maxY + 10) inside++; });
+    return inside / pts.length >= 0.6;
+  }
+
   function isScratchGesture(pts) {
     if (!pts || pts.length < 8) return false;
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -158,9 +169,10 @@
     }
     var w = maxX - minX, h = maxY - minY;
     var size = Math.max(w, h);
-    if (size < 22 || Math.min(w, h) < 10) return false;
+    if (size < 40 || Math.min(w, h) < 14) return false;
     var turns = Math.max(countAxisTurns(pts, 0), countAxisTurns(pts, 1));
-    return turns >= 4 && len > size * 2.05;
+    // phải gạch qua lại rất dày (≥6 lần đổi chiều) mới tính là xóa, để viết chữ m, w, 3, ε không bị nhận nhầm
+    return turns >= 6 && len > size * 3.2;
   }
 
   function detectShape(pts) {
@@ -462,6 +474,7 @@
     var undoStack = [];
     var redoStack = [];
     var penSeen = false;
+    var lastPenTs = 0;
     var activeDraw = null;
     var touchMap = new Map();
     var tapState = null;
@@ -866,7 +879,7 @@
 
     liveCv.addEventListener('pointerdown', function (e) {
       e.preventDefault();
-      if (e.pointerType === 'pen') penSeen = true;
+      if (e.pointerType === 'pen') { penSeen = true; lastPenTs = performance.now(); }
       if (!cssW || !cssH) resize();
 
       var sp = getStagePt(e);
@@ -978,6 +991,7 @@
     });
 
     liveCv.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'pen') lastPenTs = performance.now();
       var sp = getStagePt(e);
 
       if (e.pointerType === 'touch' && touchMap.has(e.pointerId)) {
@@ -1106,7 +1120,8 @@
         if (touchMap.size < 2) pinchState = null;
         if (touchMap.size === 0 && tapState) {
           var dt = performance.now() - tapState.startTs;
-          if (!tapState.moved && dt < 380 && e.type === 'pointerup') {
+          var penBusy = (activeDraw && activeDraw.pointerType === 'pen') || performance.now() - lastPenTs < 1500; // lòng bàn tay chạm lúc đang viết, không phải cử chỉ hoàn tác
+          if (!tapState.moved && dt < 300 && e.type === 'pointerup' && !penBusy) {
             if (tapState.maxFingers === 2 && undo()) showToast('↶ Hoàn tác');
             else if (tapState.maxFingers === 3 && redo()) showToast('↷ Làm lại');
           }
@@ -1179,7 +1194,7 @@
           }
           var hitList = [];
           for (var k = 0; k < state.strokes.length; k++) {
-            if (strokeTouchesPoints(densePts, state.strokes[k], 9 / state.cam.scale)) {
+            if (strokeTouchesPoints(densePts, state.strokes[k], 9 / state.cam.scale) && mostlyInside(state.strokes[k], st.p)) {
               hitList.push(k);
             }
           }

@@ -149,3 +149,30 @@
   window.addEventListener('error', function (e) { show((e.message || 'lỗi') + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')); });
   window.addEventListener('unhandledrejection', function (e) { show('Promise: ' + ((e.reason && e.reason.message) || e.reason)); });
 })();
+
+// iPad: Safari đôi khi nuốt sự kiện click của nút (khi trang đang có thứ chạy như thanh thời gian).
+// Chạm/bút nhấc lên đúng chỗ thì tự bấm nút luôn, rồi bỏ qua click thật đến sau để không bấm 2 lần.
+(function () {
+  var down = null;
+  var lastFire = { el: null, ts: 0 };
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') { down = null; return; }
+    var b = e.target.closest && e.target.closest('button');
+    if (!b || b.closest('.ink-stage, canvas')) { down = null; return; }
+    down = { el: b, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+  }, true);
+  document.addEventListener('pointercancel', function () { down = null; }, true);
+  document.addEventListener('pointerup', function (e) {
+    var d = down; down = null;
+    if (!d || e.pointerId !== d.id || d.el.disabled) return;
+    var b = e.target.closest && e.target.closest('button');
+    if (b !== d.el || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || performance.now() - d.t > 800) return;
+    lastFire = { el: b, ts: performance.now() };
+    b.click();
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var b = e.target.closest && e.target.closest('button');
+    if (b && b === lastFire.el && performance.now() - lastFire.ts < 900) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+})();

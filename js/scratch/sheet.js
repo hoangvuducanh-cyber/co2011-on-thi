@@ -588,6 +588,11 @@
   })();
 
   function attach(ctx) {
+    // chạm vào đề gọi attach lại cùng câu: không dựng lại giấy (dựng lại làm mất nét vừa viết và đổi DOM giữa lúc chạm)
+    if (ctx && ctx.qid && currentCtx && String(ctx.qid) === currentCtx.qid) {
+      if (ctx.text) currentCtx.text = ctx.text;
+      return;
+    }
     if (currentCtx) flushSave(currentCtx.qid);
     destroyActiveTool();
 
