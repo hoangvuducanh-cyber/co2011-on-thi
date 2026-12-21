@@ -531,7 +531,13 @@
         mainTimer = TIMER.createRingTimer(ringSlot, 192, qStartTs, { label: 'Nhịp 3:12' });
         cleanupFns.push(function () { mainTimer && mainTimer.destroy(); });
       } else {
-        ringSlot.innerHTML = '<span class="badge ok">Đã mở lời giải</span>';
+        ringSlot.innerHTML = '<span class="badge ok">Đã mở lời giải</span> <button type="button" class="pill-btn" id="btn-redo-main">🔄 Làm lại câu này</button>';
+        var redo = ringSlot.querySelector('#btn-redo-main');
+        if (redo) redo.onclick = function () {
+          STORE.setSessionHot(t.id, {});
+          if (window.SCRATCH && SCRATCH.attach) SCRATCH.attach(null);
+          location.reload();
+        };
         var qt = container.querySelector('#main-q-text');
         if (qt) {
           qt.innerHTML = RENDER.highlightKeywordsText(de.text || '', t.nhan_dang, { limit: 260, key: t.id + ':de', para: true });
