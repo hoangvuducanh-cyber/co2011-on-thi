@@ -70,6 +70,7 @@
       else container.setAttribute('data-skin', 'note');
 
       var hot = (ctx.hotData && ctx.hotData.tid === t.id) ? ctx.hotData : {};
+      if (hot.unlocked) hot = {}; // đã làm xong thì lần sau vào là câu mới, không khóa nút
       var unlocked = !!hot.unlocked;
       var picked = hot.picked || '';
       var conf = hot.conf || 'hoi';

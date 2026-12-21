@@ -132,3 +132,20 @@
     start((window.claude && window.claude.hot && window.claude.hot.data) || {});
   }
 })();
+
+// báo lỗi ngay trên màn hình để biết chỗ nào hỏng (không cần mở console, tiện trên iPad)
+(function () {
+  function show(msg) {
+    var b = document.getElementById('err-banner');
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'err-banner';
+      b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#e5484d;color:#fff;font:600 12px/1.4 monospace;padding:8px 36px 8px 10px;border-radius:12px;max-height:30vh;overflow:auto';
+      b.onclick = function () { b.remove(); };
+      document.body.appendChild(b);
+    }
+    b.textContent = '⚠ ' + String(msg).slice(0, 300) + '  (chạm để tắt)';
+  }
+  window.addEventListener('error', function (e) { show((e.message || 'lỗi') + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')); });
+  window.addEventListener('unhandledrejection', function (e) { show('Promise: ' + ((e.reason && e.reason.message) || e.reason)); });
+})();
