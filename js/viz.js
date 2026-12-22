@@ -344,7 +344,7 @@
 
   /* ---------- auto: máy trạng thái ----------
      {k:'auto', h, q:{ten:[x%,y,(loop 'b'|'t')]}, s:'q0', f:['q2'], e:[[tu,den,nhan]], on:{buoc:[trang thai]}, go:{buoc:['q0>q1']}, dim:{buoc:[..]},
-      lb:{ten:nhan}, r, tape:'abab', pos:{buoc:soChuDaDoc}, out:{buoc:'001'}} */
+      lb:{ten:nhan}, r, tape:'abab', tapeAt:buoc, pos:{buoc:soChuDaDoc}, out:{buoc:'001'}} */
   function auto(el, p, W, upd) {
     var hh = p.h || 190, r = p.r || 23, svg = svgIn(el, W, hh), Q = {}, nodes = {}, edges = {}, f = p.f || [];
     var lab = Labeler(svg, { x: 2, y: 2, w: W - 4, h: hh - 4 });
@@ -401,6 +401,7 @@
     var tape = null, outEl = null;
     if (p.tape) {
       var row = H('div', 'vz-tape', el);
+      if (p.tapeAt) mark(row, p.tapeAt);
       H('span', 'vz-tape-l', row, p.tapeL || 'đọc');
       tape = String(p.tape).split('').map(function (ch) { return H('b', '', row, ch); });
       if (p.out) { var ro = H('div', 'vz-tape is-out', el); H('span', 'vz-tape-l', ro, 'nhả ra'); outEl = H('span', 'vz-out', ro); }

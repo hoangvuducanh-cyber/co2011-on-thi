@@ -3,7 +3,7 @@
   var R = RENDER;
   window.VIEWS = window.VIEWS || {};
   // hay ra thi trước, cần gốc trước; dừng giữa chừng thì vẫn đã học phần đáng điểm nhất
-  var THU_TU = 't08 t04 t07 t05 t01 t20 t21 t02 t23 t36 t09 t22 t24 t03 t06 t25 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t37 t38 t39 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35'.split(' ');
+  var THU_TU = 't08 t20 t04 t40 t07 t23 t05 t41 t36 t01 t21 t38 t44 t22 t02 t09 t37 t43 t42 t18 t25 t03 t06 t39 t24 t33 t32 t10 t11 t12 t13 t14 t15 t16 t17 t19 t26 t27 t28 t29 t30 t31 t34 t35'.split(' ');
   var NAC = [['n', 'nghich', 'Nghịch', 'Kéo thử cho thấy quy luật'], ['m', 'mau', 'Làm mẫu', 'Coi giải từng bước, có hình'], ['d', 'dien', 'Điền bước', 'Tự điền chỗ trống, sai sửa liền'], ['v', 'ai', 'Vào ải', 'Tự làm, có đồng hồ']];
 
   function xong(tid) { return !!STORE.nac(tid).v; }
@@ -63,7 +63,7 @@
 
     box.innerHTML = '<div class="nha">' +
       '<section class="card nha-dau"><div class="nha-so"><b>' + (ng > 0 ? ng : Math.round(gio)) + '</b><span>' + (ng > 0 ? 'ngày' : 'giờ') + ' nữa thi</span></div>' +
-      '<div class="nha-tien"><div class="nha-thanh"><i style="width:' + (hoc.length / 39 * 100).toFixed(1) + '%"></i></div><p><b>' + hoc.length + '/39</b> dạng xong ải · ' + S.xp + ' XP</p></div>' +
+      '<div class="nha-tien"><div class="nha-thanh"><i style="width:' + (hoc.length / THU_TU.length * 100).toFixed(1) + '%"></i></div><p><b>' + hoc.length + '/' + THU_TU.length + '</b> dạng xong ải · ' + S.xp + ' XP</p></div>' +
       (ke ? '<a class="btn btn-pri btn-lon" href="' + ke.h + '"><span>' + (dau ? 'Bắt đầu' : 'Học tiếp') + ' ▶</span><small>' + R.esc(ke.ten) + '</small></a>' : '<a class="btn btn-pri btn-lon" href="#luyen"><span>Trộn đề ▶</span><small>Hôm nay xong hết rồi</small></a>') + '</section>' +
       '<section class="card nha-viec"><h2 class="muc">Hôm nay <span class="nho">' + (P.ds.length ? P.ds.length + ' dạng, hay ra thi học trước' : 'ngày tổng dượt') + '</span></h2><ol>' + viec.map(function (v) {
         return '<li><a href="' + v.h + '" class="viec' + (v.x ? ' is-xong' : '') + (v === ke ? ' is-ke' : '') + '"><i class="viec-o">' + (v.x ? '✓' : v.t ? R.so(R.topic(v.t)) : '') + '</i><span><b>' + R.esc(v.ten) + '</b><small>' + v.phu + '</small></span>' + (v.t ? pip(v.t) : '') + '</a></li>';

@@ -289,6 +289,57 @@
     nv: [['Làm máy nhả ra số 1', function (m) { return /1/.test(m.out); }], ['Đọc 5 chữ mà nhả được hai số 1', function (m) { return m.w.length === 5 && m.out.split('1').length === 3; }]]
   });
 
+  /* --- cắt chuỗi thành viên --- */
+  N.t40 = may({
+    hoi: 'Hộp có ba viên: $ab$, $aa$, $b$. Bấm chữ để xếp. Đứng ở "vừa khít" là cắt hết thành viên.', thay: 'Đứng ở ô "dở dang" lúc hết chữ là còn thừa một chữ $a$: chuỗi không thuộc $L^*$. Chuỗi rỗng thì luôn vừa khít.',
+    may: { q: { K: [26, 100], D: [76, 100] }, h: 165, r: 30, nfs: 12, s: 'K', f: ['K'], lb: { K: 'vừa khít', D: 'dở dang' }, e: [['K', 'K', 'b'], ['K', 'D', 'a'], ['D', 'K', 'a, b']], c: ['a', 'b'] },
+    nv: [['Xếp $aba$ rồi coi nó kẹt ở đâu', function (m) { return m.w === 'aba'; }], ['Xếp một chuỗi 6 chữ vừa khít, có ít nhất ba chữ $a$', function (m) { return m.w.length === 6 && m.ok && m.w.split('a').length >= 4; }]]
+  });
+  N.t41 = {
+    hoi: 'Hai khuôn: $E_1=(a+ba)^*$ và $E_2=(a^*ba)^*$. Chọn chuỗi thử, coi khuôn nào làm ra được.', thay: 'Chỉ cần MỘT chuỗi lệch là biết hai khuôn khác nhau, và bên làm được nó là bên rộng hơn.',
+    d: { w: 0 }, b: ['', 'a', 'b', 'ba', 'aba', 'baa', 'bab'].map(function (w, i) { return [w ? '$' + w + '$' : '$\\varepsilon$', 'w', i]; }),
+    W: ['', 'a', 'b', 'ba', 'aba', 'baa', 'bab'],
+    r: function (p) { var w = N.t41.W[p.w]; return [/^(a|ba)*$/.test(w), /^(a*ba)*$/.test(w)]; },
+    spec: function (p) { var r = N.t41.r(p), w = N.t41.W[p.w] || 'ε'; return { k: 'str', r: [[0, '$E_1=(a+ba)^*$', [[w, r[0] ? 'g' : 'd']], r[0] ? 'làm được' : 'không làm được', r[0] ? 'g' : 'd'], [0, '$E_2=(a^*ba)^*$', [[w, r[1] ? 'g' : 'd']], r[1] ? 'làm được' : 'không làm được', r[1] ? 'g' : 'd']] }; },
+    say: function (p) { var r = N.t41.r(p); return r[0] === r[1] ? 'Hai bên giống nhau ở chuỗi này: chưa kết luận được gì.' : 'Lệch rồi! $E_1$ có mà $E_2$ không có, vậy $E_1$ rộng hơn.'; },
+    nv: [['Tìm một chuỗi lệch', function (p) { var r = N.t41.r(p); return r[0] !== r[1]; }], ['Tìm chuỗi mà cả hai đều không làm được', function (p) { var r = N.t41.r(p); return !r[0] && !r[1]; }]]
+  };
+  /* --- Romeo và Juliet --- */
+  function tinhYeu(p) {
+    var tr = 2 * p.m, det = p.m * p.m - p.b * p.c;
+    return { tr: tr, det: det, k: det < 0 ? 'yen' : det === 0 ? 'suy' : tr < 0 ? 've' : tr > 0 ? 'phinh' : 'xoay' };
+  }
+  N.t42 = {
+    hoi: 'Hai người yêu ghét. Kéo xem chuyện tình đi về đâu. Phải là yêu, trái là ghét.', thay: 'Tự nguội (chéo chính âm) thì tắt. Hai phản ứng trái dấu thì xoay vòng. Hai phản ứng cùng âm thì kẻ yêu người ghét.',
+    s: [['m', 'Tự mình (chéo chính)', -2, 1, 0.5, 0, n1], ['b', 'Romeo phản ứng với Juliet', -2, 2, 0.5, 1, n1], ['c', 'Juliet phản ứng với Romeo', -2, 2, 0.5, 1, n1]],
+    di: function (p, x, y) { var P2 = [[x, y]], h = 0.02; for (var i = 0; i < 450; i++) { var a = p.m * x + p.b * y, b = p.c * x + p.m * y, u = x + h / 2 * a, v = y + h / 2 * b; x += h * (p.m * u + p.b * v); y += h * (p.c * u + p.m * v); if (A(x) > 3.2 || A(y) > 3.2) break; if (i % 4 === 0) P2.push([x, y]); } return P2; },
+    spec: function (p) {
+      var e = [['s', 0, [[0, -3.4], [0, 3.4]], 'm', { line: 1, r: 0, lw: 2 }], ['t', 0, 2.2, 2.95, 'cùng yêu', 'm'], ['t', 0, -2.2, -3.1, 'cùng ghét', 'm']]; [[1.6, 0.3], [-0.3, 1.5], [-1.5, -0.4], [0.4, -1.6]].forEach(function (s, i) { var L = N.t42.di(p, s[0], s[1]), c = 'rxgb'[i], n = L.length; e.push(['s', 0, L, c, { line: 1, r: 0, lw: 3 }], ['p', 0, s[0], s[1], '', c]); if (n > 6) e.push(['g', 0, L[n - 4][0], L[n - 4][1], L[n - 1][0], L[n - 1][1], '', c, { arrow: 1 }]); });
+      return { k: 'plot', h: 260, x: [-3.4, 3.4, 'Romeo'], y: [-3.4, 3.4, 'Juliet'], xt: [], yt: [], e: e };
+    },
+    say: function (p) { var t = tinhYeu(p); return 'Vết ' + n1(t.tr) + ', định thức ' + vn(t.det, 2) + ': ' + { yen: 'yên ngựa, có người chạy ra vô cùng', suy: 'định thức bằng 0, nằm đúng ranh giới', ve: 'tắt dần, thờ ơ', phinh: 'phình ra mãi', xoay: 'xoay vòng yêu ghét mãi' }[t.k] + '.'; },
+    nv: [['Làm cho họ xoay vòng mãi', function (p) { return tinhYeu(p).k === 'xoay'; }], ['Làm cho cả hai thành thờ ơ', function (p) { return tinhYeu(p).k === 've'; }], ['Làm cho kẻ yêu người ghét, càng lúc càng nặng', function (p) { return tinhYeu(p).k === 'yen' && p.b < 0 && p.c < 0; }]]
+  };
+  N.t43 = {
+    hoi: 'Hồ có 900 con cá, chết theo $-k\\sqrt P$. Kéo $k$ và nhìn hai đường.', thay: 'Số cá đi đường cong, còn căn của số cá đi đường THẲNG. Nên cứ lấy căn rồi chia đều.',
+    s: [['k', 'Hệ số k', 1, 6, 0.5, 2, n1]],
+    spec: function (p) {
+      var het = 60 / p.k, f = function (t) { return Math.max(0, 30 - p.k * t / 2); };
+      return [{ k: 'plot', h: 180, x: [0, 62, 'tuần'], y: [0, 980, 'số cá P'], xt: [0, 6, 20, 40, 60], yt: [0, 441, 900], e: [['f', 0, function (t) { return f(t) * f(t); }, 'r', ''], ['p', 0, 6, P(f(6), 2), 'tuần 6: ' + vn(P(f(6), 2), 0), 'a']] },
+        { k: 'plot', h: 160, x: [0, 62, 'tuần'], y: [0, 33, 'căn của P'], xt: [0, 6, 20, 40, 60], yt: [0, 21, 30], e: [['f', 0, f, 'g', ''], ['p', 0, het, 0, 'hết: tuần ' + n1(het), 'd']] }];
+    },
+    say: function (p) { return 'Mỗi tuần căn giảm $k/2=' + T(p.k / 2) + '$. Từ $30$ về $0$ mất $' + T(60 / p.k) + '$ tuần.'; },
+    nv: [['Kéo cho tuần 6 còn đúng 441 con. Bao giờ hết cá?', function (p) { return p.k === 3; }], ['Kéo cho hết cá đúng tuần 12', function (p) { return p.k === 5; }]]
+  };
+  N.t44 = {
+    hoi: 'Làng 500 người, 10 người bệnh. Kéo độ lây và tốc độ khỏi, coi số người đang bệnh mỗi tuần.', thay: 'Mới nhiều hơn khỏi thì cột cao lên, mới ít hơn khỏi thì cột thấp xuống. Đỉnh nằm ở lúc $S=\\gamma/\\beta$.',
+    s: [['b', 'Độ lây β', 0.0005, 0.006, 0.0005, 0.003, function (v) { return vn(v * 100, 2) + '%'; }], ['g', 'Tốc độ khỏi γ', 0.1, 1, 0.1, 0.6, pt]],
+    ds: function (p) { var S = 490, I = 10, L = [[0, 10]]; for (var i = 1; i <= 14; i++) { var m = Math.min(S, p.b * S * I), k = p.g * I; S -= m; I += m - k; L.push([i, I]); } return L; },
+    spec: function (p) { return { k: 'plot', h: 220, x: [-0.6, 14.6, 'tuần'], y: [0, 400, 'đang bệnh'], xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: [0, 100, 200, 300, 400], e: [['bar', 0, N.t44.ds(p).map(function (q) { return [q[0], Math.min(400, q[1])]; }), 'd']] }; },
+    say: function (p) { var m = p.b * 490 * 10, k = p.g * 10; return 'Tuần đầu: mới nhiễm $' + T(m) + '$, khỏi $' + T(k) + '$. ' + (m > k ? 'Mới nhiều hơn khỏi: dịch lên.' : 'Khỏi nhiều hơn mới: dịch xuống.') + ' Đỉnh khoảng ' + vn(Math.max.apply(null, N.t44.ds(p).map(function (q) { return q[1]; })), 0) + ' người.'; },
+    nv: [['Dập dịch: số bệnh giảm ngay từ tuần đầu', function (p) { return p.b * 490 < p.g; }], ['Để dịch bùng quá 200 người cùng lúc', function (p) { return N.t44.ds(p).some(function (q) { return q[1] > 200; }); }]]
+  };
+
   /* ---------- chạy máy ---------- */
   function chayMay(M, w) {
     function hop(S) { var r = S.slice(); for (var i = 0; i < r.length; i++) M.e.forEach(function (e) { if (e[0] === r[i] && e[2] === 'ε' && r.indexOf(e[1]) < 0) r.push(e[1]); }); return r.sort(); }
@@ -338,7 +389,7 @@
       if (D.may) {
         var M = D.may; m = chayMay(M, w);
         m.seen.forEach(function (k) { seenAll[k] = 1; }); m.seen = Object.keys(seenAll);
-        spec = { k: 'auto', h: M.h, q: M.q, s: M.s, f: M.f, e: M.e, lb: M.lb, nfs: M.nfs, on: { 0: m.S }, go: { 0: m.go } };
+        spec = { k: 'auto', h: M.h, q: M.q, s: M.s, f: M.f, e: M.e, lb: M.lb, nfs: M.nfs, r: M.r, on: { 0: m.S }, go: { 0: m.go } };
         s = !w ? nut : (M.ra ? 'Đọc $' + w + '$, nhả $' + m.out + '$' : 'Đọc $' + w + '$: ' + (m.S.length ? 'đứng ở $\\{' + m.S.map(function (q) { return q.replace(/^([a-z])(\d)$/, '$1_$2'); }).join(',') + '\\}$. ' : 'không còn quân nào. ') + (m.ok ? '<b class="t-ok">NHẬN</b>' : '<b class="t-bad">LOẠI</b>')) + (M.luat ? ' Luật vừa dùng: ' + m.luat : '') + (M.dem ? ' Đã gặp ' + m.seen.length + ' đám.' : '');
       } else { spec = D.spec(p); s = D.say(p); }
       if (hinh.clientWidth > 600) [].concat(spec).forEach(function (q) { if (q.k === 'plot') q.h = Math.round((q.h || 230) * 1.45); }); // iPad còn chỗ thì vẽ to

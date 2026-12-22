@@ -1,19 +1,19 @@
-/* Thi thử 25 câu / 80 phút: 15 hệ động lực + 10 Automata, chấm khi nộp. */
+/* Thi thử 25 câu / 80 phút: 13 hệ động lực + 12 Automata (như CK HK182), chấm khi nộp. */
 (function () {
   var R = RENDER, TONG = 4800;
   function de() {
     var au = [], dl = [], A = {};
     STORE.getState().attempts.forEach(function (a) { A[a.qid] = 1; });
     // câu đề thật và câu chưa gặp có cơ hội cao hơn; mỗi dạng tối đa 2 câu
-    R.bank.forEach(function (q) { (R.mauPhan(q.phan) === 'au' ? au : dl).push([Math.random() + (q.that ? 0.35 : 0) + (A[q.qid] ? 0 : 0.2), q]); });
+    R.bank.forEach(function (q) { (R.mauPhan(q.phan) === 'au' ? au : dl).push([Math.random() + (q.that ? 0.35 : 0) + Math.min(0.3, R.topic(q.tid).n * 0.04) + (A[q.qid] ? 0 : 0.2), q]); });
     function lay(L, n) { var c = {}, r = []; L.sort(function (a, b) { return b[0] - a[0]; }); L.forEach(function (x) { var t = x[1].tid; if (r.length < n && (c[t] || 0) < 2) { c[t] = (c[t] || 0) + 1; r.push(x[1].qid); } }); return r; }
-    return R.shuffle(lay(dl, 15).concat(lay(au, 10)));
+    return R.shuffle(lay(dl, 13).concat(lay(au, 12)));
   }
   function diem(m) { return (m.dung * 10 / m.tong).toFixed(1).replace('.', ','); }
 
   function sanh(box) {
     var S = STORE.getState(), M = S.mocks || [];
-    box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 15 câu hệ động lực, 10 câu Automata. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
+    box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 13 câu hệ động lực, 12 câu Automata, ưu tiên câu lấy từ đề thật. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
       (S.thi ? '<a class="btn btn-pri btn-to" href="#thithu/bai">Làm tiếp bài dở ▶</a><button type="button" class="btn btn-sec" id="moi">Bỏ, làm đề mới</button>' : '<button type="button" class="btn btn-pri btn-to" id="moi">Bắt đầu 80 phút ▶</button>') + '</div>' +
       '<section class="card"><h2 class="muc">Cách ăn điểm</h2><ol class="dau"><li>Lượt 1: câu nào ra liền thì làm, bí quá 1 phút thì cắm cờ, đi tiếp.</li><li>Lượt 2: quay lại câu cắm cờ, thế ngược đáp án vào đề.</li><li>5 phút cuối: câu nào trống thì khoanh đại.</li></ol></section>' +
       (M.length ? '<section class="card"><h2 class="muc">Các lần trước</h2><div class="kq-ds">' + M.map(function (m, i) { return '<a href="#thithu/kq/' + i + '"><i class="is-diem">' + (m.score != null && m.dung == null ? String(m.score).replace('.', ',') : diem(m)) + '</i><span><b>' + new Date(m.ts).toLocaleDateString('vi-VN') + '</b><small>' + (m.dung != null ? m.dung : m.correctCount) + '/' + (m.tong || m.total) + ' câu, ' + Math.round((m.giay || m.elapsedSec || 0) / 60) + ' phút</small></span></a>'; }).join('') + '</div></section>' : '') + '</div>';
@@ -24,11 +24,11 @@
   }
 
   function bai(box) {
-    var S = STORE.getState(), E = S.thi, iv, moc = Date.now(), nop = false;
+    var S = STORE.getState(), E = S.thi, iv, moc = Date.now(), nop = false, viz = null;
     document.body.classList.add('is-run');
     function tinh() { var n = Date.now(); E.c[E.i].s += (n - moc) / 1000; moc = n; }
     function luu() { tinh(); STORE.save(); }
-    box.innerHTML = '<div class="run is-thi"><header class="run-top timer-stick"><div class="run-row"><a class="ib" href="#thithu" aria-label="Thoát, bài vẫn lưu">✕</a><button type="button" class="btn btn-ghost" id="bang"></button><div class="run-ten"></div><b class="dh"></b><button type="button" class="btn btn-sec" id="nop">Nộp</button></div><div class="tbar" role="timer"><i></i><u></u></div></header><section class="q-de card"></section><section class="q-chon"></section></div><footer class="run-bar"></footer>';
+    box.innerHTML = '<div class="run is-thi"><header class="run-top timer-stick"><div class="run-row"><a class="ib" href="#thithu" aria-label="Thoát, bài vẫn lưu">✕</a><button type="button" class="btn btn-ghost" id="bang"></button><div class="run-ten"></div><b class="dh"></b><button type="button" class="btn btn-sec" id="nop">Nộp</button></div><div class="tbar" role="timer"><i></i><u></u></div></header><section class="q-de card"></section><section class="q-hinh card"><div class="hinh"></div></section><section class="q-chon"></section></div><footer class="run-bar"></footer>';
     var run = box.firstChild, i = box.querySelector('.tbar i'), u = box.querySelector('.tbar u'), dh = box.querySelector('.dh'), nhip = box.querySelector('.run-ten');
     function tick() {
       var qua = (Date.now() - E.bd) / 1000, con = TONG - qua;
@@ -43,9 +43,12 @@
     function cau() {
       var c = E.c[E.i], q = R.cau(c.q);
       box.querySelector('.q-de').innerHTML = '<div class="q-nhan"><b class="q-stt">Câu ' + (E.i + 1) + '<small>/25</small></b></div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
+      if (viz) viz.destroy();
+      viz = q.bang ? R.hinh(box.querySelector('.hinh'), c.q, 0) : null; // câu có máy vẽ sẵn trong đề thì phải thấy máy
+      box.querySelector('.q-hinh').hidden = !viz;
       box.querySelector('.q-chon').innerHTML = '<div class="choice-list' + (c.op.some(function (p) { return p[1].length > 48; }) ? ' is-dai' : '') + '" data-qid="mock:' + E.bd + ':' + E.i + '">' + c.op.map(function (p) { return '<button type="button" class="choice-btn' + (c.p === p[0] ? ' is-picked' : '') + '" data-opt="' + p[0] + '"><b>' + p[0] + '</b><span>' + R.rich(p[1]) + '</span></button>'; }).join('') + '</div>';
       box.querySelectorAll('.choice-btn').forEach(function (b) { b.onclick = function () { c.p = b.getAttribute('data-opt'); box.querySelectorAll('.choice-btn').forEach(function (y) { y.classList.toggle('is-picked', y === b); }); luu(); thanh(); tick(); }; });
-      if (window.SCRATCH) SCRATCH.attach({ qid: 'mock:' + E.bd + ':' + E.i, topicId: c.q.split(':')[0], phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : ''), isMock: true });
+      if (window.SCRATCH) SCRATCH.attach({ qid: 'mock:' + E.bd + ':' + E.i, topicId: c.q.split(':')[0], phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : '') + (q.bang ? '\n\n' + q.bang : ''), isMock: true });
       R.vua(box); window.scrollTo(0, 0); thanh();
     }
     function thanh() {
@@ -82,7 +85,7 @@
       location.hash = '#thithu/kq/0';
     }
     cau(); tick(); iv = setInterval(tick, 500);
-    return function () { clearInterval(iv); if (!nop) luu(); document.body.classList.remove('is-run'); };
+    return function () { clearInterval(iv); if (viz) viz.destroy(); if (!nop) luu(); document.body.classList.remove('is-run'); };
   }
 
   function ketqua(box, k) {

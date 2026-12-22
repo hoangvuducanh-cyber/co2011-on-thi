@@ -25,7 +25,7 @@
 .vz-node.is-ok .vz-c { fill: color-mix(in srgb, var(--c-ok) 24%, var(--card)); stroke: var(--c-ok); }
 .vz-node.is-ok .vz-c2 { stroke: var(--c-ok); }
 
-.vz-tape { display: flex; align-items: center; gap: 6px; margin-top: 6px; justify-content: center; }
+.vz-tape { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; justify-content: center; }
 .vz-tape-l { color: var(--mut); font-weight: 700; font-size: .92rem; margin-right: 4px; }
 .vz-tape b { min-width: 34px; height: 36px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 9px; font-size: 1.1rem; background: var(--card); }
 .vz-tape b.is-done { opacity: .4; }

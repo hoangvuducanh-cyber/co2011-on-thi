@@ -73,7 +73,7 @@
       hoi: '$B\\setminus A$ là?', op: ['$\\{4\\}$', '$\\{1\\}$', '$\\{2,3\\}$'], bam: ''
     }
   };
-  var M = 't01:pt,sp,cb t02:pt,sp t03:e,mu,abs t04:pt,mu,cb t05:pt,cb t06:tp t07:dh,e,ln t08:mu,ln,e t09:dh,cb t10:pt t11:sp,cb,mu t12:pt,mu t13:mu t14:mu,abs t15:mt,tr t16:dh,e t17:dh,cb t18:dh,ln t19:cb,dh,abs t20:may,kh t21:may,tap t22:kh,may t23:may t24:kh t25:may,tap t26:cb,dh,abs t27:mu t28:mt,tr t29:pt,cb t30:e,ln t31:dh,e t32:dh t33:dh,cb t34:dh,cb t35:dh,mu t36:may t37:may,kh t38:tap,kh t39:may';
+  var M = 't01:pt,sp,cb t02:pt,sp t03:e,mu,abs t04:pt,mu,cb t05:pt,cb t06:tp t07:dh,e,ln t08:mu,ln,e t09:dh,cb t10:pt t11:sp,cb,mu t12:pt,mu t13:mu t14:mu,abs t15:mt,tr t16:dh,e t17:dh,cb t18:dh,ln t19:cb,dh,abs t20:may,kh t21:may,tap t22:kh,may t23:may t24:kh t25:may,tap t26:cb,dh,abs t27:mu t28:mt,tr t29:pt,cb t30:e,ln t31:dh,e t32:dh t33:dh,cb t34:dh,cb t35:dh,mu t36:may t37:may,kh t38:tap,kh t39:may t40:kh,tap t41:kh t42:mt,tr t43:dh t44:pt';
   window.GOC_CUA = {};
   M.split(' ').forEach(function (s) { var p = s.split(':'); GOC_CUA[p[0]] = p[1].split(','); });
 })();

@@ -37,7 +37,7 @@
       return '<button type="button" class="choice-btn" data-opt="' + p[0] + '"' + (tat ? ' disabled' : '') + '><b>' + p[0] + '</b><span>' + R.rich(p[1]) + '</span></button>';
     }).join('') + '</div>';
   }
-  function nhap(q) { if (window.SCRATCH) SCRATCH.attach({ qid: R.khoaNhap(q.qid), topicId: q.tid, phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : '') }); }
+  function nhap(q) { if (window.SCRATCH) SCRATCH.attach({ qid: R.khoaNhap(q.qid), topicId: q.tid, phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : '') + (q.bang ? '\n\n' + q.bang : '') }); }
   var NUT_NHAP = '<button type="button" class="btn btn-ghost btn-ic" data-nhap><i>✎</i><span>Nháp</span></button>';
   function noiNhap(root) { root.querySelectorAll('[data-nhap]').forEach(function (b) { b.onclick = function () { if (window.SCRATCH) SCRATCH.open(); }; }); }
 
