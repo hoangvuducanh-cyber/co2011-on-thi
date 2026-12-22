@@ -1,1004 +1,305 @@
+/* Máy làm bài: 1 câu 1 trang, đồng hồ riêng từng câu, lời giải chạy từng bước cùng hình.
+   PLAY.lam(box, o)  làm bài thật (ải, trộn, sửa lỗi)
+   PLAY.mau(box, tid) làm mẫu    PLAY.dien(box, tid) điền bước */
 (function () {
-  var CHEER = [
-    'Ngon! Phản xạ thế là chuẩn.',
-    'Đúng rồi, giữ nhịp này.',
-    'Chuẩn pro luôn.',
-    'Lên tay rồi đấy.',
-    'Mắt pro đã mở.'
-  ];
-
-  var BOO = [
-    'Sai rồi. Soi lời giải bên dưới rồi gỡ câu sau.',
-    'Trượt. Chạy lại từng bước đi.',
-    'Chưa đúng. Coi lại bẫy kẻo dính tiếp.'
-  ];
-
-  var CONF_LIST = [
-    ['chac', 'Chắc'],
-    ['hoi', 'Hơi chắc'],
-    ['doan', 'Đoán']
-  ];
-
-  function calcStars(ok, total, dead) {
-    if (dead || total <= 0 || ok * 3 < total * 2) return 0;
-    if (ok === total) return 3;
-    if (ok === total - 1) return 2;
-    return 1;
+  var R = RENDER, NHIP = 192, KEY = 'co2011_run_v1:';
+  var PLAY = window.PLAY = { commit: null, NHIP: NHIP };
+  var KHEN = ['Chuẩn', 'Ngon', 'Đỉnh', 'Quá ngọt', 'Gọn đẹp'];
+  var DOI = ['Trượt rồi, coi hình là hiểu', 'Sai một nhịp thôi', 'Dính bẫy rồi, giờ biết để né', 'Không sao, sai lúc này là lãi'];
+  function lay(k) { try { return JSON.parse(sessionStorage.getItem(KEY + k)); } catch (e) { return null; } }
+  function cat(k, v) { try { if (v) sessionStorage.setItem(KEY + k, JSON.stringify(v)); else sessionStorage.removeItem(KEY + k); } catch (e) {} }
+  PLAY.dangDo = function (k) { var s = lay(k); return !!(s && s.i < s.ds.length && (s.i > 0 || s.kq.length)); };
+  PLAY.xoaDo = function (k) { cat(k, null); };
+  function cuon(el, giua) {
+    if (!el) return;
+    var top = document.querySelector('.run-top'), h = top ? top.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.scrollY - h - 10;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
 
-  function renderStepBodyText(text, key) {
-    var raw = String(text || '').trim();
-    if (!raw) return '';
-    if (raw.length <= 140) {
-      return '<div class="prose-limit" style="font-weight:700;margin:4px 0 8px">' + RENDER.rich(raw) + '</div>';
+  /* ---------- khung chung ---------- */
+  function khung(box, o) {
+    document.body.classList.add('is-run');
+    box.innerHTML = '<div class="run"><header class="run-top timer-stick"><div class="run-row"><a class="ib" href="' + o.ve + '" aria-label="Thoát">✕</a><div class="run-ten">' + o.ten + '</div><div class="run-phai">' + (o.phai || '') + '</div></div>' +
+      (o.gio ? '<div class="tbar" role="timer"><i></i></div>' : '') + '</header>' +
+      '<div class="q-grid"><section class="q-de card"></section><section class="q-hinh card"><div class="lg" hidden></div><div class="hinh"></div></section><section class="q-chon"></section></div>' +
+      '<section class="q-sau"></section></div><footer class="run-bar" id="run-bar"></footer>';
+    var g = { el: box.firstChild, bar: box.querySelector('.run-bar') };
+    ['q-grid', 'q-de', 'q-hinh', 'q-chon', 'q-sau', 'lg', 'hinh', 'run-ten', 'run-phai', 'tbar'].forEach(function (c) { g[c.replace(/-/g, '')] = box.querySelector('.' + c); });
+    return g;
+  }
+  function deHTML(q, nhan) {
+    return '<div class="q-nhan">' + (nhan || '') + (q.that ? '<span class="tag is-that">Đề thật ' + q.that + '</span>' : '') + '</div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
+  }
+  function chonHTML(q, x, tat) {
+    var dai = x.op.some(function (p) { return p[1].replace(/\\[a-z]+|[${}\\]/gi, '').length > 34; });
+    return '<div class="choice-list' + (dai ? ' is-dai' : '') + '" data-qid="' + R.khoaNhap(q.qid) + '">' + x.op.map(function (p) {
+      return '<button type="button" class="choice-btn" data-opt="' + p[0] + '"' + (tat ? ' disabled' : '') + '><b>' + p[0] + '</b><span>' + R.rich(p[1]) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function nhap(q) { if (window.SCRATCH) SCRATCH.attach({ qid: R.khoaNhap(q.qid), topicId: q.tid, phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : '') }); }
+  var NUT_NHAP = '<button type="button" class="btn btn-ghost btn-ic" data-nhap><i>✎</i><span>Nháp</span></button>';
+  function noiNhap(root) { root.querySelectorAll('[data-nhap]').forEach(function (b) { b.onclick = function () { if (window.SCRATCH) SCRATCH.open(); }; }); }
+
+  /* ---------- máy chiếu lời giải ----------
+     o.doc: có trang "đọc đề" mở đầu; o.tu: trang bắt đầu ('dau'|'cuoi'); o.xong(): bấm tiếp ở trang cuối; o.nhanXong: chữ nút; o.boqua: hiện nút nhảy câu */
+  function mayChieu(g, q, x, viz, o) {
+    var T = [];
+    if (o.doc && x.doc) T.push({ k: 'doc' });
+    x.steps.forEach(function (s, i) { T.push({ k: 'b', s: s, n: i + 1 }); });
+    T.push({ k: 'chot' });
+    var n = x.steps.length, cur = -1, t = R.topic(q.tid);
+    g.lg.hidden = false;
+    function trang(p) {
+      if (p.k === 'doc') return '<div class="lg-dau"><span class="lg-so is-doc">?</span><p class="lg-lam">Đọc đề</p></div><p class="lg-to">' + R.rich(x.doc) + '</p>';
+      if (p.k === 'b') return '<div class="lg-dau"><span class="lg-so">' + p.n + '</span><p class="lg-lam">' + R.rich(p.s.lam) + '</p></div>' + R.toan(p.s.tex) + (p.s.vi ? '<p class="lg-vi">' + R.rich(p.s.vi) + '</p>' : '');
+      var ct = t.phai_nho.filter(function (c) { return c.muc === 'thuoc'; }).slice(0, 2);
+      return '<div class="lg-dau"><span class="lg-so is-chot">✓</span><p class="lg-lam">Đáp án <b class="da">' + x.da + '</b> ' + R.rich(x.op.filter(function (p2) { return p2[0] === x.da; })[0][1]) + '</p></div><p class="lg-to">' + R.rich(x.chot) + '</p>' +
+        (ct.length ? '<div class="lg-ct"><span class="ct-nhan">Phải thuộc</span>' + ct.map(function (c) { return R.toan(c.ct); }).join('') + '</div>' : '') + (q.may ? R.casio(q.may) : '');
     }
-    var cut = -1;
-    var inMath = false;
-    for (var i = 0; i < raw.length; i++) {
-      var ch = raw.charAt(i);
-      if (ch === '$' && raw.charAt(i - 1) !== '\\') inMath = !inMath;
-      if (!inMath && i >= 60 && i <= 140 && (ch === '.' || ch === ';' || /\s/.test(ch))) {
-        cut = (ch === '.' || ch === ';') ? i + 1 : i;
+    function di(i, im) {
+      i = Math.max(0, Math.min(T.length - 1, i));
+      if (i === cur) return;
+      var lui = i < cur; cur = i;
+      var p = T[i];
+      g.lg.innerHTML = '<div class="lg-the' + (im ? '' : lui ? ' is-lui' : ' is-toi') + '">' + trang(p) + '</div>';
+      R.vua(g.lg);
+      viz.step(p.k === 'doc' ? 0 : p.k === 'b' ? p.n : n, !!im);
+      thanh();
+      if (p.k === 'chot' && o.toiCuoi) { o.toiCuoi(); o.toiCuoi = null; }
+      // thẻ bước phải nằm trong tầm mắt
+      var r = g.lg.getBoundingClientRect(), dinh = document.querySelector('.run-top').offsetHeight;
+      if (!im && (r.top < dinh - 4 || r.top > innerHeight * 0.55)) cuon(g.qhinh);
+    }
+    function thanh() {
+      var cuoi = cur === T.length - 1;
+      g.bar.innerHTML = '<button type="button" class="btn btn-ghost btn-lui" data-l aria-label="Bước trước"' + (cur ? '' : ' disabled') + '>◀</button>' +
+        '<div class="cham" aria-label="Bước ' + (cur + 1) + ' trên ' + T.length + '">' + T.map(function (p, i) { return '<button type="button" data-t="' + i + '" class="' + (i < cur ? 'is-qua' : i === cur ? 'is-day' : '') + '" aria-label="' + (p.k === 'b' ? 'Bước ' + p.n : p.k === 'doc' ? 'Đọc đề' : 'Chốt') + '"></button>'; }).join('') + '</div>' +
+        (o.boqua && !cuoi ? '<button type="button" class="btn btn-ghost" data-x>' + o.boqua + '</button>' : '') +
+        '<button type="button" class="btn btn-pri btn-to" data-r>' + (cuoi ? o.nhanXong : 'Bước tiếp ▶') + '</button>';
+      g.bar.querySelector('[data-l]').onclick = function () { di(cur - 1); };
+      g.bar.querySelector('[data-r]').onclick = function () { if (cur === T.length - 1) o.xong(); else di(cur + 1); };
+      var b = g.bar.querySelector('[data-x]'); if (b) b.onclick = o.xong;
+      g.bar.querySelectorAll('[data-t]').forEach(function (c) { c.onclick = function () { di(+c.getAttribute('data-t')); }; });
+    }
+    di(o.tu === 'cuoi' ? T.length - 1 : 0, true);
+    return { di: di, tien: function (d) { di(cur + d); } };
+  }
+
+  function phim(f) { // mũi tên và A–D trên bàn phím
+    function h(e) { if (e.target.closest && e.target.closest('input,textarea,.mo,.scratch-sheet')) return; f(e); }
+    document.addEventListener('keydown', h);
+    return function () { document.removeEventListener('keydown', h); };
+  }
+  function dongKhung() { document.body.classList.remove('is-run'); PLAY.commit = null; }
+
+  /* ---------- LÀM BÀI ----------
+     o = { khoa, ten, ve, ds:[qid], lai:true (câu sai quay lại cuối), an (giấu tên dạng), xong(kq, box) } */
+  PLAY.lam = function (box, o) {
+    var S = lay(o.khoa);
+    if (!S || !S.ds || (S.i >= S.ds.length && !S.xem) || !S.ds.every(R.cau)) S = { ds: o.ds.slice(), i: 0, kq: [], xp: 0, chuoi: 0 };
+    var g, viz, bo = [], iv = 0, mc = null;
+    function don() { clearInterval(iv); if (viz) viz.destroy(); bo.forEach(function (f) { f(); }); bo = []; mc = null; PLAY.commit = null; }
+
+    function cau() {
+      don();
+      // S.xem: đã chốt, đang coi giải. iPad tải lại trang (hay bị sau khi coi video) thì về đúng lời giải đó
+      var V = S.xem, j = V ? V.i : S.i;
+      if (j >= S.ds.length) return ket();
+      var q = R.cau(S.ds[j]), t = R.topic(q.tid), x = S.xi === j && S.x ? S.x : R.xaoCau(q), lam2 = S.kq.slice(0, j).some(function (k) { return k.q === q.qid; });
+      var sel = null, xong = false, goiY = false, bd = Date.now(), nghi = 0;
+      S.x = x; S.xi = j;
+      if (V) bd -= V.sec * 1000; else if (S.bd && S.bdi === j) bd = S.bd; else { S.bd = bd; S.bdi = j; }
+      cat(o.khoa, S);
+      g = khung(box, { ve: o.ve, gio: true, ten: '<div class="doan">' + S.ds.map(function (d, i) { var k = S.kq[i]; return '<i class="' + (k ? (k.ok ? 'is-ok' : 'is-bad') : i === j ? 'is-day' : '') + '"></i>'; }).join('') + '</div>', phai: '<b class="dh"></b>' });
+      var nhan = (lam2 ? '<span class="tag is-lai">Làm lại câu sai</span>' : '') + (o.an ? '' : '<span class="tag">' + R.esc(t.ten) + '</span>');
+      g.qde.innerHTML = deHTML(q, '<b class="q-stt">Câu ' + (j + 1) + '<small>/' + S.ds.length + '</small></b>' + nhan);
+      g.qchon.innerHTML = chonHTML(q, x);
+      viz = R.hinh(g.hinh, q.qid, 0);
+      R.vua(box); nhap(q); window.scrollTo(0, 0);
+
+      /* đồng hồ */
+      var i = g.tbar.firstChild, dh = g.runphai.querySelector('.dh');
+      function tick() {
+        var con = NHIP - (Date.now() - bd) / 1000, f = Math.max(0, con / NHIP);
+        i.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+        g.el.setAttribute('data-gio', con < 0 ? 'het' : f < 0.15 ? 'nguy' : f < 0.35 ? 'gap' : 'on');
+        dh.textContent = con >= 0 ? R.gio(Math.ceil(con)) : '+' + R.gio(-con);
       }
-      if (!inMath && i > 140 && cut > 0) break;
-    }
-    if (cut <= 40 || cut >= raw.length - 16) {
-      return '<div class="prose-limit" style="font-weight:700;margin:4px 0 8px">' + RENDER.rich(raw) + '</div>';
-    }
-    var head = raw.slice(0, cut).trim();
-    var tail = raw.slice(cut).trim();
-    return '<div class="prose-limit" style="font-weight:700;margin:4px 0 6px">' + RENDER.rich(head) + '</div>' +
-      '<details class="why-fold" data-fold-key="' + RENDER.esc(key) + '"><summary>Vì sao? \u25BE</summary>' +
-      '<div class="fold-body">' + RENDER.rich(tail) + '</div></details>';
-  }
+      tick(); if (!V) iv = setInterval(tick, 250);
+      function an() { if (xong) return; if (document.hidden) nghi = Date.now(); else if (nghi) { bd += Date.now() - nghi; S.bd = bd; cat(o.khoa, S); nghi = 0; tick(); } }
+      document.addEventListener('visibilitychange', an);
+      bo.push(function () { document.removeEventListener('visibilitychange', an); });
 
-  function buildStepperHTML(t, idPrefix) {
-    var p = idPrefix ? String(idPrefix) + '-' : '';
-    var totalSteps = (t.buoc || []).length;
-    var railHTML = '<div class="step-rail" id="' + p + 'step-rail" role="tablist" aria-label="Chọn bước giải">';
-    for (var si = 0; si <= totalSteps; si++) {
-      if (si > 0) railHTML += '<span class="step-rail-line" aria-hidden="true"></span>';
-      railHTML += '<button type="button" class="step-pill" data-step-jump="' + si + '">' + (si === 0 ? 'Đề' : si) + '</button>';
-    }
-    railHTML += '</div>';
+      /* chọn rồi mới chốt */
+      function chon(c) {
+        if (xong) return;
+        sel = c;
+        g.qchon.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.toggle('is-picked', b.getAttribute('data-opt') === c); b.setAttribute('aria-pressed', b.getAttribute('data-opt') === c); });
+        thanh();
+      }
+      g.qchon.querySelectorAll('.choice-btn').forEach(function (b) { b.onclick = function () { chon(b.getAttribute('data-opt')); }; });
+      function thanh() {
+        g.bar.innerHTML = (x.doc && !goiY ? '<button type="button" class="btn btn-ghost btn-ic" data-g><i>💡</i><span>Gợi ý</span></button>' : '') + '<button type="button" class="btn btn-ghost btn-ic" data-b><i>🏳</i><span>Bí</span></button>' + NUT_NHAP + '<span class="gian"></span>' +
+          (sel ? '<button type="button" class="btn btn-sec" data-d>Chốt, đoán</button><button type="button" class="btn btn-pri btn-to" data-c>Chốt ' + sel + '</button>' : '<span class="nhac">Chạm 1 đáp án</span>');
+        var n = g.bar.querySelector('[data-g]');
+        if (n) n.onclick = function () { goiY = true; var p = document.createElement('div'); p.className = 'goi-y'; p.innerHTML = '<b>Gợi ý:</b> ' + R.rich(x.doc) + '<div class="hang">' + R.chipGoc(q.tid) + '</div>'; g.qde.appendChild(p); thanh(); };
+        g.bar.querySelector('[data-b]').onclick = function () { chot(null, 'doan'); };
+        if (sel) { g.bar.querySelector('[data-d]').onclick = function () { chot(sel, 'doan'); }; g.bar.querySelector('[data-c]').onclick = function () { chot(sel, 'chac'); }; }
+        noiNhap(g.bar);
+      }
+      thanh();
+      PLAY.commit = function (c) { chon(c); chot(c, 'chac'); };
 
-    return (
-      '<div class="sol-buoc-wrap">' +
-      '<div class="sol-subhead"><span>Lời giải từng bước trên hình</span><span class="badge" id="' + p + 'step-counter">Bước 0/' + totalSteps + '</span></div>' +
-      '<div class="stepper-bar">' +
-      '<button type="button" class="pill-btn" id="' + p + 'btn-step-prev">◀ Trước</button>' +
-      '<button type="button" class="pill-btn pri" id="' + p + 'btn-step-play">▶ Chạy</button>' +
-      '<button type="button" class="pill-btn" id="' + p + 'btn-step-next">Tiếp ▶</button>' +
-      '<input type="range" id="' + p + 'step-slider" min="0" max="' + totalSteps + '" value="0" aria-label="Thanh trượt bước giải">' +
-      '</div>' +
-      railHTML +
-      '<div class="split-view">' +
-      '<div>' +
-      '<div id="' + p + 'step-content" class="panel-soft"></div>' +
-      (t.hieu_sau ? (
-        '<details class="fold-more" data-fold-key="' + RENDER.esc(t.id + ':hieusau:' + (idPrefix || 'main')) + '" style="margin-top:12px">' +
-        '<summary>💡 Hiểu sâu: ví von &amp; công thức gốc \u25BE</summary>' +
-        '<div style="margin-top:8px">' +
-        '<div id="' + p + 'vivon-slot" class="figbox" style="margin-bottom:10px"></div>' +
-        (t.hieu_sau.truc_giac ? '<div class="prose-limit" style="margin:6px 0"><b>Trực giác:</b> ' + RENDER.foldText(t.hieu_sau.truc_giac, { limit: 220, key: t.id + ':trucgiac' }) + '</div>' : '') +
-        (t.hieu_sau.cong_thuc || []).map(function (c) { return RENDER.formulaCard(c, true); }).join('') +
-        '</div></details>'
-      ) : '') +
-      '</div>' +
-      '<div class="split-right-sticky">' +
-      '<div class="panel-soft"><div id="' + p + 'main-fig-slot" class="figbox"></div><div class="muted" style="text-align:center;margin-top:6px;font-size:13px">Chạm ký hiệu hoặc dùng phím ← →</div></div>' +
-      '</div>' +
-      '</div>' +
-      '</div>'
-    );
-  }
-
-  function mountStepper(solEl, t, opts) {
-    opts = opts || {};
-    var p = opts.idPrefix ? String(opts.idPrefix) + '-' : '';
-    var totalSteps = (t.buoc || []).length;
-    var curStep = 0;
-    var autoTimer = null;
-    var destroyed = false;
-    var figSlot = solEl.querySelector('#' + p + 'main-fig-slot');
-    var railEl = solEl.querySelector('#' + p + 'step-rail');
-
-    function applyStep(i) {
-      if (destroyed) return;
-      curStep = Math.max(0, Math.min(totalSteps, i));
-      var cntEl = solEl.querySelector('#' + p + 'step-counter');
-      var slEl = solEl.querySelector('#' + p + 'step-slider');
-      var prevEl = solEl.querySelector('#' + p + 'btn-step-prev');
-      var nextEl = solEl.querySelector('#' + p + 'btn-step-next');
-      var contentEl = solEl.querySelector('#' + p + 'step-content');
-
-      if (cntEl) cntEl.textContent = 'Bước ' + curStep + '/' + totalSteps;
-      if (slEl) slEl.value = String(curStep);
-      if (prevEl) prevEl.disabled = curStep === 0;
-      if (nextEl) nextEl.disabled = curStep === totalSteps;
-
-      if (railEl) {
-        railEl.querySelectorAll('[data-step-jump]').forEach(function (pill) {
-          var sIdx = +pill.getAttribute('data-step-jump');
-          pill.classList.toggle('is-cur', sIdx === curStep);
-          pill.classList.toggle('is-done', sIdx < curStep);
-          if (sIdx === curStep) pill.setAttribute('aria-current', 'step');
-          else pill.removeAttribute('aria-current');
+      function chot(c, conf) {
+        if (xong) return; xong = true; PLAY.commit = null;
+        clearInterval(iv); tick();
+        var sec = Math.round((Date.now() - bd) / 1000), ok = c === x.da, kip = sec <= NHIP;
+        var a = STORE.recordAttempt({ qid: q.qid, tid: q.tid, correct: ok, onTime: kip, conf: conf, sec: sec });
+        S.chuoi = ok ? S.chuoi + 1 : 0;
+        var xp = ok ? (goiY ? 5 : 10) + (kip ? 5 : 0) + Math.min(5, S.chuoi - 1) : 1;
+        S.xp += xp; STORE.addXp(xp);
+        S.kq.push({ q: q.qid, ok: ok, sec: sec, kip: kip, conf: conf, l2: lam2 });
+        if (!ok && o.lai && !lam2) S.ds.push(q.qid);
+        S.i++; delete S.bd; S.xem = { i: j, c: c, ok: ok, conf: conf, sec: sec, kip: kip, xp: xp, ts: a.ts }; cat(o.khoa, S);
+        hien(S.xem, true);
+      }
+      function hien(v, moi) {
+        var c = v.c, ok = v.ok;
+        xong = true; PLAY.commit = null;
+        g.el.classList.add('is-xong');
+        g.runten.querySelectorAll('.doan i')[j].className = ok ? 'is-ok' : 'is-bad';
+        g.qchon.querySelectorAll('.choice-btn').forEach(function (b) {
+          var k = b.getAttribute('data-opt'); b.disabled = true; b.classList.remove('is-picked');
+          if (k === x.da) b.classList.add('is-correct'); else if (k === c) b.classList.add('is-wrong');
         });
+        if (window.SCRATCH && moi) SCRATCH.onAnswered();
+        var kqv = document.createElement('div');
+        kqv.className = 'kq ' + (ok ? 'is-ok' : 'is-bad');
+        kqv.innerHTML = '<b>' + (ok ? KHEN[S.i % KHEN.length] + (S.chuoi > 2 ? ', ' + S.chuoi + ' câu liền' : '') : c ? DOI[S.i % DOI.length] : 'Coi giải rồi làm lại') + '</b><span>' + R.gio(v.sec) + (v.kip ? '' : ', quá giờ') + ' · +' + v.xp + ' XP</span>' + (!ok && c && x.sai[c] ? '<p><b>' + c + ':</b> ' + R.rich(x.sai[c]) + '</p>' : '') + (!ok && o.lai && !lam2 ? '<small>Câu này quay lại ở cuối lượt.</small>' : '');
+        g.qhinh.insertBefore(kqv, g.lg);
+        /* phần sau: lý do sai, video, bẫy */
+        g.qsau.innerHTML = (ok ? '' : '<div class="card"><h3 class="muc">Sai vì sao? <span class="nho">bấm 1 cái để sổ lỗi nhớ giùm</span></h3><div class="hang">' + STORE.CAUSES.map(function (z) { return '<button type="button" class="chip-btn" data-ng="' + z + '">' + z + '</button>'; }).join('') + '</div></div>') +
+          '<div class="card q-vid"></div><div class="card"><h3 class="muc">Hổng chỗ nào thì bấm chỗ đó</h3><div class="hang">' + R.chipGoc(q.tid) + '<a class="chip-btn" href="#' + q.tid + '/mau">Coi làm mẫu dạng này</a></div></div>';
+        R.video(g.qsau.querySelector('.q-vid'), q.tid);
+        g.qsau.querySelectorAll('[data-ng]').forEach(function (b) { b.onclick = function () { STORE.setAttemptCause(v.ts, b.getAttribute('data-ng')); g.qsau.querySelectorAll('[data-ng]').forEach(function (y) { y.classList.toggle('is-on', y === b); }); }; });
+        var chacDung = ok && v.conf === 'chac';
+        mc = mayChieu(g, q, x, viz, { doc: !ok, tu: chacDung ? 'cuoi' : 'dau', nhanXong: S.i < S.ds.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶', boqua: ok ? 'Câu tiếp' : '', xong: function () { delete S.xem; cat(o.khoa, S); cau(); } });
+        cuon(g.qhinh);
       }
-
-      if (contentEl) {
-        if (curStep === 0) {
-          contentEl.innerHTML =
-            '<div class="essence-head"><span class="essence-ico" aria-hidden="true">🎯</span>' +
-            '<div class="prose-limit"><b>Bước 0: Quan sát dữ kiện trên hình.</b><div class="muted" style="margin-top:2px">Bấm Tiếp hoặc chạm số bước ở trên để xem từng bước.</div></div></div>';
-        } else {
-          var b = t.buoc[curStep - 1];
-          var kh = b.ky_hieu || {};
-          contentEl.innerHTML =
-            '<div class="badge real" style="margin-bottom:6px">Bước ' + curStep + '/' + totalSteps + '</div>' +
-            renderStepBodyText(b.y || '', t.id + ':stepwhy:' + curStep) +
-            (b.tex ? RENDER.formulaCard(b.tex, false) : '') +
-            '<div class="chips">' +
-            Object.keys(kh).map(function (k) { return RENDER.chip(k, kh[k]); }).join('') +
-            '</div>';
-          RENDER.wireFolds(contentEl);
-        }
-      }
-      RENDER.stepFig(figSlot, t.id, curStep);
+      if (V) hien(V, false);
+      bo.push(phim(function (e) {
+        var k = e.key.toUpperCase();
+        if (!xong && 'ABCD'.indexOf(k) >= 0 && k.length === 1) chon(k);
+        else if (!xong && e.key === 'Enter' && sel && !(e.target.closest && e.target.closest('button,a'))) chot(sel, 'chac');
+        else if (xong && mc && e.key === 'ArrowRight') mc.tien(1);
+        else if (xong && mc && e.key === 'ArrowLeft') mc.tien(-1);
+      }));
     }
 
-    function stopPlay() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
-      var pl = solEl.querySelector('#' + p + 'btn-step-play');
-      if (pl) pl.textContent = '▶ Chạy';
+    function ket() {
+      cat(o.khoa, null);
+      if (window.SCRATCH) SCRATCH.attach(null);
+      dongKhung();
+      var d1 = S.kq.filter(function (k) { return !k.l2; }), dung = d1.filter(function (k) { return k.ok; }).length;
+      var tb = Math.round(S.kq.reduce(function (s, k) { return s + k.sec; }, 0) / S.kq.length);
+      window.scrollTo(0, 0);
+      box.innerHTML = '<div class="ketqua"><div class="card kq-to"><p class="kq-so">' + dung + '<small>/' + d1.length + '</small></p><p class="kq-chu">đúng ngay lần đầu</p>' +
+        '<div class="kq-hang"><span><b>' + R.gio(tb) + '</b> mỗi câu <small>(thi: 3:12)</small></span><span><b>+' + S.xp + '</b> XP</span></div><div class="kq-nut"></div></div>' +
+        '<div class="card"><h3 class="muc">Từng câu</h3><div class="kq-ds">' + S.kq.map(function (k) { var q = R.cau(k.q), t = R.topic(q.tid); return '<a href="#' + q.tid + '"><i class="' + (k.ok ? 'is-ok' : 'is-bad') + '">' + (k.ok ? '✓' : '✕') + '</i><span>' + R.esc(t.ten) + (k.l2 ? ' <small>(làm lại)</small>' : '') + '</span><b>' + R.gio(k.sec) + '</b></a>'; }).join('') + '</div></div></div>';
+      o.xong({ kq: S.kq, dung: dung, tong: d1.length, tb: tb }, box.querySelector('.kq-nut'), box);
     }
+    cau();
+    return function () { don(); dongKhung(); };
+  };
 
-    function startPlay() {
-      if (destroyed || totalSteps <= 0) return;
-      stopPlay();
-      if (curStep >= totalSteps) applyStep(0);
-      var pl = solEl.querySelector('#' + p + 'btn-step-play');
-      if (pl) pl.textContent = '❚❚ Dừng';
-      autoTimer = setInterval(function () {
-        if (destroyed) { stopPlay(); return; }
-        if (curStep >= totalSteps) stopPlay();
-        else applyStep(curStep + 1);
-      }, 1500);
-    }
-
-    if (railEl) {
-      railEl.querySelectorAll('[data-step-jump]').forEach(function (pill) {
-        pill.onclick = function () {
-          stopPlay();
-          applyStep(+pill.getAttribute('data-step-jump'));
-        };
-      });
-    }
-
-    var btnPrev = solEl.querySelector('#' + p + 'btn-step-prev');
-    var btnNext = solEl.querySelector('#' + p + 'btn-step-next');
-    var btnPlay = solEl.querySelector('#' + p + 'btn-step-play');
-    var slEl = solEl.querySelector('#' + p + 'step-slider');
-
-    if (btnPrev) btnPrev.onclick = function () { stopPlay(); applyStep(curStep - 1); };
-    if (btnNext) btnNext.onclick = function () { stopPlay(); applyStep(curStep + 1); };
-    if (slEl) slEl.oninput = function (e) { stopPlay(); applyStep(+e.target.value); };
-    if (btnPlay) {
-      btnPlay.onclick = function () {
-        if (autoTimer) stopPlay();
-        else startPlay();
-      };
-    }
-
-    function onKey(e) {
-      if (destroyed) return;
-      var tag = (e.target && e.target.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (document.querySelector('.bikip-drawer, .modal-backdrop')) return;
-      if (e.key === 'ArrowRight') {
-        e.preventDefault(); stopPlay(); applyStep(curStep + 1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault(); stopPlay(); applyStep(curStep - 1);
-      }
-    }
-    document.addEventListener('keydown', onKey);
-
-    RENDER.loadFig(t.id).then(function () {
-      if (destroyed || (opts.isCancelled && opts.isCancelled())) return;
-      if (!document.body.contains(solEl)) return;
-      RENDER.mountFig(figSlot, t.id, curStep);
-      var vivonSlot = solEl.querySelector('#' + p + 'vivon-slot');
-      if (vivonSlot) RENDER.renderVivon(vivonSlot, t);
-      applyStep(curStep);
-      if (opts.autoPlay && !RENDER.isReducedMotion() && totalSteps > 0) {
-        startPlay();
-      }
+  /* ---------- LÀM MẪU ---------- */
+  PLAY.mau = function (box, tid, xem) {
+    var t = R.topic(tid), q = xem || t.qs[0], x = R.xaoCau(q, false);
+    var g = khung(box, { ve: '#' + tid, ten: '<b>' + (xem ? 'Xem giải' : 'Làm mẫu') + '</b> · ' + R.esc(t.ten) });
+    g.el.classList.add('is-mau');
+    g.qde.innerHTML = deHTML(q);
+    g.qchon.innerHTML = chonHTML(q, x, true);
+    var viz = R.hinh(g.hinh, q.qid, 0);
+    g.qsau.innerHTML = '<div class="card q-vid"></div>';
+    R.video(g.qsau.querySelector('.q-vid'), tid);
+    R.vua(box); nhap(q); window.scrollTo(0, 0);
+    var mc = mayChieu(g, q, x, viz, {
+      doc: true, tu: 'dau', nhanXong: xem ? 'Xong ▶' : 'Tới lượt tao ▶',
+      toiCuoi: function () { if (!xem) STORE.xongNac(tid, 'm'); g.qchon.querySelector('[data-opt="' + x.da + '"]').classList.add('is-correct'); },
+      xong: function () { if (xem) history.back(); else location.hash = '#' + tid + '/dien'; }
     });
+    var bo = phim(function (e) { if (e.key === 'ArrowRight') mc.tien(1); if (e.key === 'ArrowLeft') mc.tien(-1); });
+    return function () { bo(); viz.destroy(); dongKhung(); };
+  };
 
-    return {
-      cleanup: function () {
-        destroyed = true;
-        stopPlay();
-        document.removeEventListener('keydown', onKey);
-      },
-      remount: function () {
-        if (destroyed || !figSlot) return;
-        RENDER.loadFig(t.id).then(function () {
-          if (destroyed || !document.body.contains(figSlot)) return;
-          RENDER.mountFig(figSlot, t.id, curStep);
-          applyStep(curStep);
-        });
-      }
-    };
-  }
-
-  function run(opts) {
-    opts = opts || {};
-    var container = opts.container;
-    var questions = Array.isArray(opts.questions) ? opts.questions : [];
-    var mode = opts.mode || 'topic';
-    var paceSec = Number(opts.paceSec) || 192;
-    var maxHearts = typeof opts.maxHearts === 'number' ? opts.maxHearts : (mode === 'topic' ? 3 : 0);
-    var askConf = opts.askConf !== undefined ? !!opts.askConf : STORE.getAskConf();
-    var vmap = opts.vmap || { videos: [], dang: {} };
-
-    if (!container || !questions.length) {
-      return { destroy: function () {} };
+  /* ---------- ĐIỀN BƯỚC ---------- */
+  PLAY.dien = function (box, tid) {
+    var t = R.topic(tid), q = t.qs.filter(function (z) { return /:bt0$/.test(z.qid); })[0], x = R.xaoCau(q, false), D = t.dien, i = 0, dau = 0, roi = {};
+    var g = khung(box, { ve: '#' + tid, ten: '<div class="doan">' + D.map(function () { return '<i></i>'; }).join('') + '</div>', phai: '<b>Điền bước</b>' });
+    g.el.classList.add('is-dien');
+    g.qde.innerHTML = deHTML(q) + '<ol class="da-xong" hidden></ol>';
+    var viz = R.hinh(g.hinh, q.qid, 0), ds = g.qde.querySelector('.da-xong');
+    g.lg.hidden = false; nhap(q); window.scrollTo(0, 0);
+    function xongBuoc(n) { // ghi các bước đã qua thành 1 dòng gọn dưới đề
+      for (var k = 1; k <= n; k++) if (!roi[k]) { roi[k] = 1; ds.hidden = false; ds.insertAdjacentHTML('beforeend', '<li>' + R.toan(x.steps[k - 1].tex) + '</li>'); }
+      R.vua(ds);
     }
-
-    var init = opts.initialState || {};
-    var state = {
-      idx: Math.max(0, Math.min(questions.length - 1, Number(opts.startIdx) || 0)),
-      hearts: typeof init.hearts === 'number' ? init.hearts : maxHearts,
-      maxHearts: maxHearts,
-      combo: Number(init.combo) || 0,
-      xp: Number(init.xp) || 0,
-      resultsByIdx: {},
-      qStartTs: typeof init.qStartTs === 'number' && init.qStartTs > 0 ? init.qStartTs : Date.now()
-    };
-
-    if (Array.isArray(init.results)) {
-      init.results.forEach(function (r) {
-        if (r && typeof r.idx === 'number') state.resultsByIdx[r.idx] = r;
-      });
-    }
-
-    var destroyed = false;
-    var tickId = null;
-    var answered = false;
-    var pendingOpt = null;
-    var lastPickTs = 0;
-    var confEl = null;
-    var activeStepper = null;
-    var qRenderToken = 0;
-
-    function orderedResults() {
-      return Object.keys(state.resultsByIdx)
-        .map(function (k) { return Number(k); })
-        .sort(function (a, b) { return a - b; })
-        .map(function (k) { return state.resultsByIdx[k]; });
-    }
-
-    function snapshot() {
-      return {
-        idx: state.idx,
-        hearts: state.hearts,
-        maxHearts: state.maxHearts,
-        combo: state.combo,
-        xp: state.xp,
-        qStartTs: state.qStartTs,
-        results: orderedResults()
-      };
-    }
-
-    function buildSummary() {
-      var results = orderedResults();
-      var okCount = results.filter(function (r) { return r.correct; }).length;
-      var totalSec = results.reduce(function (acc, r) { return acc + (Number(r.sec) || 0); }, 0);
-      var avgSec = results.length ? totalSec / results.length : 0;
-      var dead = state.maxHearts > 0 && state.hearts <= 0;
-      var total = questions.length;
-      return {
-        mode: mode,
-        ok: okCount,
-        total: total,
-        answeredCount: results.length,
-        dead: dead,
-        stars: calcStars(okCount, total, dead),
-        xp: state.xp,
-        avgSec: avgSec,
-        paceSec: paceSec,
-        results: results,
-        wrongItems: results.filter(function (r) { return !r.correct; })
-      };
-    }
-
-    function removeConfBar() {
-      if (confEl && confEl.parentNode) confEl.parentNode.removeChild(confEl);
-      confEl = null;
-    }
-
-    function stopTimer() {
-      if (tickId) {
-        clearInterval(tickId);
-        tickId = null;
-      }
-      document.removeEventListener('visibilitychange', onVis);
-    }
-
-    function stopQuestionExtras() {
-      stopTimer();
-      removeConfBar();
-      if (activeStepper) {
-        activeStepper.cleanup();
-        activeStepper = null;
-      }
-      container.querySelectorAll('video').forEach(function (v) {
-        try { v.pause(); } catch (e) {}
-      });
-    }
-
-    function onVis() {
-      if (!document.hidden && !destroyed && !answered) updateTimerUI();
-    }
-
-    function updateTimerUI() {
-      if (destroyed || answered) return;
-      var elapsed = Math.max(0, (Date.now() - state.qStartTs) / 1000);
-      var rem = paceSec - elapsed;
-      var frac = Math.max(0, Math.min(1, rem / paceSec));
-
-      var barWrap = container.querySelector('#play-timer');
-      var barFill = container.querySelector('#play-tbar');
-      var numEl = container.querySelector('#play-tleft');
-
-      if (barFill) barFill.style.width = (frac * 100).toFixed(1) + '%';
-      if (barWrap) {
-        barWrap.classList.toggle('is-warn', rem >= 0 && frac < 0.35 && frac >= 0.15);
-        barWrap.classList.toggle('is-danger', rem >= 0 && frac < 0.15);
-      }
-      if (numEl) {
-        numEl.textContent = TIMER.fmtSec(Math.max(0, Math.ceil(rem)));
-        numEl.classList.toggle('is-danger', rem >= 0 && frac < 0.15);
-      }
-
-      if (rem <= 0) {
-        grade('__TIMEOUT__', 'doan');
-      }
-    }
-
-    function renderHeartsStr() {
-      if (state.maxHearts <= 0) return '';
-      var alive = Math.max(0, state.hearts);
-      var lost = Math.max(0, state.maxHearts - alive);
-      return '❤️'.repeat(alive) + '🖤'.repeat(lost);
-    }
-
-    function updateTopCounters() {
-      var hEl = container.querySelector('#play-hearts');
-      if (hEl) hEl.textContent = renderHeartsStr();
-      var cEl = container.querySelector('#play-combo');
-      if (cEl) {
-        cEl.textContent = state.combo >= 2 ? ('🔥 combo x' + state.combo) : '';
-        cEl.hidden = state.combo < 2;
-      }
-    }
-
-    function showConfBar(opt) {
-      removeConfBar();
-      var d = document.createElement('div');
-      d.className = 'play-conf-bar';
-      d.setAttribute('role', 'dialog');
-      d.setAttribute('aria-label', 'Chọn độ chắc');
-      d.innerHTML =
-        '<div class="play-conf-title">Mày chọn <b>' + RENDER.esc(opt) + '</b>. Chắc cỡ nào?</div>' +
-        '<div class="play-conf-btns">' +
-        CONF_LIST.map(function (c, ci) {
-          return '<button type="button" class="pill-btn play-conf-btn" data-conf="' + c[0] + '"><span>' + c[1] + '</span> <small class="muted">(' + (ci + 1) + ')</small></button>';
-        }).join('') +
-        '</div>';
-      d.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-conf]');
-        if (!b || answered) return;
-        var cVal = b.getAttribute('data-conf');
-        removeConfBar();
-        grade(opt, cVal);
-      });
-      ((container && container.closest && container.closest('[data-skin]')) || container || document.body).appendChild(d);
-      confEl = d;
-    }
-
-    function grade(picked, conf) {
-      if (destroyed || answered) return;
-      answered = true;
-      pendingOpt = null;
-      removeConfBar();
-      stopTimer();
-
-      var q = questions[state.idx];
-      var t = q.topic || null;
-      var ans = String(q.dap_an || '').trim();
-      var isTimeout = picked === '__TIMEOUT__';
-      var elapsedSec = Math.max(0, (Date.now() - state.qStartTs) / 1000);
-      var onTime = !isTimeout && elapsedSec <= paceSec;
-      var correct = !isTimeout && picked === ans;
-
-      var rec = STORE.recordAttempt({
-        qid: q.qid,
-        tid: q.tid,
-        correct: correct,
-        onTime: onTime,
-        conf: conf || 'hoi',
-        sec: elapsedSec
-      });
-
-      if (window.SCRATCH && typeof window.SCRATCH.onAnswered === 'function') {
-        try { window.SCRATCH.onAnswered(); } catch (e) {}
-      }
-
-      var gain = 0;
-      if (correct) {
-        state.combo += 1;
-        var speedRatio = Math.max(0, 1 - elapsedSec / paceSec);
-        var comboMul = 1 + 0.25 * Math.min(state.combo - 1, 8);
-        gain = Math.round((100 + 100 * speedRatio) * comboMul);
-        state.xp += gain;
-        STORE.addXp(gain);
-      } else {
-        state.combo = 0;
-        if (state.maxHearts > 0) {
-          state.hearts = Math.max(0, state.hearts - 1);
-        }
-      }
-
-      updateTopCounters();
-
-      var resObj = {
-        idx: state.idx,
-        qid: q.qid,
-        tid: q.tid,
-        so: q.so,
-        ten: q.ten,
-        label: q.label || '',
-        text: q.text || '',
-        picked: isTimeout ? '' : picked,
-        ans: ans,
-        correct: correct,
-        onTime: onTime,
-        timeout: isTimeout,
-        sec: elapsedSec,
-        conf: conf || 'hoi',
-        gain: gain
-      };
-      state.resultsByIdx[state.idx] = resObj;
-
-      // Update options styling and reasons
-      container.querySelectorAll('#play-choices .choice-btn').forEach(function (btn) {
-        var opt = btn.getAttribute('data-opt');
-        btn.disabled = true;
-        btn.classList.remove('is-picked');
-        if (opt === ans) btn.classList.add('is-correct');
-        else if (!isTimeout && opt === picked) btn.classList.add('is-wrong');
-
-        var whyText = '';
-        if (opt === ans) {
-          whyText = 'Đúng';
-        } else if (q.sai && q.sai[opt]) {
-          whyText = q.sai[opt];
-        }
-        if (whyText) {
-          var span = btn.querySelector('span');
-          if (span) {
-            var whyEl = document.createElement('span');
-            whyEl.className = 'opt-why' + (opt === ans ? ' is-ok' : ' is-bad');
-            whyEl.innerHTML = opt === ans ? '✓ Đúng' : RENDER.rich(whyText);
-            span.appendChild(whyEl);
-          }
-        }
-      });
-
-      // Highlight keywords on stem
-      var qTextEl = container.querySelector('#play-q-text');
-      if (qTextEl && t && Array.isArray(t.nhan_dang) && t.nhan_dang.length) {
-        qTextEl.innerHTML = RENDER.highlightKeywordsText(q.text, t.nhan_dang, { para: true });
-      }
-
-      // Clear pre-fig so FIG[tid] mounts cleanly in stepper
-      var preFig = container.querySelector('#play-pre-fig');
-      if (preFig) {
-        preFig.innerHTML = '';
-        preFig.hidden = true;
-      }
-
-      var isDead = state.maxHearts > 0 && state.hearts <= 0;
-      var isLast = isDead || (state.idx + 1 >= questions.length);
-
-      var msg;
-      if (isTimeout) {
-        msg = '⏰ Hết giờ! Đáp án đúng là ' + ans;
-      } else if (correct) {
-        msg = CHEER[state.combo % CHEER.length];
-      } else {
-        msg = BOO[state.idx % BOO.length];
-      }
-
-      var proHTML = '';
-      if (q.doc_de) {
-        proHTML = '<div class="prose-limit">' + RENDER.rich(q.doc_de) + '</div>';
-      } else if (t && Array.isArray(t.nhan_dang) && t.nhan_dang.length) {
-        proHTML = '<ul class="play-nd-list">' +
-          t.nhan_dang.map(function (line) {
-            return '<li>' + RENDER.rich(line) + '</li>';
-          }).join('') +
-          '</ul>';
-      }
-
-      var hasMainStepper = q.kind === 'de' && t && Array.isArray(t.buoc) && t.buoc.length > 0;
-      var stepsHTML = '';
-      if (hasMainStepper) {
-        stepsHTML = buildStepperHTML(t, 'play');
-      } else if (Array.isArray(q.loi_giai) && q.loi_giai.length > 0) {
-        stepsHTML =
-          '<div class="panel play-steps-box">' +
-          '<div class="sol-subhead" style="margin-top:0">Lời giải từng bước</div>' +
-          RENDER.stepStrip(q.loi_giai, { keyPrefix: 'play:lg:' + q.qid }) +
-          '</div>';
-      } else if (t && Array.isArray(t.buoc) && t.buoc.length > 0) {
-        stepsHTML =
-          '<div class="panel play-steps-box">' +
-          '<div class="sol-subhead" style="margin-top:0">Các bước giải dạng #' + t.so + '</div>' +
-          RENDER.stepStrip(t.buoc.map(function (b) { return b.y; }), { keyPrefix: 'play:buoc:' + q.qid }) +
-          '</div>';
-      }
-
-      var tipMeo = t && Array.isArray(t.ta_dao) && t.ta_dao[0] && t.ta_dao[0].meo ? t.ta_dao[0].meo : '';
-
-      var deHieu = t && t.de_hieu && typeof t.de_hieu === 'object' ? t.de_hieu : null;
-      var phaiNhoList = deHieu && Array.isArray(deHieu.phai_nho) ? deHieu.phai_nho : [];
-      var phaiNhoHTML = phaiNhoList.length ? (
-        '<section class="panel dh-section dh-play-nho">' +
-        '<div class="dh-sec-title"><span aria-hidden="true">🧠</span> <span>Công thức phải nhớ</span></div>' +
-        '<div class="dh-nho-list">' +
-        phaiNhoList.map(function (item, idx) {
-          return RENDER.renderPhaiNhoCard(item, { tid: q.tid, idx: idx, showAddBtn: true });
-        }).join('') +
-        '</div>' +
-        '</section>'
-      ) : '';
-
-      var giaiDe = (q.giai_de && typeof q.giai_de === 'object' && Array.isArray(q.giai_de.steps) && q.giai_de.steps.length)
-        ? q.giai_de
-        : null;
-
-      var solEl = container.querySelector('#play-sol');
-      if (solEl) {
-        var verdictHTML =
-          '<div class="play-verdict ' + (correct ? 'is-good anim-pop' : 'is-bad anim-shake') + '">' +
-          '<div class="play-verdict-msg">' + (correct ? '✔ ' : '✘ ') + RENDER.esc(msg) + '</div>' +
-          '<div class="play-verdict-meta">' +
-          (correct ? ('+' + gain + ' XP · ') : ('Đáp án: ' + RENDER.esc(ans) + ' · ')) +
-          elapsedSec.toFixed(1) + 's' +
-          '</div>' +
-          '</div>';
-
-        var causeBoxHTML = !correct ? (
-          '<div class="panel play-cause-box">' +
-          '<div style="font-weight:800;margin-bottom:8px">Sai vì… <span class="muted" style="font-weight:600">(lưu vào Sổ lỗi)</span></div>' +
-          '<div class="btn-row" id="play-causes">' +
-          STORE.CAUSES.map(function (c) {
-            return '<button type="button" class="pill-btn" data-cause="' + RENDER.esc(c) + '">' + RENDER.esc(c) + '</button>';
-          }).join('') +
-          '</div>' +
-          '<div class="badge ok" id="play-cause-ok" hidden style="margin-top:8px">✓ Đã ghi vào sổ lỗi</div>' +
-          '</div>'
-        ) : '';
-
-        var nextRowHTML =
-          '<div class="play-next-row">' +
-          '<button type="button" class="pill-btn pri play-next-btn" id="play-next">' +
-          (isLast ? (isDead ? 'Xem kết quả (hết mạng) →' : 'Xem kết quả →') : 'Câu tiếp →') +
-          ' <small>(Enter)</small></button>' +
-          '</div>';
-
-        if (giaiDe) {
-          var slowTotal = giaiDe.steps.length;
-          var slowHTML =
-            '<section class="panel dh-slow-wrap" id="dh-slow-wrap">' +
-            '<div class="dh-slow-head">' +
-            '<div class="dh-sec-title" style="margin-bottom:0"><span aria-hidden="true">🪜</span> <span>Giải kiểu chậm mà chắc</span></div>' +
-            '<span class="badge real" id="dh-step-badge">Bước 1/' + slowTotal + '</span>' +
-            '</div>' +
-            '<div class="dh-step-prog" role="progressbar" aria-valuemin="1" aria-valuemax="' + slowTotal + '" aria-valuenow="1"><i id="dh-step-bar" style="width:' + Math.round(100 / slowTotal) + '%"></i></div>' +
-            '<ol class="dh-slow-list" id="dh-slow-list"></ol>' +
-            (slowTotal > 1 ? (
-              '<div class="btn-row dh-slow-actions" id="dh-slow-actions">' +
-              '<button type="button" class="pill-btn pri dh-step-next-btn" id="dh-step-next">Bước tiếp ▶</button>' +
-              '<button type="button" class="pill-btn" id="dh-step-all">Hiện hết (' + slowTotal + ' bước)</button>' +
-              '</div>'
-            ) : '') +
-            (giaiDe.may_tinh ? (
-              '<div class="dh-casio-box">' +
-              '<div class="dh-casio-lbl"><span aria-hidden="true">🔢</span> <span>Bấm Casio câu này</span></div>' +
-              '<div class="dh-casio-keys">' + RENDER.casioLine(giaiDe.may_tinh) + '</div>' +
-              '</div>'
-            ) : '') +
-            '</section>';
-
-          var chotHTML = giaiDe.chot ? (
-            '<section class="dh-chot-card">' +
-            '<div class="dh-chot-head"><span aria-hidden="true">📌</span> <span>Chốt để nhớ cho lần sau</span></div>' +
-            '<div class="dh-chot-text">' + RENDER.rich(giaiDe.chot) + '</div>' +
-            '</section>'
-          ) : '';
-
-          var otherWaysParts = [];
-          if (proHTML) {
-            otherWaysParts.push(
-              '<div class="panel play-pro-box">' +
-              '<div class="play-box-title">👁 Pro đọc đề thế này</div>' +
-              proHTML +
-              '</div>'
-            );
-          }
-          if (stepsHTML) otherWaysParts.push(stepsHTML);
-          if (causeBoxHTML) otherWaysParts.push(causeBoxHTML);
-          if (tipMeo) {
-            otherWaysParts.push('<div class="play-tip">💡 <b>Mẹo:</b> ' + RENDER.rich(tipMeo) + '</div>');
-          }
-
-          var moreFoldHTML = otherWaysParts.length ? (
-            '<details class="bikip-fold dh-more-fold" id="play-more-fold">' +
-            '<summary>Xem thêm cách khác ▾</summary>' +
-            '<div class="bikip-body dh-more-body">' + otherWaysParts.join('') + '</div>' +
-            '</details>'
-          ) : '';
-
-          solEl.innerHTML =
-            verdictHTML +
-            phaiNhoHTML +
-            slowHTML +
-            chotHTML +
-            '<div id="play-vid-slot"></div>' +
-            moreFoldHTML +
-            nextRowHTML;
-
-          solEl.removeAttribute('hidden');
-          RENDER.wireFolds(solEl);
-          RENDER.wireHL(solEl);
-          RENDER.wireNhoButtons(solEl);
-
-          var revealedSteps = 1;
-          var slowListEl = solEl.querySelector('#dh-slow-list');
-          var badgeEl = solEl.querySelector('#dh-step-badge');
-          var barEl = solEl.querySelector('#dh-step-bar');
-          var progWrap = solEl.querySelector('.dh-step-prog');
-          var actionsRow = solEl.querySelector('#dh-slow-actions');
-          var btnNextStep = solEl.querySelector('#dh-step-next');
-          var btnAllSteps = solEl.querySelector('#dh-step-all');
-
-          function renderSlowSteps() {
-            if (!slowListEl) return;
-            var shown = giaiDe.steps.slice(0, revealedSteps);
-            slowListEl.innerHTML = shown.map(function (st, si) {
-              var lamText = (st && st.lam) ? st.lam : ('Bước ' + (si + 1));
-              var texStr = (st && st.tex) ? st.tex : '';
-              var viSao = (st && st.vi_sao) ? st.vi_sao : '';
-              return (
-                '<li class="dh-slow-step">' +
-                '<div class="dh-slow-step-top">' +
-                '<span class="dh-step-num">' + (si + 1) + '</span>' +
-                '<div class="dh-step-lam">' + RENDER.rich(lamText) + '</div>' +
-                '</div>' +
-                (texStr ? RENDER.renderMathBlock(texStr, 'is-step') : '') +
-                (viSao ? '<div class="dh-step-visao"><b>vì:</b> ' + RENDER.rich(viSao) + '</div>' : '') +
-                '</li>'
-              );
-            }).join('');
-
-            if (badgeEl) badgeEl.textContent = 'Bước ' + revealedSteps + '/' + slowTotal;
-            if (barEl) barEl.style.width = Math.round((revealedSteps * 100) / slowTotal) + '%';
-            if (progWrap) progWrap.setAttribute('aria-valuenow', String(revealedSteps));
-            if (actionsRow) actionsRow.hidden = revealedSteps >= slowTotal;
-          }
-
-          renderSlowSteps();
-          if (btnNextStep) {
-            btnNextStep.onclick = function () {
-              if (revealedSteps < slowTotal) {
-                revealedSteps += 1;
-                renderSlowSteps();
-              }
-            };
-          }
-          if (btnAllSteps) {
-            btnAllSteps.onclick = function () {
-              revealedSteps = slowTotal;
-              renderSlowSteps();
-            };
-          }
-
-          var moreFoldEl = solEl.querySelector('#play-more-fold');
-          if (hasMainStepper && moreFoldEl) {
-            moreFoldEl.addEventListener('toggle', function () {
-              if (moreFoldEl.open) {
-                if (!activeStepper) {
-                  activeStepper = mountStepper(solEl, t, {
-                    idPrefix: 'play',
-                    autoPlay: false,
-                    isCancelled: function () { return destroyed; }
-                  });
-                } else {
-                  activeStepper.remount();
-                }
-              }
-            });
-          }
-        } else {
-          solEl.innerHTML =
-            verdictHTML +
-            phaiNhoHTML +
-            (proHTML ? (
-              '<div class="panel play-pro-box">' +
-              '<div class="play-box-title">👁 Pro đọc đề thế này</div>' +
-              proHTML +
-              '</div>'
-            ) : '') +
-            stepsHTML +
-            '<div id="play-vid-slot"></div>' +
-            causeBoxHTML +
-            (tipMeo ? (
-              '<div class="play-tip">💡 <b>Mẹo:</b> ' + RENDER.rich(tipMeo) + '</div>'
-            ) : '') +
-            nextRowHTML;
-
-          solEl.removeAttribute('hidden');
-          RENDER.wireFolds(solEl);
-          RENDER.wireHL(solEl);
-          RENDER.wireNhoButtons(solEl);
-
-          if (hasMainStepper) {
-            activeStepper = mountStepper(solEl, t, {
-              idPrefix: 'play',
-              autoPlay: !correct,
-              isCancelled: function () { return destroyed; }
-            });
-          }
-        }
-
-        var vidSlot = solEl.querySelector('#play-vid-slot');
-        if (vidSlot) RENDER.renderVideoBlock(vidSlot, q.tid, vmap);
-
-        var causesBox = solEl.querySelector('#play-causes');
-        if (causesBox) {
-          causesBox.addEventListener('click', function (e) {
-            var cb = e.target.closest('[data-cause]');
-            if (!cb) return;
-            var cause = cb.getAttribute('data-cause');
-            STORE.setAttemptCause(rec.ts, cause);
-            causesBox.querySelectorAll('[data-cause]').forEach(function (x) {
-              x.setAttribute('aria-pressed', String(x === cb));
-            });
-            var okTag = solEl.querySelector('#play-cause-ok');
-            if (okTag) okTag.hidden = false;
-          });
-        }
-
-        var nextBtn = solEl.querySelector('#play-next');
-        if (nextBtn) {
-          nextBtn.onclick = function () {
-            if (destroyed) return;
-            stopQuestionExtras();
-            if (isLast) {
-              if (typeof opts.onFinish === 'function') opts.onFinish(buildSummary());
-            } else {
-              state.idx += 1;
-              state.qStartTs = Date.now();
-              if (typeof opts.onQuestionChange === 'function') {
-                opts.onQuestionChange(state.idx, snapshot());
-              }
-              renderCurrent();
-            }
-          };
-        }
-
-        var vEl = solEl.querySelector('.play-verdict');
-        if (vEl && typeof vEl.scrollIntoView === 'function') {
-          vEl.scrollIntoView({ behavior: RENDER.isReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-        }
-      }
-
-      if (typeof opts.onAnswer === 'function') {
-        opts.onAnswer(resObj, snapshot());
-      }
-    }
-
-    function renderCurrent() {
-      if (destroyed) return;
-      stopQuestionExtras();
-      qRenderToken += 1;
-      var myQToken = qRenderToken;
-
-      answered = false;
-      pendingOpt = null;
-      lastPickTs = 0;
-
-      var q = questions[state.idx];
-      var t = q.topic || null;
-
-      var topMetaBadge = '';
-      if (mode === 'luyen' || mode === 'solo') {
-        topMetaBadge = '<span class="badge real">#' + q.so + ' · ' + RENDER.esc(q.ten) + '</span> ';
-      }
-
-      var hasPreFig = q.kind === 'de';
-
-      container.innerHTML =
-        '<div class="play-wrap">' +
-        '<div class="panel play-top">' +
-        '<button type="button" class="pill-btn play-exit-btn" id="play-exit">← Thoát</button>' +
-        (state.maxHearts > 0 ? '<span class="play-hearts" id="play-hearts" aria-label="Số mạng còn lại">' + renderHeartsStr() + '</span>' : '') +
-        '<span class="play-combo" id="play-combo"' + (state.combo < 2 ? ' hidden' : '') + '>' + (state.combo >= 2 ? '🔥 combo x' + state.combo : '') + '</span>' +
-        '<span class="play-prog">Câu ' + (state.idx + 1) + '/' + questions.length + '</span>' +
-        '<span class="play-tleft timer-num" id="play-tleft">' + TIMER.fmtSec(paceSec) + '</span>' +
-        ((opts.onOpenBikip && t) ? '<button type="button" class="pill-btn play-bikip-btn" id="play-bikip">📚 Bí kíp</button>' : '') +
-        '</div>' +
-        '<div class="play-timer" id="play-timer"><i id="play-tbar"></i></div>' +
-        '<section class="panel play-q">' +
-        '<div class="btn-row" style="gap:6px;margin-bottom:8px">' +
-        (q.label ? '<span class="' + (q.badgeCls || 'badge') + '">' + RENDER.esc(q.label) + '</span>' : '') +
-        topMetaBadge +
-        (q.phan ? '<span class="badge">' + RENDER.esc(q.phan) + '</span>' : '') +
-        '</div>' +
-        (q.nguon ? '<div class="muted" style="margin-bottom:8px">' + RENDER.rich(String(q.nguon).replace(/\s*\([A-Z]:\\[^)]*\)/g, '')) + '</div>' : '') +
-        '<div class="q-text" id="play-q-text">' + RENDER.para(q.text) + '</div>' +
-        (q.cho_them ? '<div class="panel-soft prose-limit" style="margin-top:8px">' + RENDER.para(q.cho_them) + '</div>' : '') +
-        (hasPreFig ? '<div id="play-pre-fig" class="figbox" style="margin:10px 0"></div>' : '') +
-        '<div class="choice-list" id="play-choices" data-qid="' + RENDER.esc(q.scratchQid || q.qid) + '">' +
-        (q.lua_chon || []).map(function (c) {
-          var p = RENDER.letter(c);
-          return '<button type="button" class="choice-btn" data-opt="' + RENDER.esc(p[0]) + '">' +
-            '<b>' + RENDER.esc(p[0]) + '</b><span>' + RENDER.rich(p[1]) + '</span></button>';
-        }).join('') +
-        '</div>' +
-        '</section>' +
-        '<div id="play-sol" class="play-sol" hidden></div>' +
-        '</div>';
-
-      RENDER.wireFolds(container);
-
-      if (hasPreFig) {
-        var preFigEl = container.querySelector('#play-pre-fig');
-        RENDER.loadFig(q.tid).then(function (F) {
-          if (destroyed || myQToken !== qRenderToken || answered || !preFigEl) return;
-          if (F && typeof F.mount === 'function') {
-            RENDER.mountFig(preFigEl, q.tid, 0);
-          }
-        });
-      }
-
-      if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
-        window.SCRATCH.attach({
-          qid: q.scratchQid || q.qid,
-          topicId: q.tid,
-          phan: q.phan,
-          text: (q.text || '') + (q.cho_them ? '\n\n' + q.cho_them : '')
-        });
-      }
-
-      var exitBtn = container.querySelector('#play-exit');
-      if (exitBtn) {
-        exitBtn.onclick = function () {
-          destroy();
-          if (typeof opts.onExit === 'function') opts.onExit();
+    function hoi() {
+      if (i >= D.length) return ket();
+      var d = D[i], n = d[0], sai = false;
+      xongBuoc(n - 1); viz.step(n - 1);
+      g.runten.querySelectorAll('.doan i')[i].className = 'is-day';
+      g.lg.innerHTML = '<div class="lg-the is-toi"><div class="lg-dau"><span class="lg-so">' + (i + 1) + '</span><p class="lg-lam">' + R.rich(d[1]) + '</p></div><div class="op3s"></div><p class="lg-vi" hidden></p></div>';
+      var ch = g.lg.querySelector('.op3s'), vi = g.lg.querySelector('.lg-vi');
+      R.shuffle([0, 1, 2]).forEach(function (j) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'op3'; b.innerHTML = R.rich(d[2][j]);
+        b.onclick = function () {
+          if (j) { sai = true; b.classList.add('is-wrong'); b.disabled = true; vi.hidden = false; vi.innerHTML = '<b>Chưa.</b> ' + R.rich(d[3]); return; }
+          b.classList.add('is-correct');
+          ch.querySelectorAll('button').forEach(function (z) { z.disabled = true; });
+          vi.hidden = false; vi.innerHTML = R.rich(d[3]);
+          if (!sai) { dau++; STORE.addXp(3); }
+          g.runten.querySelectorAll('.doan i')[i].className = sai ? 'is-bad' : 'is-ok';
+          if (!D[i + 1] || D[i + 1][0] > n) { viz.step(n); xongBuoc(n); }
+          i++; thanh(true);
         };
-      }
-
-      var bikipBtn = container.querySelector('#play-bikip');
-      if (bikipBtn && opts.onOpenBikip && t) {
-        bikipBtn.onclick = function () {
-          opts.onOpenBikip(t, function () {
-            if (activeStepper) activeStepper.remount();
-            else if (hasPreFig && !answered) {
-              var preEl = container.querySelector('#play-pre-fig');
-              if (preEl) RENDER.mountFig(preEl, q.tid, 0);
-            }
-          });
-        };
-      }
-
-      container.querySelectorAll('#play-choices .choice-btn').forEach(function (btn) {
-        btn.onclick = function () {
-          if (destroyed || answered || pendingOpt) return;
-          var now = Date.now();
-          if (now - lastPickTs < 250) return;
-          lastPickTs = now;
-
-          var opt = btn.getAttribute('data-opt');
-          if (askConf) {
-            pendingOpt = opt;
-            container.querySelectorAll('#play-choices .choice-btn').forEach(function (x) {
-              x.classList.toggle('is-picked', x === btn);
-            });
-            showConfBar(opt);
-          } else {
-            grade(opt, 'hoi');
-          }
-        };
+        ch.appendChild(b);
       });
-
-      updateTimerUI();
-      tickId = setInterval(updateTimerUI, 150);
-      document.addEventListener('visibilitychange', onVis);
-
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+      thanh(false);
+      var r = g.lg.getBoundingClientRect(), dinh = document.querySelector('.run-top').offsetHeight;
+      if (i && (r.top < dinh - 4 || r.top > innerHeight * 0.55)) cuon(g.qhinh);
     }
-
-    function onKeyDown(e) {
-      if (destroyed) return;
-      var tag = (e.target && e.target.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (document.querySelector('.bikip-drawer, .modal-backdrop')) return;
-      if (e.target && e.target.closest && e.target.closest('.ink-sheet.is-open, .scratch-sheet.is-open')) return;
-
-      var k = String(e.key || '').toUpperCase();
-      if (!answered && !pendingOpt) {
-        var idxOpt = -1;
-        if (k === 'A' || k === '1') idxOpt = 0;
-        else if (k === 'B' || k === '2') idxOpt = 1;
-        else if (k === 'C' || k === '3') idxOpt = 2;
-        else if (k === 'D' || k === '4') idxOpt = 3;
-        if (idxOpt >= 0) {
-          var btns = container.querySelectorAll('#play-choices .choice-btn');
-          if (btns[idxOpt]) {
-            e.preventDefault();
-            btns[idxOpt].click();
-          }
-        }
-      } else if (!answered && pendingOpt && confEl) {
-        if (k === '1' || k === '2' || k === '3') {
-          var cBtns = confEl.querySelectorAll('[data-conf]');
-          var ci = Number(k) - 1;
-          if (cBtns[ci]) {
-            e.preventDefault();
-            cBtns[ci].click();
-          }
-        }
-      } else if (answered && e.key === 'Enter') {
-        var nextBtn = container.querySelector('#play-next');
-        if (nextBtn) {
-          e.preventDefault();
-          nextBtn.click();
-        }
-      }
+    function thanh(roi2) {
+      g.bar.innerHTML = '<a class="btn btn-ghost btn-ic" href="#' + tid + '/mau"><i>👀</i><span>Coi lại mẫu</span></a>' + NUT_NHAP + '<span class="gian"></span><button type="button" class="btn btn-pri btn-to" data-r' + (roi2 ? '' : ' disabled') + '>' + (i >= D.length ? 'Xong ▶' : 'Tiếp ▶') + '</button>';
+      g.bar.querySelector('[data-r]').onclick = hoi;
+      noiNhap(g.bar);
     }
-
-    document.addEventListener('keydown', onKeyDown);
-
-    function destroy() {
-      if (destroyed) return;
-      destroyed = true;
-      stopQuestionExtras();
-      document.removeEventListener('keydown', onKeyDown);
+    function ket() {
+      STORE.xongNac(tid, 'd');
+      xongBuoc(x.steps.length); viz.step(x.steps.length);
+      g.qchon.innerHTML = chonHTML(q, x, true);
+      g.qchon.querySelector('[data-opt="' + x.da + '"]').classList.add('is-correct');
+      g.lg.innerHTML = '<div class="lg-the is-toi"><div class="lg-dau"><span class="lg-so is-chot">✓</span><p class="lg-lam">Đúng ngay ' + dau + '/' + D.length + ' ô. Đáp án <b class="da">' + x.da + '</b></p></div><p class="lg-to">' + R.rich(x.chot) + '</p>' + (q.may ? R.casio(q.may) : '') + '</div>';
+      R.vua(box);
+      g.bar.innerHTML = '<button type="button" class="btn btn-ghost" data-lai>Điền lại</button><span class="gian"></span><a class="btn btn-pri btn-to" href="#' + tid + '/ai">Vào ải ▶</a>';
+      g.bar.querySelector('[data-lai]').onclick = function () { viz.destroy(); huy = PLAY.dien(box, tid); };
+      cuon(g.qhinh);
     }
+    R.vua(box); hoi();
+    var huy = null;
+    return function () { if (huy) huy(); viz.destroy(); dongKhung(); };
+  };
 
-    renderCurrent();
-
-    return {
-      destroy: destroy,
-      getSnapshot: snapshot
-    };
-  }
-
-  window.PLAY = {
-    CHEER: CHEER,
-    BOO: BOO,
-    calcStars: calcStars,
-    buildStepperHTML: buildStepperHTML,
-    mountStepper: mountStepper,
-    run: run
+  /* ---------- NGHỊCH ---------- */
+  PLAY.nghich = function (box, tid) {
+    var t = R.topic(tid);
+    document.body.classList.add('is-run');
+    box.innerHTML = '<div class="run is-nghich"><header class="run-top"><div class="run-row"><a class="ib" href="#' + tid + '" aria-label="Thoát">✕</a><div class="run-ten"><b>Nghịch</b> · ' + R.esc(t.ten) + '</div></div></header><div class="card ng-the"></div></div><footer class="run-bar"><button type="button" class="btn btn-ghost" data-t>Xem luôn kết luận</button><span class="gian"></span><a class="btn btn-pri btn-to" href="#' + tid + '/mau">Coi làm mẫu ▶</a></footer>';
+    window.scrollTo(0, 0);
+    var m = NGHICH_MOUNT(box.querySelector('.ng-the'), tid, function () { STORE.xongNac(tid, 'n'); STORE.addXp(5); var b = box.querySelector('[data-t]'); if (b) b.hidden = true; });
+    box.querySelector('[data-t]').onclick = function () { m.thay(); STORE.xongNac(tid, 'n'); this.hidden = true; };
+    return function () { m.destroy(); dongKhung(); };
   };
 })();

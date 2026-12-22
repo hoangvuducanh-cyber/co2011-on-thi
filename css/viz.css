@@ -1,0 +1,89 @@
+/* Hình chạy theo bước */
+.vz { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.vz-panel { width: 100%; min-width: 0; }
+.vz-late:not(.on) { display: none !important; }
+.vz-cap { font-weight: 700; font-size: .93rem; color: var(--mut); margin-bottom: 4px; }
+.vz-svg { display: block; max-width: 100%; overflow: visible; }
+.vz-svg text { font-family: var(--font-body); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.vz-svg text.is-plain, .vz-svg text.vz-nm { stroke: none; }
+.vz-e { opacity: 0; transition: opacity .28s ease-out; }
+.vz-e.on { opacity: 1; }
+.vz.is-quiet .vz-e { transition: none; }
+
+.vz-edge { color: var(--c-n); transition: color .2s, opacity .2s; }
+.vz-edge .vz-ln { stroke: currentColor; stroke-width: 2.4; }
+.vz-edge .vz-hd { fill: currentColor; }
+.vz-edge.is-on { color: var(--c-r); }
+.vz-edge.is-on .vz-ln { stroke-width: 5; }
+.vz-edge.is-dim, .vz-node.is-dim { opacity: .25; }
+.vz-node .vz-c { fill: var(--card); stroke: var(--c-xs); stroke-width: 3; transition: fill .2s; }
+.vz-node .vz-c2 { fill: none; stroke: var(--c-xs); stroke-width: 2; }
+.vz-node .vz-nm { fill: var(--ink); }
+.vz-node.is-on .vz-c { fill: var(--hl); stroke: var(--c-r); stroke-width: 4; }
+.vz-node.is-on .vz-c2 { stroke: var(--c-r); }
+.vz-node.is-on .vz-nm { fill: var(--hl-ink); }
+.vz-node.is-ok .vz-c { fill: color-mix(in srgb, var(--c-ok) 24%, var(--card)); stroke: var(--c-ok); }
+.vz-node.is-ok .vz-c2 { stroke: var(--c-ok); }
+
+.vz-tape { display: flex; align-items: center; gap: 6px; margin-top: 6px; justify-content: center; }
+.vz-tape-l { color: var(--mut); font-weight: 700; font-size: .92rem; margin-right: 4px; }
+.vz-tape b { min-width: 34px; height: 36px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 9px; font-size: 1.1rem; background: var(--card); }
+.vz-tape b.is-done { opacity: .4; }
+.vz-tape b.is-cur { background: var(--hl); color: var(--hl-ink); border-color: var(--c-r); }
+.vz-out { display: flex; gap: 6px; min-height: 36px; align-items: center; }
+.vz-out b { color: var(--c-ok); border-color: var(--c-ok); }
+
+.vz-tblw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.vz-tbl { border-collapse: separate; border-spacing: 0; margin: 0 auto; font-weight: 700; font-size: 1rem; }
+.vz-tbl th, .vz-tbl td { white-space: nowrap; }
+.vz-tbl td.is-long { white-space: normal; }
+.vz-tbl th { color: var(--mut); font-size: .92rem; font-weight: 700; padding: 6px 8px; border-bottom: 2px solid var(--line); text-align: center; }
+.vz-tbl td { padding: 5px 5px; text-align: center; border-bottom: 1px solid var(--line); height: 40px; }
+.vz-tbl td .vz-e { display: inline-block; border-radius: 8px; padding: 2px 6px; }
+.vz-tbl td.is-ok .vz-e { background: color-mix(in srgb, var(--c-ok) 16%, var(--card)); color: var(--c-ok); }
+.vz-tbl td.is-bad .vz-e { background: color-mix(in srgb, var(--c-bad) 14%, var(--card)); color: var(--c-bad); }
+.vz-tbl td.is-dim { color: var(--mut); }
+.vz-tbl .katex { font-size: 1.05em; }
+
+.vz-str { display: grid; gap: 4px; justify-items: center; padding: 5px 0; }
+.vz-str-l, .vz-str-n { font-weight: 700; font-size: .95rem; color: var(--mut); text-align: center; }
+.vz-str-c { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.vz-sg { display: grid; justify-items: center; gap: 2px; }
+.vz-sg-c { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
+.vz-sg-c b { min-width: 28px; height: 34px; padding: 0 5px; display: grid; place-items: center; border-radius: 7px; border: 2px solid var(--sc); background: color-mix(in srgb, var(--sc) 14%, var(--card)); font-size: 1.05rem; }
+.vz-sg small { color: var(--sc); font-weight: 800; font-size: .88rem; }
+
+.vz-bars { display: grid; gap: 8px 10px; grid-template-columns: minmax(40px, max-content) 1fr max-content; }
+.vz-bar { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font-weight: 700; font-size: .96rem; }
+.vz-bar-t { position: relative; height: 24px; background: var(--soft); border-radius: 7px; display: block; }
+.vz-bar-t i { display: block; height: 100%; border-radius: 7px; opacity: 0; }
+.vz-bar-t i.on { opacity: .85; }
+.vz-bar-t em { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 3px dashed var(--c-bad); }
+.vz-bar-n { grid-column: 1 / -1; font-size: .9rem; font-weight: 700; color: var(--c-bad); }
+
+.vz-seg { display: grid; gap: 4px; margin: 4px 0 8px; }
+.vz-seg-l, .vz-seg-n { font-size: .95rem; font-weight: 700; color: var(--mut); }
+.vz-seg-b { display: flex; height: 54px; line-height: 1.2; }
+.vz-seg-b > span { display: grid; place-items: center; border: 2px solid; margin-right: -2px; font-weight: 800; font-size: .95rem; white-space: nowrap; overflow: hidden; box-sizing: border-box; min-width: 0; }
+.vz-seg-b > span:first-child { border-radius: 10px 0 0 10px; }
+.vz-seg-b > span:last-child { border-radius: 0 10px 10px 0; }
+.vz-seg-b > span:only-child { border-radius: 10px; }
+.vz-seg-b .is-ghost { border-style: dashed; }
+
+.vz-chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 5px; }
+.vz-lk { display: inline-flex; align-items: center; gap: 5px; }
+.vz-nd { display: grid; justify-items: center; border: 2.5px solid; border-radius: 13px; padding: 6px 11px; min-width: 52px; }
+.vz-nd b { font-size: 1.12rem; font-weight: 800; }
+.vz-nd small { color: var(--mut); font-weight: 700; font-size: .86rem; }
+.vz-op { display: grid; justify-items: center; line-height: 1.05; }
+.vz-op small { font-weight: 800; color: var(--c-r); font-size: .92rem; }
+.vz-op i { font-style: normal; font-size: 1.35rem; color: var(--mut); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vz:not(.is-quiet) .vz-e.now .vz-draw { stroke-dasharray: 1; animation: vz-draw .9s ease-out both; }
+  .vz:not(.is-quiet) .vz-e.now .vz-pop { animation: vz-pop .3s cubic-bezier(.2, 1.4, .5, 1) both; transform-box: fill-box; transform-origin: center; }
+  .vz:not(.is-quiet) .vz-bar-t i.now { animation: vz-grow .5s ease-out both; transform-origin: left; }
+}
+@keyframes vz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes vz-pop { from { transform: scale(.2); } to { transform: scale(1); } }
+@keyframes vz-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }

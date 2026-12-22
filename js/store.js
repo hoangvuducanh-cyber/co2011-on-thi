@@ -2,13 +2,11 @@
   var STORAGE_KEY = 'co2011_c_v1';
 
   var CAUSES = [
-    'Hiểu sai khái niệm',
-    'Chọn sai công thức/phương pháp',
-    'Sai một bước lập luận',
-    'Sai tính toán/đơn vị',
+    'Quên công thức',
+    'Tính nhầm',
     'Đọc sai đề',
-    'Không kịp giờ',
-    'Quên kiến thức'
+    'Chưa hiểu',
+    'Không kịp giờ'
   ];
 
   function todayStr() {
@@ -22,14 +20,18 @@
     return {
       examDate: '2026-12-28T08:00',
       theme: '',
-      lastTopic: 't07',
+      lastTopic: 't08',
       a4Pinned: [],
       attempts: [],
       skipped: {},
       mocks: [],
       stars: {},
       xp: 0,
-      askConf: true,
+      nac: {},
+      plan: null,
+      goc: {},
+      chep: {},
+      thi: null,
       nho: {
         cards: {},
         added: {}
@@ -54,6 +56,8 @@
         }
       }
     } catch (e) {}
+    if (!base.nac || typeof base.nac !== 'object') base.nac = {};
+    if (!base.goc || typeof base.goc !== 'object') base.goc = {};
     if (!base.nho || typeof base.nho !== 'object') base.nho = { cards: {}, added: {} };
     if (!base.nho.cards || typeof base.nho.cards !== 'object') base.nho.cards = {};
     if (!base.nho.added || typeof base.nho.added !== 'object') base.nho.added = {};
@@ -253,14 +257,14 @@
     return state.xp;
   }
 
-  function getAskConf() {
-    return state.askConf !== false;
-  }
-
-  function setAskConf(val) {
-    state.askConf = !!val;
+  // 4 nấc của mỗi dạng: n nghịch, m làm mẫu, d điền bước, v vào ải
+  function nac(tid) { return state.nac[tid] || {}; }
+  function xongNac(tid, k) {
+    state.nac[tid] = state.nac[tid] || {};
+    if (!state.nac[tid][k]) state.nac[tid][k] = todayStr();
     save();
   }
+  function gocXong(id) { state.goc[id] = 1; save(); }
 
   function ensureNho() {
     if (!state.nho || typeof state.nho !== 'object') state.nho = { cards: {}, added: {} };
@@ -339,7 +343,10 @@
       mocks: state.mocks,
       stars: state.stars || {},
       xp: Number(state.xp || 0),
-      askConf: state.askConf !== false,
+      nac: state.nac,
+      goc: state.goc,
+      chep: state.chep,
+      plan: state.plan,
       nho: ensureNho()
     };
     var json = JSON.stringify(payload);
@@ -367,7 +374,10 @@
     state.mocks = Array.isArray(parsed.mocks) ? parsed.mocks : [];
     if (parsed.stars && typeof parsed.stars === 'object') state.stars = parsed.stars;
     if (typeof parsed.xp === 'number') state.xp = parsed.xp;
-    if (typeof parsed.askConf === 'boolean') state.askConf = parsed.askConf;
+    if (parsed.nac && typeof parsed.nac === 'object') state.nac = parsed.nac;
+    if (parsed.goc && typeof parsed.goc === 'object') state.goc = parsed.goc;
+    if (parsed.chep && typeof parsed.chep === 'object') state.chep = parsed.chep;
+    if (parsed.plan && typeof parsed.plan === 'object') state.plan = parsed.plan;
     if (parsed.nho && typeof parsed.nho === 'object') {
       state.nho = {
         cards: (parsed.nho.cards && typeof parsed.nho.cards === 'object') ? parsed.nho.cards : {},
@@ -389,7 +399,7 @@
     setTheme: function (th) { state.theme = th; save(); },
     setLastTopic: function (tid) { state.lastTopic = tid; save(); },
     setSessionHot: function (route, hotData) {
-      state.session = { route: route, hotData: hotData || {} };
+      state.session = { route: route, hotData: hotData || {}, ts: Date.now() };
       save();
     },
     recordAttempt: recordAttempt,
@@ -405,8 +415,9 @@
     setTopicStars: setTopicStars,
     getXp: getXp,
     addXp: addXp,
-    getAskConf: getAskConf,
-    setAskConf: setAskConf,
+    nac: nac,
+    xongNac: xongNac,
+    gocXong: gocXong,
     getNhoCard: getNhoCard,
     isNhoMastered: isNhoMastered,
     markNhoResult: markNhoResult,

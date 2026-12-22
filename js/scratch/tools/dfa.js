@@ -543,9 +543,6 @@
         '</div>' +
         '<button type="button" class="sm" id="dfa-conn" aria-pressed="false">🔗 Nối cạnh</button>' +
         '<button type="button" class="sm" id="dfa-layout">✨ Sắp xếp</button>' +
-        '<button type="button" class="sm" data-preset="t20">Mẫu t20</button>' +
-        '<button type="button" class="sm" data-preset="t21">Mẫu t21</button>' +
-        '<button type="button" class="sm" data-preset="t23">Mẫu t23</button>' +
         '<button type="button" class="sm bad" id="dfa-clear">Xóa</button>' +
       '</div>' +
       '<div class="st-stage" id="dfa-stage">' +
@@ -826,7 +823,7 @@
 
       if (!S.states.length) {
         parts.push(
-          '<text x="' + (VB_W / 2) + '" y="' + (VB_H / 2) + '" text-anchor="middle" font-size="15" font-weight="700" fill="var(--st-mut)">Chạm vùng trống để đặt trạng thái q0, hoặc bấm Mẫu t20 / t21 / t23</text>'
+          '<text x="' + (VB_W / 2) + '" y="' + (VB_H / 2) + '" text-anchor="middle" font-size="15" font-weight="700" fill="var(--st-mut)">Chạm vùng trống để đặt trạng thái q0</text>'
         );
       }
 

@@ -1,84 +1,21 @@
+/* Kho video: chạm chương nào nhảy tới chương đó. */
 (function () {
-  window.VIEWS = window.VIEWS || {};
-
-  function fmt(sec) {
-    var m = Math.floor((sec || 0) / 60);
-    var s = Math.floor((sec || 0) % 60);
-    return m + ':' + String(s).padStart(2, '0');
-  }
-
-  function render(container, ctx) {
-    container.setAttribute('data-skin', 'card');
-    container.innerHTML = '<div class="panel">Đang tải thư viện video…</div>';
-
-    RENDER.loadVideoMap().then(function (vmap) {
-      if (ctx.isCancelled && ctx.isCancelled()) return;
-      var videos = (vmap && vmap.videos) || [];
-
-      if (!videos.length) {
-        container.innerHTML =
-          '<div class="panel">' +
-          '<div class="badge real">Thư viện Video CO2011</div>' +
-          '<h1 class="page-title" style="margin-top:8px">Chưa có video nào được gắn trong video-map.json</h1>' +
-          '<p class="muted" style="margin-top:6px">Khi đặt file MP4 (H.264 + AAC) vào thư mục <code>videos/</code> và khai báo chương trong <code>video-map.json</code>, trang này sẽ hiện danh sách theo phần để bấm tua nhanh.</p>' +
-          '<div class="btn-row" style="margin-top:12px"><a class="pill-btn pri" href="#home">Về Trang chủ</a></div>' +
-          '</div>';
-        return;
-      }
-
-      var groups = {};
-      videos.forEach(function (v) {
-        var p = v.phan || 'Khác';
-        if (!groups[p]) groups[p] = [];
-        groups[p].push(v);
-      });
-
-      var html =
-        '<div class="panel" style="margin-bottom:14px">' +
-        '<div class="badge real">Thư viện Video</div>' +
-        '<h1 class="page-title" style="margin-top:6px">Video giảng theo phần &amp; chương</h1>' +
-        '<p class="muted">Bấm vào mốc thời gian ở từng chương để tua video tới đúng đoạn cần xem.</p>' +
-        '</div>';
-
-      Object.keys(groups).forEach(function (phan) {
-        html += '<div class="group-head"><span>' + RENDER.esc(phan) + '</span></div>';
-        groups[phan].forEach(function (v, vi) {
-          var vidId = 'vlib-' + phan.replace(/\W+/g, '') + '-' + vi;
-          html +=
-            '<div class="panel video-box" style="margin-bottom:12px">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-            '<b>' + RENDER.esc(v.ten || v.file) + '</b>' +
-            (v.dai ? '<span class="badge">' + fmt(v.dai) + '</span>' : '') +
-            '</div>' +
-            '<video id="' + vidId + '" controls playsinline preload="none" src="' + RENDER.esc(v.file) + '"></video>' +
-            (Array.isArray(v.chuong) && v.chuong.length ? (
-              '<div class="btn-row" style="margin-top:10px">' +
-              v.chuong.map(function (c) {
-                return '<button type="button" class="pill-btn" data-seek-vid="' + vidId + '" data-t="' + (c.t || 0) + '">' +
-                  '<span class="mono">' + fmt(c.t || 0) + '</span> ' + RENDER.esc(c.ten || '') + '</button>';
-              }).join('') +
-              '</div>'
-            ) : '') +
-            '</div>';
-        });
-      });
-
-      container.innerHTML = html;
-      container.querySelectorAll('[data-seek-vid]').forEach(function (btn) {
-        btn.onclick = function () {
-          var el = document.getElementById(btn.getAttribute('data-seek-vid'));
-          if (el) {
-            try {
-              el.currentTime = parseFloat(btn.getAttribute('data-t') || '0');
-              el.play();
-            } catch (e) {}
-          }
+  var R = RENDER;
+  VIEWS.video = {
+    render: function (box) {
+      var V = DATA.video.videos;
+      box.innerHTML = '<div class="trang trang-rong"><h1>Video</h1><p class="loi">' + V.length + ' video. Mỗi câu trong ải cũng có sẵn đoạn đúng chỗ, khỏi mò ở đây.</p><div class="vid-luoi">' + V.map(function (v, i) {
+        return '<section class="card"><h2 class="muc">' + R.esc(v.ten) + ' <span class="nho">' + R.gio(v.dai) + '</span></h2><div class="vid-o" data-i="' + i + '"></div><details class="gap"><summary>' + (v.chuong || []).length + ' chương</summary><div class="chuong">' + (v.chuong || []).map(function (c) { return '<button type="button" data-v="' + i + '" data-s="' + c.t + '"><b>' + R.gio(c.t) + '</b> ' + R.esc(c.ten) + '</button>'; }).join('') + '</div></details></section>';
+      }).join('') + '</div></div>';
+      box.querySelectorAll('.vid-o').forEach(function (o) { o.appendChild(R.videoEl({ file: V[+o.getAttribute('data-i')].file, start: 0 })); });
+      box.querySelectorAll('[data-s]').forEach(function (b) {
+        b.onclick = function () {
+          var o = box.querySelector('.vid-o[data-i="' + b.getAttribute('data-v') + '"]'), s = +b.getAttribute('data-s'), v = o.querySelector('video');
+          function di() { v.currentTime = s; v.play().catch(function () {}); }
+          if (v.readyState >= 1) di(); else { v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); setTimeout(di, 0); }); v.load(); }
+          o.scrollIntoView({ block: 'center', behavior: 'smooth' });
         };
       });
-    });
-
-    return function () {};
-  }
-
-  window.VIEWS.video = { render: render };
+    }
+  };
 })();

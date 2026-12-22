@@ -1,148 +1,54 @@
+/* Định tuyến theo #, giao diện sáng tối, khởi động. */
 (function () {
-  var appEl = document.getElementById('app');
-  var currentCleanup = null;
-  var activeRenderToken = 0;
+  var app = document.getElementById('app'), don = null, HE = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function applyTheme(theme) {
-    var root = document.documentElement;
-    if (theme === 'dark' || theme === 'light') {
-      root.setAttribute('data-theme', theme);
-    } else {
-      root.removeAttribute('data-theme');
-    }
-    var btn = document.getElementById('btn-theme');
-    if (btn) {
-      btn.textContent = theme === 'dark' ? 'Tối' : (theme === 'light' ? 'Sáng' : 'Sáng/Tối');
-    }
+  function mau() {
+    var t = STORE.getState().theme || (HE.matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#0f1218' : '#f1f3f8';
+  }
+  if (HE.addEventListener) HE.addEventListener('change', mau);
+
+  function duong(h) {
+    h = String(h || '').replace(/^#/, '').trim();
+    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
+    return m ? { v: m[1], sub: m[2] || '', r: m[1] + (m[2] ? '/' + m[2] : '') } : { v: 'home', sub: '', r: 'home' };
   }
 
-  function parseRoute(hashStr) {
-    var clean = String(hashStr || location.hash || '').replace(/^#/, '').trim();
-    if (!clean) return 'home';
-    var tm = /^(t\d{2})(?:\/(q\/\d+|ket-qua))?$/i.exec(clean);
-    if (tm) {
-      return tm[1].toLowerCase() + (tm[2] ? '/' + tm[2].toLowerCase() : '');
-    }
-    if (/^[a-z0-9-]+$/i.test(clean)) return clean.toLowerCase();
-    return 'home';
+  function di() {
+    var d = duong(location.hash);
+    if (don) { try { don(); } catch (e) { console.error(e); } don = null; }
+    document.body.classList.remove('is-run');
+    document.getElementById('modal-root').innerHTML = '';
+    if (window.SCRATCH) SCRATCH.attach(null);
+    STORE.setSessionHot(d.r, {});
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === (/^t\d/.test(d.v) ? 'home' : d.v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var w = /^t\d/.test(d.v) ? VIEWS.topic : VIEWS[d.v];
+    don = w.render(app, { tid: d.v, sub: d.sub }) || null;
+    if (!/^(ai|cau|mau|dien)/.test(d.sub)) window.scrollTo(0, 0);
   }
 
-  function updateNavHighlight(route) {
-    var isTopic = /^t\d{2}(\/|$)/.test(route);
-    var navKey = isTopic ? 'topic' : route;
-    var lastTopic = STORE.getState().lastTopic || 't07';
+  document.getElementById('btn-theme').onclick = function () { STORE.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); mau(); };
 
-    ['nav-topic-d', 'nav-topic-m'].forEach(function (id) {
-      var a = document.getElementById(id);
-      if (a) a.setAttribute('href', '#' + lastTopic);
-    });
-
-    document.querySelectorAll('[data-nav]').forEach(function (a) {
-      var k = a.getAttribute('data-nav');
-      if (k === navKey) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
+  function batDau(hot) {
+    if (hot && typeof hot === 'object' && Object.keys(hot).length) STORE.replaceFromHot(hot);
+    mau();
+    // iPad hay tự tải lại trang khi hết bộ nhớ: đang làm dở trong 30 phút thì vào lại đúng chỗ
+    var s = STORE.getState().session || {};
+    if (!location.hash && s.route && s.route !== 'home' && s.ts && Date.now() - s.ts < 18e5) history.replaceState(null, '', '#' + s.route);
+    di();
   }
+  window.addEventListener('hashchange', di);
 
-  function navigate(route, hotData) {
-    activeRenderToken += 1;
-    var myToken = activeRenderToken;
-    if (currentCleanup) {
-      try { currentCleanup(); } catch (e) {}
-      currentCleanup = null;
-    }
-    if (window.SCRATCH && typeof window.SCRATCH.attach === 'function') {
-      try { window.SCRATCH.attach(null); } catch (e) {}
-    }
-
-    var r = parseRoute(route);
-    updateNavHighlight(r);
-
-    RENDER.loadIndex().then(function (index) {
-      if (myToken !== activeRenderToken) return;
-      var availableIds = {};
-      index.forEach(function (item) {
-        if (item.co_file !== false) availableIds[item.id] = true;
-      });
-
-      var ctx = {
-        route: r,
-        index: index,
-        availableIds: availableIds,
-        hotData: hotData || null,
-        isCancelled: function () { return myToken !== activeRenderToken; }
-      };
-
-      var tm = /^(t\d{2})(?:\/(.*))?$/.exec(r);
-      if (tm) {
-        ctx.tid = tm[1];
-        ctx.subRoute = tm[2] || '';
-        currentCleanup = VIEWS.topic.render(appEl, ctx);
-      } else if (VIEWS[r] && typeof VIEWS[r].render === 'function') {
-        currentCleanup = VIEWS[r].render(appEl, ctx);
-      } else {
-        currentCleanup = VIEWS.home.render(appEl, ctx);
-      }
-    });
-  }
-
-  function wireThemeBtn() {
-    var btn = document.getElementById('btn-theme');
-    if (!btn) return;
-    btn.onclick = function () {
-      var cur = STORE.getState().theme;
-      var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var next;
-      if (!cur) next = sysDark ? 'light' : 'dark';
-      else next = cur === 'dark' ? 'light' : 'dark';
-      STORE.setTheme(next);
-      applyTheme(next);
-    };
-  }
-
-  function start(hotPayload) {
-    if (hotPayload && typeof hotPayload === 'object' && Object.keys(hotPayload).length > 0) {
-      STORE.replaceFromHot(hotPayload);
-    }
-    var st = STORE.getState();
-    applyTheme(st.theme || '');
-    wireThemeBtn();
-
-    var initialHash = parseRoute(location.hash);
-    var savedHot = st.session || {};
-    var targetRoute = location.hash ? initialHash : (savedHot.route || 'home');
-    if (!location.hash && targetRoute !== 'home') {
-      history.replaceState(null, '', '#' + targetRoute);
-    }
-    var hotForRoute = (savedHot.route === targetRoute && savedHot.hotData) ? savedHot.hotData : null;
-    navigate(targetRoute, hotForRoute);
-  }
-
-  window.addEventListener('hashchange', function () {
-    navigate(parseRoute(location.hash), null);
-  });
-
-  if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === 'function') {
-    window.claude.hot.snapshot(function () {
-      var st = STORE.getState();
-      return {
-        route: parseRoute(location.hash),
-        session: st.session || {},
-        hotData: (st.session && st.session.hotData) || {}
-      };
-    });
-  }
-
-  if (window.claude && window.claude.hot && typeof window.claude.hot.ready === 'function') {
-    window.claude.hot.ready(start);
-  } else {
-    start((window.claude && window.claude.hot && window.claude.hot.data) || {});
-  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(function () { var s = STORE.getState().session || {}; return { route: duong(location.hash).r, session: s, hotData: {} }; });
+  if (hot && typeof hot.ready === 'function') hot.ready(batDau); else batDau((hot && hot.data) || {});
 })();
 
 // báo lỗi ngay trên màn hình để biết chỗ nào hỏng (không cần mở console, tiện trên iPad)
 (function () {
   function show(msg) {
+    if (/ResizeObserver loop/.test(msg)) return; // trình duyệt nhắc vặt, không phải hỏng
     var b = document.getElementById('err-banner');
     if (!b) {
       b = document.createElement('div');
@@ -162,9 +68,11 @@
 (function () {
   var down = null;
   var lastFire = { el: null, ts: 0 };
+  var NUT = 'button, a[href^="#"]';
   document.addEventListener('pointerdown', function (e) {
+    lastFire = { el: null, ts: 0 }; // lần chạm mới: click sau đây là của nó, không phải click thừa của lần trước
     if (e.pointerType === 'mouse') { down = null; return; }
-    var b = e.target.closest && e.target.closest('button');
+    var b = e.target.closest && e.target.closest(NUT);
     if (!b || b.closest('.ink-stage, canvas')) { down = null; return; }
     down = { el: b, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
   }, true);
@@ -172,17 +80,16 @@
   document.addEventListener('pointerup', function (e) {
     var d = down; down = null;
     if (!d || e.pointerId !== d.id || d.el.disabled) return;
-    var b = e.target.closest && e.target.closest('button');
+    var b = e.target.closest && e.target.closest(NUT);
     if (b !== d.el || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || performance.now() - d.t > 800) return;
     lastFire = { el: b, ts: performance.now(), x: e.clientX, y: e.clientY };
     b.click();
   }, true);
   document.addEventListener('click', function (e) {
     if (!e.isTrusted) return;
-    var b = e.target.closest && e.target.closest('button');
-    var sameBtn = b && b === lastFire.el;
-    var removedAtSameSpot = !document.contains(lastFire.el) && Math.hypot((e.clientX || 0) - lastFire.x, (e.clientY || 0) - lastFire.y) <= 16;
-    if ((sameBtn || removedAtSameSpot) && performance.now() - lastFire.ts < 900) {
+    // mỗi lần chạm mới đã xóa lastFire, nên click thật nào tới lúc này cũng là click thừa của cú chạm vừa xử lý
+    // (kể cả khi nó rơi trúng bảng nổi vừa mở ra ngay dưới ngón tay)
+    if (lastFire.el && performance.now() - lastFire.ts < 900) {
       e.stopImmediatePropagation();
       e.preventDefault();
     }

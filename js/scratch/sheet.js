@@ -152,8 +152,7 @@
   function syncSkin() {
     var app = document.getElementById('app');
     if (app) {
-      var sk = app.getAttribute('data-skin') || 'card';
-      sheet.setAttribute('data-skin', sk);
+      sheet.setAttribute('data-skin', app.getAttribute('data-skin') || 'card');
     }
   }
 
@@ -178,7 +177,7 @@
     if (timerStick && timerStick.offsetParent !== null) {
       tsBottom = Math.max(0, Math.round(timerStick.getBoundingClientRect().bottom));
     }
-    var dockTop = tbBottom;
+    var dockTop = Math.max(tbBottom, tsBottom); // thanh giờ luôn nhìn thấy
     var safeTop = Math.max(tbBottom, tsBottom);
     document.documentElement.style.setProperty('--scratch-top', dockTop + 'px');
     document.documentElement.style.setProperty('--scratch-safe-top', safeTop + 'px');
@@ -345,7 +344,7 @@
       var v = b.querySelector('span');
       if (!k || !v) return;
       var opt = b.getAttribute('data-opt') || k.textContent.trim();
-      var done = b.classList.contains('is-picked') || b.classList.contains('is-correct') || b.classList.contains('is-wrong');
+      var done = b.classList.contains('is-correct') || b.classList.contains('is-wrong');
       out += '<button type="button" class="pin-choice' + (b.classList.contains('is-picked') ? ' is-sel' : '') + '" data-pin-opt="' + opt + '"' + (done ? ' disabled' : '') + '><b>' + k.innerHTML + '</b><span>' + v.innerHTML + '</span></button>';
     });
     return out ? '<div class="pin-choices">' + out + '</div><div class="pin-commit" hidden><button type="button" class="pin-commit-btn" data-pin-commit>Chốt đáp án</button></div>' : '';
@@ -360,7 +359,8 @@
     if (!cm) return;
     var real = null;
     Array.prototype.forEach.call(realChoiceBtns(), function (b) { if (b.getAttribute('data-opt') === opt) real = b; });
-    if (currentCtx && currentCtx.isMock) { if (real) real.click(); cm.hidden = true; return; } // thi thử: chọn lại thoải mái
+    if (real) real.click(); // ngoài trang cũng chọn theo
+    if (!window.PLAY || !PLAY.commit) { cm.hidden = true; return; } // thi thử: chỉ chọn, nộp mới chấm
     cm.hidden = false;
     cm.querySelector('button').textContent = 'Chốt đáp án ' + opt;
   }
@@ -370,10 +370,9 @@
     if (c && !c.disabled) { pinPick(c.getAttribute('data-pin-opt')); return; }
     var k = e.target.closest && e.target.closest('[data-pin-commit]');
     if (k && pinSel) {
-      var real = null;
-      Array.prototype.forEach.call(realChoiceBtns(), function (b) { if (b.getAttribute('data-opt') === pinSel) real = b; });
+      var c2 = pinSel;
       pinSel = '';
-      if (real) real.click(); // chạy đúng luồng chấm điểm bình thường (view sẽ tự cất nháp)
+      if (window.PLAY && PLAY.commit) PLAY.commit(c2);
     }
   });
 

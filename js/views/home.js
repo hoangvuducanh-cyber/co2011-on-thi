@@ -1,206 +1,94 @@
+/* Kế hoạch từng ngày + trang chủ. */
 (function () {
+  var R = RENDER;
   window.VIEWS = window.VIEWS || {};
+  // hay ra thi trước, cần gốc trước; dừng giữa chừng thì vẫn đã học phần đáng điểm nhất
+  var THU_TU = 't08 t04 t07 t05 t01 t20 t21 t02 t23 t36 t09 t22 t24 t03 t06 t25 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t37 t38 t39 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35'.split(' ');
+  var NAC = [['n', 'nghich', 'Nghịch', 'Kéo thử cho thấy quy luật'], ['m', 'mau', 'Làm mẫu', 'Coi giải từng bước, có hình'], ['d', 'dien', 'Điền bước', 'Tự điền chỗ trống, sai sửa liền'], ['v', 'ai', 'Vào ải', 'Tự làm, có đồng hồ']];
 
-  function daysUntil(isoStr) {
-    var target = new Date(isoStr);
-    if (isNaN(target.getTime())) target = new Date('2026-12-28T08:00');
-    var diffMs = target.getTime() - Date.now();
-    var days = Math.ceil(diffMs / 86400000);
-    return { target: target, diffMs: diffMs, days: days };
+  function xong(tid) { return !!STORE.nac(tid).v; }
+  function tiep(tid) { var n = STORE.nac(tid); if (n.v) return null; for (var i = 0; i < 4; i++) if (!n[NAC[i][0]] && !NAC.slice(i + 1).some(function (z) { return n[z[0]]; })) return NAC[i]; return NAC[3]; }
+  function conNgay() {
+    var a = new Date(), b = new Date(STORE.getState().examDate);
+    a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0);
+    return Math.max(0, Math.round((b - a) / 864e5));
   }
-
-  function dailyPlanText(days, mistakeCount) {
-    if (days <= 1) {
-      return 'Ôn dạng có đề thật → dọn Sổ lỗi (' + mistakeCount + ' câu) → rà Tờ A4.';
+  function conLai() { return THU_TU.filter(function (t) { return !xong(t); }); }
+  function homNay() {
+    var S = STORE.getState(), d = STORE.todayStr();
+    if (!S.plan || S.plan.d !== d) {
+      var cl = conLai(), n = conNgay();
+      S.plan = { d: d, ds: n <= 1 ? [] : cl.slice(0, Math.ceil(cl.length / Math.max(1, n - 1))), tron: 0 };
+      STORE.save();
     }
-    if (days <= 6) {
-      return 'Dọn dạng lung lay/chưa làm + 1 đề Thi thử 25 câu + Sổ lỗi.';
-    }
-    return 'Học dạng mới theo thứ tự → luyện trộn dạng mỗi tối + Thi thử.';
+    return S.plan;
   }
-
-  function render(container, ctx) {
-    container.setAttribute('data-skin', 'card');
-    var st = STORE.getState();
-    var idx = ctx.index || [];
-    var mistakes = STORE.activeMistakes();
-    var cd = daysUntil(st.examDate);
-
-    var counts = { vung: 0, lunglay: 0, chua: 0 };
-    var availCount = 0;
-    idx.forEach(function (item) {
-      var hasContent = ctx.availableIds && ctx.availableIds[item.id];
-      if (!hasContent) return;
-      availCount += 1;
-      counts[STORE.topicStatus(item.id)] += 1;
+  function daHoc() { return THU_TU.filter(xong); }
+  function theHan() { // thẻ công thức phải thuộc của dạng đã học, hôm nay chưa ôn
+    var d = STORE.todayStr(), r = [];
+    THU_TU.forEach(function (tid) {
+      if (!STORE.nac(tid).m && !xong(tid)) return;
+      R.topic(tid).phai_nho.forEach(function (p, i) { if (p.muc === 'thuoc') { var c = STORE.getNhoCard(tid + ':' + i); if (c.dates.length < 3 && c.dates.indexOf(d) < 0) r.push(tid + ':' + i); } });
     });
-
-    var phanOrder = [
-      'Hệ động lực rời rạc',
-      'Hệ động lực liên tục',
-      'Dựng mô hình',
-      'Automata và ngôn ngữ hình thức'
-    ];
-    var groups = {};
-    idx.forEach(function (item) {
-      var p = item.phan || 'Khác';
-      if (!groups[p]) groups[p] = [];
-      groups[p].push(item);
-    });
-    Object.keys(groups).forEach(function (p) {
-      groups[p].sort(function (a, b) {
-        if ((b.so_lan_n || 0) !== (a.so_lan_n || 0)) return (b.so_lan_n || 0) - (a.so_lan_n || 0);
-        return a.so - b.so;
-      });
-    });
-
-    var orderedPhans = phanOrder.filter(function (p) { return groups[p] && groups[p].length; });
-    Object.keys(groups).forEach(function (p) {
-      if (orderedPhans.indexOf(p) < 0) orderedPhans.push(p);
-    });
-
-    var cdLabel = cd.diffMs <= 0
-      ? 'Đã tới ngày thi'
-      : (cd.days <= 1 ? Math.max(1, Math.ceil(cd.diffMs / 3600000)) + ' giờ nữa' : 'Còn ' + cd.days + ' ngày');
-
-    var totalAvail = Math.max(1, availCount);
-    var pctVung = Math.round((counts.vung * 100) / totalAvail);
-    var pctLung = Math.round((counts.lunglay * 100) / totalAvail);
-    var pctChua = Math.max(0, 100 - pctVung - pctLung);
-
-    var html =
-      '<div class="hero-home">' +
-      '<div class="panel countdown-box">' +
-      '<div>' +
-      '<div class="badge real">Cuối kỳ CO2011 · 25 câu · 80 phút</div>' +
-      '<div class="countdown-num" style="margin-top:8px">' + RENDER.esc(cdLabel) + '</div>' +
-      '<div class="muted">Ngày thi: <b>' + RENDER.esc(cd.target.toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short' })) + '</b></div>' +
-      '</div>' +
-      '<div class="essence-card is-detect">' +
-      '<div class="essence-head">' +
-      '<span class="essence-ico" aria-hidden="true">🎯</span>' +
-      '<div class="prose-limit"><b>Hôm nay:</b> ' + RENDER.rich(dailyPlanText(cd.days, mistakes.length)) + '</div>' +
-      '</div>' +
-      '</div>' +
-      '<div class="btn-row">' +
-      '<button type="button" class="pill-btn" id="btn-edit-exam">Đổi ngày thi</button>' +
-      '<a class="pill-btn" href="#a4">Tờ A4 tóm tắt</a>' +
-      '<a class="pill-btn" href="#video">Kho Video</a>' +
-      '</div>' +
-      '</div>' +
-      '<div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
-      '<div>' +
-      '<h2 class="section-title" style="margin-bottom:6px">Tiến độ ' + idx.length + ' dạng (' + availCount + ' sẵn sàng)</h2>' +
-      '<div class="btn-row">' +
-      '<span class="badge ok">Vững: ' + counts.vung + '</span>' +
-      '<span class="badge warn">Lung lay: ' + counts.lunglay + '</span>' +
-      '<span class="badge">Chưa làm: ' + counts.chua + '</span>' +
-      '</div>' +
-      '<div class="progress-bar-multi" role="img" aria-label="Vững ' + counts.vung + ', Lung lay ' + counts.lunglay + ', Chưa làm ' + counts.chua + '">' +
-      '<span class="progress-seg ok" style="width:' + pctVung + '%"></span>' +
-      '<span class="progress-seg warn" style="width:' + pctLung + '%"></span>' +
-      '<span class="progress-seg idle" style="width:' + pctChua + '%"></span>' +
-      '</div>' +
-      '<details class="why-fold" data-fold-key="home:vungrule">' +
-      '<summary>Quy tắc lên "Vững" \u25BE</summary>' +
-      '<div class="fold-body">Đúng 2 lần ở 2 ngày khác nhau và đúng nhịp ≤ 3:12/câu. Ô viền xanh: vững · viền vàng: lung lay.</div>' +
-      '</details>' +
-      '</div>' +
-      '<div class="cta-grid">' +
-      '<a class="cta-big pri" href="#thithu">Thi thử 25 câu · 80 phút<small>60% Hệ ĐL · 40% Automata</small></a>' +
-      '<a class="cta-big" href="#luyen">Luyện tốc độ<small>Nhận dạng nhanh + bấm đáp án</small></a>' +
-      '<a class="cta-big" href="#nho" id="home-nho-cta">🧠 Thẻ nhớ: <span id="home-nho-count">…</span><small>Lật thẻ công thức phải nhớ</small></a>' +
-      '<a class="cta-big" href="#solo">Ôn lỗi (' + mistakes.length + ' câu)<small>Chỉ làm lại câu hay sai</small></a>' +
-      '</div>' +
-      '</div>' +
-      '</div>';
-
-    orderedPhans.forEach(function (phan) {
-      var list = groups[phan];
-      html += '<div class="group-head"><span>' + RENDER.esc(phan) + ' (' + list.length + ' dạng)</span><span class="muted">Ưu tiên hay ra lên đầu</span></div>';
-      html += '<div class="map-grid">';
-      list.forEach(function (item) {
-        var avail = !ctx.availableIds || ctx.availableIds[item.id];
-        var status = avail ? STORE.topicStatus(item.id) : 'missing';
-        var cls = 'topic-tile';
-        if (status === 'vung') cls += ' status-vung';
-        else if (status === 'lunglay') cls += ' status-lunglay';
-        else if (!avail) cls += ' is-missing';
-
-        var tagHtml = '';
-        if (!avail) {
-          tagHtml = '<span class="badge">Đang làm</span>';
-        } else if (item.co_de_that) {
-          tagHtml = '<span class="badge real">Đề thật' + (item.so_lan_n ? ' · ' + item.so_lan_n + ' câu' : '') + '</span>';
-        } else if (status === 'vung') {
-          tagHtml = '<span class="badge ok">Vững</span>';
-        } else if (status === 'lunglay') {
-          tagHtml = '<span class="badge warn">Lung lay</span>';
-        }
-
-        var stStars = avail ? STORE.getTopicStars(item.id) : 0;
-        var starsHtml = stStars > 0
-          ? '<div class="tile-stars" aria-label="Đạt ' + stStars + ' trên 3 sao">' + '★'.repeat(stStars) + '☆'.repeat(3 - stStars) + '</div>'
-          : '';
-
-        html +=
-          '<a class="' + cls + '" href="#' + RENDER.esc(item.id) + '">' +
-          '<div class="tile-top"><span class="tile-num">#' + String(item.so).padStart(2, '0') + '</span>' + tagHtml + '</div>' +
-          '<div class="tile-name">' + RENDER.esc(item.ten) + '</div>' +
-          starsHtml +
-          '</a>';
-      });
-      html += '</div>';
-    });
-
-    container.innerHTML = html;
-    RENDER.wireFolds(container);
-
-    RENDER.loadAllTopics().then(function (allData) {
-      if (ctx.isCancelled && ctx.isCancelled()) return;
-      var cntEl = container.querySelector('#home-nho-count');
-      if (!cntEl) return;
-      var cardIds = [];
-      (allData.topics || []).forEach(function (t) {
-        var list = t && t.de_hieu && Array.isArray(t.de_hieu.phai_nho) ? t.de_hieu.phai_nho : [];
-        list.forEach(function (item, idx) {
-          if (item && item.ct) cardIds.push(RENDER.formulaCardId(t.id, idx));
-        });
-      });
-      var mastered = STORE.countNhoMastered(cardIds);
-      cntEl.textContent = mastered + '/' + cardIds.length + ' đã thuộc';
-    });
-
-    var btnExam = container.querySelector('#btn-edit-exam');
-    if (btnExam) {
-      btnExam.onclick = function () {
-        var cur = STORE.getState().examDate || '2026-12-28T08:00';
-        RENDER.showModal({
-          title: 'Đặt lại ngày giờ thi',
-          bodyHTML:
-            '<label for="inp-exam-date" style="display:block;font-weight:700;margin-bottom:8px">Ngày giờ thi cuối kỳ CO2011</label>' +
-            '<input id="inp-exam-date" type="datetime-local" value="' + RENDER.esc(cur.slice(0, 16)) + '" style="width:100%">',
-          actions: [
-            { label: 'Hủy', cls: '' },
-            {
-              label: 'Lưu ngày thi',
-              cls: 'pri',
-              onClick: function (close, root) {
-                var val = root.querySelector('#inp-exam-date').value;
-                if (val) {
-                  STORE.setExamDate(val);
-                  close();
-                  render(container, ctx);
-                }
-              }
-            }
-          ]
-        });
-      };
-    }
-
-    return function () {};
+    return r;
   }
+  // chọn câu trộn: mỗi dạng 1 câu, ưu tiên câu sai / chưa gặp / lâu chưa đụng
+  function tron(n, tids) {
+    var L = {}, A = STORE.getState().attempts;
+    A.forEach(function (a) { L[a.qid] = a; });
+    var pool = R.shuffle(tids.slice());
+    function diem(q) { var a = L[q.qid]; return !a ? 1 : !a.correct ? 0 : 2 + a.ts / 1e13; }
+    var hang = pool.map(function (t) { return R.shuffle(R.topic(t).qs).sort(function (x, y) { return diem(x) - diem(y); }); });
+    hang.sort(function (x, y) { return diem(x[0]) - diem(y[0]); });
+    var out = [], v = 0;
+    while (out.length < n && hang.some(function (h) { return h[v]; })) { hang.forEach(function (h) { if (h[v] && out.length < n) out.push(h[v].qid); }); v++; }
+    return R.shuffle(out);
+  }
+  window.PLAN = { THU_TU: THU_TU, NAC: NAC, xong: xong, tiep: tiep, conNgay: conNgay, homNay: homNay, daHoc: daHoc, theHan: theHan, tron: tron };
 
-  window.VIEWS.home = { render: render };
+  function pip(tid) { var n = STORE.nac(tid); return '<span class="pip">' + NAC.map(function (z) { return '<i class="' + (n[z[0]] || n.v ? 'is-on' : '') + '"></i>'; }).join('') + '</span>'; }
+
+  function render(box) {
+    var P = homNay(), S = STORE.getState(), ng = conNgay(), hoc = daHoc(), sai = STORE.activeMistakes(), the = theHan();
+    var gio = Math.max(0, (new Date(S.examDate) - Date.now()) / 36e5);
+    var truoc = hoc.filter(function (t) { return STORE.nac(t).v !== P.d; }).length >= 3;
+    var viec = [];
+    if (truoc) viec.push({ x: P.tron > 0, ten: 'Khởi động: 8 câu trộn dạng cũ', phu: 'Nhớ lại dạng hôm trước', h: '#luyen/go' });
+    P.ds.forEach(function (t) { var o = R.topic(t), k = tiep(t), n = STORE.nac(t); viec.push({ x: xong(t), t: t, ten: o.ten, phu: k ? (Object.keys(n).length ? 'Tiếp: ' + k[2] : (o.n ? 'Đã ra thi ' + o.n + ' lần' : 'Mới')) : 'Xong', h: '#' + t + (k ? '/' + k[1] : '') }); });
+    if (ng <= 1) { viec.push({ x: (S.mocks || []).some(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString(); }), ten: 'Thi thử 25 câu', phu: '80 phút như thật', h: '#thithu' }); viec.push({ x: Object.keys(S.chep).length > 25, ten: 'Chép tờ A4 mang vào phòng thi', phu: 'Chỉ công thức phải thuộc', h: '#a4' }); }
+    if (the.length) viec.push({ x: false, ten: 'Lật ' + the.length + ' thẻ công thức', phu: 'Khoảng 10 giây một thẻ', h: '#nho' });
+    if (sai.length) viec.push({ x: false, ten: 'Làm lại ' + sai.length + ' câu từng sai', phu: 'Đúng 2 buổi khác nhau thì tự biến mất', h: '#solo' });
+    var ke = viec.filter(function (v) { return !v.x; })[0], het = P.ds.length && P.ds.every(xong), cl = conLai();
+    var dau = !hoc.length && !Object.keys(S.nac).length;
+
+    box.innerHTML = '<div class="nha">' +
+      '<section class="card nha-dau"><div class="nha-so"><b>' + (ng > 0 ? ng : Math.round(gio)) + '</b><span>' + (ng > 0 ? 'ngày' : 'giờ') + ' nữa thi</span></div>' +
+      '<div class="nha-tien"><div class="nha-thanh"><i style="width:' + (hoc.length / 39 * 100).toFixed(1) + '%"></i></div><p><b>' + hoc.length + '/39</b> dạng xong ải · ' + S.xp + ' XP</p></div>' +
+      (ke ? '<a class="btn btn-pri btn-lon" href="' + ke.h + '"><span>' + (dau ? 'Bắt đầu' : 'Học tiếp') + ' ▶</span><small>' + R.esc(ke.ten) + '</small></a>' : '<a class="btn btn-pri btn-lon" href="#luyen"><span>Trộn đề ▶</span><small>Hôm nay xong hết rồi</small></a>') + '</section>' +
+      '<section class="card nha-viec"><h2 class="muc">Hôm nay <span class="nho">' + (P.ds.length ? P.ds.length + ' dạng, hay ra thi học trước' : 'ngày tổng dượt') + '</span></h2><ol>' + viec.map(function (v) {
+        return '<li><a href="' + v.h + '" class="viec' + (v.x ? ' is-xong' : '') + (v === ke ? ' is-ke' : '') + '"><i class="viec-o">' + (v.x ? '✓' : v.t ? R.so(R.topic(v.t)) : '') + '</i><span><b>' + R.esc(v.ten) + '</b><small>' + v.phu + '</small></span>' + (v.t ? pip(v.t) : '') + '</a></li>';
+      }).join('') + '</ol>' + (het && cl.length ? '<button type="button" class="btn btn-sec" id="them">Còn sức: lấy thêm 2 dạng</button>' : '') + '</section>' +
+      '<section class="nha-map">' + ['rr', 'au', 'lt'].map(function (m) {
+        var T = R.topics.filter(function (t) { return R.mauPhan(t.phan) === m; });
+        var ten = { rr: 'Hệ động lực rời rạc', au: 'Automata', lt: 'Hệ động lực liên tục' }[m];
+        return '<div class="map-khoi is-' + m + '"><h2 class="muc">' + ten + ' <span class="nho">' + T.filter(function (t) { return xong(t.id); }).length + '/' + T.length + '</span></h2><div class="map">' + T.map(function (t) {
+          return '<a href="#' + t.id + '" class="o' + (STORE.topicStatus(t.id) === 'vung' ? ' is-vung' : xong(t.id) ? ' is-xong' : '') + '"><b>' + R.so(t) + '</b><span>' + R.esc(t.ten) + '</span>' + (t.n ? '<em>thi ' + t.n + ' lần</em>' : '') + pip(t.id) + '</a>';
+        }).join('') + '</div></div>';
+      }).join('') + '</section>' +
+      '<details class="card gap"><summary>Ngày thi, sao lưu tiến độ</summary><div class="gap-trong"><label>Giờ thi <input type="datetime-local" id="ngay" value="' + S.examDate + '"></label><p class="nho">Điện thoại và iPad lưu riêng. Muốn chuyển qua lại: chép mã ở máy này, dán vào máy kia.</p><div class="hang"><button type="button" class="btn btn-sec" id="xuat">Chép mã</button><button type="button" class="btn btn-sec" id="nhapma">Dán mã</button></div><textarea id="ma" rows="3" aria-label="Mã sao lưu" placeholder="Mã sao lưu"></textarea><p class="nho" id="ma-kq"></p></div></details></div>';
+
+    var them = box.querySelector('#them');
+    if (them) them.onclick = function () { P.ds = P.ds.concat(cl.slice(0, 2)); STORE.save(); render(box); };
+    box.querySelector('#ngay').onchange = function () { if (this.value) { STORE.setExamDate(this.value); S.plan = null; render(box); } };
+    var ma = box.querySelector('#ma'), kq = box.querySelector('#ma-kq');
+    box.querySelector('#xuat').onclick = function () {
+      ma.value = STORE.exportCode(); ma.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(ma.value).then(function () { kq.textContent = 'Đã chép.'; }, function () { kq.textContent = 'Bôi đen khung trên rồi chép tay.'; });
+    };
+    box.querySelector('#nhapma').onclick = function () {
+      if (!ma.value.trim()) { kq.textContent = 'Dán mã vào khung trước đã.'; return; }
+      try { STORE.importCode(ma.value); render(box); document.getElementById('ma-kq').textContent = 'Đã nạp tiến độ.'; } catch (e) { kq.textContent = 'Mã này không đọc được.'; }
+    };
+  }
+  VIEWS.home = { render: render };
 })();

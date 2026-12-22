@@ -421,9 +421,9 @@
       '<span class="ink-sep" aria-hidden="true"></span>' +
       '<button type="button" class="ink-btn is-active" data-ink-tool="pen" title="Bút mực">✒️</button>' +
       '<button type="button" class="ink-btn" data-ink-tool="hl" title="Dạ quang">🖍️</button>' +
-      '<button type="button" class="ink-btn" data-ink-tool="erase-stroke" title="Tẩy theo nét">⌫ Nét</button>' +
-      '<button type="button" class="ink-btn" data-ink-tool="erase-area" title="Tẩy theo vùng">◌ Vùng</button>' +
-      '<button type="button" class="ink-btn" data-ink-tool="lasso" title="Chọn &amp; di chuyển">⬭ Chọn</button>' +
+      '<button type="button" class="ink-btn" data-ink-tool="erase-stroke" title="Tẩy theo nét">⌫ <span class="ink-l">Nét</span></button>' +
+      '<button type="button" class="ink-btn" data-ink-tool="erase-area" title="Tẩy theo vùng">◌ <span class="ink-l">Vùng</span></button>' +
+      '<button type="button" class="ink-btn" data-ink-tool="lasso" title="Chọn &amp; di chuyển">⬭ <span class="ink-l">Chọn</span></button>' +
       '<span class="ink-sep" aria-hidden="true"></span>' +
       [0, 1, 2].map(function (si) {
         var dot = 5 + si * 4;
@@ -511,7 +511,7 @@
 
     function updatePaperBtn() {
       var p = PAPERS.find(function (x) { return x.id === state.paper; }) || PAPERS[0];
-      paperBtn.textContent = p.ico + ' ' + p.label;
+      paperBtn.innerHTML = p.ico + " <span class=\"ink-l\">" + p.label + "</span>";
     }
 
     function updateZoomPill() {
@@ -1340,7 +1340,7 @@
     var onMqChange = function () { redrawBg(); redrawLive(); };
     if (darkMq && darkMq.addEventListener) darkMq.addEventListener('change', onMqChange);
 
-    var ro = new ResizeObserver(function () { resize(); });
+    var ro = new ResizeObserver(function () { requestAnimationFrame(resize); });
     ro.observe(stage);
 
     function loadState(st) {

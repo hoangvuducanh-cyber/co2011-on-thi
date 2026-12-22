@@ -385,6 +385,9 @@
   border-bottom: 1.5px solid var(--sline, #e2d8ee);
 }
 
+.ink-bar [data-ink-clear] { display: none; } /* đã có nút thùng rác ở thanh trên, có hỏi lại */
+@media (max-width: 480px) { .ink-l { display: none; } }
+@media (max-width: 900px) { .ink-bar { gap: 3px; } .ink-bar .ink-btn { padding: 0 8px; } }
 .ink-bar::-webkit-scrollbar {
   display: none;
 }
@@ -580,12 +583,13 @@
 .scratch-pin-body { max-height: none; flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; font-size: 15px; line-height: 1.5; padding: 8px 12px 10px; }
 .scratch-pin-body p { margin: 0 0 6px; }
 .pin-choices { display: grid; gap: 4px; margin-top: 6px; }
-.pin-choice { display: flex; gap: 8px; align-items: baseline; background: var(--ssoft, #f5f7fc); border-radius: 10px; padding: 4px 10px; }
+.pin-choice { display: flex; gap: 8px; align-items: center; background: var(--ssoft, #f5f7fc); border-radius: 10px; padding: 4px 10px; }
 .pin-choice b { color: var(--acc); min-width: 1.2em; }
 .scratch-pin-card.is-min .scratch-pin-body { display: none; }
 
 button.pin-choice { width: 100%; border: 2px solid transparent; text-align: left; min-height: 44px; font: inherit; color: inherit; cursor: pointer; }
-button.pin-choice.is-sel { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, var(--spanel, #fff)); }
+button.pin-choice.is-sel { border-color: var(--hl-ink); background: var(--hl); color: var(--hl-ink); }
+button.pin-choice.is-sel b { color: inherit; }
 button.pin-choice:disabled { opacity: .6; cursor: default; }
 .pin-commit { margin-top: 8px; }
 .pin-commit-btn { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--acc); color: var(--onacc, #fff); font-weight: 800; font-size: 16px; cursor: pointer; }
