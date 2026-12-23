@@ -8,8 +8,37 @@
       var diem = function (q) { return (A[q.qid] || 0) * 2 + (q.that || q.nhan ? 0 : 1); };
       le = le.map(function (q, i) { return [diem(q), i, q]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, TOI_DA).map(function (x) { return x[2]; });
     }
-    le = le.map(id);
-    return le.length >= 3 ? le : le.concat(t.qs.filter(function (q) { return /:(de|bt0)$/.test(q.qid); }).map(id));
+    // câu lần trước đã đúng thì đổi sang số mới, dạng ít câu thì thêm số mới cho đủ 4: làm được chứ không phải nhớ đáp án
+    var D = {}; STORE.getState().attempts.forEach(function (a) { D[a.qid] = a.correct; });
+    le = le.map(id).filter(function (q) { return !D[q]; });
+    var dich = Math.min(TOI_DA, Math.max(4, t.qs.length - 2));
+    return le.concat(SINH.loat(t.id, Math.max(0, dich - le.length)));
+  }
+  function nutTiep(duoi) { // dạng kế trong việc hôm nay
+    var ke = PLAN.homNay().ds.filter(function (x) { return !PLAN.xong(x); })[0];
+    return ke ? '<a class="btn btn-pri btn-to" href="#' + ke + '/' + (duoi || PLAN.tiep(ke)[1]) + '">Dạng tiếp: ' + R.esc(R.topic(ke).ten) + ' ▶</a>' : '<a class="btn btn-pri btn-to" href="#home">Xong phần hôm nay ▶</a>';
+  }
+  var VE = function (t) { return '<a class="btn btn-ghost" href="#' + t.id + '">Về sảnh</a>'; };
+  function moi(box, t) { // luyện số mới, làm bao nhiêu lượt cũng được
+    var huy;
+    (function chay() {
+      huy = PLAY.lam(box, {
+        khoa: t.id + '-moi', ve: '#' + t.id, ds: SINH.loat(t.id, 5), lai: true,
+        xong: function (k, nut) { nut.innerHTML = '<button type="button" class="btn btn-pri btn-to" data-them>Thêm 5 câu nữa ▶</button>' + (k.dung < k.tong ? '<a class="btn btn-sec" href="#' + t.id + '/mau">Coi lại làm mẫu</a>' : '') + VE(t); nut.querySelector('[data-them]').onclick = chay; }
+      });
+    })();
+    return function () { huy(); };
+  }
+  function tat(box, t) { // đi tắt: 2 câu số mới, đúng cả hai, kịp giờ, không đoán thì khỏi học lại
+    return PLAY.lam(box, {
+      khoa: t.id + '-tat', ve: '#' + t.id, ds: SINH.loat(t.id, 2),
+      xong: function (k, nut) {
+        var qua = k.kq.every(function (x) { return x.ok && x.kip && x.conf === 'chac'; });
+        if (qua) { STORE.xongNac(t.id, 'v'); STORE.setTopicStars(t.id, 2); }
+        nut.innerHTML = qua ? '<p class="kq-loi">Dạng này biết rồi, qua luôn.</p>' + nutTiep('tat') + VE(t) :
+          '<p class="kq-loi">' + (k.dung === k.tong ? 'Đúng nhưng còn đoán hoặc chậm. Học qua một lượt cho chắc.' : 'Chưa chắc. Học qua một lượt là được.') + '</p><a class="btn btn-pri btn-to" href="#' + t.id + '/mau">Học dạng này ▶</a>' + VE(t);
+      }
+    });
   }
   function ai(box, t) {
     return PLAY.lam(box, {
@@ -17,9 +46,8 @@
       xong: function (k, nut) {
         STORE.xongNac(t.id, 'v');
         STORE.setTopicStars(t.id, k.dung === k.tong && k.tb <= PLAY.NHIP ? 3 : k.dung / k.tong >= 0.6 ? 2 : 1);
-        var P = PLAN.homNay(), ke = P.ds.filter(function (x) { return !PLAN.xong(x); })[0];
-        nut.innerHTML = (ke ? '<a class="btn btn-pri btn-to" href="#' + ke + '/' + PLAN.tiep(ke)[1] + '">Dạng tiếp: ' + R.esc(R.topic(ke).ten) + ' ▶</a>' : '<a class="btn btn-pri btn-to" href="#home">Xong phần hôm nay ▶</a>') +
-          (k.dung < k.tong ? '<a class="btn btn-sec" href="#' + t.id + '/mau">Coi lại làm mẫu</a>' : '') + '<a class="btn btn-ghost" href="#' + t.id + '">Về sảnh</a>';
+        nut.innerHTML = nutTiep() + '<a class="btn btn-sec" href="#' + t.id + '/moi">Thêm 5 câu số mới</a>' +
+          (k.dung < k.tong ? '<a class="btn btn-sec" href="#' + t.id + '/mau">Coi lại làm mẫu</a>' : '') + VE(t);
       }
     });
   }
@@ -31,6 +59,8 @@
     if (sub === 'mau') return PLAY.mau(box, t.id);
     if (sub === 'dien') return PLAY.dien(box, t.id);
     if (sub === 'ai') return ai(box, t);
+    if (sub === 'moi') return moi(box, t);
+    if (sub === 'tat') return tat(box, t);
     var c = /^cau\/(\w+)$/.exec(sub || '');
     if (c && R.cau(t.id + ':' + c[1])) return PLAY.lam(box, { khoa: t.id + '-' + c[1], ve: '#' + t.id, ds: [t.id + ':' + c[1]], xong: function (k, nut) { nut.innerHTML = '<a class="btn btn-pri btn-to" href="#' + t.id + '">Về sảnh ▶</a>'; } });
 
@@ -42,11 +72,11 @@
     var so = ds(t).length, thuoc = t.phai_nho.filter(function (p) { return p.muc === 'thuoc'; }), hieu = t.phai_nho.filter(function (p) { return p.muc !== 'thuoc'; });
     box.innerHTML = '<div class="sanh is-' + R.mauPhan(t.phan) + '">' +
       '<header class="sanh-dau"><p class="sanh-phan">Dạng ' + R.so(t) + ' · ' + R.esc(t.phan) + (t.n ? ' <span class="tag is-that">đã ra thi ' + t.n + ' lần</span>' : '') + '</p><h1>' + R.esc(t.ten) + '</h1><p class="sanh-hd">' + R.rich(t.hinh_dung) + '</p></header>' +
-      '<div class="sanh-2"><div class="sanh-trai"><nav class="card duong" aria-label="Các bước học">' + PLAN.NAC.map(function (z, i) {
+      '<div class="sanh-2"><div class="sanh-trai"><nav class="card duong" aria-label="Các bước học">' + (n.v ? '' : '<a href="#' + t.id + '/tat" class="nac is-tat"><i>⚡</i><span><b>Biết rồi? Đi tắt</b><small>Đúng 2 câu số mới là qua luôn</small></span><em>Thử ▶</em></a>') + PLAN.NAC.map(function (z, i) {
         var x = n[z[0]] || n.v, k = ke === z;
         return '<a href="#' + t.id + '/' + z[1] + '" class="nac' + (x ? ' is-xong' : '') + (k ? ' is-ke' : '') + '"><i>' + (x ? '✓' : i + 1) + '</i><span><b>' + z[2] + '</b><small>' + (z[0] === 'v' ? so + ' câu, mỗi câu 3:12' : z[3]) + '</small></span><em>' + (k ? (dodang && z[0] === 'v' ? 'Làm tiếp ▶' : 'Vào ▶') : '') + '</em></a>';
-      }).join('') + '</nav>' +
-      '<section class="card"><h2 class="muc">Từng câu <span class="nho">chạm để làm riêng</span></h2><div class="cau-ds">' + t.qs.map(function (q, i) { var k = q.qid.split(':')[1]; return '<a href="#' + t.id + '/cau/' + k + '" class="cau-o' + (A[q.qid] === true ? ' is-ok' : A[q.qid] === false ? ' is-bad' : '') + '" aria-label="Câu ' + (i + 1) + (q.that ? ', đề thật ' + q.that : '') + '">' + (i + 1) + (q.that ? '<small>' + q.that + '</small>' : '') + '</a>'; }).join('') + '</div></section></div>' +
+      }).join('') + (n.v ? '<a href="#' + t.id + '/moi" class="nac is-ke"><i>∞</i><span><b>Luyện số mới</b><small>5 câu, số khác mỗi lần</small></span><em>Vào ▶</em></a>' : '') + '</nav>' +
+      '<section class="card"><h2 class="muc">Từng câu <span class="nho">chạm để làm riêng</span></h2><div class="cau-ds">' + t.qs.map(function (q, i) { var k = q.qid.split(':')[1]; return '<a href="#' + t.id + '/cau/' + k + '" class="cau-o' + (A[q.qid] === true ? ' is-ok' : A[q.qid] === false ? ' is-bad' : '') + '" aria-label="Câu ' + (i + 1) + (q.that ? ', đề thật ' + q.that : '') + '">' + (i + 1) + (q.that ? '<small>' + q.that + '</small>' : '') + '</a>'; }).join('') + '</div>' + (n.v ? '' : '<div class="nut-hang"><a class="btn btn-sec" href="#' + t.id + '/moi">Luyện 5 câu số mới</a></div>') + '</section></div>' +
       '<div class="sanh-phai"><section class="card"><h2 class="muc">' + (thuoc.length ? 'Phải thuộc' : 'Chỉ cần hiểu') + '</h2><div class="ct-ds">' + (thuoc.length ? thuoc : hieu).map(function (p) { return R.theCT(p, { tran: 1 }); }).join('') + '</div></section>' +
       '<section class="card"><h2 class="muc">Thấy gì trong đề thì biết là dạng này</h2><ul class="dau">' + t.nhan_dang.slice(0, 3).map(function (d) { return '<li>' + R.rich(d) + '</li>'; }).join('') + '</ul></section>' +
       '<section class="card"><h2 class="muc">Cần gốc gì <span class="nho">quên thì bấm, 1 phút là nhớ</span></h2><div class="hang">' + R.chipGoc(t.id) + '</div></section>' +

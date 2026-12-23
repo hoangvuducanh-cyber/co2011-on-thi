@@ -16,7 +16,7 @@
       });
       function ve() {
         var h = PLAN.daHoc().length;
-        box.innerHTML = '<div class="trang"><h1>Trộn đề</h1><p class="loi">Đi thi không ai ghi sẵn tên dạng. Trộn lên để tập nhận mặt đề.</p><section class="card"><h2 class="muc">Lấy câu từ đâu</h2><div class="hang">' +
+        box.innerHTML = '<div class="trang"><h1>Trộn đề</h1><p class="loi">Đi thi không ai ghi sẵn tên dạng. Trộn lên để tập nhận mặt đề. Câu nào đúng rồi thì lần sau đổi số mới.</p><section class="card"><h2 class="muc">Lấy câu từ đâu</h2><div class="hang">' +
           [['hoc', h >= 3 ? 'Dạng đã học (' + h + ')' : '8 dạng hay ra nhất'], ['rr', 'Rời rạc'], ['au', 'Automata'], ['lt', 'Liên tục'], ['het', 'Cả ' + PLAN.THU_TU.length + ' dạng']].map(function (z) { return '<button type="button" class="chip-btn' + (chonP === z[0] ? ' is-on' : '') + '" data-p="' + z[0] + '">' + z[1] + '</button>'; }).join('') +
           '</div><h2 class="muc">Mấy câu</h2><div class="hang">' + [5, 8, 15, 25].map(function (n) { return '<button type="button" class="chip-btn' + (chonN === n ? ' is-on' : '') + '" data-n="' + n + '">' + n + ' câu</button>'; }).join('') + '</div>' +
           (PLAY.dangDo('luyen') ? '<div class="nut-hang"><a class="btn btn-pri btn-to" href="#luyen/go">Làm tiếp lượt dở ▶</a><button type="button" class="btn btn-sec" id="moi">Trộn lượt mới</button></div>' : '<div class="nut-hang"><a class="btn btn-pri btn-to" href="#luyen/go">Trộn ▶</a></div>') + '</section></div>';

@@ -207,6 +207,14 @@
     byId[t.id] = t;
     t.qs.forEach(function (q) { q.tid = t.id; q.phan = t.phan; bank.push(q); byQ[q.qid] = q; });
   });
+  // câu có sẵn, hoặc câu máy ra (t08:g0_123): cùng mã thì luôn ra đúng câu đó
+  function cau(qid) {
+    if (byQ[qid]) return byQ[qid];
+    var q = null;
+    try { q = window.SINH && SINH.lay(qid); } catch (e) { console.error(e); }
+    if (q) q.phan = byId[q.tid].phan;
+    return q || undefined;
+  }
   // giữ khóa nháp của bản trước (t08:dk:0) để chữ viết cũ không mất
   function khoaNhap(qid) { return qid.replace(/:(dk|bt|dp)(\d+)$/, ':$1:$2'); }
   function so(t) { return String(t.so).padStart(2, '0'); }
@@ -310,7 +318,7 @@
   }
 
   function hinh(el, qid, k) {
-    var s = window.HINH && HINH[qid];
+    var s = (window.HINH && HINH[qid]) || (cau(qid) || {}).hinh;
     if (!s) { el.hidden = true; return { step: function () {}, destroy: function () {} }; }
     el.hidden = false;
     var v = VIZ.mount(el, s);
@@ -320,7 +328,7 @@
 
   window.RENDER = {
     esc: esc, tex: tex, rich: rich, para: para, toan: toan, vua: vua, casio: casio, letter: letter, shuffle: shuffle, xaoCau: xaoCau,
-    topics: D.topics, de: D.de || [], bank: bank, topic: function (id) { return byId[id]; }, cau: function (q) { return byQ[q]; }, khoaNhap: khoaNhap, so: so, mauPhan: mauPhan,
+    topics: D.topics, de: D.de || [], bank: bank, topic: function (id) { return byId[id]; }, cau: cau, khoaNhap: khoaNhap, so: so, mauPhan: mauPhan,
     theCT: theCT, modal: modal, goc: goc, chipGoc: chipGoc, video: video, videoEl: videoEl, gio: gio, hinh: hinh
   };
   var rz = 0;

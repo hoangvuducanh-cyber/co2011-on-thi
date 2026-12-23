@@ -11,7 +11,7 @@
 
   function duong(h) {
     h = String(h || '').replace(/^#/, '').trim();
-    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
+    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
     return m ? { v: m[1], sub: m[2] || '', r: m[1] + (m[2] ? '/' + m[2] : '') } : { v: 'home', sub: '', r: 'home' };
   }
 
@@ -25,7 +25,7 @@
     document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === (/^t\d/.test(d.v) ? 'home' : d.v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var w = /^t\d/.test(d.v) ? VIEWS.topic : VIEWS[d.v];
     don = w.render(app, { tid: d.v, sub: d.sub }) || null;
-    if (!/^(ai|cau|mau|dien)/.test(d.sub)) window.scrollTo(0, 0);
+    if (!/^(ai|cau|mau|dien|moi|tat)/.test(d.sub)) window.scrollTo(0, 0);
   }
 
   document.getElementById('btn-theme').onclick = function () { STORE.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); mau(); };

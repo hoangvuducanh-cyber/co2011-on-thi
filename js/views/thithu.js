@@ -2,18 +2,25 @@
 (function () {
   var R = RENDER, TONG = 4800;
   function de() {
-    var au = [], dl = [], A = {};
+    var A = {};
     STORE.getState().attempts.forEach(function (a) { A[a.qid] = 1; });
-    // câu đề thật và câu chưa gặp có cơ hội cao hơn; mỗi dạng tối đa 2 câu
-    R.bank.forEach(function (q) { (R.mauPhan(q.phan) === 'au' ? au : dl).push([Math.random() + (q.that ? 0.35 : 0) + Math.min(0.3, R.topic(q.tid).n * 0.04) + (A[q.qid] ? 0 : 0.2), q]); });
-    function lay(L, n) { var c = {}, r = []; L.sort(function (a, b) { return b[0] - a[0]; }); L.forEach(function (x) { var t = x[1].tid; if (r.length < n && (c[t] || 0) < 2) { c[t] = (c[t] || 0) + 1; r.push(x[1].qid); } }); return r; }
-    return R.shuffle(lay(dl, 13).concat(lay(au, 12)));
+    // mỗi dạng tối đa 2 câu, dạng hay ra thi có cơ hội cao hơn; câu đề thật chưa gặp hoặc câu số mới, không lặp câu đã làm
+    function lay(au, n) {
+      var L = [];
+      R.topics.forEach(function (t) {
+        if ((R.mauPhan(t.phan) === 'au') !== au) return;
+        var M = SINH.loat(t.id, 2), that = R.shuffle(t.qs.filter(function (q) { return q.that && !A[q.qid]; }));
+        [0, 1].forEach(function (i) { L.push([Math.random() * 0.8 + Math.min(0.4, t.n * 0.05) - i * 0.3, that[i] && Math.random() < 0.5 ? that[i].qid : M[i]]); });
+      });
+      return L.sort(function (a, b) { return b[0] - a[0]; }).slice(0, n).map(function (x) { return x[1]; });
+    }
+    return R.shuffle(lay(false, 13).concat(lay(true, 12)));
   }
   function diem(m) { return (m.dung * 10 / m.tong).toFixed(1).replace('.', ','); }
 
   function sanh(box) {
     var S = STORE.getState(), M = S.mocks || [];
-    box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 13 câu hệ động lực, 12 câu Automata, ưu tiên câu lấy từ đề thật. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
+    box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 13 câu hệ động lực, 12 câu Automata. Mỗi lần bấm là một đề khác, số khác. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
       (S.thi ? '<a class="btn btn-pri btn-to" href="#thithu/bai">Làm tiếp bài dở ▶</a><button type="button" class="btn btn-sec" id="moi">Bỏ, làm đề mới</button>' : '<button type="button" class="btn btn-pri btn-to" id="moi">Bắt đầu 80 phút ▶</button>') + '</div>' +
       '<section class="card"><h2 class="muc">Đề cố định <span class="nho">câu mới hết, chưa có trong các dạng</span></h2><div class="kq-ds">' + R.de.map(function (d, i) {
         var L = M.filter(function (m) { return m.ma === d.ma; }), cao = L.length ? L.reduce(function (a, b) { return a.dung > b.dung ? a : b; }) : null;

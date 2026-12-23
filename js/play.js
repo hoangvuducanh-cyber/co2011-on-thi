@@ -106,7 +106,7 @@
       // S.xem: đã chốt, đang coi giải. iPad tải lại trang (hay bị sau khi coi video) thì về đúng lời giải đó
       var V = S.xem, j = V ? V.i : S.i;
       if (j >= S.ds.length) return ket();
-      var q = R.cau(S.ds[j]), t = R.topic(q.tid), x = S.xi === j && S.x ? S.x : R.xaoCau(q), lam2 = S.kq.slice(0, j).some(function (k) { return k.q === q.qid; });
+      var q = R.cau(S.ds[j]), t = R.topic(q.tid), x = S.xi === j && S.x ? S.x : R.xaoCau(q), lam2 = (S.lai || []).indexOf(j) >= 0;
       var sel = null, xong = false, goiY = false, bd = Date.now(), nghi = 0;
       S.x = x; S.xi = j;
       if (V) bd -= V.sec * 1000; else if (S.bd && S.bdi === j) bd = S.bd; else { S.bd = bd; S.bdi = j; }
@@ -161,7 +161,7 @@
         var xp = ok ? (goiY ? 5 : 10) + (kip ? 5 : 0) + Math.min(5, S.chuoi - 1) : 1;
         S.xp += xp; STORE.addXp(xp);
         S.kq.push({ q: q.qid, ok: ok, sec: sec, kip: kip, conf: conf, l2: lam2 });
-        if (!ok && o.lai && !lam2) S.ds.push(q.qid);
+        if (!ok && o.lai && !lam2) { (S.lai = S.lai || []).push(S.ds.length); S.ds.push(q.moi ? SINH.anhEm(q.qid) : q.qid); } // câu máy ra thì quay lại với số khác, khỏi nhớ đáp án
         S.i++; delete S.bd; S.xem = { i: j, c: c, ok: ok, conf: conf, sec: sec, kip: kip, xp: xp, ts: a.ts }; cat(o.khoa, S);
         hien(S.xem, true);
       }
@@ -177,7 +177,7 @@
         if (window.SCRATCH && moi) SCRATCH.onAnswered();
         var kqv = document.createElement('div');
         kqv.className = 'kq ' + (ok ? 'is-ok' : 'is-bad');
-        kqv.innerHTML = '<b>' + (ok ? KHEN[S.i % KHEN.length] + (S.chuoi > 2 ? ', ' + S.chuoi + ' câu liền' : '') : c ? DOI[S.i % DOI.length] : 'Coi giải rồi làm lại') + '</b><span>' + R.gio(v.sec) + (v.kip ? '' : ', quá giờ') + ' · +' + v.xp + ' XP</span>' + (!ok && c && x.sai[c] ? '<p><b>' + c + ':</b> ' + R.rich(x.sai[c]) + '</p>' : '') + (!ok && o.lai && !lam2 ? '<small>Câu này quay lại ở cuối lượt.</small>' : '');
+        kqv.innerHTML = '<b>' + (ok ? KHEN[S.i % KHEN.length] + (S.chuoi > 2 ? ', ' + S.chuoi + ' câu liền' : '') : c ? DOI[S.i % DOI.length] : 'Coi giải rồi làm lại') + '</b><span>' + R.gio(v.sec) + (v.kip ? '' : ', quá giờ') + ' · +' + v.xp + ' XP</span>' + (!ok && c && x.sai[c] ? '<p><b>' + c + ':</b> ' + R.rich(x.sai[c]) + '</p>' : '') + (!ok && o.lai && !lam2 ? '<small>' + (q.moi ? 'Cuối lượt gặp lại kiểu này, số khác.' : 'Câu này quay lại ở cuối lượt.') + '</small>' : '');
         g.qhinh.insertBefore(kqv, g.lg);
         /* phần sau: lý do sai, video, bẫy */
         g.qsau.innerHTML = (ok ? '' : '<div class="card"><h3 class="muc">Sai vì sao? <span class="nho">bấm 1 cái để sổ lỗi nhớ giùm</span></h3><div class="hang">' + STORE.CAUSES.map(function (z) { return '<button type="button" class="chip-btn" data-ng="' + z + '">' + z + '</button>'; }).join('') + '</div></div>') +
