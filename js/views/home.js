@@ -3,7 +3,7 @@
   var R = RENDER;
   window.VIEWS = window.VIEWS || {};
   // hay ra thi trước, cần gốc trước; dừng giữa chừng thì vẫn đã học phần đáng điểm nhất
-  var THU_TU = 't08 t20 t04 t40 t07 t23 t05 t41 t36 t01 t21 t38 t44 t22 t02 t09 t37 t43 t42 t18 t25 t03 t06 t39 t24 t33 t32 t10 t11 t12 t13 t14 t15 t16 t17 t19 t26 t27 t28 t29 t30 t31 t34 t35'.split(' ');
+  var THU_TU = 't08 t20 t04 t40 t07 t23 t05 t41 t36 t01 t21 t38 t44 t22 t02 t09 t37 t43 t42 t45 t18 t25 t03 t06 t39 t24 t33 t32 t10 t11 t12 t13 t14 t15 t16 t17 t19 t26 t27 t28 t29 t30 t31 t34 t35'.split(' ');
   var NAC = [['n', 'nghich', 'Nghịch', 'Kéo thử cho thấy quy luật'], ['m', 'mau', 'Làm mẫu', 'Coi giải từng bước, có hình'], ['d', 'dien', 'Điền bước', 'Tự điền chỗ trống, sai sửa liền'], ['v', 'ai', 'Vào ải', 'Tự làm, có đồng hồ']];
 
   function xong(tid) { return !!STORE.nac(tid).v; }

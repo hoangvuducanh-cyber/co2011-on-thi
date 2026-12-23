@@ -29,7 +29,7 @@
     return g;
   }
   function deHTML(q, nhan) {
-    return '<div class="q-nhan">' + (nhan || '') + (q.that ? '<span class="tag is-that">Đề thật ' + q.that + '</span>' : '') + '</div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
+    return '<div class="q-nhan">' + (nhan || '') + (q.that ? '<span class="tag is-that">Đề thật ' + q.that + '</span>' : q.nhan ? '<span class="tag">' + R.esc(q.nhan) + '</span>' : '') + '</div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
   }
   function chonHTML(q, x, tat) {
     var dai = x.op.some(function (p) { return p[1].replace(/\\[a-z]+|[${}\\]/gi, '').length > 34; });
@@ -52,7 +52,7 @@
     g.lg.hidden = false;
     function trang(p) {
       if (p.k === 'doc') return '<div class="lg-dau"><span class="lg-so is-doc">?</span><p class="lg-lam">Đọc đề</p></div><p class="lg-to">' + R.rich(x.doc) + '</p>';
-      if (p.k === 'b') return '<div class="lg-dau"><span class="lg-so">' + p.n + '</span><p class="lg-lam">' + R.rich(p.s.lam) + '</p></div>' + R.toan(p.s.tex) + (p.s.vi ? '<p class="lg-vi">' + R.rich(p.s.vi) + '</p>' : '');
+      if (p.k === 'b') return '<div class="lg-dau"><span class="lg-so">' + p.n + '</span><p class="lg-lam' + (p.s.tex ? '' : ' is-chu') + '">' + R.rich(p.s.lam) + '</p></div>' + (p.s.tex ? R.toan(p.s.tex) : '') + (p.s.vi ? '<p class="lg-vi">' + R.rich(p.s.vi) + '</p>' : '');
       var ct = t.phai_nho.filter(function (c) { return c.muc === 'thuoc'; }).slice(0, 2);
       return '<div class="lg-dau"><span class="lg-so is-chot">✓</span><p class="lg-lam">Đáp án <b class="da">' + x.da + '</b> ' + R.rich(x.op.filter(function (p2) { return p2[0] === x.da; })[0][1]) + '</p></div><p class="lg-to">' + R.rich(x.chot) + '</p>' +
         (ct.length ? '<div class="lg-ct"><span class="ct-nhan">Phải thuộc</span>' + ct.map(function (c) { return R.toan(c.ct); }).join('') + '</div>' : '') + (q.may ? R.casio(q.may) : '');
@@ -115,6 +115,7 @@
       var nhan = (lam2 ? '<span class="tag is-lai">Làm lại câu sai</span>' : '') + (o.an ? '' : '<span class="tag">' + R.esc(t.ten) + '</span>');
       g.qde.innerHTML = deHTML(q, '<b class="q-stt">Câu ' + (j + 1) + '<small>/' + S.ds.length + '</small></b>' + nhan);
       g.qchon.innerHTML = chonHTML(q, x);
+      g.el.classList.toggle('co-may', !!q.bang);
       viz = R.hinh(g.hinh, q.qid, 0);
       R.vua(box); nhap(q); window.scrollTo(0, 0);
 

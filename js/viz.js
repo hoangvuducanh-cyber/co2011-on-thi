@@ -404,7 +404,7 @@
       if (p.tapeAt) mark(row, p.tapeAt);
       H('span', 'vz-tape-l', row, p.tapeL || 'đọc');
       tape = String(p.tape).split('').map(function (ch) { return H('b', '', row, ch); });
-      if (p.out) { var ro = H('div', 'vz-tape is-out', el); H('span', 'vz-tape-l', ro, 'nhả ra'); outEl = H('span', 'vz-out', ro); }
+      if (p.out) { var ro = H('div', 'vz-tape is-out', el); if (p.tapeAt) mark(ro, p.tapeAt); H('span', 'vz-tape-l', ro, 'nhả ra'); outEl = H('span', 'vz-out', ro); }
     }
     function last(map, i) { // giá trị gần nhất đã khai báo, tính tới bước i
       var v; for (var k = 0; k <= i; k++) if (map && map[k] !== undefined) v = map[k]; return v;

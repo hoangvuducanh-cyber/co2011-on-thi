@@ -340,6 +340,19 @@
     nv: [['Dập dịch: số bệnh giảm ngay từ tuần đầu', function (p) { return p.b * 490 < p.g; }], ['Để dịch bùng quá 200 người cùng lúc', function (p) { return N.t44.ds(p).some(function (q) { return q[1] > 200; }); }]]
   };
 
+  /* --- hàm sản xuất --- */
+  N.t45 = {
+    hoi: 'Xưởng có $Q=A\\,K^{0{,}3}L^{0{,}7}$. Kéo phần trăm tăng của từng thứ, coi sản lượng tăng bao nhiêu.', thay: 'Phần trăm của $Q$ bằng tổng (số mũ nhân phần trăm). Quên thứ nào là hụt mất phần của thứ đó.',
+    s: [['a', 'Công nghệ A tăng', 0, 6, 0.5, 1, function (v) { return n1(v) + '%'; }], ['k', 'Vốn K tăng', -10, 10, 1, 4, function (v) { return n1(v) + '%'; }], ['l', 'Lao động L tăng', -10, 10, 1, 2, function (v) { return n1(v) + '%'; }]],
+    q: function (p) { return p.a + 0.3 * p.k + 0.7 * p.l; },
+    spec: function (p) {
+      var c = function (v) { return v < 0 ? 'd' : 'g'; }, h = function (v) { return n1(v) + '%'; };
+      return [{ k: 'bar', max: 16, r: [[0, 'Phần của A', p.a, h(p.a), c(p.a)], [0, 'Phần của K: 0,3 × ' + h(p.k), 0.3 * p.k, h(0.3 * p.k), c(p.k)], [0, 'Phần của L: 0,7 × ' + h(p.l), 0.7 * p.l, h(0.7 * p.l), c(p.l)], [0, 'Q tăng', N.t45.q(p), h(N.t45.q(p)), N.t45.q(p) < 0 ? 'd' : 'x']] }];
+    },
+    say: function (p) { return '$' + T(p.a) + '+0{,}3\\cdot(' + T(p.k) + ')+0{,}7\\cdot(' + T(p.l) + ')=' + T(N.t45.q(p)) + '$, tức $Q$ ' + (N.t45.q(p) < -1e-9 ? 'giảm.' : N.t45.q(p) > 1e-9 ? 'tăng.' : 'đứng yên.'); },
+    nv: [['Cho lao động giảm $5\\%$ mà $Q$ vẫn tăng', function (p) { return p.l === -5 && N.t45.q(p) > 1e-9; }], ['Kéo cho $Q$ tăng đúng $10\\%$', function (p) { return near(N.t45.q(p), 10, 0.001); }]]
+  };
+
   /* ---------- chạy máy ---------- */
   function chayMay(M, w) {
     function hop(S) { var r = S.slice(); for (var i = 0; i < r.length; i++) M.e.forEach(function (e) { if (e[0] === r[i] && e[2] === 'ε' && r.indexOf(e[1]) < 0) r.push(e[1]); }); return r.sort(); }

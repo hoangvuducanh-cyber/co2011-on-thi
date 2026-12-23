@@ -213,6 +213,7 @@
   function mauPhan(p) { return /automata/i.test(p) ? 'au' : /rời rạc/i.test(p) ? 'rr' : 'lt'; }
 
   // đáp án xếp lại ngẫu nhiên, trừ khi phương án trỏ tới phương án khác, hoặc hình có ghi chữ A B C D của đề
+  (D.de || []).forEach(function (d) { d.cau.forEach(function (q) { q.tid = q.qid.split(':')[0]; q.phan = byId[q.tid].phan; byQ[q.qid] = q; }); }); // câu của đề cố định: không vào bank, chưa thi thì chưa lộ
   var GIU = { 't03:de': 1, 't03:bt0': 1, 't09:de': 1, 't20:de': 1, 't22:bt0': 1, 't22:bt1': 1, 't24:de': 1 };
   function xaoCau(q, xao) {
     var L = 'ABCD', ps = q.lua_chon.map(letter), map = {}, sai = {};
@@ -319,7 +320,7 @@
 
   window.RENDER = {
     esc: esc, tex: tex, rich: rich, para: para, toan: toan, vua: vua, casio: casio, letter: letter, shuffle: shuffle, xaoCau: xaoCau,
-    topics: D.topics, bank: bank, topic: function (id) { return byId[id]; }, cau: function (q) { return byQ[q]; }, khoaNhap: khoaNhap, so: so, mauPhan: mauPhan,
+    topics: D.topics, de: D.de || [], bank: bank, topic: function (id) { return byId[id]; }, cau: function (q) { return byQ[q]; }, khoaNhap: khoaNhap, so: so, mauPhan: mauPhan,
     theCT: theCT, modal: modal, goc: goc, chipGoc: chipGoc, video: video, videoEl: videoEl, gio: gio, hinh: hinh
   };
   var rz = 0;

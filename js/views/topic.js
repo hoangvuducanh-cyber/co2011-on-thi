@@ -5,7 +5,7 @@
     var id = function (q) { return q.qid; }, le = t.qs.filter(function (q) { return !/:(de|bt0)$/.test(q.qid); });
     if (le.length > TOI_DA) { // dạng nhiều câu: mỗi lượt vài câu, câu chưa làm và câu đề thật đi trước. Phần còn lại gặp ở lượt sau, ở Trộn đề và Thi thử
       var A = {}; STORE.getState().attempts.forEach(function (a) { A[a.qid] = a.correct ? 2 : 1; });
-      var diem = function (q) { return (A[q.qid] || 0) * 2 + (q.that ? 0 : 1); };
+      var diem = function (q) { return (A[q.qid] || 0) * 2 + (q.that || q.nhan ? 0 : 1); };
       le = le.map(function (q, i) { return [diem(q), i, q]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, TOI_DA).map(function (x) { return x[2]; });
     }
     le = le.map(id);

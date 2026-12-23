@@ -15,12 +15,25 @@
     var S = STORE.getState(), M = S.mocks || [];
     box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 13 câu hệ động lực, 12 câu Automata, ưu tiên câu lấy từ đề thật. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
       (S.thi ? '<a class="btn btn-pri btn-to" href="#thithu/bai">Làm tiếp bài dở ▶</a><button type="button" class="btn btn-sec" id="moi">Bỏ, làm đề mới</button>' : '<button type="button" class="btn btn-pri btn-to" id="moi">Bắt đầu 80 phút ▶</button>') + '</div>' +
+      '<section class="card"><h2 class="muc">Đề cố định <span class="nho">câu mới hết, chưa có trong các dạng</span></h2><div class="kq-ds">' + R.de.map(function (d, i) {
+        var L = M.filter(function (m) { return m.ma === d.ma; }), cao = L.length ? L.reduce(function (a, b) { return a.dung > b.dung ? a : b; }) : null;
+        return '<a href="#thithu" data-de="' + i + '"><i' + (cao ? ' class="is-diem"' : '') + '>' + (cao ? diem(cao) : i + 1) + '</i><span><b>' + R.esc(d.ten) + '</b><small>' + R.esc(d.phu) + '</small></span><em>' + (cao ? 'Làm lại ▶' : 'Làm ▶') + '</em></a>';
+      }).join('') + '</div></section>' +
       '<section class="card"><h2 class="muc">Cách ăn điểm</h2><ol class="dau"><li>Lượt 1: câu nào ra liền thì làm, bí quá 1 phút thì cắm cờ, đi tiếp.</li><li>Lượt 2: quay lại câu cắm cờ, thế ngược đáp án vào đề.</li><li>5 phút cuối: câu nào trống thì khoanh đại.</li></ol></section>' +
-      (M.length ? '<section class="card"><h2 class="muc">Các lần trước</h2><div class="kq-ds">' + M.map(function (m, i) { return '<a href="#thithu/kq/' + i + '"><i class="is-diem">' + (m.score != null && m.dung == null ? String(m.score).replace('.', ',') : diem(m)) + '</i><span><b>' + new Date(m.ts).toLocaleDateString('vi-VN') + '</b><small>' + (m.dung != null ? m.dung : m.correctCount) + '/' + (m.tong || m.total) + ' câu, ' + Math.round((m.giay || m.elapsedSec || 0) / 60) + ' phút</small></span></a>'; }).join('') + '</div></section>' : '') + '</div>';
-    box.querySelector('#moi').onclick = function () {
-      S.thi = { bd: Date.now(), i: 0, c: de().map(function (q) { var x = R.xaoCau(R.cau(q)); return { q: q, op: x.op, da: x.da, p: '', co: 0, s: 0 }; }) };
+      (M.length ? '<section class="card"><h2 class="muc">Các lần trước</h2><div class="kq-ds">' + M.map(function (m, i) { return '<a href="#thithu/kq/' + i + '"><i class="is-diem">' + (m.score != null && m.dung == null ? String(m.score).replace('.', ',') : diem(m)) + '</i><span><b>' + new Date(m.ts).toLocaleDateString('vi-VN') + (m.ten ? ', ' + R.esc(m.ten) : '') + '</b><small>' + (m.dung != null ? m.dung : m.correctCount) + '/' + (m.tong || m.total) + ' câu, ' + Math.round((m.giay || m.elapsedSec || 0) / 60) + ' phút</small></span></a>'; }).join('') + '</div></section>' : '') + '</div>';
+    function vao(L, d) {
+      S.thi = { bd: Date.now(), i: 0, ma: d && d.ma, ten: d && d.ten, c: L.map(function (q) { var x = R.xaoCau(R.cau(q)); return { q: q, op: x.op, da: x.da, p: '', co: 0, s: 0 }; }) };
       STORE.save(); location.hash = '#thithu/bai';
-    };
+    }
+    box.querySelector('#moi').onclick = function () { vao(de()); };
+    box.querySelectorAll('[data-de]').forEach(function (a) {
+      a.onclick = function (e) {
+        e.preventDefault();
+        var d = R.de[+a.getAttribute('data-de')], m = R.modal('<h2 class="mo-ten">' + R.esc(d.ten) + '</h2><p>25 câu, 80 phút.' + (S.thi ? ' Bài đang làm dở sẽ bị bỏ.' : '') + '</p><div class="nut-hang"><button type="button" class="btn btn-sec" data-k>Để sau</button><button type="button" class="btn btn-pri btn-to" data-n>Bắt đầu ▶</button></div>');
+        m.el.querySelector('[data-k]').onclick = m.dong;
+        m.el.querySelector('[data-n]').onclick = function () { m.dong(); vao(d.cau.map(function (q) { return q.qid; }), d); };
+      };
+    });
   }
 
   function bai(box) {
@@ -45,7 +58,7 @@
       box.querySelector('.q-de').innerHTML = '<div class="q-nhan"><b class="q-stt">Câu ' + (E.i + 1) + '<small>/25</small></b></div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
       if (viz) viz.destroy();
       viz = q.bang ? R.hinh(box.querySelector('.hinh'), c.q, 0) : null; // câu có máy vẽ sẵn trong đề thì phải thấy máy
-      box.querySelector('.q-hinh').hidden = !viz;
+      box.querySelector('.q-hinh').hidden = !viz; run.classList.toggle('co-may', !!viz);
       box.querySelector('.q-chon').innerHTML = '<div class="choice-list' + (c.op.some(function (p) { return p[1].length > 48; }) ? ' is-dai' : '') + '" data-qid="mock:' + E.bd + ':' + E.i + '">' + c.op.map(function (p) { return '<button type="button" class="choice-btn' + (c.p === p[0] ? ' is-picked' : '') + '" data-opt="' + p[0] + '"><b>' + p[0] + '</b><span>' + R.rich(p[1]) + '</span></button>'; }).join('') + '</div>';
       box.querySelectorAll('.choice-btn').forEach(function (b) { b.onclick = function () { c.p = b.getAttribute('data-opt'); box.querySelectorAll('.choice-btn').forEach(function (y) { y.classList.toggle('is-picked', y === b); }); luu(); thanh(); tick(); }; });
       if (window.SCRATCH) SCRATCH.attach({ qid: 'mock:' + E.bd + ':' + E.i, topicId: c.q.split(':')[0], phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : '') + (q.bang ? '\n\n' + q.bang : ''), isMock: true });
@@ -80,7 +93,7 @@
         else STORE.recordAttempt({ qid: c.q, tid: q.tid, correct: false, onTime: false, conf: 'doan', cause: 'Không kịp giờ', sec: Math.round(c.s) });
         return { q: c.q, p: c.p, da: c.da, ok: ok, s: Math.round(c.s) };
       });
-      STORE.saveMock({ ts: Date.now(), dung: it.filter(function (x) { return x.ok; }).length, tong: 25, giay: Math.min(TONG, (Date.now() - E.bd) / 1000), it: it });
+      STORE.saveMock({ ts: Date.now(), ma: E.ma, ten: E.ten, dung: it.filter(function (x) { return x.ok; }).length, tong: 25, giay: Math.min(TONG, (Date.now() - E.bd) / 1000), it: it });
       S.thi = null; STORE.addXp(50);
       location.hash = '#thithu/kq/0';
     }
@@ -97,7 +110,7 @@
     var it = m.it.filter(function (x) { return R.cau(x.q); }), ph = { dl: [0, 0], au: [0, 0] }, D = {};
     it.forEach(function (x) { var q = R.cau(x.q), g = ph[R.mauPhan(q.phan) === 'au' ? 'au' : 'dl']; g[1]++; if (x.ok) g[0]++; else D[q.tid] = (D[q.tid] || 0) + 1; });
     var yeu = Object.keys(D).sort(function (a, b) { return D[b] - D[a] || PLAN.THU_TU.indexOf(a) - PLAN.THU_TU.indexOf(b); }).slice(0, 4);
-    function cot(t, g) { return '<div><span>' + t + '</span><i style="width:' + (g[1] ? g[0] / g[1] * 100 : 0) + '%"></i><b>' + g[0] + '/' + g[1] + '</b></div>'; }
+    function cot(t, g) { return !g[1] ? '' : '<div><span>' + t + '</span><i style="width:' + (g[1] ? g[0] / g[1] * 100 : 0) + '%"></i><b>' + g[0] + '/' + g[1] + '</b></div>'; }
     box.innerHTML = '<div class="ketqua"><div class="card kq-to"><p class="kq-so">' + diem(m) + '</p><p class="kq-chu">' + m.dung + '/' + m.tong + ' câu, ' + Math.round(m.giay / 60) + ' phút</p><div class="cot">' + cot('Hệ động lực', ph.dl) + cot('Automata', ph.au) + '</div><div class="kq-nut">' + (yeu.length ? '<a class="btn btn-pri btn-to" href="#solo/go">Làm lại câu sai ▶</a>' : '') + '<a class="btn btn-ghost" href="#thithu">Về thi thử</a></div></div>' +
       (yeu.length ? '<section class="card"><h2 class="muc">Lấy lại điểm nhanh nhất ở đây</h2><div class="hang">' + yeu.map(function (t) { return '<a class="chip-btn" href="#' + t + '/mau">' + R.esc(R.topic(t).ten) + '</a>'; }).join('') + '</div></section>' : '') +
       '<section class="card"><h2 class="muc">Từng câu <span class="nho">chạm để coi giải và video</span></h2><div class="kq-ds">' + it.map(function (x, n) { var q = R.cau(x.q); return '<a href="#' + q.tid + '/xem/' + x.q.split(':')[1] + '"><i class="' + (x.ok ? 'is-ok' : 'is-bad') + '">' + (x.ok ? '✓' : '✕') + '</i><span><b>' + (n + 1) + '. ' + R.esc(R.topic(q.tid).ten) + '</b><small>' + (x.ok ? '' : x.p ? 'chọn ' + x.p + ', đúng ' + x.da : 'bỏ trống, đúng ' + x.da) + '</small></span><b>' + R.gio(x.s) + '</b></a>'; }).join('') + '</div></section></div>';
