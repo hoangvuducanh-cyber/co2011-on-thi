@@ -11,7 +11,7 @@
 
   function duong(h) {
     h = String(h || '').replace(/^#/, '').trim();
-    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
+    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|vt|quet|vet|bay|ly|de|dang|them|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
     return m ? { v: m[1], sub: m[2] || '', r: m[1] + (m[2] ? '/' + m[2] : '') } : { v: 'home', sub: '', r: 'home' };
   }
 
@@ -22,17 +22,24 @@
     document.getElementById('modal-root').innerHTML = '';
     if (window.SCRATCH) SCRATCH.attach(null);
     STORE.setSessionHot(d.r, {});
-    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === (/^t\d/.test(d.v) ? 'home' : d.v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var muc = /^t\d/.test(d.v) ? 'dang' : { thithu: 'de', luyen: 'de', solo: 'de', nho: 'vet', video: 'dang' }[d.v] || d.v;
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === muc || (a.classList.contains('chi-dt') && /^(quet|bay|ly|dang|a4|them)$/.test(muc))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var w = /^t\d/.test(d.v) ? VIEWS.topic : VIEWS[d.v];
     don = w.render(app, { tid: d.v, sub: d.sub }) || null;
     if (!/^(ai|cau|mau|dien|moi|tat)/.test(d.sub)) window.scrollTo(0, 0);
+    var n = document.querySelector('.nav [aria-current]:not(.chi-dt)'); if (n && n.parentNode.scrollWidth > n.parentNode.clientWidth) n.parentNode.scrollLeft = n.offsetLeft - n.parentNode.clientWidth / 2;
   }
 
-  document.getElementById('btn-theme').onclick = function () { STORE.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); mau(); };
+  window.doiMau = document.getElementById('btn-theme').onclick = function () { STORE.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); mau(); };
+
+  // dải báo mục mới: hiện ở mọi trang cho tới khi bấm tắt
+  var MOI = '2512', dai = document.getElementById('moi');
+  function baoMoi() { dai.hidden = STORE.getState().on.moi === MOI; }
+  dai.querySelector('button').onclick = function () { STORE.getState().on.moi = MOI; STORE.save(); baoMoi(); };
 
   function batDau(hot) {
     if (hot && typeof hot === 'object' && Object.keys(hot).length) STORE.replaceFromHot(hot);
-    mau();
+    mau(); baoMoi();
     // iPad hay tự tải lại trang khi hết bộ nhớ: đang làm dở trong 30 phút thì vào lại đúng chỗ
     var s = STORE.getState().session || {};
     if (!location.hash && s.route && s.route !== 'home' && s.ts && Date.now() - s.ts < 18e5) history.replaceState(null, '', '#' + s.route);

@@ -1,6 +1,7 @@
-/* Thi thử 25 câu / 80 phút: 13 hệ động lực + 12 Automata (như CK HK182), chấm khi nộp. */
+/* Thi thử 25 câu / 80 phút: 13 hệ động lực + 12 Automata (như CK HK182), chấm khi nộp.
+   THI.vao(ds, {ma, ten, phut}): bấm giờ một bộ câu bất kỳ (đề theo năm, Võ Tiến), cùng nhịp 3:12 mỗi câu. */
 (function () {
-  var R = RENDER, TONG = 4800;
+  var R = RENDER;
   function de() {
     var A = {};
     STORE.getState().attempts.forEach(function (a) { A[a.qid] = 1; });
@@ -18,6 +19,18 @@
   }
   function diem(m) { return (m.dung * 10 / m.tong).toFixed(1).replace('.', ','); }
 
+  function vao(L, d) {
+    STORE.getState().thi = { bd: Date.now(), i: 0, ma: d && d.ma, ten: d && d.ten, tong: L.length * 192, c: L.map(function (q) { var x = R.xaoCau(R.cau(q)); return { q: q, op: x.op, da: x.da, p: '', co: 0, s: 0 }; }) };
+    STORE.save(); location.hash = '#thithu/bai';
+  }
+  // hỏi trước khi bấm giờ, vì bài đang dở sẽ bị bỏ
+  function hoiVao(L, d) {
+    var m = R.modal('<h2 class="mo-ten">' + R.esc(d.ten) + '</h2><p>' + L.length + ' câu, ' + Math.round(L.length * 3.2) + ' phút.' + (STORE.getState().thi ? ' Bài đang làm dở sẽ bị bỏ.' : '') + '</p><div class="nut-hang"><button type="button" class="btn btn-sec" data-k>Để sau</button><button type="button" class="btn btn-pri btn-to" data-n>Bắt đầu ▶</button></div>');
+    m.el.querySelector('[data-k]').onclick = m.dong;
+    m.el.querySelector('[data-n]').onclick = function () { m.dong(); vao(L, d); };
+  }
+  window.THI = { vao: vao, hoiVao: hoiVao, diem: diem };
+
   function sanh(box) {
     var S = STORE.getState(), M = S.mocks || [];
     box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 13 câu hệ động lực, 12 câu Automata. Mỗi lần bấm là một đề khác, số khác. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
@@ -28,23 +41,18 @@
       }).join('') + '</div></section>' +
       '<section class="card"><h2 class="muc">Cách ăn điểm</h2><ol class="dau"><li>Lượt 1: câu nào ra liền thì làm, bí quá 1 phút thì cắm cờ, đi tiếp.</li><li>Lượt 2: quay lại câu cắm cờ, thế ngược đáp án vào đề.</li><li>5 phút cuối: câu nào trống thì khoanh đại.</li></ol></section>' +
       (M.length ? '<section class="card"><h2 class="muc">Các lần trước</h2><div class="kq-ds">' + M.map(function (m, i) { return '<a href="#thithu/kq/' + i + '"><i class="is-diem">' + (m.score != null && m.dung == null ? String(m.score).replace('.', ',') : diem(m)) + '</i><span><b>' + new Date(m.ts).toLocaleDateString('vi-VN') + (m.ten ? ', ' + R.esc(m.ten) : '') + '</b><small>' + (m.dung != null ? m.dung : m.correctCount) + '/' + (m.tong || m.total) + ' câu, ' + Math.round((m.giay || m.elapsedSec || 0) / 60) + ' phút</small></span></a>'; }).join('') + '</div></section>' : '') + '</div>';
-    function vao(L, d) {
-      S.thi = { bd: Date.now(), i: 0, ma: d && d.ma, ten: d && d.ten, c: L.map(function (q) { var x = R.xaoCau(R.cau(q)); return { q: q, op: x.op, da: x.da, p: '', co: 0, s: 0 }; }) };
-      STORE.save(); location.hash = '#thithu/bai';
-    }
     box.querySelector('#moi').onclick = function () { vao(de()); };
     box.querySelectorAll('[data-de]').forEach(function (a) {
       a.onclick = function (e) {
         e.preventDefault();
-        var d = R.de[+a.getAttribute('data-de')], m = R.modal('<h2 class="mo-ten">' + R.esc(d.ten) + '</h2><p>25 câu, 80 phút.' + (S.thi ? ' Bài đang làm dở sẽ bị bỏ.' : '') + '</p><div class="nut-hang"><button type="button" class="btn btn-sec" data-k>Để sau</button><button type="button" class="btn btn-pri btn-to" data-n>Bắt đầu ▶</button></div>');
-        m.el.querySelector('[data-k]').onclick = m.dong;
-        m.el.querySelector('[data-n]').onclick = function () { m.dong(); vao(d.cau.map(function (q) { return q.qid; }), d); };
+        var d = R.de[+a.getAttribute('data-de')];
+        hoiVao(d.cau.map(function (q) { return q.qid; }), d);
       };
     });
   }
 
   function bai(box) {
-    var S = STORE.getState(), E = S.thi, iv, moc = Date.now(), nop = false, viz = null;
+    var S = STORE.getState(), E = S.thi, iv, moc = Date.now(), nop = false, viz = null, N = E.c.length, TONG = E.tong || 4800;
     document.body.classList.add('is-run');
     function tinh() { var n = Date.now(); E.c[E.i].s += (n - moc) / 1000; moc = n; }
     function luu() { tinh(); STORE.save(); }
@@ -54,15 +62,15 @@
       var qua = (Date.now() - E.bd) / 1000, con = TONG - qua;
       i.style.transform = 'scaleX(' + Math.max(0, con / TONG).toFixed(4) + ')';
       var lam = E.c.filter(function (c) { return c.p; }).length, tre = qua - lam * 192;
-      u.style.left = Math.max(0, 100 - lam * 4) + '%';
-      run.setAttribute('data-gio', con < 300 ? 'nguy' : tre > 300 ? 'gap' : 'on');
+      u.style.left = Math.max(0, 100 - lam * 100 / N) + '%';
+      run.setAttribute('data-gio', con < TONG / 16 ? 'nguy' : tre > 300 ? 'gap' : 'on');
       dh.textContent = con > 0 ? R.gio(Math.ceil(con)) : '0:00';
       nhip.innerHTML = tre > 60 ? '<span class="t-bad">chậm ' + Math.round(tre / 60) + ' phút</span>' : '<span class="t-ok">kịp nhịp</span>';
       if (con <= 0) cham();
     }
     function cau() {
       var c = E.c[E.i], q = R.cau(c.q);
-      box.querySelector('.q-de').innerHTML = '<div class="q-nhan"><b class="q-stt">Câu ' + (E.i + 1) + '<small>/25</small></b></div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
+      box.querySelector('.q-de').innerHTML = '<div class="q-nhan"><b class="q-stt">Câu ' + (E.i + 1) + '<small>/' + N + '</small></b></div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
       if (viz) viz.destroy();
       viz = q.bang ? R.hinh(box.querySelector('.hinh'), c.q, 0) : null; // câu có máy vẽ sẵn trong đề thì phải thấy máy
       box.querySelector('.q-hinh').hidden = !viz; run.classList.toggle('co-may', !!viz);
@@ -73,21 +81,21 @@
     }
     function thanh() {
       var c = E.c[E.i], f = box.querySelector('.run-bar');
-      box.querySelector('#bang').textContent = '▦ ' + E.c.filter(function (z) { return z.p; }).length + '/25';
-      f.innerHTML = '<button type="button" class="btn btn-ghost" data-l' + (E.i ? '' : ' disabled') + ' aria-label="Câu trước">◀</button><button type="button" class="btn btn-ghost btn-ic' + (c.co ? ' is-on' : '') + '" data-co><i>⚑</i><span>' + (c.co ? 'Đã cắm cờ' : 'Cắm cờ') + '</span></button><button type="button" class="btn btn-ghost btn-ic" data-nhap><i>✎</i><span>Nháp</span></button><span class="gian"></span><button type="button" class="btn btn-pri btn-to" data-r>' + (E.i < 24 ? 'Câu tiếp ▶' : 'Nộp bài') + '</button>';
+      box.querySelector('#bang').textContent = '▦ ' + E.c.filter(function (z) { return z.p; }).length + '/' + N;
+      f.innerHTML = '<button type="button" class="btn btn-ghost" data-l' + (E.i ? '' : ' disabled') + ' aria-label="Câu trước">◀</button><button type="button" class="btn btn-ghost btn-ic' + (c.co ? ' is-on' : '') + '" data-co><i>⚑</i><span>' + (c.co ? 'Đã cắm cờ' : 'Cắm cờ') + '</span></button><button type="button" class="btn btn-ghost btn-ic" data-nhap><i>✎</i><span>Nháp</span></button><span class="gian"></span><button type="button" class="btn btn-pri btn-to" data-r>' + (E.i < N - 1 ? 'Câu tiếp ▶' : 'Nộp bài') + '</button>';
       f.querySelector('[data-l]').onclick = function () { di(E.i - 1); };
-      f.querySelector('[data-r]').onclick = function () { if (E.i < 24) di(E.i + 1); else hoi(); };
+      f.querySelector('[data-r]').onclick = function () { if (E.i < N - 1) di(E.i + 1); else hoi(); };
       f.querySelector('[data-co]').onclick = function () { c.co = c.co ? 0 : 1; luu(); thanh(); };
       f.querySelector('[data-nhap]').onclick = function () { SCRATCH.open(); };
     }
-    function di(k) { tinh(); E.i = Math.max(0, Math.min(24, k)); STORE.save(); cau(); }
+    function di(k) { tinh(); E.i = Math.max(0, Math.min(N - 1, k)); STORE.save(); cau(); }
     box.querySelector('#bang').onclick = function () {
-      var m = R.modal('<h2 class="mo-ten">25 câu</h2><div class="cau-ds">' + E.c.map(function (c, k) { return '<button type="button" data-k="' + k + '" class="cau-o' + (c.p ? ' is-co' : '') + (c.co ? ' is-flag' : '') + (k === E.i ? ' is-day' : '') + '">' + (k + 1) + (c.p ? '<small>' + c.p + '</small>' : '') + '</button>'; }).join('') + '</div><p class="nho">Tô vàng: đã chọn. Viền đỏ: cắm cờ.</p>');
+      var m = R.modal('<h2 class="mo-ten">' + N + ' câu</h2><div class="cau-ds">' + E.c.map(function (c, k) { return '<button type="button" data-k="' + k + '" class="cau-o' + (c.p ? ' is-co' : '') + (c.co ? ' is-flag' : '') + (k === E.i ? ' is-day' : '') + '">' + (k + 1) + (c.p ? '<small>' + c.p + '</small>' : '') + '</button>'; }).join('') + '</div><p class="nho">Tô vàng: đã chọn. Viền đỏ: cắm cờ.</p>');
       m.el.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { m.dong(); di(+b.getAttribute('data-k')); }; });
     };
     function hoi() {
       var tr = E.c.filter(function (c) { return !c.p; }).length;
-      var m = R.modal('<h2 class="mo-ten">Nộp bài?</h2><p>' + (tr ? 'Còn ' + tr + ' câu trống. Khoanh đại vẫn hơn bỏ trống.' : 'Đủ 25 câu rồi.') + '</p><div class="nut-hang"><button type="button" class="btn btn-sec" data-k>Làm tiếp</button><button type="button" class="btn btn-pri btn-to" data-n>Nộp</button></div>');
+      var m = R.modal('<h2 class="mo-ten">Nộp bài?</h2><p>' + (tr ? 'Còn ' + tr + ' câu trống. Khoanh đại vẫn hơn bỏ trống.' : 'Đủ ' + N + ' câu rồi.') + '</p><div class="nut-hang"><button type="button" class="btn btn-sec" data-k>Làm tiếp</button><button type="button" class="btn btn-pri btn-to" data-n>Nộp</button></div>');
       m.el.querySelector('[data-k]').onclick = m.dong;
       m.el.querySelector('[data-n]').onclick = function () { m.dong(); cham(); };
     }
@@ -100,7 +108,7 @@
         else STORE.recordAttempt({ qid: c.q, tid: q.tid, correct: false, onTime: false, conf: 'doan', cause: 'Không kịp giờ', sec: Math.round(c.s) });
         return { q: c.q, p: c.p, da: c.da, ok: ok, s: Math.round(c.s) };
       });
-      STORE.saveMock({ ts: Date.now(), ma: E.ma, ten: E.ten, dung: it.filter(function (x) { return x.ok; }).length, tong: 25, giay: Math.min(TONG, (Date.now() - E.bd) / 1000), it: it });
+      STORE.saveMock({ ts: Date.now(), ma: E.ma, ten: E.ten, dung: it.filter(function (x) { return x.ok; }).length, tong: N, giay: Math.min(TONG, (Date.now() - E.bd) / 1000), it: it });
       S.thi = null; STORE.addXp(50);
       location.hash = '#thithu/kq/0';
     }

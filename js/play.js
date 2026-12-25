@@ -55,7 +55,7 @@
       if (p.k === 'b') return '<div class="lg-dau"><span class="lg-so">' + p.n + '</span><p class="lg-lam' + (p.s.tex ? '' : ' is-chu') + '">' + R.rich(p.s.lam) + '</p></div>' + (p.s.tex ? R.toan(p.s.tex) : '') + (p.s.vi ? '<p class="lg-vi">' + R.rich(p.s.vi) + '</p>' : '');
       var ct = t.phai_nho.filter(function (c) { return c.muc === 'thuoc'; }).slice(0, 2);
       return '<div class="lg-dau"><span class="lg-so is-chot">✓</span><p class="lg-lam">Đáp án <b class="da">' + x.da + '</b> ' + R.rich(x.op.filter(function (p2) { return p2[0] === x.da; })[0][1]) + '</p></div><p class="lg-to">' + R.rich(x.chot) + '</p>' +
-        (ct.length ? '<div class="lg-ct"><span class="ct-nhan">Phải thuộc</span>' + ct.map(function (c) { return R.toan(c.ct); }).join('') + '</div>' : '') + (q.may ? R.casio(q.may) : '');
+        (ct.length ? '<div class="lg-ct"><span class="ct-nhan">Phải thuộc</span>' + ct.map(function (c) { return R.toan(c.ct); }).join('') + '</div>' : '') + (q.may ? R.casio(q.may) : '') + (q.luu ? '<p class="lg-luu"><b>File gốc:</b> ' + R.rich(q.luu) + '</p>' : '');
     }
     function di(i, im) {
       i = Math.max(0, Math.min(T.length - 1, i));
@@ -212,6 +212,42 @@
     }
     cau();
     return function () { don(); dongKhung(); };
+  };
+
+  /* ---------- QUÉT DẠNG: mỗi dạng gặp một câu, lạ hay quen ---------- o = {ds:[qid], ve, ghi(tid, 'q'|'l'), xong(box)} */
+  PLAY.quet = function (box, o) {
+    var i = 0, viz, iv, boP, huy = false;
+    function don() { clearInterval(iv); if (viz) viz.destroy(); if (boP) boP(); viz = boP = null; }
+    function cau() {
+      don(); if (huy) return;
+      if (i >= o.ds.length) { dongKhung(); return o.xong(box); }
+      var q = R.cau(o.ds[i]), t = R.topic(q.tid), x = R.xaoCau(q), bd = Date.now(), xong = false, mc = null;
+      var g = khung(box, { ve: o.ve, gio: true, ten: '<b>Quét dạng</b>', phai: '<b>' + (i + 1) + '/' + o.ds.length + '</b>' });
+      g.qde.innerHTML = deHTML(q, '<span class="tag">' + R.esc(t.ten) + '</span>' + (t.n ? '<span class="tag is-that">ra thi ' + t.n + ' lần</span>' : ''));
+      g.qchon.innerHTML = chonHTML(q, x); g.el.classList.toggle('co-may', !!q.bang);
+      viz = R.hinh(g.hinh, q.qid, 0); R.vua(box); nhap(q); window.scrollTo(0, 0);
+      iv = setInterval(function () { var f = Math.max(0, 1 - (Date.now() - bd) / 6e4); g.tbar.firstChild.style.transform = 'scaleX(' + f.toFixed(3) + ')'; g.el.setAttribute('data-gio', f < 0.15 ? 'nguy' : f < 0.35 ? 'gap' : 'on'); }, 250);
+      g.bar.innerHTML = '<button type="button" class="btn btn-sec btn-to" data-la>Lạ, xem giải</button>' + NUT_NHAP + '<span class="gian"></span><button type="button" class="btn btn-pri btn-to" data-quen>Biết rồi ▶</button>';
+      noiNhap(g.bar);
+      function sau() { i++; cau(); }
+      function giai(c) { // c: đáp án vừa bấm, hoặc null khi bấm "lạ"
+        if (xong) return; xong = true; clearInterval(iv);
+        var ok = c === x.da;
+        o.ghi(q.tid, ok ? 'q' : 'l');
+        if (c) STORE.recordAttempt({ qid: q.qid, tid: q.tid, correct: ok, onTime: true, conf: 'chac', sec: Math.round((Date.now() - bd) / 1000) });
+        g.el.classList.add('is-xong');
+        g.qchon.querySelectorAll('.choice-btn').forEach(function (b) { var k = b.getAttribute('data-opt'); b.disabled = true; if (k === x.da) b.classList.add('is-correct'); else if (k === c) b.classList.add('is-wrong'); });
+        if (window.SCRATCH) SCRATCH.onAnswered();
+        mc = mayChieu(g, q, x, viz, { doc: true, tu: ok ? 'cuoi' : 'dau', nhanXong: 'Dạng tiếp ▶', boqua: 'Dạng tiếp', xong: sau });
+        cuon(g.qhinh);
+      }
+      g.bar.querySelector('[data-la]').onclick = function () { giai(null); };
+      g.bar.querySelector('[data-quen]').onclick = function () { if (xong) return; xong = true; o.ghi(q.tid, 'q'); sau(); };
+      g.qchon.querySelectorAll('.choice-btn').forEach(function (b) { b.onclick = function () { giai(b.getAttribute('data-opt')); }; });
+      boP = phim(function (e) { if (mc && e.key === 'ArrowRight') mc.tien(1); if (mc && e.key === 'ArrowLeft') mc.tien(-1); });
+    }
+    cau();
+    return function () { huy = true; don(); dongKhung(); };
   };
 
   /* ---------- LÀM MẪU ---------- */

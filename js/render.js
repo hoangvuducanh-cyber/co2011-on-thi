@@ -124,9 +124,10 @@
   }
 
   function rich(s) {
+    var mo = false; // **chữ** = tô sáng, được phép bọc cả công thức
     return String(s == null ? '' : s).split(/(\$[^$]+\$)/).map(function (p, i) {
-      return i % 2 ? tex(p.slice(1, -1), false) : autoMath(p);
-    }).join('');
+      return i % 2 ? tex(p.slice(1, -1), false) : p.split('**').map(autoMath).reduce(function (a, b) { mo = !mo; return a + (mo ? '<mark>' : '</mark>') + b; });
+    }).join('') + (mo ? '</mark>' : '');
   }
 
   function para(s) {
@@ -222,7 +223,8 @@
 
   // đáp án xếp lại ngẫu nhiên, trừ khi phương án trỏ tới phương án khác, hoặc hình có ghi chữ A B C D của đề
   (D.de || []).forEach(function (d) { d.cau.forEach(function (q) { q.tid = q.qid.split(':')[0]; q.phan = byId[q.tid].phan; byQ[q.qid] = q; }); }); // câu của đề cố định: không vào bank, chưa thi thì chưa lộ
-  var GIU = { 't03:de': 1, 't03:bt0': 1, 't09:de': 1, 't20:de': 1, 't22:bt0': 1, 't22:bt1': 1, 't24:de': 1 };
+  if (window.VT) VT.q.forEach(function (q) { q.tid = q.qid.split(':')[0]; q.phan = byId[q.tid].phan; byQ[q.qid] = q; }); // bộ Võ Tiến: mục riêng, không vào bank
+  var GIU = { 't40:vt12': 1, 't37:vt25': 1, 't37:vt28': 1, 't40:vt21': 1, 't40:vt22': 1, 't40:vt23': 1, 't41:vt27': 1, 't03:de': 1, 't03:bt0': 1, 't09:de': 1, 't20:de': 1, 't22:bt0': 1, 't22:bt1': 1, 't24:de': 1 };
   function xaoCau(q, xao) {
     var L = 'ABCD', ps = q.lua_chon.map(letter), map = {}, sai = {};
     var giu = xao === false || GIU[q.qid] || ps.some(function (p) { return /(phương án|đáp án|đáp số) (khác|trên)|tất cả|cả (ba|hai|[A-D23])(?!\w)|không có|(^|\W)[A-D] (và|hoặc) [A-D](\W|$)/i.test(p[1]); });

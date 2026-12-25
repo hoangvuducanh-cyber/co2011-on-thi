@@ -1,4 +1,4 @@
-/* Kế hoạch từng ngày + trang chủ. */
+/* Lộ trình theo số giờ còn lại + trang chủ. */
 (function () {
   var R = RENDER;
   window.VIEWS = window.VIEWS || {};
@@ -14,14 +14,17 @@
     return Math.max(0, Math.round((b - a) / 864e5));
   }
   function conLai() { return THU_TU.filter(function (t) { return !xong(t); }); }
+  // lộ trình theo số giờ còn lại: mỗi mức lấy đủ số dạng cho vừa giờ, dạng hay ra thi lấy trước
+  var GIO = { 2: 4, 5: 9, 10: 25 };
   function homNay() {
     var S = STORE.getState(), d = STORE.todayStr();
-    if (!S.plan || S.plan.d !== d) {
-      var cl = conLai(), n = conNgay();
-      S.plan = { d: d, ds: n <= 1 ? [] : cl.slice(0, Math.ceil(cl.length / Math.max(1, n - 1))), tron: 0 };
-      STORE.save();
-    }
+    if (!S.plan || S.plan.d !== d || !S.plan.gio) datGio((S.plan && S.plan.gio) || 10);
     return S.plan;
+  }
+  function datGio(g) {
+    var S = STORE.getState(), d = STORE.todayStr(), cu = S.plan && S.plan.d === d ? S.plan : { tron: 0 };
+    S.plan = { d: d, gio: g, tron: cu.tron || 0, ds: THU_TU.filter(function (t) { return !xong(t) || STORE.nac(t).v === d; }).slice(0, GIO[g]) };
+    STORE.save();
   }
   function daHoc() { return THU_TU.filter(xong); }
   function theHan() { // thẻ công thức phải thuộc của dạng đã học, hôm nay chưa ôn
@@ -58,46 +61,50 @@
     });
     return { diem: diem, va: L.sort(function (a, b) { return b.them - a.them; }).slice(0, 4), so: STORE.getState().attempts.length };
   }
-  window.PLAN = { THU_TU: THU_TU, NAC: NAC, xong: xong, tiep: tiep, conNgay: conNgay, homNay: homNay, daHoc: daHoc, theHan: theHan, tron: tron, duKien: duKien };
-
   function pip(tid) { var n = STORE.nac(tid); return '<span class="pip">' + NAC.map(function (z) { return '<i class="' + (n[z[0]] || n.v ? 'is-on' : '') + '"></i>'; }).join('') + '</span>'; }
+  // cửa vào nhanh nhất của 1 dạng khi còn ít giờ: quen thì thử 2 câu, lạ hoặc mới sai thì coi mẫu trước
+  function cua(t) { var n = STORE.nac(t), k = tiep(t); if (!k) return ''; if (Object.keys(n).length) return k[1]; return STORE.getState().on.quet[t] === 'q' ? 'tat' : 'mau'; }
+  window.PLAN = { THU_TU: THU_TU, NAC: NAC, xong: xong, tiep: tiep, cua: cua, pip: pip, conNgay: conNgay, homNay: homNay, datGio: datGio, daHoc: daHoc, theHan: theHan, tron: tron, duKien: duKien };
 
+  // các trạm của hôm nay: [mã, tên, phụ, phút, xong chưa, đường vào]
+  function tram() {
+    var P = homNay(), S = STORE.getState(), O = S.on, g = P.gio, d = P.d, L = [], sai = STORE.activeMistakes().length;
+    function ngay(k) { return O.ngay[k] === d; }
+    var vt = VT.xong(), con = P.ds.filter(function (t) { return !xong(t); }), qu = THU_TU.filter(function (t) { return O.quet[t]; }).length;
+    var thi = (S.mocks || []).filter(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString() && (m.tong || m.total) >= 25 && !/^vt/.test(m.ma || ''); }).length;
+    if (g > 2) L.push(['quet', 'Quét ' + THU_TU.length + ' dạng', qu ? 'đã gặp ' + qu + '/' + THU_TU.length : 'biết ngay mình hổng chỗ nào', 25, qu >= THU_TU.length, '#quet' + (qu && qu < THU_TU.length ? '/go' : '')]);
+    L.push(['vt', 'Võ Tiến, ' + VT.q.length + ' câu', vt ? 'đã làm ' + vt + '/' + VT.q.length : 'tài liệu ưu tiên số một', g > 2 ? 60 : 40, vt >= VT.q.length, '#vt']);
+    L.push(['dang', P.ds.length + ' dạng hay ra nhất', con.length ? 'xong ' + (P.ds.length - con.length) + '/' + P.ds.length : 'xong hết', P.ds.length * 10, !con.length, con.length ? '#' + con[0] + '/' + cua(con[0]) : '#dang']);
+    L.push(['vet', 'Học vẹt: bắn 20 cặp', 'thấy chữ gì bật ra câu gì', 15, ngay('vet'), '#vet/ban']);
+    L.push(['bay', 'Luyện 12 cái bẫy', 'né mấy chỗ mất điểm oan', 10, ngay('bay'), '#bay/don']);
+    if (g > 2) L.push(['ly', 'Lý thuyết 20 câu', 'đúng hay sai', 10, ngay('ly'), '#ly/don']);
+    if (g > 2) L.push(['thi', 'Thi thử 25 câu', '80 phút, bấm giờ như thật', 80, thi >= 1, '#thithu']);
+    if (g > 2) L.push(['solo', 'Làm lại câu sai', sai ? sai + ' câu đang chờ' : 'chưa có câu nào', 20, thi >= 1 && !sai, '#solo']);
+    if (g > 5) L.push(['thi2', 'Thi thử lần hai', 'nhắm 24/25', 80, thi >= 2, '#thithu']);
+    L.push(['a4', 'Chép tờ A4', 'đã chép ' + Object.keys(S.chep).length + ' dạng', g > 2 ? 30 : 20, Object.keys(S.chep).length >= (g > 5 ? 25 : g > 2 ? 15 : 8), '#a4/chep']);
+    return L;
+  }
   function render(box) {
-    var P = homNay(), S = STORE.getState(), ng = conNgay(), hoc = daHoc(), sai = STORE.activeMistakes(), the = theHan();
-    var gio = Math.max(0, (new Date(S.examDate) - Date.now()) / 36e5);
-    var truoc = hoc.filter(function (t) { return STORE.nac(t).v !== P.d; }).length >= 3;
-    var viec = [];
-    if (truoc) viec.push({ x: P.tron > 0, ten: 'Khởi động: 8 câu trộn dạng cũ', phu: 'Nhớ lại dạng hôm trước', h: '#luyen/go' });
-    P.ds.forEach(function (t) { var o = R.topic(t), k = tiep(t), n = STORE.nac(t); viec.push({ x: xong(t), t: t, ten: o.ten, phu: k ? (Object.keys(n).length ? 'Tiếp: ' + k[2] : (o.n ? 'Đã ra thi ' + o.n + ' lần' : 'Mới')) : 'Xong', h: '#' + t + (k ? '/' + k[1] : '') }); });
-    if (ng <= 3) viec.push({ x: (S.mocks || []).some(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString(); }), ten: 'Thi thử 25 câu', phu: '80 phút như thật', h: '#thithu' });
-    if (ng <= 2) viec.push({ x: Object.keys(S.chep).length > 25, ten: 'Chép tờ A4 mang vào phòng thi', phu: 'Chỉ công thức phải thuộc', h: '#a4' });
-    if (the.length) viec.push({ x: false, ten: 'Lật ' + the.length + ' thẻ công thức', phu: 'Khoảng 10 giây một thẻ', h: '#nho' });
-    if (sai.length) viec.push({ x: false, ten: 'Làm lại ' + sai.length + ' câu từng sai', phu: 'Đúng 2 buổi khác nhau thì tự biến mất', h: '#solo' });
-    var ke = viec.filter(function (v) { return !v.x; })[0], het = P.ds.length && P.ds.every(xong), cl = conLai();
-    var dau = !hoc.length && !Object.keys(S.nac).length, dk = duKien(), keTat = P.ds.filter(function (t) { return !xong(t); })[0];
+    var P = homNay(), S = STORE.getState(), ng = conNgay(), hoc = daHoc(), T = tram(), ke = T.filter(function (t) { return !t[4]; })[0], dk = duKien();
+    var gio = Math.max(0, (new Date(S.examDate) - Date.now()) / 36e5), phut = T.reduce(function (s, t) { return s + (t[4] ? 0 : t[3]); }, 0);
+    // đi hết lộ trình thì chạm bao nhiêu câu đề thật đã gom
+    var co = {}; P.ds.concat(hoc).forEach(function (t) { co[t] = 1; }); VT.q.forEach(function (q) { co[q.tid] = 1; });
+    var th = R.bank.filter(function (q) { return q.that; }), cham = th.filter(function (q) { return co[q.tid]; }).length;
     function so1(x) { return x.toFixed(1).replace('.', ','); }
-
     box.innerHTML = '<div class="nha">' +
       '<section class="card nha-dau"><div class="nha-so"><b>' + (ng > 0 ? ng : Math.round(gio)) + '</b><span>' + (ng > 0 ? 'ngày' : 'giờ') + ' nữa thi</span></div>' +
-      '<div class="nha-tien"><div class="nha-thanh"><i style="width:' + (hoc.length / THU_TU.length * 100).toFixed(1) + '%"></i></div><p><b>' + hoc.length + '/' + THU_TU.length + '</b> dạng xong ải · ' + S.xp + ' XP</p></div>' +
-      (ke ? '<a class="btn btn-pri btn-lon" href="' + ke.h + '"><span>' + (dau ? 'Bắt đầu' : 'Học tiếp') + ' ▶</span><small>' + R.esc(ke.ten) + '</small></a>' : '<a class="btn btn-pri btn-lon" href="#luyen"><span>Trộn đề ▶</span><small>Hôm nay xong hết rồi</small></a>') + '</section>' +
+      '<div class="nha-gio"><span>Hôm nay tao còn</span><div class="hang">' + [[2, '2 giờ'], [5, '5 giờ'], [10, 'Cả ngày']].map(function (z) { return '<button type="button" class="chip-btn' + (P.gio === z[0] ? ' is-on' : '') + '" data-gio="' + z[0] + '" aria-pressed="' + (P.gio === z[0]) + '">' + z[1] + '</button>'; }).join('') + '</div></div>' +
+      (ke ? '<a class="btn btn-pri btn-lon" href="' + ke[5] + '"><span>' + (T[0] === ke && !hoc.length && !VT.xong() ? 'Bắt đầu' : 'Trạm kế') + ' ▶</span><small>' + ke[1] + '</small></a>' : '<a class="btn btn-pri btn-lon" href="#luyen"><span>Trộn đề ▶</span><small>Lộ trình hôm nay xong rồi</small></a>') + '</section>' +
+      '<section class="card"><h2 class="muc">Lộ trình <span class="nho">' + (phut ? 'còn khoảng ' + (phut >= 60 ? Math.floor(phut / 60) + ' giờ ' + (phut % 60 ? phut % 60 + ' phút' : '') : phut + ' phút') : 'xong hết') + ', chạm dạng của ' + cham + '/' + th.length + ' câu đề thật</span></h2><ol class="lt">' + T.map(function (t, i) {
+        return '<li class="' + (t[4] ? 'is-xong' : t === ke ? 'is-ke' : '') + '"><a href="' + t[5] + '"><i>' + (t[4] ? '✓' : i + 1) + '</i><span><b>' + t[1] + '</b><small>' + t[2] + '</small></span><em>' + t[3] + ' phút</em></a>' +
+          (t[0] === 'dang' && P.ds.length ? '<div class="lt-dang">' + P.ds.map(function (d) { var o = R.topic(d), q = S.on.quet[d], x = xong(d); return '<a href="#' + d + (x ? '' : '/' + cua(d)) + '" class="' + (x ? 'is-xong' : q === 'l' ? 'is-la' : q === 'q' ? 'is-quen' : '') + '">' + R.esc(o.ten) + (o.n ? '<small>' + o.n + '</small>' : '') + '</a>'; }).join('') + '</div>' : '') + '</li>';
+      }).join('') + '</ol></section>' +
       '<section class="card nha-diem"><div class="dk-so"><b>' + so1(dk.diem) + '</b><span>điểm dự kiến<small>' + (dk.so ? 'tính từ ' + dk.so + ' lượt đã làm' : 'chưa làm gì, khoanh đại cũng cỡ này') + '</small></span></div><div class="dk-thanh" aria-hidden="true"><i style="width:' + Math.min(100, dk.diem * 10).toFixed(1) + '%"></i><u><em>9,5</em></u></div>' +
       '<p class="nho">Làm mấy dạng này lên điểm nhanh nhất:</p><div class="hang">' + dk.va.map(function (x) { return '<a class="chip-btn" href="#' + x.t.id + (xong(x.t.id) ? '/moi' : '') + '">' + R.esc(x.t.ten) + '<b>+' + x.them.toFixed(2).replace('.', ',') + '</b></a>'; }).join('') + '</div></section>' +
-      '<section class="card nha-viec"><h2 class="muc">Hôm nay <span class="nho">' + (P.ds.length ? P.ds.length + ' dạng, hay ra thi học trước' : 'ngày tổng dượt') + '</span></h2><ol>' + viec.map(function (v) {
-        return '<li><a href="' + v.h + '" class="viec' + (v.x ? ' is-xong' : '') + (v === ke ? ' is-ke' : '') + '"><i class="viec-o">' + (v.x ? '✓' : v.t ? R.so(R.topic(v.t)) : '') + '</i><span><b>' + R.esc(v.ten) + '</b><small>' + v.phu + '</small></span>' + (v.t ? pip(v.t) : '') + '</a></li>';
-      }).join('') + '</ol>' + (keTat ? '<a class="btn btn-sec" href="#' + keTat + '/tat">⚡ Dò nhanh dạng đã biết</a>' : '') + (het && cl.length ? '<button type="button" class="btn btn-sec" id="them">Còn sức: lấy thêm 2 dạng</button>' : '') + '</section>' +
-      '<section class="nha-map">' + ['rr', 'au', 'lt'].map(function (m) {
-        var T = R.topics.filter(function (t) { return R.mauPhan(t.phan) === m; });
-        var ten = { rr: 'Hệ động lực rời rạc', au: 'Automata', lt: 'Hệ động lực liên tục' }[m];
-        return '<div class="map-khoi is-' + m + '"><h2 class="muc">' + ten + ' <span class="nho">' + T.filter(function (t) { return xong(t.id); }).length + '/' + T.length + '</span></h2><div class="map">' + T.map(function (t) {
-          return '<a href="#' + t.id + '" class="o' + (STORE.topicStatus(t.id) === 'vung' ? ' is-vung' : xong(t.id) ? ' is-xong' : '') + '"><b>' + R.so(t) + '</b><span>' + R.esc(t.ten) + '</span>' + (t.n ? '<em>thi ' + t.n + ' lần</em>' : '') + pip(t.id) + '</a>';
-        }).join('') + '</div></div>';
-      }).join('') + '</section>' +
       '<details class="card gap"><summary>Ngày thi, sao lưu tiến độ</summary><div class="gap-trong"><label>Giờ thi <input type="datetime-local" id="ngay" value="' + S.examDate + '"></label><p class="nho">Điện thoại và iPad lưu riêng. Muốn chuyển qua lại: chép mã ở máy này, dán vào máy kia.</p><div class="hang"><button type="button" class="btn btn-sec" id="xuat">Chép mã</button><button type="button" class="btn btn-sec" id="nhapma">Dán mã</button></div><textarea id="ma" rows="3" aria-label="Mã sao lưu" placeholder="Mã sao lưu"></textarea><p class="nho" id="ma-kq"></p></div></details></div>';
 
-    var them = box.querySelector('#them');
-    if (them) them.onclick = function () { P.ds = P.ds.concat(cl.slice(0, 2)); STORE.save(); render(box); };
-    box.querySelector('#ngay').onchange = function () { if (this.value) { STORE.setExamDate(this.value); S.plan = null; render(box); } };
+    box.querySelectorAll('[data-gio]').forEach(function (b) { b.onclick = function () { datGio(+b.getAttribute('data-gio')); render(box); }; });
+    box.querySelector('#ngay').onchange = function () { if (this.value) { STORE.setExamDate(this.value); render(box); } };
     var ma = box.querySelector('#ma'), kq = box.querySelector('#ma-kq');
     box.querySelector('#xuat').onclick = function () {
       ma.value = STORE.exportCode(); ma.select();

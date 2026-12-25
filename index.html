@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f3f8">
 <title>Ôn cuối kỳ CO2011</title>
-<meta name="claude:search" content="Web ôn thi cuối kỳ Mô hình hóa Toán học (CO2011): 45 dạng, 331 câu có sẵn và máy ra câu số mới không giới hạn, có câu từ đề các kỳ, mỗi dạng 4 nấc Nghịch, Làm mẫu, Điền bước, Vào ải; lời giải chạy từng bước cùng hình, video, giấy nháp, thi thử 25 câu 80 phút.">
+<meta name="claude:search" content="Web ôn thi cuối kỳ Mô hình hóa Toán học (CO2011): lộ trình theo số giờ còn lại, mục Võ Tiến HK251, quét dạng, học vẹt, bẫy, lý thuyết đúng sai, đề thật theo năm; 45 dạng và máy ra câu số mới không giới hạn, mỗi dạng 4 nấc Nghịch, Làm mẫu, Điền bước, Vào ải; lời giải chạy từng bước cùng hình, video, giấy nháp, thi thử 25 câu 80 phút.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="css/skins.css">
@@ -16,16 +16,21 @@
 </head>
 <body>
 <header class="topbar" id="topbar">
-  <a class="brand" href="#home">CO2011</a>
   <nav class="nav" aria-label="Điều hướng">
-    <a href="#home" data-nav="home"><i>▦</i>Học</a>
-    <a href="#luyen" data-nav="luyen"><i>⇄</i>Trộn đề</a>
-    <a href="#thithu" data-nav="thithu"><i>◷</i>Thi thử</a>
-    <a href="#nho" data-nav="nho"><i>ƒ</i>Công thức</a>
-    <a href="#solo" data-nav="solo"><i>✕</i>Câu sai</a>
+    <a href="#home" data-nav="home"><i>▦</i>Hôm nay</a>
+    <a href="#vt" data-nav="vt"><i>V</i>Võ Tiến</a>
+    <a href="#quet" data-nav="quet" class="xa">Quét dạng</a>
+    <a href="#vet" data-nav="vet"><i>ƒ</i>Học vẹt</a>
+    <a href="#bay" data-nav="bay" class="xa">Bẫy</a>
+    <a href="#ly" data-nav="ly" class="xa">Lý thuyết</a>
+    <a href="#de" data-nav="de"><i>◷</i>Làm đề</a>
+    <a href="#dang" data-nav="dang" class="xa">45 dạng</a>
+    <a href="#a4" data-nav="a4" class="xa">Tờ A4</a>
+    <a href="#them" class="chi-dt" data-nav="them"><i>☰</i>Thêm</a>
   </nav>
-  <div class="phu"><a href="#a4" data-nav="a4">Tờ A4</a><a href="#video" data-nav="video">Video</a><button type="button" class="ib" id="btn-theme" aria-label="Đổi sáng tối">◐</button></div>
+  <div class="phu"><button type="button" class="ib" id="btn-theme" aria-label="Đổi sáng tối">◐</button></div>
 </header>
+<div class="moi" id="moi" hidden><div><b>Mới:</b><a href="#vt">Võ Tiến 32 câu</a><a href="#quet">Quét dạng</a><a href="#vet">Học vẹt</a><a href="#bay">Bẫy</a><a href="#ly">Lý thuyết</a><a href="#de">Đề theo năm</a></div><button type="button" class="ib" aria-label="Tắt dải này">✕</button></div>
 <div class="page-shell"><main id="app" data-skin="card" tabindex="-1"></main></div>
 <div id="modal-root"></div>
 
@@ -39,9 +44,12 @@
 <script src="js/sinh.js"></script>
 <script src="js/sinh-au.js"></script>
 <script src="js/goc.js"></script>
+<script src="js/votien.js"></script>
+<script src="js/nhoi.js"></script>
 <script src="js/render.js"></script>
 <script src="js/nghich.js"></script>
 <script src="js/play.js"></script>
+<script src="js/nhanh.js"></script>
 <script src="js/views/home.js"></script>
 <script src="js/views/topic.js"></script>
 <script src="js/views/luyen.js"></script>
@@ -49,6 +57,7 @@
 <script src="js/views/nho.js"></script>
 <script src="js/views/a4.js"></script>
 <script src="js/views/video.js"></script>
+<script src="js/views/on.js"></script>
 <script src="js/scratch/tools/dfa.js"></script>
 <script src="js/scratch/tools/iter.js"></script>
 <script src="js/scratch/tools/cobweb.js"></script>

@@ -32,6 +32,7 @@
       goc: {},
       chep: {},
       thi: null,
+      on: {},
       nho: {
         cards: {},
         added: {}
@@ -59,6 +60,8 @@
     if (!base.nac || typeof base.nac !== 'object') base.nac = {};
     if (!base.goc || typeof base.goc !== 'object') base.goc = {};
     if (!base.nho || typeof base.nho !== 'object') base.nho = { cards: {}, added: {} };
+    if (!base.on || typeof base.on !== 'object') base.on = {};
+    ['vet', 'ly', 'bay', 'quet', 'ngay'].forEach(function (k) { if (!base.on[k] || typeof base.on[k] !== 'object') base.on[k] = {}; }); // học vẹt, lý thuyết, bẫy, quét dạng, việc xong trong ngày
     if (!base.nho.cards || typeof base.nho.cards !== 'object') base.nho.cards = {};
     if (!base.nho.added || typeof base.nho.added !== 'object') base.nho.added = {};
     return base;
@@ -346,6 +349,7 @@
       nac: state.nac,
       goc: state.goc,
       chep: state.chep,
+      on: state.on,
       plan: state.plan,
       nho: ensureNho()
     };
@@ -377,6 +381,7 @@
     if (parsed.nac && typeof parsed.nac === 'object') state.nac = parsed.nac;
     if (parsed.goc && typeof parsed.goc === 'object') state.goc = parsed.goc;
     if (parsed.chep && typeof parsed.chep === 'object') state.chep = parsed.chep;
+    if (parsed.on && typeof parsed.on === 'object') ['vet', 'ly', 'bay', 'quet', 'ngay'].forEach(function (k) { if (parsed.on[k] && typeof parsed.on[k] === 'object') state.on[k] = parsed.on[k]; });
     if (parsed.plan && typeof parsed.plan === 'object') state.plan = parsed.plan;
     if (parsed.nho && typeof parsed.nho === 'object') {
       state.nho = {

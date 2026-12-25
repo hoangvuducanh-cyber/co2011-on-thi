@@ -556,6 +556,7 @@
         n.classList.toggle('now', on && a === i && i > 0);
       });
       upd.forEach(function (f) { f(i); });
+      el.classList.toggle('vz-rong', [].every.call(el.children, function (d) { return d.classList.contains('vz-e') && !d.classList.contains('on'); })); // chưa có gì để xem thì ẩn khung
     }
     draw();
     if (window.ResizeObserver) {
