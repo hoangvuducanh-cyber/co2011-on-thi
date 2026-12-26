@@ -468,3 +468,9 @@ body.is-run .moi { display: none; }
 
 .tag.is-so { text-decoration: none; margin-left: 6px; color: var(--ink); }
 @media (min-width: 700px) and (max-width: 960px) { .nav a { padding: 0 9px; } }
+
+.nut-so { position: fixed; right: 0; top: 58%; z-index: 130; display: grid; place-items: center; align-content: center; width: 46px; height: 54px; border-radius: 14px 0 0 14px; background: var(--hl); color: var(--hl-ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .22); text-decoration: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.nut-so svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.nut-so small { font-size: .66rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+@media print { .nut-so { display: none; } }
+@media (max-width: 699px) { .nut-so { top: calc(100% - 150px); width: 42px; } }
