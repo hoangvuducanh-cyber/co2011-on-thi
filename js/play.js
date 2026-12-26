@@ -13,6 +13,8 @@
   function cuon(el, giua) {
     if (!el) return;
     var top = document.querySelector('.run-top'), h = top ? top.offsetHeight : 0;
+    var kh = el.closest('#app > .run');
+    if (kh && getComputedStyle(kh).overflowY === 'auto') { kh.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + kh.scrollTop - h - 10), behavior: 'smooth' }); return; }
     var y = el.getBoundingClientRect().top + window.scrollY - h - 10;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }

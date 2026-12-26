@@ -19,6 +19,7 @@
   function defaultState() {
     return {
       examDate: '2026-12-28T08:00',
+      capNhat: 0,
       theme: '',
       lastTopic: 't08',
       a4Pinned: [],
@@ -67,13 +68,42 @@
     return base;
   }
 
-  var state = loadState();
+  var state = loadState(), gocCap = state.capNhat || 0, daCo = state.attempts.length > 0 || Object.keys(state.nac).length > 0 || Object.keys(state.on.vet).length > 0;
   var currentSessionId = 's_' + Date.now();
 
   function save() {
+    state.capNhat = Date.now();
+    if (window.LUU) LUU.hen();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
+  }
+
+  // gộp bản trong kho của artifact với bản trên máy; lượt làm luôn lấy cả hai bên
+  function gop(xa, lam) {
+    var truoc = JSON.stringify(state), co = {};
+    state.attempts.forEach(function (a) { co[a.ts + a.qid] = 1; });
+    lam.forEach(function (a) { if (!co[a.ts + a.qid]) { co[a.ts + a.qid] = 1; state.attempts.push(a); } });
+    state.attempts.sort(function (a, b) { return a.ts - b.ts; });
+    if (xa) {
+      var xaMoi = !daCo || (xa.capNhat || 0) > gocCap, may = state;
+      var hop = function (a, b) { return Object.assign({}, a || {}, b || {}); }; // b đè a
+      var cu = xaMoi ? may : xa, moi = xaMoi ? xa : may;
+      state.nac = hop(cu.nac, moi.nac); Object.keys(state.nac).forEach(function (k) { state.nac[k] = hop((cu.nac || {})[k], (moi.nac || {})[k]); });
+      state.goc = hop(cu.goc, moi.goc); state.chep = hop(cu.chep, moi.chep); state.stars = hop(cu.stars, moi.stars);
+      var on = {}; Object.keys(hop(cu.on, moi.on)).forEach(function (k) { var a = (cu.on || {})[k], b = (moi.on || {})[k]; on[k] = a && b && typeof a === 'object' && typeof b === 'object' ? hop(a, b) : b !== undefined ? b : a; });
+      state.on = on;
+      state.nho = { cards: hop((cu.nho || {}).cards, (moi.nho || {}).cards), added: hop((cu.nho || {}).added, (moi.nho || {}).added) };
+      state.xp = Math.max(may.xp || 0, xa.xp || 0);
+      var m = {}; (xa.mocks || []).concat(may.mocks || []).forEach(function (x) { m[x.ts] = x; });
+      state.mocks = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 20);
+      if (xaMoi) ['examDate', 'theme', 'lastTopic', 'a4Pinned', 'skipped', 'plan'].forEach(function (k) { if (xa[k] !== undefined) state[k] = xa[k]; });
+      if (!state.thi && xaMoi && xa.thi) state.thi = xa.thi;
+    }
+    ensureNho();
+    var doi = JSON.stringify(state) !== truoc;
+    if (doi) save();
+    return doi;
   }
 
   function replaceFromHot(hotState) {
@@ -399,6 +429,7 @@
     getSessionId: function () { return currentSessionId; },
     todayStr: todayStr,
     save: save,
+    gop: gop,
     replaceFromHot: replaceFromHot,
     setExamDate: function (iso) { state.examDate = iso; save(); },
     setTheme: function (th) { state.theme = th; save(); },

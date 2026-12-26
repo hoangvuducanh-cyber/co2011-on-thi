@@ -100,10 +100,11 @@
       }).join('') + '</ol></section>' +
       '<section class="card nha-diem"><div class="dk-so"><b>' + so1(dk.diem) + '</b><span>điểm dự kiến<small>' + (dk.so ? 'tính từ ' + dk.so + ' lượt đã làm' : 'chưa làm gì, khoanh đại cũng cỡ này') + '</small></span></div><div class="dk-thanh" aria-hidden="true"><i style="width:' + Math.min(100, dk.diem * 10).toFixed(1) + '%"></i><u><em>9,5</em></u></div>' +
       '<p class="nho">Làm mấy dạng này lên điểm nhanh nhất:</p><div class="hang">' + dk.va.map(function (x) { return '<a class="chip-btn" href="#' + x.t.id + (xong(x.t.id) ? '/moi' : '') + '">' + R.esc(x.t.ten) + '<b>+' + x.them.toFixed(2).replace('.', ',') + '</b></a>'; }).join('') + '</div></section>' +
-      '<details class="card gap"><summary>Ngày thi, sao lưu tiến độ</summary><div class="gap-trong"><label>Giờ thi <input type="datetime-local" id="ngay" value="' + S.examDate + '"></label><p class="nho">Điện thoại và iPad lưu riêng. Muốn chuyển qua lại: chép mã ở máy này, dán vào máy kia.</p><div class="hang"><button type="button" class="btn btn-sec" id="xuat">Chép mã</button><button type="button" class="btn btn-sec" id="nhapma">Dán mã</button></div><textarea id="ma" rows="3" aria-label="Mã sao lưu" placeholder="Mã sao lưu"></textarea><p class="nho" id="ma-kq"></p></div></details></div>';
+      '<details class="card gap"><summary>Ngày thi, sao lưu tiến độ</summary><div class="gap-trong"><label>Giờ thi <input type="datetime-local" id="ngay" value="' + S.examDate + '"></label><p class="nho" data-luu></p><p class="nho">Web và artifact lưu riêng. Muốn chuyển qua lại: chép mã ở bên này, dán vào bên kia.</p><div class="hang"><button type="button" class="btn btn-sec" id="xuat">Chép mã</button><button type="button" class="btn btn-sec" id="nhapma">Dán mã</button></div><textarea id="ma" rows="3" aria-label="Mã sao lưu" placeholder="Mã sao lưu"></textarea><p class="nho" id="ma-kq"></p></div></details></div>';
 
     box.querySelectorAll('[data-gio]').forEach(function (b) { b.onclick = function () { datGio(+b.getAttribute('data-gio')); render(box); }; });
     box.querySelector('#ngay').onchange = function () { if (this.value) { STORE.setExamDate(this.value); render(box); } };
+    if (window.LUU) LUU.ve(box.querySelector('[data-luu]'));
     var ma = box.querySelector('#ma'), kq = box.querySelector('#ma-kq');
     box.querySelector('#xuat').onclick = function () {
       ma.value = STORE.exportCode(); ma.select();

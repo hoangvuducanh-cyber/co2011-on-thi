@@ -50,6 +50,7 @@
   function flushSave(activeQid) {
     clearTimeout(saveTimer);
     saveTimer = null;
+    if (window.LUU && activeQid && db.items[activeQid]) LUU.nhap(activeQid, db.items[activeQid]);
     try {
       var json = enforceLimit(activeQid);
       localStorage.setItem(STORAGE_KEY, json);
@@ -175,16 +176,18 @@
     if (!isOpen || isFull || innerWidth >= 1000) return;
     var c = document.querySelectorAll('#app .choice-btn, #app .op3'), bar = document.querySelector('.run-bar');
     if (!c.length) return;
+    var lu = document.querySelector('#app .run:not(.is-xong) .q-grid'), de = lu && lu.querySelector('.q-de'), hh = lu && lu.querySelector('.q-hinh');
+    if (lu) lu.classList.toggle('chon-phai', innerWidth >= 700 && de.offsetHeight > Math.max(220, hh ? hh.offsetHeight : 0)); // đề dài: đáp án sang cột phải cho khỏi phải cuộn
     var hi = document.querySelector('#app .q-hinh'), hb = hi && hi.offsetHeight ? hi.getBoundingClientRect().bottom : 0;
-    var day = Math.max(hb, c[c.length - 1].getBoundingClientRect().bottom) + scrollY + (bar ? bar.offsetHeight : 0) + 12;
-    var h = Math.max(innerHeight * 0.35, Math.min(innerHeight - day, innerHeight * Math.max(35, Math.min(90, db.prefs.sheetVh || 60)) / 100));
+    var kh = document.querySelector('#app > .run'), day = Math.max(hb, c[c.length - 1].getBoundingClientRect().bottom) + (kh ? kh.scrollTop : 0) + (bar ? bar.offsetHeight : 0) + 12;
+    var h = Math.max(innerHeight * 0.42, Math.min(innerHeight - day, innerHeight * Math.max(35, Math.min(90, db.prefs.sheetVh || 60)) / 100));
     document.documentElement.style.setProperty('--scratch-h', Math.round(h) + 'px');
   }
   var xoayT = 0, rong = innerWidth;
   function sauXoay() { // Safari trên iPad: xoay xong vùng chạm của thanh cố định còn nằm chỗ cũ, cuộn nhích 1px là nó tính lại
     if (innerWidth === rong) return;
     rong = innerWidth; clearTimeout(xoayT);
-    xoayT = setTimeout(function () { vuaDe(); updateLayoutOffsets(); var y = scrollY; scrollTo(0, y + 1); requestAnimationFrame(function () { scrollTo(0, y); }); if (inkInstance && isOpen) inkInstance.resize(); }, 320);
+    xoayT = setTimeout(function () { vuaDe(); updateLayoutOffsets(); var y = scrollY; if (innerWidth >= 1000) { scrollTo(0, y + 1); requestAnimationFrame(function () { scrollTo(0, y); }); } if (inkInstance && isOpen) inkInstance.resize(); }, 320);
   }
 
   function updateLayoutOffsets() {
@@ -375,6 +378,7 @@
     deBtn.hidden = !deHinh || activeTab !== 'ink';
     deBtn.textContent = db.prefs.anHinh ? 'Hiện hình' : 'Ẩn hình';
     pinCard.classList.toggle('ben-phai', !!deHinh && !db.prefs.anHinh);
+    document.body.classList.toggle('in-hinh', !!deHinh && !db.prefs.anHinh && activeTab === 'ink');
     if (inkInstance) inkInstance.setDe(deHinh && !db.prefs.anHinh ? deHinh.cloneNode(true) : null);
   }
   deBtn.onclick = function () { db.prefs.anHinh = !db.prefs.anHinh; veHinh(); if (!pinCard.hidden) renderPinCardContent(); scheduleSave(currentCtx && currentCtx.qid); };
@@ -530,6 +534,7 @@
       try { activeToolHandle.reset(); } catch (e) {}
     }
     delete db.items[qid];
+    if (window.LUU) LUU.nhap(qid, { ts: Date.now(), ink: { strokes: [] }, tools: {} });
     flushSave(qid);
   };
 
@@ -697,10 +702,25 @@
     flushSave(currentCtx && currentCtx.qid);
   }
 
+  // gộp nét nháp trong kho với bản trên máy, trả về các tờ cần gửi lên
+  function coNet(it) { return !!it && ((it.ink && it.ink.strokes && it.ink.strokes.length > 0) || (it.tools && Object.keys(it.tools).length > 0)); }
+  function gop(xa) {
+    var gui = {}, q0 = currentCtx && currentCtx.qid, veLai = false;
+    Object.keys(xa).forEach(function (q) {
+      var m = db.items[q];
+      if (!coNet(m) || (coNet(xa[q]) && (xa[q].ts || 0) > (m.ts || 0))) { db.items[q] = xa[q]; if (q === q0) veLai = true; }
+    });
+    Object.keys(db.items).forEach(function (q) { if (coNet(db.items[q]) && JSON.stringify(xa[q]) !== JSON.stringify(db.items[q])) gui[q] = db.items[q]; });
+    if (veLai && inkInstance) inkInstance.loadState(db.items[q0].ink);
+    flushSave(null);
+    return JSON.parse(JSON.stringify(gui));
+  }
+
   window.SCRATCH = {
     open: open,
     close: close,
     attach: attach,
-    onAnswered: onAnswered
+    onAnswered: onAnswered,
+    gop: gop
   };
 })();

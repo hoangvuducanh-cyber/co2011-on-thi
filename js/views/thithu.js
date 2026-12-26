@@ -77,7 +77,7 @@
       box.querySelector('.q-chon').innerHTML = '<div class="choice-list' + (c.op.some(function (p) { return p[1].length > 48; }) ? ' is-dai' : '') + '" data-qid="mock:' + E.bd + ':' + E.i + '">' + c.op.map(function (p) { return '<button type="button" class="choice-btn' + (c.p === p[0] ? ' is-picked' : '') + '" data-opt="' + p[0] + '"><b>' + p[0] + '</b><span>' + R.rich(p[1]) + '</span></button>'; }).join('') + '</div>';
       box.querySelectorAll('.choice-btn').forEach(function (b) { b.onclick = function () { c.p = b.getAttribute('data-opt'); box.querySelectorAll('.choice-btn').forEach(function (y) { y.classList.toggle('is-picked', y === b); }); luu(); thanh(); tick(); }; });
       if (window.SCRATCH) SCRATCH.attach({ qid: 'mock:' + E.bd + ':' + E.i, topicId: c.q.split(':')[0], phan: q.phan, text: q.text + (q.cho_them ? '\n\n' + q.cho_them : '') + (q.bang ? '\n\n' + q.bang : ''), isMock: true });
-      R.vua(box); window.scrollTo(0, 0); thanh();
+      R.vua(box); window.scrollTo(0, 0); run.scrollTop = 0; thanh();
     }
     function thanh() {
       var c = E.c[E.i], f = box.querySelector('.run-bar');

@@ -42,7 +42,9 @@
     dai.querySelector('button').onclick = function () { STORE.getState().on.moi = MOI; STORE.save(); dai.hidden = true; };
   }
 
+  var daChay = false;
   function batDau(hot) {
+    if (daChay) return; daChay = true;
     if (hot && typeof hot === 'object' && Object.keys(hot).length) STORE.replaceFromHot(hot);
     mau();
     // iPad hay tự tải lại trang khi hết bộ nhớ: đang làm dở trong 30 phút thì vào lại đúng chỗ
@@ -54,7 +56,7 @@
 
   var hot = window.claude && window.claude.hot;
   if (hot && typeof hot.snapshot === 'function') hot.snapshot(function () { var s = STORE.getState().session || {}; return { route: duong(location.hash).r, session: s, hotData: {} }; });
-  if (hot && typeof hot.ready === 'function') hot.ready(batDau); else batDau((hot && hot.data) || {});
+  if (hot && typeof hot.ready === 'function') { hot.ready(batDau); setTimeout(function () { batDau({}); }, 4000); } else batDau((hot && hot.data) || {});
 })();
 
 // báo lỗi ngay trên màn hình để biết chỗ nào hỏng (không cần mở console, tiện trên iPad)
