@@ -386,8 +386,9 @@
 }
 
 .ink-bar [data-ink-clear] { display: none; } /* đã có nút thùng rác ở thanh trên, có hỏi lại */
-@media (max-width: 480px) { .ink-l { display: none; } }
-@media (max-width: 900px) { .ink-bar { gap: 3px; } .ink-bar .ink-btn { padding: 0 8px; } }
+@media (max-width: 480px) { .ink-l, .ink-bar .ink-chibut { display: none; } } /* điện thoại không có bút, khỏi cần nút */
+@media (max-width: 900px) { .ink-bar { gap: 3px; } .ink-bar .ink-btn { padding: 0 6px; } }
+@media (min-width: 700px) and (max-width: 900px) { .ink-bar { gap: 2px; padding: 6px; } .ink-bar .ink-sw { width: 34px; min-width: 34px; } .ink-bar .ink-sep { display: none; } .ink-bar [data-ink-paper] { width: 44px; justify-content: flex-start; padding-left: 14px; overflow: hidden; } } /* gọn cho vừa 1 hàng */
 .ink-bar::-webkit-scrollbar {
   display: none;
 }

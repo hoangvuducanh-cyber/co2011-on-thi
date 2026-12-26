@@ -26,6 +26,7 @@
   body.scratch-open .run:not(.is-xong) .q-grid.chon-phai.chon-phai > .q-de { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
   body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid.chon-phai.chon-phai > .q-hinh { grid-column: 2; grid-row: 1; order: 0; }
   body.scratch-open .run:not(.is-xong) .q-grid.chon-phai.chon-phai > .q-chon { grid-column: 2; grid-row: 2; order: 0; }
+  body.scratch-open.in-hinh .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid.chon-phai.chon-phai > .q-hinh { display: none; } /* hình đã in trên giấy nháp */
 }
 @media (max-width: 699px) {
   .run-bar:has([data-c]) [data-bo] { display: none; } /* đã có nút Tiếp ở góc trên, để thêm thì nút Chốt văng khỏi màn */

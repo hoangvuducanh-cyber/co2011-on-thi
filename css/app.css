@@ -463,5 +463,5 @@ body.is-run .moi { display: none; }
 @media (max-width: 699px) { .topbar { border: 0; } .nav { border-top: 1.5px solid var(--edge); padding-top: 0; } .nav svg { display: block; } .nav a { border-bottom: 0; border-top: 4px solid transparent; min-height: 52px; } .nav a[aria-current] { border-top-color: var(--moss); } .doi-mau { display: none; } .moi { padding: 10px 14px 0; } }
 @media (min-width: 700px) and (max-width: 999.98px) {
   body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:has(> .q-hinh:not([hidden])):not(:has(> .q-hinh .vz-rong)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; }
-  body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:not(:has(> .q-hinh .vz-rong)) > .q-hinh:not([hidden]) { grid-column: 2; grid-row: 1 / span 2; }
+  body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:not(.chon-phai):not(:has(> .q-hinh .vz-rong)) > .q-hinh:not([hidden]) { grid-column: 2; grid-row: 1 / span 2; }
 }

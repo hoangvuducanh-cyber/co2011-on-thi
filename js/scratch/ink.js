@@ -1305,7 +1305,7 @@
 
     var chiButBtn = containerEl.querySelector('[data-ink-chibut]');
     function veChiBut() {
-      chiButBtn.innerHTML = '✍️ ' + (chiBut ? 'Chỉ bút' : 'Bút + tay');
+      chiButBtn.innerHTML = '✍️ ' + (chiBut ? 'Chỉ bút' : 'Cả tay');
       chiButBtn.classList.toggle('is-active', chiBut);
       chiButBtn.setAttribute('aria-pressed', chiBut);
     }
