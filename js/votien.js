@@ -6,7 +6,7 @@
   function q(ma, nhom, so, text, op, da, doc, sai, st, chot, may, hinh, luu, bang) {
     Q.push({
       qid: ma, nhom: nhom, so: so, text: text, lua_chon: op.map(function (x, i) { return 'ABCD'[i] + '. ' + x; }), dap_an: da, doc_de: doc, sai: sai, chot: chot, may: may, luu: luu,
-      nhan: 'Võ Tiến, ' + { rr: 'rời rạc', lt: 'liên tục', au: 'Automata' }[nhom] + ' câu ' + so, hinh: hinh, bang: bang || '',
+      nhan: 'Võ Tiến, ' + { rr: 'hệ động lực rời rạc', lt: 'hệ động lực liên tục', au: 'Automata' }[nhom] + ' câu ' + so, hinh: hinh, bang: bang || '',
       steps: st.map(function (s) { return { lam: s[0], tex: s[1], vi_sao: s[2] }; })
     });
   }
@@ -254,7 +254,7 @@
     nhom: [['rr', 'Hệ động lực rời rạc'], ['lt', 'Hệ động lực liên tục'], ['au', 'Automata']],
     // ba bảng Võ Tiến bắt nhớ, gom lại cho gọn
     bang: [
-      { ten: 'Hai công thức rời rạc', hinh: { k: 'tbl', h: ['Đề nói', 'Dãy', 'Sau $n$ kỳ'], r: [[0, 'chỉ có lãi', '$a_{n+1}=ra_n$', '$r^na_0$'], [0, 'lãi rồi thêm $b$', '$a_{n+1}=ra_n+b$', '$r^na_0+b\\frac{r^n-1}{r-1}$']] } },
+      { ten: 'Hai công thức hệ động lực rời rạc', hinh: { k: 'tbl', h: ['Đề nói', 'Dãy', 'Sau $n$ kỳ'], r: [[0, 'chỉ có lãi', '$a_{n+1}=ra_n$', '$r^na_0$'], [0, 'lãi rồi thêm $b$', '$a_{n+1}=ra_n+b$', '$r^na_0+b\\frac{r^n-1}{r-1}$']] } },
       { ten: 'Ba kiểu tăng liên tục', hinh: { k: 'tbl', h: ['Kiểu', 'Phương trình', 'Nghiệm'], r: [[0, 'không trần', "$P'=kP$", '$P_0e^{kt}$'], [0, 'tiến về mức $M$', "$P'=r(M-P)$", '$M-(M-P_0)e^{-rt}$'], [0, 'logistic, trần $M$', "$P'=rP(1-\\frac PM)$", '$\\dfrac{M}{1+\\frac{M-P_0}{P_0}e^{-rt}}$']] } },
       { ten: 'Ba loại máy', hinh: { k: 'tbl', h: ['', 'DFA', 'NFA', '$\\varepsilon$-NFA'], r: [[0, 'mỗi chữ mấy đường', '*đúng 1', '0, 1, 2…', '0, 1, 2…'], [0, 'mũi tên $\\varepsilon$', 'không', 'không', '*có'], [0, 'nhận khi', 'dừng ở ô kép', 'có 1 đường tới ô kép', 'có 1 đường tới ô kép'], [0, 'sức mạnh', 'như nhau', 'như nhau', 'như nhau']] } },
       { ten: 'Biểu thức thành máy', hinh: [{ k: 'auto', cap: '$AB$: nối tiếp', h: 84, r: 19, q: { q0: [16, 48], q1: [50, 48], q2: [84, 48] }, s: 'q0', f: ['q2'], e: [['q0', 'q1', 'A'], ['q1', 'q2', 'B']] },
@@ -267,11 +267,11 @@
     ],
     // chỗ file gốc in sai hoặc thiếu, đã tính lại bằng máy
     loi: [
-      ['Liên tục, câu 3', 'khoanh B ($0{,}25$)', 'đúng là C ($0{,}273$)', 't07:vt10'],
+      ['Hệ động lực liên tục, câu 3', 'khoanh B ($0{,}25$)', 'đúng là C ($0{,}273$)', 't07:vt10'],
       ['Bảng logistic', '$e^{-rM(t-t_0)}$ khi $P\'=rP(1-\\frac PM)$', 'phải là $e^{-r(t-t_0)}$, không có $M$', ''],
       ['Automata, câu 7', 'đáp án A chỉ có $8$ chuỗi', 'thiếu $aab$, đủ là $9$', 't40:vt18'],
       ['Automata, câu 17', 'luật $S_1\\to aaS_1bb$', 'phải là $aaS_1$ và $S_1bb$', 't37:vt28'],
-      ['Rời rạc, câu 6', 'không in đáp án', 'đáp án B', 't08:vt6']
+      ['Hệ động lực rời rạc, câu 6', 'không in đáp án', 'đáp án B', 't08:vt6']
     ]
   };
 })();

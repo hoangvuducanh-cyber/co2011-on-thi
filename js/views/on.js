@@ -42,7 +42,7 @@
         }).join('') + '</div>' +
         '<section class="card"><h2 class="muc">Võ Tiến bắt nhớ</h2><div class="hang" id="vt-tab">' + VT.bang.map(function (t, i) { return '<button type="button" class="chip-btn" data-b="' + i + '">' + t.ten + '</button>'; }).join('') + '</div><div class="hinh vt-hinh"></div></section>' +
         '<section class="card"><h2 class="muc">File gốc in sai ' + VT.loi.length + ' chỗ <span class="nho">đã sửa trong mục này</span></h2><div class="vt-loi">' + VT.loi.map(function (l) { var i = VT.q.findIndex(function (q) { return q.qid === l[3]; }); return '<div><b>' + (i >= 0 ? '<a href="#vt/cau/' + (i + 1) + '">' + l[0] + '</a>' : l[0]) + '</b><span class="is-s">✕ ' + R.rich(l[1]) + '</span><span class="is-d">✓ ' + R.rich(l[2]) + '</span></div>'; }).join('') + '</div></section>' +
-        '<p class="nho">File thứ ba của Võ Tiến (Harmony: mạng Petri, BDD) là bài tập lớn HK251. Kế hoạch HK261 ghi cuối kỳ chỉ có Automata và Hệ động lực nên không đưa vào đây.</p></div>';
+        '<p class="nho">Nguồn: hai file cuối kỳ của Võ Tiến, bìa in “Mô Hình Hóa Toán Học, MHH - HK251”. File thứ ba của Võ Tiến (Harmony: mạng Petri, BDD) là bài tập lớn HK251. Kế hoạch HK261 ghi cuối kỳ chỉ có Automata và Hệ động lực nên không đưa vào đây.</p></div>';
       function tab(i) { b = i; viz.forEach(function (v) { v.destroy(); }); viz = []; hinhVao(box.querySelector('.vt-hinh'), VT.bang[i].hinh, viz); box.querySelectorAll('[data-b]').forEach(function (e) { e.classList.toggle('is-on', +e.getAttribute('data-b') === i); }); }
       tab(b);
       box.querySelectorAll('[data-b]').forEach(function (e) { e.onclick = function () { tab(+e.getAttribute('data-b')); }; });

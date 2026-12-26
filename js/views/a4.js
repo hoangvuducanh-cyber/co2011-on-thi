@@ -19,7 +19,7 @@
       var S = STORE.getState(), L = PLAN.THU_TU.filter(function (t) { return R.topic(t).phai_nho.some(function (p) { return p.muc === 'thuoc'; }); }), m = /^chep(?:\/(\d+))?$/.exec(ctx.sub || '');
       if (m) return tung(box, S, L, m[1] ? +m[1] - 1 : L.findIndex(function (t) { return !S.chep[t]; }));
       box.innerHTML = '<div class="trang trang-rong"><h1>Tờ A4 mang vào phòng thi</h1><p class="loi">Chép tay từ trên xuống, hết giấy thì dừng: dạng hay ra nằm trên. Chép xong dòng nào chạm dòng đó. <b id="dem"></b></p><div class="hang"><a class="btn btn-pri btn-to" href="#a4/chep">Chép từng ô, chữ to ▶</a></div><div class="a4">' + ['rr', 'au', 'lt'].map(function (m) {
-        return '<section class="card a4-k is-' + m + '"><h2 class="muc">' + { rr: 'Rời rạc', au: 'Automata', lt: 'Liên tục' }[m] + '</h2>' + L.filter(function (t) { return R.mauPhan(R.topic(t).phan) === m; }).map(function (id) {
+        return '<section class="card a4-k is-' + m + '"><h2 class="muc">' + { rr: 'Hệ động lực rời rạc', au: 'Automata', lt: 'Hệ động lực liên tục' }[m] + '</h2>' + L.filter(function (t) { return R.mauPhan(R.topic(t).phan) === m; }).map(function (id) {
           var t = R.topic(id);
           return '<button type="button" class="a4-d' + (S.chep[id] ? ' is-xong' : '') + '" data-t="' + id + '"><b>' + R.esc(t.ten) + '</b>' + t.phai_nho.filter(function (p) { return p.muc === 'thuoc'; }).map(function (p) { return R.toan(p.ct); }).join('') + '</button>';
         }).join('') + '</section>';
