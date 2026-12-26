@@ -274,6 +274,9 @@
     if (!inkInstance) {
       inkInstance = window.SCRATCH_INK.create(inkPane, {
         state: item.ink,
+        // chưa chọn bao giờ: máy cảm ứng cỡ máy tính bảng thì bật, điện thoại thì tắt (không có bút)
+        chiBut: db.prefs.chiBut != null ? db.prefs.chiBut : (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) && Math.min(screen.width, screen.height) >= 700,
+        onChiBut: function (v) { db.prefs.chiBut = v; scheduleSave(currentCtx && currentCtx.qid); },
         onChange: function (inkState) {
           if (!currentCtx || currentCtx.qid !== qid) return;
           var target = ensureItem(qid);

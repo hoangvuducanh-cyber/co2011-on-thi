@@ -415,6 +415,7 @@
     containerEl.innerHTML =
       '<div class="ink-wrap">' +
       '<div class="ink-bar" role="toolbar" aria-label="Công cụ viết tay">' +
+      '<button type="button" class="ink-btn ink-chibut" data-ink-chibut="1" title="Chống tì tay: chỉ bút viết được, ngón tay để kéo và phóng giấy"></button>' +
       COLORS.map(function (c, i) {
         return '<button type="button" class="ink-sw' + (i === 0 ? ' is-active' : '') + '" data-ink-color="' + c.id + '" aria-label="' + c.label + '" style="--sw-c:' + c.css + '"></button>';
       }).join('') +
@@ -475,6 +476,8 @@
     var undoStack = [];
     var redoStack = [];
     var penSeen = false;
+    var chiBut = !!opts.chiBut; // chống tì tay: ngón/lòng bàn tay không viết, không tẩy
+    var daNhac = false;
     var lastPenTs = 0;
     var activeDraw = null;
     var touchMap = new Map();
@@ -892,7 +895,11 @@
 
     liveCv.addEventListener('pointerdown', function (e) {
       e.preventDefault();
-      if (e.pointerType === 'pen') { penSeen = true; lastPenTs = performance.now(); }
+      if (e.pointerType === 'pen') {
+        penSeen = true; lastPenTs = performance.now();
+        // tay đang tì sẵn trên giấy lúc bút chạm xuống: bỏ hết, đừng để nó kéo giấy
+        touchMap.clear(); tapState = panState = pinchState = null;
+      } else if (e.pointerType === 'touch' && ((activeDraw && activeDraw.pointerType === 'pen') || performance.now() - lastPenTs < 500)) return;
       if (!cssW || !cssH) resize();
 
       var sp = getStagePt(e);
@@ -927,8 +934,7 @@
           return;
         }
 
-        // Palm rejection: pen was used, so single touch pans instead of drawing
-        if (penSeen) {
+        if (chiBut) {
           panState = { id: e.pointerId, sx: sp[0], sy: sp[1], tx: state.cam.tx, ty: state.cam.ty };
           return;
         }
@@ -1034,6 +1040,11 @@
         }
 
         if (panState && panState.id === e.pointerId) {
+          if (!panState.keo) { // tì tay nhích nhẹ thì giấy đứng yên
+            if (Math.hypot(sp[0] - panState.sx, sp[1] - panState.sy) < 12) return;
+            panState.keo = true; panState.sx = sp[0]; panState.sy = sp[1];
+            if (!penSeen && !daNhac) { daNhac = true; showToast('Đang chỉ nhận bút. Viết bằng tay thì tắt nút ✍️'); }
+          }
           state.cam.tx = panState.tx + (sp[0] - panState.sx);
           state.cam.ty = panState.ty + (sp[1] - panState.sy);
           clampCam();
@@ -1291,6 +1302,20 @@
         });
       };
     });
+
+    var chiButBtn = containerEl.querySelector('[data-ink-chibut]');
+    function veChiBut() {
+      chiButBtn.innerHTML = '✍️ ' + (chiBut ? 'Chỉ bút' : 'Bút + tay');
+      chiButBtn.classList.toggle('is-active', chiBut);
+      chiButBtn.setAttribute('aria-pressed', chiBut);
+    }
+    chiButBtn.onclick = function () {
+      chiBut = !chiBut;
+      veChiBut();
+      showToast(chiBut ? 'Chỉ bút viết được' : 'Tay cũng viết được');
+      if (opts.onChiBut) opts.onChiBut(chiBut);
+    };
+    veChiBut();
 
     paperBtn.onclick = function () {
       var idx = PAPERS.findIndex(function (p) { return p.id === state.paper; });
