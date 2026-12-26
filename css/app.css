@@ -474,3 +474,23 @@ body.is-run .moi { display: none; }
 .nut-so small { font-size: .66rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
 @media print { .nut-so { display: none; } }
 @media (max-width: 699px) { .nut-so { top: calc(100% - 150px); width: 42px; } }
+
+/* khung đòn: cùng nội dung với sổ tay PDF */
+.dm { background: var(--hl-soft, var(--amber-bg)); border-radius: 16px; padding: 14px 16px; display: grid; gap: 7px; grid-template-columns: minmax(0, 1fr); font-weight: 600; }
+.dm h3 { font-size: 1.2rem; font-weight: 900; line-height: 1.3; }
+.dm p { line-height: 1.55; overflow-wrap: anywhere; }
+.dm .x, .dm .v { display: flex; align-items: flex-start; gap: 5px; } .dm .x > span, .dm .v > span { padding-left: 4px; min-width: 0; }
+.dm i { flex: none; width: 27px; height: 27px; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-weight: 900; font-size: .92rem; }
+.dm .x { color: var(--c-bad); } .dm .x i { border: 2px solid var(--c-bad); text-decoration: line-through; text-decoration-thickness: 2px; }
+.dm .v { color: var(--c-ok); font-weight: 800; } .dm .v i { background: var(--c-ok); color: var(--card); }
+.dm .b { display: flex; flex-wrap: wrap; font-family: var(--font-mono); font-weight: 700; font-size: .95rem; }
+.dm .b u { text-decoration: none; background: var(--ink); color: var(--card); padding: 5px 11px; border-radius: 9px 0 0 9px; } .dm .b s { text-decoration: none; background: var(--card); color: var(--ink); padding: 5px 11px; border-radius: 0 9px 9px 0; }
+.dm sup { font-size: .72em; line-height: 0; } .dm .w { color: var(--ye); }
+.dm code, .ki code { font: 700 .92em var(--font-mono); background: color-mix(in srgb, var(--c-xs) 15%, var(--card)); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.dm pre { margin: 0; font: 700 .92rem/1.55 var(--font-mono); background: var(--card); border-radius: 10px; padding: 8px 12px; overflow-x: auto; }
+.dm .sao { background: var(--card); border-left: 5px solid var(--hl); border-radius: 4px 12px 12px 4px; padding: 9px 12px; line-height: 1.55; } .dm .sao b { font-weight: 900; }
+.ki { margin-top: 10px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); }
+.ki summary { min-height: 48px; padding: 12px 16px; font-weight: 800; cursor: pointer; }
+.ki-t { padding: 0 16px 12px; overflow-x: auto; } .ki h4 { margin: 14px 0 2px; font-size: 1.02rem; font-weight: 900; } .ki .dn { font-weight: 700; margin-bottom: 6px; }
+.ki table { width: 100%; border-collapse: collapse; } .ki tr + tr { border-top: 1px solid var(--line); }
+.ki th, .ki td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; line-height: 1.5; font-size: .97rem; } .ki th { font-weight: 800; width: 36%; } .ki .m { white-space: nowrap; } .ki .d { font-weight: 900; color: var(--c-ok); } .ki .do { color: var(--c-bad); }

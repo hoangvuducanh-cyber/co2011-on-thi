@@ -100,7 +100,15 @@
       var b = g.bar.querySelector('[data-x]'); if (b) b.onclick = o.xong; noiNhap(g.bar);
       g.bar.querySelectorAll('[data-t]').forEach(function (c) { c.onclick = function () { di(+c.getAttribute('data-t')); }; });
     }
-    di(o.tu === 'cuoi' ? T.length - 1 : 0, true);
+    function moDon() { // đòn nhanh nhất, y như sổ tay PDF; giải từng bước chỉ mở khi bấm
+      cur = T.length - 1;
+      g.lg.innerHTML = DON.ve(q, x) + (q.luu ? '<p class="lg-luu"><b>File gốc:</b> ' + R.rich(q.luu) + '</p>' : '') + DON.kinh(q.tid);
+      cong(false); g.lg.querySelector('[data-h0]').textContent = 'Chưa hiểu, đi từng bước';
+      R.vua(g.lg); viz.step(n, true); thanh();
+      g.bar.querySelector('.cham').innerHTML = ''; g.bar.querySelector('[data-l]').hidden = true;
+      if (o.toiCuoi) { o.toiCuoi(); o.toiCuoi = null; }
+    }
+    if (o.don && window.DON && DON.co(q.qid)) moDon(); else di(o.tu === 'cuoi' ? T.length - 1 : 0, true);
     return { di: di, tien: function (d) { di(cur + d); } };
   }
 
@@ -209,7 +217,7 @@
         R.video(g.qsau.querySelector('.q-vid'), q.tid);
         g.qsau.querySelectorAll('[data-ng]').forEach(function (b) { b.onclick = function () { STORE.setAttemptCause(v.ts, b.getAttribute('data-ng')); g.qsau.querySelectorAll('[data-ng]').forEach(function (y) { y.classList.toggle('is-on', y === b); }); }; });
         var chacDung = ok && v.conf === 'chac';
-        mc = mayChieu(g, q, x, viz, { doc: !ok, tu: chacDung ? 'cuoi' : 'dau', nhanXong: S.i < S.ds.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶', boqua: 'Bỏ qua ▸', xong: function () { delete S.xem; cat(o.khoa, S); cau(); } });
+        mc = mayChieu(g, q, x, viz, { don: true, doc: !ok, tu: chacDung ? 'cuoi' : 'dau', nhanXong: S.i < S.ds.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶', boqua: 'Bỏ qua ▸', xong: function () { delete S.xem; cat(o.khoa, S); cau(); } });
         cuon(g.qhinh);
       }
       if (V) hien(V, false);
@@ -252,7 +260,7 @@
     R.video(g.qsau.querySelector('.q-vid'), tid);
     R.vua(box); nhap(q); window.scrollTo(0, 0);
     var mc = mayChieu(g, q, x, viz, {
-      doc: true, tu: 'dau', nhanXong: xem ? 'Xong ▶' : 'Tới lượt tao ▶', lamLai: xem ? function () { location.hash = '#' + tid + '/cau/' + q.qid.split(':').slice(1).join(':'); } : null,
+      don: !!xem, doc: true, tu: 'dau', nhanXong: xem ? 'Xong ▶' : 'Tới lượt tao ▶', lamLai: xem ? function () { location.hash = '#' + tid + '/cau/' + q.qid.split(':').slice(1).join(':'); } : null,
       toiCuoi: function () { if (!xem) STORE.xongNac(tid, 'm'); g.qchon.querySelector('[data-opt="' + x.da + '"]').classList.add('is-correct'); },
       xong: function () { if (xem) history.back(); else location.hash = '#' + tid + '/dien'; }
     });
