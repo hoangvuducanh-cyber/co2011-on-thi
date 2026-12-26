@@ -283,23 +283,52 @@
   });
 
   /* ---------- video ---------- */
+  // số chữ phải đọc; một biểu thức toán tính như vài chữ
+  function chu(s) { return String(s || '').replace(/\$[^$]*\$/g, function (m) { return ' x'.repeat(Math.min(8, 1 + Math.ceil(m.length / 10))) + ' '; }).split(/\s+/).filter(Boolean).length; }
+  // giờ của một câu: ít nhất bằng nhịp thi 3:12, đề dài hoặc nhiều bước thì thêm, tối đa 6 phút
+  function giay(q) {
+    var t = 100 + 1.3 * chu(q.text + ' ' + (q.lua_chon || []).join(' ')) + 15 * (q.steps || []).length;
+    return Math.max(192, Math.min(360, Math.ceil(t / 15) * 15));
+  }
   function gio(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  // Bấm phát rồi đổi đoạn, đổi trang khi video còn đang tải: trình duyệt hủy lệnh phát (AbortError). Chuyện thường, nuốt ngay tại chỗ cho mọi video.
+  (function () {
+    var P = window.HTMLMediaElement && HTMLMediaElement.prototype, phat = P && P.play;
+    if (phat) P.play = function () { var p = phat.apply(this, arguments); if (p && p.catch) p.catch(function () {}); return p; };
+  })();
+  var DO = [1, 1.25, 1.5, 2], doPhat = 1, coiToi = {}; // tốc độ dùng chung cho mọi video, chỗ đang xem dở của từng đoạn
+  try { doPhat = +localStorage.getItem('co2011_c_tocdo') || 1; } catch (x) {}
   function videoEl(v) {
-    var d = document.createElement('div'), s = +v.start || 0, e = +v.end || 0;
+    var d = document.createElement('div'), s = +v.start || 0, e = +v.end || 0, ma = v.file + '|' + s, tu = coiToi[ma] || s, het = false, thu = 0;
     d.className = 'vid';
     var vid = document.createElement('video');
     vid.controls = true; vid.playsInline = true; vid.preload = 'none';
     vid.setAttribute('playsinline', '');
     vid.poster = 'poster/' + v.file.replace(/^videos\//, '').replace(/\.mp4$/, '') + '-' + Math.round(s) + '.jpg';
-    vid.src = v.file + '#t=' + s;
+    vid.src = v.file + '#t=' + tu;
     var loi = document.createElement('button');
-    loi.type = 'button'; loi.className = 'btn btn-ghost vid-loi'; loi.hidden = true; loi.textContent = 'Video chưa tải được. Bấm để thử lại';
-    loi.onclick = function () { loi.hidden = true; vid.load(); vid.play().catch(function () {}); };
-    vid.addEventListener('loadedmetadata', function () { if (vid.currentTime < s - 1) { try { vid.currentTime = s; } catch (x) {} } });
-    var het = false;
-    vid.addEventListener('timeupdate', function () { if (e && !het && vid.currentTime >= e) { het = true; vid.pause(); } });
-    vid.addEventListener('error', function () { loi.hidden = false; });
-    d.appendChild(vid); d.appendChild(loi);
+    loi.type = 'button'; loi.className = 'btn btn-sec vid-loi'; loi.hidden = true; loi.textContent = 'Mạng chập chờn, bấm để tải lại';
+    loi.onclick = function () { thu = 0; taiLai(); };
+    function taiLai() { loi.hidden = true; tu = coiToi[ma] || s; vid.load(); vid.play(); }
+    vid.addEventListener('loadedmetadata', function () { vid.playbackRate = doPhat; if (Math.abs(vid.currentTime - tu) > 1) { try { vid.currentTime = tu; } catch (x) {} } });
+    vid.addEventListener('timeupdate', function () {
+      if (vid.currentTime > s) coiToi[ma] = e && vid.currentTime >= e - 2 ? s : vid.currentTime;
+      if (e && !het && vid.currentTime >= e) { het = true; vid.pause(); }
+    });
+    vid.addEventListener('playing', function () { thu = 0; loi.hidden = true; });
+    vid.addEventListener('error', function () { // mã 1 = tự hủy vì đổi đoạn, không phải hỏng; mất mạng thì tự thử lại 2 lần rồi mới hỏi
+      if (!vid.isConnected || !vid.error || vid.error.code === 1) return;
+      if (vid.error.code === 2 && thu++ < 2) setTimeout(function () { if (vid.isConnected) taiLai(); }, 800); else loi.hidden = false;
+    });
+    var td = document.createElement('div');
+    td.className = 'vid-do'; td.innerHTML = '<span>Tốc độ</span>' + DO.map(function (x) { return '<button type="button" data-do="' + x + '" aria-pressed="' + (x === doPhat) + '">' + String(x).replace('.', ',') + '×</button>'; }).join('');
+    td.onclick = function (ev) {
+      var b = ev.target.closest('[data-do]'); if (!b) return;
+      doPhat = +b.getAttribute('data-do'); try { localStorage.setItem('co2011_c_tocdo', doPhat); } catch (x) {}
+      document.querySelectorAll('.vid video').forEach(function (z) { z.playbackRate = doPhat; });
+      document.querySelectorAll('[data-do]').forEach(function (z) { z.setAttribute('aria-pressed', +z.getAttribute('data-do') === doPhat); });
+    };
+    d.appendChild(vid); d.appendChild(loi); d.appendChild(td);
     return d;
   }
   // các đoạn video của 1 dạng: hiện sẵn đoạn đầu, bấm số để đổi đoạn
@@ -331,7 +360,7 @@
   window.RENDER = {
     esc: esc, tex: tex, rich: rich, para: para, toan: toan, vua: vua, casio: casio, letter: letter, shuffle: shuffle, xaoCau: xaoCau,
     topics: D.topics, de: D.de || [], bank: bank, topic: function (id) { return byId[id]; }, cau: cau, khoaNhap: khoaNhap, so: so, mauPhan: mauPhan,
-    theCT: theCT, modal: modal, goc: goc, chipGoc: chipGoc, video: video, videoEl: videoEl, gio: gio, hinh: hinh
+    theCT: theCT, modal: modal, goc: goc, chipGoc: chipGoc, video: video, videoEl: videoEl, gio: gio, giay: giay, chu: chu, hinh: hinh
   };
   var rz = 0;
   function doLai() { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { vua(document); }); }

@@ -5,13 +5,13 @@
   function mau() {
     var t = STORE.getState().theme || (HE.matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', t);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#0f1218' : '#f1f3f8';
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#16261d' : '#fbfaf5';
   }
   if (HE.addEventListener) HE.addEventListener('change', mau);
 
   function duong(h) {
     h = String(h || '').replace(/^#/, '').trim();
-    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|vt|quet|vet|bay|ly|de|dang|them|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
+    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|vt|vet|bay|ly|de|dang|them|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
     return m ? { v: m[1], sub: m[2] || '', r: m[1] + (m[2] ? '/' + m[2] : '') } : { v: 'home', sub: '', r: 'home' };
   }
 
@@ -23,23 +23,28 @@
     if (window.SCRATCH) SCRATCH.attach(null);
     STORE.setSessionHot(d.r, {});
     var muc = /^t\d/.test(d.v) ? 'dang' : { thithu: 'de', luyen: 'de', solo: 'de', nho: 'vet', video: 'dang' }[d.v] || d.v;
-    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === muc || (a.classList.contains('chi-dt') && /^(quet|bay|ly|dang|a4|them)$/.test(muc))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    var w = /^t\d/.test(d.v) ? VIEWS.topic : VIEWS[d.v];
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === muc || (a.classList.contains('chi-dt') && /^(bay|ly|dang|a4|them)$/.test(muc))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var w = (/^t\d/.test(d.v) ? VIEWS.topic : VIEWS[d.v]) || VIEWS.home;
     don = w.render(app, { tid: d.v, sub: d.sub }) || null;
     if (!/^(ai|cau|mau|dien|moi|tat)/.test(d.sub)) window.scrollTo(0, 0);
+    baoMoi(d.v);
     var n = document.querySelector('.nav [aria-current]:not(.chi-dt)'); if (n && n.parentNode.scrollWidth > n.parentNode.clientWidth) n.parentNode.scrollLeft = n.offsetLeft - n.parentNode.clientWidth / 2;
   }
 
   window.doiMau = document.getElementById('btn-theme').onclick = function () { STORE.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); mau(); };
 
-  // dải báo mục mới: hiện ở mọi trang cho tới khi bấm tắt
-  var MOI = '2512', dai = document.getElementById('moi');
-  function baoMoi() { dai.hidden = STORE.getState().on.moi === MOI; }
-  dai.querySelector('button').onclick = function () { STORE.getState().on.moi = MOI; STORE.save(); baoMoi(); };
+  // dải "Mới thêm": hiện ở đầu các trang chính cho tới khi bấm tắt
+  var MOI = '2512b', dai = document.getElementById('moi');
+  function baoMoi(v) {
+    dai.hidden = STORE.getState().on.moi === MOI || !/^(home|vet|bay|ly|de|dang|a4)$/.test(v || '');
+    if (dai.hidden) return;
+    dai.innerHTML = '<div class="moi-dau"><b>Mới thêm</b><button type="button" class="ib" aria-label="Tắt dải này">✕</button></div>' + [['#dang', 'Bỏ qua thoải mái', 'biết rồi thì nhảy thẳng vào ải'], ['#vt', 'Võ Tiến', 'đã làm ' + VT.xong() + '/' + VT.q.length + ' câu']].map(function (z) { return '<a href="' + z[0] + '"><b>' + z[1] + '</b><span>' + z[2] + '</span></a>'; }).join('');
+    dai.querySelector('button').onclick = function () { STORE.getState().on.moi = MOI; STORE.save(); dai.hidden = true; };
+  }
 
   function batDau(hot) {
     if (hot && typeof hot === 'object' && Object.keys(hot).length) STORE.replaceFromHot(hot);
-    mau(); baoMoi();
+    mau();
     // iPad hay tự tải lại trang khi hết bộ nhớ: đang làm dở trong 30 phút thì vào lại đúng chỗ
     var s = STORE.getState().session || {};
     if (!location.hash && s.route && s.route !== 'home' && s.ts && Date.now() - s.ts < 18e5) history.replaceState(null, '', '#' + s.route);
@@ -67,7 +72,12 @@
     b.textContent = '⚠ ' + String(msg).slice(0, 300) + '  (chạm để tắt)';
   }
   window.addEventListener('error', function (e) { show((e.message || 'lỗi') + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')); });
-  window.addEventListener('unhandledrejection', function (e) { show('Promise: ' + ((e.reason && e.reason.message) || e.reason)); });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason || {}, m = String(r.message || r);
+    // video bị dừng lúc đang tải (đổi đoạn, đổi trang) hoặc máy chưa cho tự phát: chuyện thường, không phải hỏng
+    if (/^(AbortError|NotAllowedError)$/.test(r.name || '') || /abort|interrupted by|play\(\)/i.test(m)) { e.preventDefault(); return; }
+    show('Promise: ' + m);
+  });
 })();
 
 // iPad: Safari đôi khi nuốt sự kiện click của nút (khi trang đang có thứ chạy như thanh thời gian).

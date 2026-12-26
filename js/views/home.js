@@ -70,9 +70,8 @@
   function tram() {
     var P = homNay(), S = STORE.getState(), O = S.on, g = P.gio, d = P.d, L = [], sai = STORE.activeMistakes().length;
     function ngay(k) { return O.ngay[k] === d; }
-    var vt = VT.xong(), con = P.ds.filter(function (t) { return !xong(t); }), qu = THU_TU.filter(function (t) { return O.quet[t]; }).length;
+    var vt = VT.xong(), con = P.ds.filter(function (t) { return !xong(t); });
     var thi = (S.mocks || []).filter(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString() && (m.tong || m.total) >= 25 && !/^vt/.test(m.ma || ''); }).length;
-    if (g > 2) L.push(['quet', 'Quét ' + THU_TU.length + ' dạng', qu ? 'đã gặp ' + qu + '/' + THU_TU.length : 'biết ngay mình hổng chỗ nào', 25, qu >= THU_TU.length, '#quet' + (qu && qu < THU_TU.length ? '/go' : '')]);
     L.push(['vt', 'Võ Tiến, ' + VT.q.length + ' câu', vt ? 'đã làm ' + vt + '/' + VT.q.length : 'tài liệu ưu tiên số một', g > 2 ? 60 : 40, vt >= VT.q.length, '#vt']);
     L.push(['dang', P.ds.length + ' dạng hay ra nhất', con.length ? 'xong ' + (P.ds.length - con.length) + '/' + P.ds.length : 'xong hết', P.ds.length * 10, !con.length, con.length ? '#' + con[0] + '/' + cua(con[0]) : '#dang']);
     L.push(['vet', 'Học vẹt: bắn 20 cặp', 'thấy chữ gì bật ra câu gì', 15, ngay('vet'), '#vet/ban']);

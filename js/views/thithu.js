@@ -20,7 +20,7 @@
   function diem(m) { return (m.dung * 10 / m.tong).toFixed(1).replace('.', ','); }
 
   function vao(L, d) {
-    STORE.getState().thi = { bd: Date.now(), i: 0, ma: d && d.ma, ten: d && d.ten, tong: L.length * 192, c: L.map(function (q) { var x = R.xaoCau(R.cau(q)); return { q: q, op: x.op, da: x.da, p: '', co: 0, s: 0 }; }) };
+    STORE.getState().thi = { bd: Date.now(), i: 0, ma: d && d.ma, ten: d && d.ten, tong: d && L.length !== 25 ? L.reduce(function (s, q) { return s + R.giay(R.cau(q)); }, 0) : L.length * 192, c: L.map(function (q) { var x = R.xaoCau(R.cau(q)); return { q: q, op: x.op, da: x.da, p: '', co: 0, s: 0 }; }) };
     STORE.save(); location.hash = '#thithu/bai';
   }
   // hỏi trước khi bấm giờ, vì bài đang dở sẽ bị bỏ
@@ -61,7 +61,7 @@
     function tick() {
       var qua = (Date.now() - E.bd) / 1000, con = TONG - qua;
       i.style.transform = 'scaleX(' + Math.max(0, con / TONG).toFixed(4) + ')';
-      var lam = E.c.filter(function (c) { return c.p; }).length, tre = qua - lam * 192;
+      var lam = E.c.filter(function (c) { return c.p; }).length, tre = qua - lam * TONG / N;
       u.style.left = Math.max(0, 100 - lam * 100 / N) + '%';
       run.setAttribute('data-gio', con < TONG / 16 ? 'nguy' : tre > 300 ? 'gap' : 'on');
       dh.textContent = con > 0 ? R.gio(Math.ceil(con)) : '0:00';
@@ -104,7 +104,7 @@
       if (nop) return; nop = true; tinh(); clearInterval(iv);
       var it = E.c.map(function (c) {
         var ok = c.p === c.da, q = R.cau(c.q);
-        if (c.p) STORE.recordAttempt({ qid: c.q, tid: q.tid, correct: ok, onTime: c.s <= 192, conf: c.co ? 'doan' : 'chac', sec: Math.round(c.s) });
+        if (c.p) STORE.recordAttempt({ qid: c.q, tid: q.tid, correct: ok, onTime: c.s <= R.giay(q), conf: c.co ? 'doan' : 'chac', sec: Math.round(c.s) });
         else STORE.recordAttempt({ qid: c.q, tid: q.tid, correct: false, onTime: false, conf: 'doan', cause: 'Không kịp giờ', sec: Math.round(c.s) });
         return { q: c.q, p: c.p, da: c.da, ok: ok, s: Math.round(c.s) };
       });

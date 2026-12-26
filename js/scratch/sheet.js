@@ -165,9 +165,24 @@
     var w = Math.max(28, Math.min(72, db.prefs.splitPct || 46));
     var h = Math.max(35, Math.min(90, db.prefs.sheetVh || 60));
     document.documentElement.style.setProperty('--scratch-w', w + 'vw');
-    document.documentElement.style.setProperty('--scratch-h', h + 'vh');
+    document.documentElement.style.setProperty('--scratch-h', Math.round(innerHeight * h / 100) + 'px');
   }
   applySizeVars();
+  function vuaDe() { // hạ giấy xuống vừa đủ để đáp án cuối không bị thanh nút đè
+    applySizeVars();
+    if (!isOpen || isFull || innerWidth >= 1000) return;
+    var c = document.querySelectorAll('#app .choice-btn, #app .op3'), bar = document.querySelector('.run-bar');
+    if (!c.length) return;
+    var day = c[c.length - 1].getBoundingClientRect().bottom + scrollY + (bar ? bar.offsetHeight : 0) + 12;
+    var h = Math.max(innerHeight * 0.35, Math.min(innerHeight - day, innerHeight * Math.max(35, Math.min(90, db.prefs.sheetVh || 60)) / 100));
+    document.documentElement.style.setProperty('--scratch-h', Math.round(h) + 'px');
+  }
+  var xoayT = 0, rong = innerWidth;
+  function sauXoay() { // Safari trên iPad: xoay xong vùng chạm của thanh cố định còn nằm chỗ cũ, cuộn nhích 1px là nó tính lại
+    if (innerWidth === rong) return;
+    rong = innerWidth; clearTimeout(xoayT);
+    xoayT = setTimeout(function () { vuaDe(); updateLayoutOffsets(); var y = scrollY; scrollTo(0, y + 1); requestAnimationFrame(function () { scrollTo(0, y); }); if (inkInstance && isOpen) inkInstance.resize(); }, 320);
+  }
 
   function updateLayoutOffsets() {
     var topbar = document.getElementById('topbar');
@@ -185,7 +200,7 @@
   }
 
   window.addEventListener('resize', function () {
-    updateLayoutOffsets();
+    updateLayoutOffsets(); vuaDe(); sauXoay();
     if (inkInstance && isOpen && activeTab === 'ink') {
       requestAnimationFrame(function () { inkInstance && inkInstance.resize(); });
     }
@@ -425,6 +440,7 @@
     document.body.classList.toggle('scratch-full', isOpen && isFull);
     fab.hidden = !currentCtx || isOpen;
     if (isFull && currentCtx) setPinVisible(isOpen);
+    requestAnimationFrame(vuaDe);
     if (isOpen && activeTab === 'ink') {
       if (!inkInstance) mountInk();
       requestAnimationFrame(function () { inkInstance && inkInstance.resize(); });
@@ -566,7 +582,7 @@
       var nextPx = Math.max(120, Math.min(vh * 0.9, drag.sh + (drag.sy - e.clientY)));
       var pct = Math.round((nextPx / vh) * 1000) / 10;
       db.prefs.sheetVh = pct;
-      document.documentElement.style.setProperty('--scratch-h', pct + 'vh');
+      document.documentElement.style.setProperty('--scratch-h', Math.round(nextPx) + 'px');
       if (inkInstance && activeTab === 'ink') inkInstance.resize();
     });
     var endHandle = function (e) {

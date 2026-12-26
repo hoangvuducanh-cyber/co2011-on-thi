@@ -1,4 +1,4 @@
-/* Các trang ôn gấp: Võ Tiến, Quét dạng, Học vẹt, Bẫy, Lý thuyết, Làm đề, 45 dạng, Thêm. */
+/* Các trang ôn gấp: Võ Tiến, Học vẹt, Bẫy, Lý thuyết, Làm đề, 45 dạng, Thêm. */
 (function () {
   var R = RENDER, S = function () { return STORE.getState(); }, ON = function () { return S().on; };
   function xongHomNay(k) { ON().ngay[k] = STORE.todayStr(); STORE.save(); }
@@ -48,24 +48,6 @@
       box.querySelectorAll('[data-b]').forEach(function (e) { e.onclick = function () { tab(+e.getAttribute('data-b')); }; });
       box.querySelectorAll('[data-gio]').forEach(function (e) { e.onclick = function () { var n = e.getAttribute('data-gio'); THI.hoiVao(vtNhom(n).map(function (q) { return q.qid; }), { ten: 'Võ Tiến: ' + VT.nhom.filter(function (z) { return z[0] === n; })[0][1], ma: 'vt-' + n }); }; });
       return function () { viz.forEach(function (v) { v.destroy(); }); };
-    }
-  };
-
-  /* ===== Quét dạng ===== */
-  function cauQuet(t) { // câu gặp đầu tiên của dạng: Võ Tiến, rồi đề thật, rồi câu mẫu
-    var v = VT.q.filter(function (q) { return q.tid === t; })[0], h = R.topic(t).qs.filter(function (q) { return q.that; })[0];
-    return (v || h || R.topic(t).qs[0]).qid;
-  }
-  VIEWS.quet = {
-    render: function (box, ctx) {
-      var Q = ON().quet, T = PLAN.THU_TU, con = T.filter(function (t) { return !Q[t]; });
-      if (ctx.sub === 'go' && con.length) return PLAY.quet(box, { ds: con.map(cauQuet), ve: '#quet', ghi: function (t, k) { Q[t] = k; STORE.save(); }, xong: function () { xongHomNay('quet'); if (location.hash === '#quet') VIEWS.quet.render(box, {}); else location.hash = '#quet'; } });
-      var la = T.filter(function (t) { return Q[t] === 'l' && !PLAN.xong(t); }), quen = T.filter(function (t) { return Q[t] === 'q'; });
-      box.innerHTML = '<div class="trang">' + dau('Quét dạng', 'Mỗi dạng gặp đúng một câu, hay ra thi đi trước. Khoảng 30 giây một dạng, lạ thì coi giải liền.') +
-        '<section class="card"><div class="qt-so"><span class="is-d"><b>' + quen.length + '</b>quen</span><span class="is-s"><b>' + T.filter(function (t) { return Q[t] === 'l'; }).length + '</b>lạ</span><span><b>' + con.length + '</b>chưa gặp</span></div><div class="qt-thanh">' + T.map(function (t) { return '<i class="' + (Q[t] === 'q' ? 'is-d' : Q[t] ? 'is-s' : '') + '"></i>'; }).join('') + '</div><div class="nut-hang">' +
-        (con.length ? '<a class="btn btn-pri btn-to" href="#quet/go">' + (con.length < T.length ? 'Quét tiếp' : 'Bắt đầu quét') + ' ▶</a>' : '<button type="button" class="btn btn-sec" id="lai">Quét lại từ đầu</button>') + '</div></section>' +
-        (la.length ? '<section class="card"><h2 class="muc">Dạng lạ, học theo thứ tự này</h2><div class="viec-ds">' + la.map(function (t, i) { var o = R.topic(t); return '<a href="#' + t + '/mau" class="viec' + (i ? '' : ' is-ke') + '"><i class="viec-o">' + R.so(o) + '</i><span><b>' + R.esc(o.ten) + '</b><small>' + (o.n ? 'Đã ra thi ' + o.n + ' lần' : 'Chưa thấy ra thi') + '</small></span></a>'; }).join('') + '</div></section>' : '') + '</div>';
-      var l = box.querySelector('#lai'); if (l) l.onclick = function () { ON().quet = {}; STORE.save(); VIEWS.quet.render(box, {}); };
     }
   };
 
@@ -243,7 +225,7 @@
   /* ===== Thêm (điện thoại) ===== */
   VIEWS.them = {
     render: function (box) {
-      box.innerHTML = '<div class="trang">' + dau('Còn lại') + '<div class="the-lon">' + [['#quet', 'Quét dạng', 'Gặp mỗi dạng một lần', '◎'], ['#bay', 'Bẫy', BAY.length + ' kiểu gài hay gặp', '✕'], ['#ly', 'Lý thuyết', 'Đúng sai, luyện dồn', '§'], ['#dang', R.topics.length + ' dạng', 'Học kỹ từng dạng', '▦'], ['#a4', 'Tờ A4', 'Chép tay mang vào phòng thi', '✎'], ['#nho', 'Thẻ công thức', 'Lật thẻ', 'ƒ'], ['#video', 'Video', 'Kho video giảng', '▶'], ['#solo', 'Câu từng sai', 'Làm lại cho hết', '↺']].map(function (z) { return '<a class="card" href="' + z[0] + '"><i>' + z[3] + '</i><span><b>' + z[1] + '</b><small>' + z[2] + '</small></span></a>'; }).join('') + '</div><button type="button" class="btn btn-sec" id="mau">◐ Đổi sáng tối</button></div>';
+      box.innerHTML = '<div class="trang">' + dau('Còn lại') + '<div class="the-lon">' + [['#bay', 'Bẫy', BAY.length + ' kiểu gài hay gặp', '✕'], ['#ly', 'Lý thuyết', 'Đúng sai, luyện dồn', '§'], ['#dang', R.topics.length + ' dạng', 'Học kỹ từng dạng', '▦'], ['#a4', 'Tờ A4', 'Chép tay mang vào phòng thi', '✎'], ['#nho', 'Thẻ công thức', 'Lật thẻ', 'ƒ'], ['#video', 'Video', 'Kho video giảng', '▶'], ['#solo', 'Câu từng sai', 'Làm lại cho hết', '↺']].map(function (z) { return '<a class="card" href="' + z[0] + '"><i>' + z[3] + '</i><span><b>' + z[1] + '</b><small>' + z[2] + '</small></span></a>'; }).join('') + '</div><button type="button" class="btn btn-sec" id="mau">◐ Đổi sáng tối</button></div>';
       box.querySelector('#mau').onclick = doiMau;
     }
   };

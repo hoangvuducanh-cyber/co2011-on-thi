@@ -383,10 +383,6 @@ body.scratch-full .run-bar { display: none; }
 mark { background: linear-gradient(transparent 12%, var(--hl) 12%, var(--hl) 90%, transparent 90%); color: inherit; padding: 0 .12em; border-radius: .2em; }
 :root[data-theme="dark"] mark { background: color-mix(in srgb, var(--hl) 26%, transparent); color: var(--hl); }
 .choice-btn.is-picked mark, .is-ke mark { background: none; }
-.moi { display: flex; align-items: center; background: var(--hl); color: var(--hl-ink); font-weight: 700; }
-.moi[hidden] { display: none; }
-.moi > div { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 4px 6px 4px max(20px, env(safe-area-inset-left)); overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .moi > div::-webkit-scrollbar { display: none; }
-.moi b { font-weight: 900; } .moi a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 3px; } .moi .ib { color: inherit; flex: none; margin-right: 6px; }
 .run:not(.is-xong) .q-hinh:has(> .vz-rong):has(> .lg[hidden]) { display: none; }
 body.is-run .moi { display: none; }
 .tien { height: 10px; border-radius: 5px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; flex: 1; min-width: 60px; }
@@ -445,3 +441,22 @@ body.is-run .moi { display: none; }
   .nam { grid-template-columns: 1fr auto auto; } .nam-t { grid-column: 1 / -1; grid-row: 2; } .lt-dang { padding-left: 12px; } .lt > li > a { gap: 10px; padding-right: 10px; } .nha-gio { grid-column: 1 / -1; } .qt-thanh { gap: 1px; } .qt-so { gap: 22px; }
 }
 @media print { .topbar, .nav { display: none; } .a4 { columns: 3; display: block; } }
+
+/* ===== Theo trạm DSA ===== */
+.topbar { padding-top: env(safe-area-inset-top); padding-bottom: 0; background: var(--card); border-bottom: 1.5px solid var(--edge); }
+.nav svg { display: none; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.doi-mau svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; } .doi-mau .dac { fill: currentColor; }
+.nav a { min-height: 54px; border-radius: 0; padding: 0 14px; border-bottom: 4px solid transparent; }
+.nav a[aria-current] { background: none; color: var(--ink); border-bottom-color: var(--moss); }
+.card { border: 1.5px solid var(--edge-soft); } .choice-btn, .op3 { border: 1.5px solid var(--edge); }
+.btn-sec, .run-top .ib { border: 1.5px solid var(--edge); box-shadow: none; background: var(--card); }
+.choice-btn b { background: var(--moss); color: var(--on-moss); border-radius: 8px; }
+.chip-btn { border: 1.5px solid var(--edge-soft); background: var(--card); border-radius: 999px; } .chip-btn.is-on { background: var(--moss); color: var(--on-moss); border-color: var(--moss); }
+.nha-dau { background: var(--moss-deep); color: #fbfaf5; border-color: var(--moss-deep); } .nha-dau .btn-lon { background: var(--vang); color: var(--on-vang); }
+.nha-dau .chip-btn { background: transparent; color: inherit; border-color: rgba(251, 250, 245, .5); } .nha-dau .chip-btn.is-on { background: #fbfaf5; color: #17241c; }
+.moi { max-width: 1160px; margin: 0 auto; padding: 12px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.moi[hidden] { display: none; } .moi-dau { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+.moi a { display: grid; padding: 10px 14px; border-radius: 16px; background: var(--vang); color: var(--on-vang); text-decoration: none; } .moi a span { font-size: .88rem; }
+.vid-do { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; } .vid-do span { color: var(--mut); font-size: .88rem; margin-right: 4px; }
+.vid-do button { min-width: 48px; min-height: 44px; border: 1.5px solid var(--edge-soft); border-radius: 999px; background: var(--card); font-weight: 700; } .vid-do [aria-pressed="true"] { background: var(--moss); color: var(--on-moss); }
+@media (max-width: 699px) { .topbar { border: 0; } .nav { border-top: 1.5px solid var(--edge); padding-top: 0; } .nav svg { display: block; } .nav a { border-bottom: 0; border-top: 4px solid transparent; min-height: 52px; } .nav a[aria-current] { border-top-color: var(--moss); } .doi-mau { display: none; } .moi { padding: 10px 14px 0; } }

@@ -1,56 +1,103 @@
-/* Bảng màu duy nhất cho cả web (sáng + tối). Bút dạ quang vàng = thứ đang chọn / cần nhìn. */
+/* Bảng màu lấy đúng từ trạm DSA (ngà + xanh rêu, tối thì rêu đậm). Tên biến cũ của CO2011 giữ nguyên, trỏ về màu mới. */
 :root {
   color-scheme: light;
-  --font-body: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --bg: #f1f3f8;
-  --card: #ffffff;
-  --soft: #f5f7fb;
-  --ink: #151924;
-  --mut: #596173;
-  --line: #dce1eb;
-  --hl: #ffe066;
-  --hl-ink: #2a2200;
-  --hl-soft: #fff6d1;
-  --acc: #151924;
-  --onacc: #ffffff;
-  --shadow: 0 1px 2px rgba(20, 28, 50, .05), 0 8px 24px rgba(20, 28, 50, .06);
-  --c-r: #cf500b;
-  --c-b: #0a807a;
-  --c-xs: #2457c8;
-  --c-n: #5a6473;
-  --c-a0: #8d6a00;
-  --c-ok: #187a41;
-  --c-bad: #c4203f;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-hand: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  --r-stamp: 6px; --r-doc: 10px; --r-card: 20px; --r-pill: 999px;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  /* bề mặt */
+  --bg: #f4f1e8;
+  --card: #fbfaf5;
+  --surface: #ebe7da;
+  --sage: #cfe3c8;
+  --sage-soft: #e3efe0;
+  /* mực, viền */
+  --ink: #17241c;
+  --mute: #4e5e53;
+  --line: #d6d1c2;
+  --edge: #1b2a20;
+  --edge-soft: #b5bfb0;
+  /* xanh rêu */
+  --moss: #1f3d2b;
+  --moss-hi: #2a5039;
+  --moss-deep: #1f3d2b;
+  --on-moss: #fbfaf5;
+  /* điểm nhấn */
+  --brick: #b83a2d;
+  --on-brick: #fbfaf5;
+  --brick-bg: #fae8e5;
+  --brick-ink: #8f261b;
+  --amber-bg: #f9ecc4;
+  --amber-edge: #d8bc6e;
+  --amber-ink: #4c3906;
+  --ok: #1f5c3a;
+  --on-ok: #fbfaf5;
+  --ok-bg: #e2f1e5;
+  --ye: #8c5d00;
+  --vang: #f0c24b;
+  --on-vang: #17241c;
+  --focus: #1d4ed8;
+  /* tên cũ */
+  --hl: #f2c545;
+  --hl-ink: #2b2002;
+  --c-r: #b34a08;
+  --c-b: #0b716c;
+  --c-xs: #2450b0;
+  --c-n: #55655a;
+  --c-a0: #8c5d00;
   --c-q: #7a5230;
-  --c-s: #5b6b1f;
+  --c-s: #57661c;
+  --shadow: 0 2px 10px rgba(23, 36, 28, .07);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1218;
-  --card: #191d26;
-  --soft: #212632;
-  --ink: #eef1f7;
-  --mut: #a5adbd;
-  --line: #323949;
-  --hl: #ffd84d;
-  --hl-ink: #221b00;
-  --hl-soft: #38311a;
-  --acc: #f3f5fa;
-  --onacc: #12151d;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .28);
-  --c-r: #ff9259;
-  --c-b: #43cdc4;
-  --c-xs: #86aeff;
-  --c-n: #a3adbb;
-  --c-a0: #eabf55;
-  --c-ok: #62d27b;
-  --c-bad: #ff7a90;
+  --bg: #0e1a13;
+  --card: #16261d;
+  --surface: #1d3226;
+  --sage: #243e2e;
+  --sage-soft: #1b3024;
+  --ink: #f3efe3;
+  --mute: #a8b9ac;
+  --line: #2b4435;
+  --edge: #7fa089;
+  --edge-soft: #355240;
+  --moss: #cfe3c8;
+  --moss-hi: #e1f0dc;
+  --moss-deep: #1e3a29;
+  --on-moss: #0e1a13;
+  --brick: #f07b6d;
+  --on-brick: #1a0c0a;
+  --brick-bg: #3a1c19;
+  --brick-ink: #ffd2cc;
+  --amber-bg: #332a12;
+  --amber-edge: #6e5b27;
+  --amber-ink: #f7e4a8;
+  --ok: #7dd39e;
+  --on-ok: #0e1a13;
+  --ok-bg: #163322;
+  --ye: #f0c24b;
+  --focus: #7cb3ff;
+  --hl: #e9bd48;
+  --hl-ink: #2b2002;
+  --c-r: #ff9a5f;
+  --c-b: #4fd0c4;
+  --c-xs: #92b6ff;
+  --c-n: #a3b3a8;
+  --c-a0: #f0c24b;
   --c-q: #d8a678;
   --c-s: #b9cc61;
+  --shadow: 0 2px 10px rgba(0, 0, 0, .28);
 }
-/* tên biến cũ mà khung nháp còn dùng */
+/* tên biến cũ mà các trang, hình chạy và khung nháp đang dùng */
 :root, [data-skin] {
+  --mut: var(--mute);
+  --soft: var(--surface);
+  --hl-soft: var(--amber-bg);
+  --acc: var(--moss);
+  --onacc: var(--on-moss);
+  --c-ok: var(--ok);
+  --c-bad: var(--brick);
   --sbg: var(--bg);
   --spanel: var(--card);
   --ssoft: var(--soft);

@@ -1,5 +1,8 @@
 /* Máy ra đề số mới. qid = tNN:gK_HAT: cùng qid thì luôn ra đúng câu đó, nên tải lại trang, sổ câu sai, giấy nháp đều dùng được.
-   SINH.them(tid, fn): fn(r) trả { text, so?:{d,sau,gan}, dung, sai:[[giá trị, vì sao sai]..], steps:[[làm, tex, vì sao]..], doc, chot, may?, hinh?, bang?, p }
+   SINH.them(tid, fn, ten, phan): ten = tên kiểu (chữ thường, không LaTeX, ngắn). Một fn ra nhiều kiểu hỏi thì ten là mảng, phan(q) trả số thứ tự trong mảng đó.
+   SINH.kieu(tid) -> [{id, ten}] mọi kiểu của dạng; SINH.mot(tid, id) -> qid một câu mới đúng kiểu đó; SINH.kieuCua(qid) -> id kiểu của câu.
+   Kiểu mới chỉ được THÊM VÀO CUỐI, đừng chèn giữa hay đổi thứ tự r.i(..) của kiểu cũ: qid người dùng đã lưu phải mở ra đúng câu cũ.
+   fn(r) trả { text, so?:{d,sau,gan}, dung, sai:[[giá trị, vì sao sai]..], steps:[[làm, tex, vì sao]..], doc, chot, may?, hinh?, bang?, p }
    p = dữ kiện thô, để soan/kiem_sinh.cjs giải lại bằng cách khác. Trả null = số xấu, bốc lại. */
 (function () {
   var T = String.raw, KHO = {}, NHO = {}, NHO_N = 0;
@@ -69,18 +72,96 @@
   }
   function hat() { return 1 + Math.floor(Math.random() * 999999); }
 
+  // Tên của các kiểu trong sinh.js và sinh-au.js, theo đúng thứ tự đăng ký. Mảng con = một máy ra nhiều kiểu hỏi, phần tử cuối là hàm nhận mặt.
+  function P1(k) { return function (q) { return q.p[k] ? 1 : 0; }; }
+  var TEN = {
+    t01: ['Về lâu dài dừng ở số nào', 'Về đích, nhảy qua lại hay chạy xa'],
+    t02: ['Lập hệ thức từ % vào và % ra'],
+    t03: ['Mô hình nào khớp số liệu nhất', ['Đổi e mũ kt sang r mũ t', 'Đổi r mũ t sang e mũ kt', function (q) { return 'q' in q.p ? 1 : 0; }]],
+    t04: [['Gửi đều CUỐI tháng, có bao nhiêu', 'Gửi đều ĐẦU tháng, có bao nhiêu', P1('dau')], 'Gửi sẵn bao nhiêu để rút đều', 'Muốn có F thì nay gửi bao nhiêu'],
+    t05: ['Tỉ lệ về lâu dài', 'Sau một, hai kỳ còn bao nhiêu %'],
+    t06: ['Cho tốc độ theo t, tính lượng sau'],
+    t07: [['Về lâu dài có bao nhiêu con', 'Đông cỡ nào thì tăng nhanh nhất', P1('hoi')], 'Bao lâu thì đạt mốc', 'Cho 2 mốc, tìm tốc độ tăng r'],
+    t08: ['Cho 2 mốc, hỏi khi nào đạt', 'Cứ T năm gấp m, hỏi khi gấp q', ['Cho e mũ -kt, bao lâu còn p%', 'Cho chu kỳ bán rã, bao lâu còn p%', function (q) { return /bán rã/.test(q.text) ? 1 : 0; }], 'Hai quần thể, khi nào bằng nhau'],
+    t09: ['Bắt theo tỉ lệ: điểm cân bằng', 'Bắt cố định: điểm ổn định', 'Bắt cố định nhiều nhất bao nhiêu'],
+    t10: [['Mất p% mỗi bước, r bằng mấy', 'Tăng p% mỗi bước, r bằng mấy', 'Lãi năm gộp theo kỳ, r bằng mấy', function (q) { return q.p.C; }]],
+    t11: ['Tính số hạng rất xa bằng công thức'],
+    t12: ['Mỗi tháng trả bao nhiêu', 'Bao nhiêu tháng thì hết nợ'],
+    t13: ['Cho 2 mốc, hỏi năm thứ n'],
+    t14: [['Về lâu dài lớn theo số nào', 'Viết phương trình đặc trưng', P1('kieu')]],
+    t15: ['Mỗi chu kỳ đàn nhân mấy lần'],
+    t16: [['Về lâu dài y tới đâu', 'Bao lâu thì giảm tới mốc', P1('kieu')]],
+    t17: ['Điểm cân bằng có cả hai loài', 'Lúc này thỏ, cáo tăng hay giảm'],
+    t18: [['Số người khỏe lúc dịch đạt đỉnh', 'Tiêm ít nhất bao nhiêu %', P1('vx')], 'Đỉnh dịch có bao nhiêu người bệnh'],
+    t19: ['Điểm cân bằng nào ổn định'],
+    t20: ['NFA nhận chuỗi nào', 'DFA nhận chuỗi nào', 'Đọc xong đứng ở những ô nào'],
+    t21: ['Đổi ra DFA có mấy trạng thái', 'Từ một tập, đọc một chữ tới đâu'],
+    t22: ['Biểu thức nào đúng với máy'],
+    t23: ['DFA nhỏ nhất có mấy trạng thái', 'Hai ô nào gộp được'],
+    t24: ['Bơm i lần thì ra chuỗi nào', 'Bơm lên hay bỏ bớt mới phá được'],
+    t25: [['Máy tích có mấy trạng thái', 'Máy tích có mấy ô nhận', P1('k')], 'Đếm chuỗi bit không có 11, 00', 'Xếp lịch trực rẻ nhất'],
+    t26: ['Nhìn r đoán dãy đi kiểu nào', 'Dãy tiến về số nào'],
+    t27: ['Hai nghiệm khác nhau: công thức', 'Nghiệm kép: công thức'],
+    t28: ['Về lâu dài mỗi bước nhân mấy lần'],
+    t29: [['Mức thuốc ngay SAU liều', 'Mức thuốc ngay TRƯỚC liều', 'Uống bao nhiêu để giữ đúng mức', function (q) { return q.p.kieu; }]],
+    t30: [['Khi nào nguội tới mốc', 'Sau từng đó phút thì mấy độ', P1('kieu')]],
+    t31: [['Sau t phút còn mấy kg muối', 'Khi nào đủ lượng muối', P1('hoi')]],
+    t32: ['Đi hai bước Euler ra số nào'],
+    t33: ['Bắt đầu ở đây thì đi về đâu', 'Điểm cân bằng nào ổn định'],
+    t34: ['Điểm cân bằng có cả hai loài', 'Về lâu dài loài nào thắng'],
+    t35: ['Ai thắng, còn bao nhiêu người'],
+    t36: [['Chứa chuỗi con', 'KHÔNG chứa chuỗi con', 'Kết thúc bằng', 'Bắt đầu bằng', 'Số chữ a chia hết cho m', 'Hai điều kiện chia hết cùng lúc', 'Đúng m chữ, ít nhất m chữ', 'Chữ thứ m tính từ cuối', 'Số nhị phân chia hết cho m', function (q) { return [0, 1, 2, 3, 4, 5, 5, 6, 7, 8][q.p.t]; }]],
+    t37: ['Văn phạm sinh ra chuỗi nào', 'Văn phạm sinh ra ngôn ngữ nào'],
+    t38: ['Ngôn ngữ nào chính quy, nào không', 'Khẳng định nào đúng, câu nào sai'],
+    t39: ['Máy Mealy nhả ra chuỗi gì'],
+    t40: ['Chuỗi nào cắt được, thuộc L*', 'Ghép hai tập ra mấy chuỗi'],
+    t41: ['So sánh hai biểu thức', 'Chuỗi nào khớp biểu thức'],
+    t42: ['Quỹ đạo trông thế nào'],
+    t43: [['Bao lâu thì cạn', 'Sau từng đó tuần còn bao nhiêu', P1('kieu')]],
+    t44: ['Sau một, hai tuần mấy người bệnh', ['Đổi số ngày bệnh ra tỉ lệ khỏi', 'Khi nào số ca bắt đầu giảm', P1('kieu')]],
+    t45: ['Sản lượng đổi bao nhiêu %']
+  };
+  var CAI = 'abcdefghijklmnopqrstuvwxyz';
+  // {ten:[tên các kiểu con], phan: hàm nhận mặt hoặc null} của máy thứ k
+  function tenK(tid, k) {
+    var fn = KHO[tid][k], t = fn.ten || (TEN[tid] || [])[k] || 'Kiểu ' + (k + 1), p = fn.phan || null;
+    if (!Array.isArray(t)) return { ten: [t], phan: null };
+    if (typeof t[t.length - 1] === 'function') { p = t[t.length - 1]; t = t.slice(0, -1); }
+    return { ten: t, phan: p };
+  }
+  function kieu(tid) {
+    var o = [];
+    (KHO[tid] || []).forEach(function (_, k) { var t = tenK(tid, k); t.ten.forEach(function (s, j) { o.push({ id: 'g' + k + (t.phan ? CAI[j] : ''), ten: s }); }); });
+    return o;
+  }
+  function kieuCua(qid) {
+    var m = /^(t\d\d):g(\d+)_(\d+)$/.exec(qid || '');
+    if (!m || !KHO[m[1]] || !KHO[m[1]][+m[2]]) return null;
+    var t = tenK(m[1], +m[2]);
+    return 'g' + m[2] + (t.phan ? CAI[t.phan(lay(qid)) || 0] : '');
+  }
+  // một câu mới đúng kiểu id (id lấy từ SINH.kieu). id lạ thì bốc đại một kiểu của dạng
+  function mot(tid, id) {
+    var m = /^g(\d+)([a-z])?$/.exec(id || ''), L = KHO[tid] || [], k = m ? +m[1] : -1, i, qid;
+    if (!L.length) return null;
+    if (!L[k]) k = Math.floor(Math.random() * L.length);
+    var t = tenK(tid, k), j = m && m[2] ? CAI.indexOf(m[2]) : -1;
+    for (i = 0; i < 600; i++) { qid = tid + ':g' + k + '_' + hat(); if (j < 0 || !t.phan || j >= t.ten.length || t.phan(lay(qid)) === j) return qid; }
+    return qid;
+  }
+
   window.SINH = {
-    KHO: KHO, lay: lay, xs: xs, f: f, am: am, cong: cong, he: he, luy: luy, pt: phanTram, tron: tron,
-    them: function (tid, fn) { (KHO[tid] = KHO[tid] || []).push(fn); },
-    // n câu của 1 dạng, xoay đủ các kiểu trước khi lặp lại
+    KHO: KHO, lay: lay, xs: xs, f: f, am: am, cong: cong, he: he, luy: luy, pt: phanTram, tron: tron, kieu: kieu, mot: mot, kieuCua: kieuCua,
+    them: function (tid, fn, ten, phan) { if (ten) fn.ten = ten; if (phan) fn.phan = phan; (KHO[tid] = KHO[tid] || []).push(fn); },
+    // n câu của 1 dạng, xoay đủ các kiểu (kể cả kiểu con) trước khi lặp lại
     loat: function (tid, n) {
-      var K = (KHO[tid] || []).map(function (_, i) { return i; }), out = [], v = [];
+      var K = kieu(tid), out = [], v = [];
       if (!K.length) return out;
-      while (out.length < n) { if (!v.length) v = K.slice().sort(function () { return Math.random() - 0.5; }); out.push(tid + ':g' + v.pop() + '_' + hat()); }
+      while (out.length < n) { if (!v.length) v = K.slice().sort(function () { return Math.random() - 0.5; }); out.push(mot(tid, v.pop().id)); }
       return out;
     },
     // cùng kiểu, số khác
-    anhEm: function (qid) { return qid.replace(/_\d+$/, '_' + hat()); }
+    anhEm: function (qid) { var id = kieuCua(qid); return id ? mot(qid.slice(0, 3), id) : qid.replace(/_\d+$/, '_' + hat()); }
   };
 
   /* ---------- hình dùng chung ---------- */

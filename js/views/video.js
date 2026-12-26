@@ -11,7 +11,7 @@
       box.querySelectorAll('[data-s]').forEach(function (b) {
         b.onclick = function () {
           var o = box.querySelector('.vid-o[data-i="' + b.getAttribute('data-v') + '"]'), s = +b.getAttribute('data-s'), v = o.querySelector('video');
-          function di() { v.currentTime = s; v.play().catch(function () {}); }
+          function di() { v.currentTime = s; v.play(); }
           if (v.readyState >= 1) di(); else { v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); setTimeout(di, 0); }); v.load(); }
           o.scrollIntoView({ block: 'center', behavior: 'smooth' });
         };

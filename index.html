@@ -3,34 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f1f3f8">
+<meta name="theme-color" content="#fbfaf5">
 <title>Ôn cuối kỳ CO2011</title>
-<meta name="claude:search" content="Web ôn thi cuối kỳ Mô hình hóa Toán học (CO2011): lộ trình theo số giờ còn lại, mục Võ Tiến HK251, quét dạng, học vẹt, bẫy, lý thuyết đúng sai, đề thật theo năm; 45 dạng và máy ra câu số mới không giới hạn, mỗi dạng 4 nấc Nghịch, Làm mẫu, Điền bước, Vào ải; lời giải chạy từng bước cùng hình, video, giấy nháp, thi thử 25 câu 80 phút.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
+<meta name="claude:search" content="Web ôn thi cuối kỳ Mô hình hóa Toán học (CO2011): lộ trình theo số giờ còn lại, mục Võ Tiến HK251, học vẹt, bẫy, lý thuyết đúng sai, đề thật theo năm; 45 dạng và máy ra câu số mới không giới hạn, mỗi dạng 4 nấc Nghịch, Làm mẫu, Điền bước, Vào ải; lời giải chạy từng bước cùng hình, video, giấy nháp, thi thử 25 câu 80 phút.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Patrick+Hand&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="css/skins.css">
 <link rel="stylesheet" href="css/viz.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/scratch.css">
 <link rel="stylesheet" href="css/scratch-tools.css">
+<link rel="stylesheet" href="css/run.css">
 </head>
 <body>
 <header class="topbar" id="topbar">
-  <nav class="nav" aria-label="Điều hướng">
-    <a href="#home" data-nav="home"><i>▦</i>Hôm nay</a>
-    <a href="#vt" data-nav="vt"><i>V</i>Võ Tiến</a>
-    <a href="#quet" data-nav="quet" class="xa">Quét dạng</a>
-    <a href="#vet" data-nav="vet"><i>ƒ</i>Học vẹt</a>
+  <nav class="nav" aria-label="Các mục">
+    <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.6H9.4V20H4z"/></svg>Hôm nay</a>
+    <a href="#vt" data-nav="vt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>Võ Tiến</a>
+    <a href="#vet" data-nav="vet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v14H5zM13 5h6v14h-6z"/></svg>Học vẹt</a>
     <a href="#bay" data-nav="bay" class="xa">Bẫy</a>
     <a href="#ly" data-nav="ly" class="xa">Lý thuyết</a>
-    <a href="#de" data-nav="de"><i>◷</i>Làm đề</a>
+    <a href="#de" data-nav="de"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></svg>Làm đề</a>
     <a href="#dang" data-nav="dang" class="xa">45 dạng</a>
     <a href="#a4" data-nav="a4" class="xa">Tờ A4</a>
-    <a href="#them" class="chi-dt" data-nav="them"><i>☰</i>Thêm</a>
+    <a href="#them" class="chi-dt" data-nav="them"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg>Thêm</a>
   </nav>
-  <div class="phu"><button type="button" class="ib" id="btn-theme" aria-label="Đổi sáng tối">◐</button></div>
+  <button type="button" class="ib doi-mau" id="btn-theme" aria-label="Đổi sáng tối"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" class="dac"/></svg></button>
 </header>
-<div class="moi" id="moi" hidden><div><b>Mới:</b><a href="#vt">Võ Tiến 32 câu</a><a href="#quet">Quét dạng</a><a href="#vet">Học vẹt</a><a href="#bay">Bẫy</a><a href="#ly">Lý thuyết</a><a href="#de">Đề theo năm</a></div><button type="button" class="ib" aria-label="Tắt dải này">✕</button></div>
+<div class="moi" id="moi" hidden></div>
 <div class="page-shell"><main id="app" data-skin="card" tabindex="-1"></main></div>
 <div id="modal-root"></div>
 
