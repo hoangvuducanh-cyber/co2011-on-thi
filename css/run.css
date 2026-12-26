@@ -28,6 +28,6 @@
   body.scratch-open .run:not(.is-xong) .q-grid.chon-phai.chon-phai > .q-chon { grid-column: 2; grid-row: 2; order: 0; }
 }
 @media (max-width: 699px) {
-  .run-bar [data-bo] { display: none; } /* đã có nút Tiếp ở góc trên, để thêm thì nút Chốt văng khỏi màn */
+  .run-bar:has([data-c]) [data-bo] { display: none; } /* đã có nút Tiếp ở góc trên, để thêm thì nút Chốt văng khỏi màn */
   body.scratch-open.in-hinh .run:not(.is-xong) .q-hinh { display: none; }
 }
