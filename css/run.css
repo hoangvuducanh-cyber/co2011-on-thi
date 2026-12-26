@@ -9,6 +9,8 @@
 .mo-hop.is-rong { max-width: 820px; }
 @media (max-width: 699px) { .run-sau { padding: 0 10px; font-size: .86rem; } .run-bar .nhac { font-size: .82rem; } }
 
+
+.kq .kq-lai { min-height: 44px; padding: 0 16px; font-size: 1rem; margin-left: auto; } .kq .kq-lai + p { margin-top: 6px; }
 /* iPad dọc, điện thoại: đề, thanh nút, tờ nháp là 3 khối xếp chồng, trang không cuộn và không có gì nổi.
    Safari trên iPad để lệch vùng chạm của thanh nổi (position: fixed), bấm không ăn. */
 @media (max-width: 999.98px) {
@@ -29,6 +31,7 @@
   body.scratch-open.in-hinh .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid.chon-phai.chon-phai > .q-hinh { display: none; } /* hình đã in trên giấy nháp */
 }
 @media (max-width: 699px) {
+  .run-bar [data-x] { display: none; } /* góc trên đã có nút Tiếp */
   .run-bar:has([data-c]) [data-bo] { display: none; } /* đã có nút Tiếp ở góc trên, để thêm thì nút Chốt văng khỏi màn */
-  body.scratch-open.in-hinh .run:not(.is-xong) .q-hinh { display: none; }
+  body.scratch-open.in-hinh .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-hinh { display: none; }
 }

@@ -63,7 +63,8 @@
         (ct.length ? '<div class="lg-ct"><span class="ct-nhan">Phải thuộc</span>' + ct.map(function (c) { return R.toan(c.ct); }).join('') + '</div>' : '') + (q.may ? R.casio(q.may) : '') + (q.luu ? '<p class="lg-luu"><b>File gốc:</b> ' + R.rich(q.luu) + '</p>' : '');
     }
     function cong(con) { // nút xem hết một lượt và nháp pro, luôn nằm dưới bước đang coi
-      g.lg.insertAdjacentHTML('beforeend', '<div class="lg-cong">' + (con ? '<button type="button" class="chip-btn" data-h>Xem hết luôn</button>' : '<button type="button" class="chip-btn" data-h0>Đi từng bước</button>') + (coNhap(q.tid) ? '<button type="button" class="chip-btn" data-np>✎ Nháp pro</button>' : '') + '</div>');
+      g.lg.insertAdjacentHTML('beforeend', '<div class="lg-cong">' + (con ? '<button type="button" class="chip-btn" data-h>Xem hết luôn</button>' : '<button type="button" class="chip-btn" data-h0>Đi từng bước</button>') + (coNhap(q.tid) ? '<button type="button" class="chip-btn" data-np>✎ Nháp pro</button>' : '') + (o.lamLai ? '<button type="button" class="chip-btn" data-lai>↻ Làm lại câu này</button>' : '') + '</div>');
+      var ll = g.lg.querySelector('[data-lai]'); if (ll) ll.onclick = o.lamLai;
       var h = g.lg.querySelector('[data-h]'), h0 = g.lg.querySelector('[data-h0]'), np = g.lg.querySelector('[data-np]');
       if (h) h.onclick = moHet; if (h0) h0.onclick = function () { cur = -1; di(0); }; if (np) np.onclick = function () { moNhap(q.tid); };
     }
@@ -92,11 +93,11 @@
       var cuoi = cur === T.length - 1;
       g.bar.innerHTML = '<button type="button" class="btn btn-ghost btn-lui" data-l aria-label="Bước trước"' + (cur ? '' : ' disabled') + '>◀</button>' +
         '<div class="cham" aria-label="Bước ' + (cur + 1) + ' trên ' + T.length + '">' + T.map(function (p, i) { return '<button type="button" data-t="' + i + '" class="' + (i < cur ? 'is-qua' : i === cur ? 'is-day' : '') + '" aria-label="' + (p.k === 'b' ? 'Bước ' + p.n : p.k === 'doc' ? 'Đọc đề' : 'Chốt') + '"></button>'; }).join('') + '</div>' +
-        (o.boqua && !cuoi ? '<button type="button" class="btn btn-ghost" data-x>' + o.boqua + '</button>' : '') +
+        NUT_NHAP + (o.boqua && !cuoi ? '<button type="button" class="btn btn-ghost" data-x>' + o.boqua + '</button>' : '') +
         '<button type="button" class="btn btn-pri btn-to" data-r>' + (cuoi ? o.nhanXong : 'Bước tiếp ▶') + '</button>';
       g.bar.querySelector('[data-l]').onclick = function () { di(cur - 1); };
       g.bar.querySelector('[data-r]').onclick = function () { if (cur === T.length - 1) o.xong(); else di(cur + 1); };
-      var b = g.bar.querySelector('[data-x]'); if (b) b.onclick = o.xong;
+      var b = g.bar.querySelector('[data-x]'); if (b) b.onclick = o.xong; noiNhap(g.bar);
       g.bar.querySelectorAll('[data-t]').forEach(function (c) { c.onclick = function () { di(+c.getAttribute('data-t')); }; });
     }
     di(o.tu === 'cuoi' ? T.length - 1 : 0, true);
@@ -118,21 +119,21 @@
     var g, viz, bo = [], iv = 0, mc = null;
     function don() { clearInterval(iv); if (viz) viz.destroy(); bo.forEach(function (f) { f(); }); bo = []; mc = null; PLAY.commit = null; }
 
-    function cau() {
+    function cau(tap) { // tap: làm lại câu vừa xong, không ghi sổ, không cộng điểm
       don();
       // S.xem: đã chốt, đang coi giải. iPad tải lại trang (hay bị sau khi coi video) thì về đúng lời giải đó
-      var V = S.xem, j = V ? V.i : S.i;
+      var V = tap ? null : S.xem, j = S.xem ? S.xem.i : S.i;
       if (j >= S.ds.length) return ket();
       var q = R.cau(S.ds[j]), t = R.topic(q.tid), x = S.xi === j && S.x ? S.x : R.xaoCau(q), lam2 = (S.lai || []).indexOf(j) >= 0;
       var sel = null, xong = false, goiY = false, bd = Date.now(), nghi = 0;
       S.x = x; S.xi = j;
-      if (V) bd -= V.sec * 1000; else if (S.bd && S.bdi === j) bd = S.bd; else { S.bd = bd; S.bdi = j; }
+      if (V) bd -= V.sec * 1000; else if (tap) ; else if (S.bd && S.bdi === j) bd = S.bd; else { S.bd = bd; S.bdi = j; }
       cat(o.khoa, S);
       g = khung(box, { ve: o.ve, gio: true, ten: '<div class="doan">' + S.ds.map(function (d, i) { var k = S.kq[i]; return '<i class="' + (k ? (k.bo ? 'is-bo' : k.ok ? 'is-ok' : 'is-bad') : i === j ? 'is-day' : '') + '"></i>'; }).join('') + '</div>', phai: '<b class="dh"></b>', tiep: true });
       var GIO = R.giay(q);
       g.el.querySelector('[data-tiep]').onclick = function () { if (S.xem) { delete S.xem; cat(o.khoa, S); cau(); } else boQua(); };
-      function boQua() { if (xong) return; xong = true; S.kq.push({ q: q.qid, bo: 1, sec: 0 }); S.i++; delete S.bd; cat(o.khoa, S); cau(); } // bỏ qua: không ghi sổ, không tính sai
-      var nhan = (lam2 ? '<span class="tag is-lai">Làm lại câu sai</span>' : '') + (o.an ? '' : '<span class="tag">' + R.esc(t.ten) + '</span>');
+      function boQua() { if (xong) return; xong = true; if (tap) return cau(); S.kq.push({ q: q.qid, bo: 1, sec: 0 }); S.i++; delete S.bd; cat(o.khoa, S); cau(); } // bỏ qua: không ghi sổ, không tính sai
+      var nhan = (tap ? '<span class="tag is-lai">Làm lại, không tính điểm</span>' : lam2 ? '<span class="tag is-lai">Làm lại câu sai</span>' : '') + (o.an ? '' : '<span class="tag">' + R.esc(t.ten) + '</span>');
       g.qde.innerHTML = deHTML(q, '<b class="q-stt">Câu ' + (j + 1) + '<small>/' + S.ds.length + '</small></b>' + nhan);
       g.qchon.innerHTML = chonHTML(q, x);
       g.el.classList.toggle('co-may', !!q.bang);
@@ -148,7 +149,7 @@
         dh.textContent = con >= 0 ? R.gio(Math.ceil(con)) : '+' + R.gio(-con);
       }
       tick(); if (!V) iv = setInterval(tick, 250);
-      function an() { if (xong) return; if (document.hidden) nghi = Date.now(); else if (nghi) { bd += Date.now() - nghi; S.bd = bd; cat(o.khoa, S); nghi = 0; tick(); } }
+      function an() { if (xong) return; if (document.hidden) nghi = Date.now(); else if (nghi) { bd += Date.now() - nghi; if (!tap) { S.bd = bd; cat(o.khoa, S); } nghi = 0; tick(); } }
       document.addEventListener('visibilitychange', an);
       bo.push(function () { document.removeEventListener('visibilitychange', an); });
 
@@ -161,7 +162,7 @@
       }
       g.qchon.querySelectorAll('.choice-btn').forEach(function (b) { b.onclick = function () { chon(b.getAttribute('data-opt')); }; });
       function thanh() {
-        g.bar.innerHTML = (x.doc && !goiY ? '<button type="button" class="btn btn-ghost btn-ic" data-g><i>💡</i><span>Gợi ý</span></button>' : '') + '<button type="button" class="btn btn-ghost btn-ic" data-b><i>🏳</i><span>Bí</span></button>' + NUT_NHAP + '<span class="gian"></span><button type="button" class="btn btn-ghost" data-bo>Bỏ qua ▸</button>' +
+        g.bar.innerHTML = (x.doc && !goiY ? '<button type="button" class="btn btn-ghost btn-ic" data-g><i>💡</i><span>Gợi ý</span></button>' : '') + '<button type="button" class="btn btn-ghost btn-ic" data-b><i>🏳</i><span>Bí</span></button>' + NUT_NHAP + '<span class="gian"></span><button type="button" class="btn btn-ghost" data-bo>' + (tap ? 'Xem giải ▸' : 'Bỏ qua ▸') + '</button>' +
           (sel ? '<button type="button" class="btn btn-sec" data-d>Chốt, đoán</button><button type="button" class="btn btn-pri btn-to" data-c>Chốt ' + sel + '</button>' : '<span class="nhac">Chạm 1 đáp án</span>');
         var n = g.bar.querySelector('[data-g]');
         if (n) n.onclick = function () { goiY = true; var p = document.createElement('div'); p.className = 'goi-y'; p.innerHTML = '<b>Gợi ý:</b> ' + R.rich(x.doc) + '<div class="hang">' + R.chipGoc(q.tid) + '</div>'; g.qde.appendChild(p); thanh(); };
@@ -177,6 +178,7 @@
         if (xong) return; xong = true; PLAY.commit = null;
         clearInterval(iv); tick();
         var sec = Math.round((Date.now() - bd) / 1000), ok = c === x.da, kip = sec <= GIO;
+        if (tap) { S.xem = { i: j, c: c, ok: ok, conf: conf, sec: sec, kip: kip, xp: 0, ts: S.xem.ts, tap: 1 }; cat(o.khoa, S); return hien(S.xem, true); }
         var a = STORE.recordAttempt({ qid: q.qid, tid: q.tid, correct: ok, onTime: kip, conf: conf, sec: sec });
         S.chuoi = ok ? S.chuoi + 1 : 0;
         var xp = ok ? (goiY ? 5 : 10) + (kip ? 5 : 0) + Math.min(5, S.chuoi - 1) : 1;
@@ -190,7 +192,7 @@
         var c = v.c, ok = v.ok;
         xong = true; PLAY.commit = null;
         g.el.classList.add('is-xong');
-        g.runten.querySelectorAll('.doan i')[j].className = ok ? 'is-ok' : 'is-bad';
+        g.runten.querySelectorAll('.doan i')[j].className = S.kq[j].ok ? 'is-ok' : 'is-bad';
         g.qchon.querySelectorAll('.choice-btn').forEach(function (b) {
           var k = b.getAttribute('data-opt'); b.disabled = true; b.classList.remove('is-picked');
           if (k === x.da) b.classList.add('is-correct'); else if (k === c) b.classList.add('is-wrong');
@@ -198,8 +200,9 @@
         if (window.SCRATCH && moi) SCRATCH.onAnswered();
         var kqv = document.createElement('div');
         kqv.className = 'kq ' + (ok ? 'is-ok' : 'is-bad');
-        kqv.innerHTML = '<b>' + (ok ? KHEN[S.i % KHEN.length] + (S.chuoi > 2 ? ', ' + S.chuoi + ' câu liền' : '') : c ? DOI[S.i % DOI.length] : 'Coi giải rồi làm lại') + '</b><span>' + R.gio(v.sec) + (v.kip ? '' : ', quá giờ') + ' · +' + v.xp + ' XP</span>' + (!ok && c && x.sai[c] ? '<p><b>' + c + ':</b> ' + R.rich(x.sai[c]) + '</p>' : '') + (!ok && o.lai && !lam2 ? '<small>' + (q.moi ? 'Cuối lượt gặp lại kiểu này, số khác.' : 'Câu này quay lại ở cuối lượt.') + '</small>' : '');
+        kqv.innerHTML = '<b>' + (ok ? KHEN[S.i % KHEN.length] + (S.chuoi > 2 ? ', ' + S.chuoi + ' câu liền' : '') : c ? DOI[S.i % DOI.length] : 'Coi giải rồi làm lại') + '</b><span>' + R.gio(v.sec) + (v.kip ? '' : ', quá giờ') + (v.tap ? ' · làm lại, không tính điểm' : ' · +' + v.xp + ' XP') + '</span><button type="button" class="btn btn-sec kq-lai" data-lamlai>↻ Làm lại câu này</button>' + (!ok && c && x.sai[c] ? '<p><b>' + c + ':</b> ' + R.rich(x.sai[c]) + '</p>' : '') + (!ok && o.lai && !lam2 && !v.tap ? '<small>' + (q.moi ? 'Cuối lượt gặp lại kiểu này, số khác.' : 'Câu này quay lại ở cuối lượt.') + '</small>' : '');
         g.qhinh.insertBefore(kqv, g.lg);
+        kqv.querySelector('[data-lamlai]').onclick = function () { cau(true); };
         /* phần sau: lý do sai, video, bẫy */
         g.qsau.innerHTML = (ok ? '' : '<div class="card"><h3 class="muc">Sai vì sao? <span class="nho">bấm 1 cái để sổ lỗi nhớ giùm</span></h3><div class="hang">' + STORE.CAUSES.map(function (z) { return '<button type="button" class="chip-btn" data-ng="' + z + '">' + z + '</button>'; }).join('') + '</div></div>') +
           '<div class="card q-vid"></div><div class="card"><h3 class="muc">Hổng chỗ nào thì bấm chỗ đó</h3><div class="hang">' + R.chipGoc(q.tid) + '<a class="chip-btn" href="#' + q.tid + '/mau">Coi làm mẫu dạng này</a></div></div>';
@@ -228,7 +231,7 @@
       window.scrollTo(0, 0);
       box.innerHTML = '<div class="ketqua"><div class="card kq-to"><p class="kq-so">' + dung + '<small>/' + d1.length + '</small></p><p class="kq-chu">' + (d1.length ? 'đúng ngay lần đầu' : 'chưa làm câu nào') + (bo ? ', bỏ qua ' + bo + ' câu' : '') + '</p>' +
         '<div class="kq-hang"><span><b>' + R.gio(tb) + '</b> mỗi câu <small>(thi: 3:12)</small></span><span><b>+' + S.xp + '</b> XP</span></div><div class="kq-nut"></div></div>' +
-        '<div class="card"><h3 class="muc">Từng câu</h3><div class="kq-ds">' + lamR.map(function (k) { var q = R.cau(k.q), t = R.topic(q.tid); return '<a href="#' + q.tid + '"><i class="' + (k.ok ? 'is-ok' : 'is-bad') + '">' + (k.ok ? '✓' : '✕') + '</i><span>' + R.esc(t.ten) + (k.l2 ? ' <small>(làm lại)</small>' : '') + '</span><b>' + R.gio(k.sec) + '</b></a>'; }).join('') + '</div></div></div>';
+        '<div class="card"><h3 class="muc">Từng câu</h3><div class="kq-ds">' + lamR.map(function (k) { var q = R.cau(k.q), t = R.topic(q.tid); return '<a href="#' + (k.ok ? q.tid : k.q.replace(':', '/cau/')) + '"><i class="' + (k.ok ? 'is-ok' : 'is-bad') + '">' + (k.ok ? '✓' : '✕') + '</i><span>' + R.esc(t.ten) + (k.l2 ? ' <small>(làm lại)</small>' : '') + (k.ok ? '' : ' <small>chạm để làm lại</small>') + '</span><b>' + R.gio(k.sec) + '</b></a>'; }).join('') + '</div></div></div>';
       o.xong({ kq: lamR, dung: dung, tong: d1.length, tb: tb, bo: bo }, box.querySelector('.kq-nut'), box);
     }
     cau();
@@ -249,7 +252,7 @@
     R.video(g.qsau.querySelector('.q-vid'), tid);
     R.vua(box); nhap(q); window.scrollTo(0, 0);
     var mc = mayChieu(g, q, x, viz, {
-      doc: true, tu: 'dau', nhanXong: xem ? 'Xong ▶' : 'Tới lượt tao ▶',
+      doc: true, tu: 'dau', nhanXong: xem ? 'Xong ▶' : 'Tới lượt tao ▶', lamLai: xem ? function () { location.hash = '#' + tid + '/cau/' + q.qid.split(':').slice(1).join(':'); } : null,
       toiCuoi: function () { if (!xem) STORE.xongNac(tid, 'm'); g.qchon.querySelector('[data-opt="' + x.da + '"]').classList.add('is-correct'); },
       xong: function () { if (xem) history.back(); else location.hash = '#' + tid + '/dien'; }
     });

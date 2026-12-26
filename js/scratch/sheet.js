@@ -176,7 +176,7 @@
     if (!isOpen || isFull || innerWidth >= 1000) return;
     var c = document.querySelectorAll('#app .choice-btn, #app .op3'), bar = document.querySelector('.run-bar');
     if (!c.length) return;
-    var lu = document.querySelector('#app .run:not(.is-xong) .q-grid'), de = lu && lu.querySelector('.q-de'), hh = lu && lu.querySelector('.q-hinh');
+    var lu = document.querySelector('#app .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid'), de = lu && lu.querySelector('.q-de'), hh = lu && lu.querySelector('.q-hinh');
     if (lu) lu.classList.toggle('chon-phai', innerWidth >= 700 && de.offsetHeight > Math.max(220, hh ? hh.offsetHeight : 0)); // đề dài: đáp án sang cột phải cho khỏi phải cuộn
     var hi = document.querySelector('#app .q-hinh'), hb = hi && hi.offsetHeight ? hi.getBoundingClientRect().bottom : 0;
     var kh = document.querySelector('#app > .run'), day = Math.max(hb, c[c.length - 1].getBoundingClientRect().bottom) + (kh ? kh.scrollTop : 0) + (bar ? bar.offsetHeight : 0) + 12;
