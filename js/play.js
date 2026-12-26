@@ -31,7 +31,7 @@
     return g;
   }
   function deHTML(q, nhan) {
-    return '<div class="q-nhan">' + (nhan || '') + (q.that ? '<span class="tag is-that">Đề thật ' + q.that + '</span>' : q.nhan ? '<span class="tag">' + R.esc(q.nhan) + '</span>' : '') + '</div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
+    return '<div class="q-nhan">' + (nhan || '') + (q.that ? '<span class="tag is-that">Đề thật ' + q.that + '</span>' : q.nhan ? '<span class="tag">' + R.esc(q.nhan) + '</span>' : '') + SOTAY.the(q.qid) + '</div><div class="q-text">' + R.para(q.text) + '</div>' + (q.cho_them ? '<div class="q-them">' + R.para(q.cho_them) + '</div>' : '');
   }
   function chonHTML(q, x, tat) {
     var dai = x.op.some(function (p) { return p[1].replace(/\\[a-z]+|[${}\\]/gi, '').length > 34; });

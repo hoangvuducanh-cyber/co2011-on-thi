@@ -465,3 +465,6 @@ body.is-run .moi { display: none; }
   body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:has(> .q-hinh:not([hidden])):not(:has(> .q-hinh .vz-rong)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; }
   body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:not(.chon-phai):not(:has(> .q-hinh .vz-rong)) > .q-hinh:not([hidden]) { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+.tag.is-so { text-decoration: none; margin-left: 6px; color: var(--ink); }
+@media (min-width: 700px) and (max-width: 960px) { .nav a { padding: 0 9px; } }
