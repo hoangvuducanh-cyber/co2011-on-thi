@@ -173,7 +173,8 @@
     if (!isOpen || isFull || innerWidth >= 1000) return;
     var c = document.querySelectorAll('#app .choice-btn, #app .op3'), bar = document.querySelector('.run-bar');
     if (!c.length) return;
-    var day = c[c.length - 1].getBoundingClientRect().bottom + scrollY + (bar ? bar.offsetHeight : 0) + 12;
+    var hi = document.querySelector('#app .q-hinh'), hb = hi && hi.offsetHeight ? hi.getBoundingClientRect().bottom : 0;
+    var day = Math.max(hb, c[c.length - 1].getBoundingClientRect().bottom) + scrollY + (bar ? bar.offsetHeight : 0) + 12;
     var h = Math.max(innerHeight * 0.35, Math.min(innerHeight - day, innerHeight * Math.max(35, Math.min(90, db.prefs.sheetVh || 60)) / 100));
     document.documentElement.style.setProperty('--scratch-h', Math.round(h) + 'px');
   }
@@ -352,6 +353,16 @@
   }
 
   var pinSel = '';
+  // sơ đồ, bảng của đề: chép y hình đang có ở câu hỏi (chỉ phần đề đã cho, không lộ lời giải)
+  function pinHinh() {
+    var h = document.querySelector('#app .q-hinh');
+    if (!h || h.hidden || h.querySelector('.vz-rong')) return null;
+    var d = h.cloneNode(true), lg = d.querySelector('.lg');
+    if (lg) lg.remove();
+    if (!d.querySelector('svg, table, .vz-panel')) return null;
+    d.className = 'pin-hinh'; d.removeAttribute('style');
+    return d;
+  }
   function pinChoicesHTML() {
     var out = '';
     Array.prototype.forEach.call(realChoiceBtns(), function (b) {
@@ -400,7 +411,11 @@
     var txt = currentCtx.text || '';
     var head = (window.RENDER && typeof window.RENDER.para === 'function') ? window.RENDER.para(txt) : '';
     if (!head) pinBody.textContent = txt;
-    else pinBody.innerHTML = head + pinChoicesHTML();
+    else {
+      pinBody.innerHTML = head + pinChoicesHTML();
+      var hi = pinHinh(); pinCard.classList.toggle('co-hinh', !!hi);
+      if (hi) pinBody.insertBefore(hi, pinBody.querySelector('.pin-choices'));
+    }
   }
 
   function setPinVisible(show) {
@@ -441,6 +456,7 @@
     fab.hidden = !currentCtx || isOpen;
     if (isFull && currentCtx) setPinVisible(isOpen);
     requestAnimationFrame(vuaDe);
+    setTimeout(vuaDe, 280);
     if (isOpen && activeTab === 'ink') {
       if (!inkInstance) mountInk();
       requestAnimationFrame(function () { inkInstance && inkInstance.resize(); });
@@ -637,6 +653,7 @@
     syncSkin();
     updateLayoutOffsets();
 
+    setTimeout(function () { vuaDe(); if (!pinCard.hidden) renderPinCardContent(); }, 80); // hình dựng sau đề một nhịp
     if (!pinCard.hidden) renderPinCardContent();
     else if (isFull && wantOpen) setPinVisible(true);
 

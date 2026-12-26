@@ -593,3 +593,6 @@ button.pin-choice.is-sel b { color: inherit; }
 button.pin-choice:disabled { opacity: .6; cursor: default; }
 .pin-commit { margin-top: 8px; }
 .pin-commit-btn { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--acc); color: var(--onacc, #fff); font-weight: 800; font-size: 16px; cursor: pointer; }
+
+.pin-hinh { margin: 6px 0; padding: 6px; border: 1.5px solid var(--sline); border-radius: 12px; background: var(--spanel); overflow-x: auto; }
+.scratch-sheet.is-full .scratch-pin-card.co-hinh { width: min(540px, 58%); }

@@ -351,7 +351,8 @@ body.scratch-full .run-bar { display: none; }
   body:not(.scratch-open) .is-mau .q-de, body:not(.scratch-open) .is-dien .q-de { position: sticky; top: 74px; }
 }
 @media (max-width: 999.98px) {
-  body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-hinh { display: none; } /* đang nháp nửa màn: đề và đáp án phải nằm gọn phần trên */
+  /* đang nháp nửa màn: đề và đáp án bên trái, sơ đồ bên phải để vừa nhìn vừa nháp */
+  body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-hinh { padding: 8px; }
   .is-xong .q-hinh { order: 3; }
   .is-mau .q-chon, .is-dien .q-chon { order: 3; }
   .sanh-2 { grid-template-columns: minmax(0, 1fr); }
@@ -460,3 +461,7 @@ body.is-run .moi { display: none; }
 .vid-do { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; } .vid-do span { color: var(--mut); font-size: .88rem; margin-right: 4px; }
 .vid-do button { min-width: 48px; min-height: 44px; border: 1.5px solid var(--edge-soft); border-radius: 999px; background: var(--card); font-weight: 700; } .vid-do [aria-pressed="true"] { background: var(--moss); color: var(--on-moss); }
 @media (max-width: 699px) { .topbar { border: 0; } .nav { border-top: 1.5px solid var(--edge); padding-top: 0; } .nav svg { display: block; } .nav a { border-bottom: 0; border-top: 4px solid transparent; min-height: 52px; } .nav a[aria-current] { border-top-color: var(--moss); } .doi-mau { display: none; } .moi { padding: 10px 14px 0; } }
+@media (min-width: 700px) and (max-width: 999.98px) {
+  body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:has(> .q-hinh:not([hidden])):not(:has(> .q-hinh .vz-rong)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px; }
+  body.scratch-open .run:not(.is-xong):not(.is-mau):not(.is-dien) .q-grid:not(:has(> .q-hinh .vz-rong)) > .q-hinh:not([hidden]) { grid-column: 2; grid-row: 1 / span 2; }
+}
