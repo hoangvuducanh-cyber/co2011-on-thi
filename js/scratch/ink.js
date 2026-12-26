@@ -437,6 +437,7 @@
       '<button type="button" class="ink-btn" data-ink-clear="1" title="Xóa hết giấy nháp">🗑</button>' +
       '</div>' +
       '<div class="ink-stage">' +
+      '<div class="ink-de" aria-hidden="true" hidden></div>' +
       '<canvas class="ink-cv-bg" aria-hidden="true"></canvas>' +
       '<canvas class="ink-cv-live" aria-label="Giấy nháp viết tay"></canvas>' +
       '<div class="ink-toast" aria-live="polite"></div>' +
@@ -611,8 +612,20 @@
       ctx.restore();
     }
 
+    // hình của đề in dưới nét bút: đi theo tờ giấy khi kéo, phóng; tẩy hay xóa nét không đụng tới
+    var deEl = stage.querySelector('.ink-de'), deFit = 1;
+    function datDe() { if (!deEl.hidden) deEl.style.transform = 'translate(' + (state.cam.tx + 8 * state.cam.scale) + 'px,' + (state.cam.ty + 8 * state.cam.scale) + 'px) scale(' + state.cam.scale * deFit + ')'; }
+    function setDe(el) {
+      deEl.innerHTML = ''; deEl.hidden = !el;
+      if (!el) return;
+      var W = window.innerWidth >= 700 ? 440 : 330; // cỡ cố định để nét khoanh trên hình không lệch khi xoay máy
+      deEl.appendChild(el); deEl.style.width = el.querySelector('svg') ? W + 'px' : 'max-content';
+      deFit = Math.min(1, W / (deEl.offsetWidth || W)); datDe();
+    }
+
     function redrawBg() {
       if (!cssW || !cssH) return;
+      datDe();
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       bgCtx.clearRect(0, 0, cssW, cssH);
 
@@ -1387,6 +1400,7 @@
 
     return {
       resize: resize,
+      setDe: setDe,
       getState: getState,
       loadState: loadState,
       reset: function () { reset(true); },

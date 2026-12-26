@@ -596,3 +596,9 @@ button.pin-choice:disabled { opacity: .6; cursor: default; }
 
 .pin-hinh { margin: 6px 0; padding: 6px; border: 1.5px solid var(--sline); border-radius: 12px; background: var(--spanel); overflow-x: auto; }
 .scratch-sheet.is-full .scratch-pin-card.co-hinh { width: min(540px, 58%); }
+
+.ink-de { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.ink-de .pin-hinh { margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
+.scratch-de-btn { width: auto; padding: 0 12px; font-size: 14px; font-weight: 800; white-space: nowrap; }
+@media (min-width: 700px) { .scratch-sheet.is-full .scratch-pin-card.ben-phai:not([style*="left"]) { left: auto; right: 10px; width: min(350px, 44%); } }
+@media (max-width: 699px) { .scratch-sheet.is-full .scratch-pin-card.ben-phai:not([style*="left"]) { top: auto !important; bottom: 10px; max-height: 45%; left: 8px; right: 8px; width: auto; } }

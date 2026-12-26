@@ -105,6 +105,7 @@
     '<div class="scratch-actions">' +
     '<button type="button" class="scratch-ico-btn" id="scratch-pin-btn" title="Ghim đề lên giấy nháp" aria-pressed="false">📌</button>' +
     '<button type="button" class="scratch-ico-btn" id="scratch-clear-btn" title="Xóa nháp câu này">🗑</button>' +
+    '<button type="button" class="scratch-ico-btn scratch-de-btn" id="scratch-de-btn" hidden>Ẩn hình</button>' +
     '<button type="button" class="scratch-ico-btn" id="scratch-full-btn" title="Toàn màn hình" aria-pressed="false">⛶</button>' +
     '<button type="button" class="scratch-ico-btn" id="scratch-close-btn" title="Cất bảng nháp">▾</button>' +
     '</div>' +
@@ -135,6 +136,7 @@
   var pinClose = sheet.querySelector('#scratch-pin-close');
   var clearBtn = sheet.querySelector('#scratch-clear-btn');
   var fullBtn = sheet.querySelector('#scratch-full-btn');
+  var deBtn = sheet.querySelector('#scratch-de-btn'), deCua = '', deHinh = null;
   var closeBtn = sheet.querySelector('#scratch-close-btn');
   var handleEl = sheet.querySelector('#scratch-handle');
   var splitterEl = sheet.querySelector('#scratch-splitter');
@@ -363,6 +365,19 @@
     d.className = 'pin-hinh'; d.removeAttribute('style');
     return d;
   }
+  // in hình của đề xuống giấy, nút Ẩn hình / Hiện hình như bên DSA
+  function inHinh() {
+    var q = (currentCtx && currentCtx.qid) || '';
+    if (q !== deCua || !document.querySelector('#app .is-xong')) { deCua = q; deHinh = q ? pinHinh() : null; } // trả lời rồi thì giữ hình lúc ra đề, không chép hình lời giải
+    veHinh();
+  }
+  function veHinh() {
+    deBtn.hidden = !deHinh || activeTab !== 'ink';
+    deBtn.textContent = db.prefs.anHinh ? 'Hiện hình' : 'Ẩn hình';
+    pinCard.classList.toggle('ben-phai', !!deHinh && !db.prefs.anHinh);
+    if (inkInstance) inkInstance.setDe(deHinh && !db.prefs.anHinh ? deHinh.cloneNode(true) : null);
+  }
+  deBtn.onclick = function () { db.prefs.anHinh = !db.prefs.anHinh; veHinh(); if (!pinCard.hidden) renderPinCardContent(); scheduleSave(currentCtx && currentCtx.qid); };
   function pinChoicesHTML() {
     var out = '';
     Array.prototype.forEach.call(realChoiceBtns(), function (b) {
@@ -413,7 +428,7 @@
     if (!head) pinBody.textContent = txt;
     else {
       pinBody.innerHTML = head + pinChoicesHTML();
-      var hi = pinHinh(); pinCard.classList.toggle('co-hinh', !!hi);
+      var hi = deHinh && !db.prefs.anHinh ? null : pinHinh(); pinCard.classList.toggle('co-hinh', !!hi);
       if (hi) pinBody.insertBefore(hi, pinBody.querySelector('.pin-choices'));
     }
   }
@@ -457,6 +472,7 @@
     if (isFull && currentCtx) setPinVisible(isOpen);
     requestAnimationFrame(vuaDe);
     setTimeout(vuaDe, 280);
+    inHinh();
     if (isOpen && activeTab === 'ink') {
       if (!inkInstance) mountInk();
       requestAnimationFrame(function () { inkInstance && inkInstance.resize(); });
@@ -653,7 +669,7 @@
     syncSkin();
     updateLayoutOffsets();
 
-    setTimeout(function () { vuaDe(); if (!pinCard.hidden) renderPinCardContent(); }, 80); // hình dựng sau đề một nhịp
+    setTimeout(function () { inHinh(); vuaDe(); if (!pinCard.hidden) renderPinCardContent(); }, 80); // hình dựng sau đề một nhịp
     if (!pinCard.hidden) renderPinCardContent();
     else if (isFull && wantOpen) setPinVisible(true);
 
