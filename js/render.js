@@ -222,7 +222,7 @@
   function mauPhan(p) { return /automata/i.test(p) ? 'au' : /rời rạc/i.test(p) ? 'rr' : 'lt'; }
 
   // đáp án xếp lại ngẫu nhiên, trừ khi phương án trỏ tới phương án khác, hoặc hình có ghi chữ A B C D của đề
-  (D.de || []).forEach(function (d) { d.cau.forEach(function (q) { q.tid = q.qid.split(':')[0]; q.phan = byId[q.tid].phan; byQ[q.qid] = q; }); }); // câu của đề cố định: không vào bank, chưa thi thì chưa lộ
+  (D.de || []).forEach(function (d) { d.cau = d.cau.map(function (q) { return q.lua_chon ? q : byQ[q.qid]; }); d.cau.forEach(function (q) { q.tid = q.qid.split(':')[0]; q.phan = byId[q.tid].phan; byQ[q.qid] = q; }); }); // câu của đề cố định: không vào bank, chưa thi thì chưa lộ
   if (window.VT) VT.q.forEach(function (q) { q.tid = q.qid.split(':')[0]; q.phan = byId[q.tid].phan; byQ[q.qid] = q; }); // bộ Võ Tiến: mục riêng, không vào bank
   var GIU = { 't40:vt12': 1, 't37:vt25': 1, 't37:vt28': 1, 't40:vt21': 1, 't40:vt22': 1, 't40:vt23': 1, 't41:vt27': 1, 't03:de': 1, 't03:bt0': 1, 't09:de': 1, 't20:de': 1, 't22:bt0': 1, 't22:bt1': 1, 't24:de': 1 };
   function xaoCau(q, xao) {

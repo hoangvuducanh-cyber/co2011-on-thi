@@ -36,6 +36,7 @@
     box.innerHTML = '<div class="trang"><h1>Thi thử</h1><p class="loi">25 câu, 80 phút: 13 câu hệ động lực, 12 câu Automata. Mỗi lần bấm là một đề khác, số khác. Không gợi ý, nộp mới chấm.</p><div class="nut-hang">' +
       (S.thi ? '<a class="btn btn-pri btn-to" href="#thithu/bai">Làm tiếp bài dở ▶</a><button type="button" class="btn btn-sec" id="moi">Bỏ, làm đề mới</button>' : '<button type="button" class="btn btn-pri btn-to" id="moi">Bắt đầu 80 phút ▶</button>') + '</div>' +
       '<section class="card"><h2 class="muc">Đề cố định <span class="nho">câu mới hết, chưa có trong các dạng</span></h2><div class="kq-ds">' + R.de.map(function (d, i) {
+        if (d.quiz) return '';
         var L = M.filter(function (m) { return m.ma === d.ma; }), cao = L.length ? L.reduce(function (a, b) { return a.dung > b.dung ? a : b; }) : null;
         return '<a href="#thithu" data-de="' + i + '"><i' + (cao ? ' class="is-diem"' : '') + '>' + (cao ? diem(cao) : i + 1) + '</i><span><b>' + R.esc(d.ten) + '</b><small>' + R.esc(d.phu) + '</small></span><em>' + (cao ? 'Làm lại ▶' : 'Làm ▶') + '</em></a>';
       }).join('') + '</div></section>' +

@@ -74,6 +74,8 @@
     function ngay(k) { return O.ngay[k] === d; }
     var vt = VT.xong(), con = P.ds.filter(function (t) { return !xong(t); });
     var thi = (S.mocks || []).filter(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString() && (m.tong || m.total) >= 25 && !/^vt/.test(m.ma || ''); }).length;
+    var lam = {}; S.attempts.forEach(function (a) { lam[a.qid] = 1; });
+    R.de.filter(function (x) { return x.quiz; }).forEach(function (x) { var n = x.cau.filter(function (q) { return lam[q.qid]; }).length; L.push([x.ma, x.ten + ' của thầy', 'đã làm ' + n + '/' + x.cau.length, x.cau.length + 5, n >= x.cau.length, '#de/quiz/' + x.ma]); });
     L.push(['vt', 'Võ Tiến, ' + VT.q.length + ' câu', vt ? 'đã làm ' + vt + '/' + VT.q.length : 'tài liệu ưu tiên số một', g > 2 ? 60 : 40, vt >= VT.q.length, '#vt']);
     L.push(['dang', P.ds.length + ' dạng hay ra nhất', con.length ? 'xong ' + (P.ds.length - con.length) + '/' + P.ds.length : 'xong hết', (con.length || P.ds.length) * 10, !con.length, con.length ? '#' + con[0] + '/' + cua(con[0]) : '#dang']);
     L.push(['vet', 'Học vẹt: bắn 20 cặp', 'thấy chữ gì bật ra câu gì', 15, ngay('vet'), '#vet/ban']);

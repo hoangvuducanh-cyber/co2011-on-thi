@@ -198,13 +198,20 @@
     render: function (box, ctx) {
       var N = theoNam(), m = /^nam\/(\d+)$/.exec(ctx.sub || ''), D = dungCuoi(), sai = STORE.activeMistakes().length, M = S().mocks || [];
       if (m && N[m[1]]) { var g = N[m[1]], con = g.q.filter(function (q) { return !D[q.qid]; }); return PLAY.lam(box, { khoa: 'nam-' + m[1], ve: '#de', an: true, ds: (con.length ? con : g.q).map(function (q) { return q.qid; }), xong: function (k, n) { them(n, '<a class="btn btn-pri btn-to" href="#de">Về mục Làm đề ▶</a>'); } }); }
+      var QZ = R.de.filter(function (d) { return d.quiz; }), qz = /^quiz\/(\w+)$/.exec(ctx.sub || ''), dq = qz && QZ.filter(function (d) { return d.ma === qz[1]; })[0];
+      if (dq) { var cq = dq.cau.filter(function (q) { return !D[q.qid]; }); return PLAY.lam(box, { khoa: 'quiz-' + dq.ma, ve: '#de', an: true, ds: (cq.length ? cq : dq.cau).map(function (q) { return q.qid; }), xong: function (k, n) { them(n, '<a class="btn btn-pri btn-to" href="#de">Về mục Làm đề ▶</a>'); } }); }
       box.innerHTML = '<div class="trang trang-rong">' + dau('Làm đề') +
+        '<section class="card"><h2 class="muc">Quiz của thầy kỳ này <span class="nho">làm trước mấy đề khác</span></h2><div class="nam-ds">' + QZ.map(function (g) {
+          var d = g.cau.filter(function (q) { return D[q.qid]; }).length;
+          return '<div class="nam"><b>' + g.ten + '</b><span class="nam-t">' + thanh(d, g.cau.length) + '<small>đúng ' + d + '/' + g.cau.length + '</small></span><a class="btn btn-sec" href="#de/quiz/' + g.ma + '">Từng câu</a><button type="button" class="btn btn-sec" data-qz="' + g.ma + '">Bấm giờ</button></div>';
+        }).join('') + '</div></section>' +
         '<div class="the-lon">' + [['#thithu', 'Thi thử 25 câu', '80 phút như thật, đề mới mỗi lần', '◷'], ['#vt', 'Võ Tiến', VT.xong() + '/' + VT.q.length + ' câu đã làm', 'V'], ['#luyen', 'Trộn đề', 'Vài câu lẫn lộn, không ghi tên dạng', '⇄'], ['#solo', 'Câu từng sai', sai ? sai + ' câu đang chờ' : 'Chưa có câu nào', '✕']].map(function (z) { return '<a class="card" href="' + z[0] + '"><i>' + z[3] + '</i><span><b>' + z[1] + '</b><small>' + z[2] + '</small></span></a>'; }).join('') + '</div>' +
         '<section class="card"><h2 class="muc">Đề thật theo năm <span class="nho">' + that().length + ' câu đã gom, mới nhất ở trên</span></h2><div class="nam-ds">' + N.map(function (g, i) {
           var d = g.q.filter(function (q) { return D[q.qid]; }).length;
           return '<div class="nam"><b>' + R.esc(g.ten.charAt(0).toUpperCase() + g.ten.slice(1)) + '</b><span class="nam-t">' + thanh(d, g.q.length) + '<small>đúng ' + d + '/' + g.q.length + '</small></span><a class="btn btn-sec" href="#de/nam/' + i + '">Từng câu</a><button type="button" class="btn btn-sec" data-n="' + i + '">Bấm giờ</button></div>';
         }).join('') + '</div></section>' +
         (M.length ? '<section class="card"><h2 class="muc">Điểm các lần bấm giờ</h2><div class="diem-cot">' + M.slice(0, 10).reverse().map(function (x) { var p = x.dung != null ? x.dung / x.tong * 10 : +x.score || 0; return '<a href="#thithu/kq/' + M.indexOf(x) + '"><b>' + p.toFixed(1).replace('.', ',') + '</b><i style="height:' + Math.max(4, p * 11).toFixed(0) + 'px"' + (p >= 9.5 ? ' class="is-d"' : '') + '></i><small>' + new Date(x.ts).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric' }) + '</small></a>'; }).join('') + '</div></section>' : '') + '</div>';
+      box.querySelectorAll('[data-qz]').forEach(function (b) { b.onclick = function () { var g = QZ.filter(function (d) { return d.ma === b.getAttribute('data-qz'); })[0]; THI.hoiVao(g.cau.map(function (q) { return q.qid; }), { ten: g.ten, ma: g.ma }); }; });
       box.querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { var g = N[+b.getAttribute('data-n')]; THI.hoiVao(g.q.map(function (q) { return q.qid; }), { ten: 'Đề ' + g.ten, ma: 'nam-' + g.ten }); }; });
     }
   };
