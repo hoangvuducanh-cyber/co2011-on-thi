@@ -20,6 +20,9 @@
       else if (k === 'b') h += CASIO.b(s);
       else if (k === 'k') h += CASIO.k(s);
       else if (k === '?') h += '<div class="sao"><b>Sao biết mà chọn?</b> ' + r(d(s)) + '</div>';
+      else if (k === 'c') { p = tach(d(s)); h += '<p class="thl"><b>' + r(p[0]) + '</b><span>' + r(p[1]) + '</span></p>'; }
+      else if (k === '@') h += '<h4 class="tdh">' + (v.slice(v.indexOf('@ ')).some(function (z) { return /^[bk] /.test(z); }) ? 'Casio và mẹo' : 'Mẹo') + ' tà đạo</h4>';
+      else if (k === '*') h += '<p class="ta-d">' + r(d(s)) + '</p>';
       else h += '<p' + (k === '!' ? ' class="w"' : '') + '>' + r(d(s)) + '</p>';
     }); xa();
     return '<div class="dm">' + h + '</div>';
@@ -51,5 +54,14 @@
     var so = +tid.slice(1); if (!VOLONG.co(so)) return '';
     return '<details class="ki" open><summary>Quên sạch rồi? Coi hình này</summary><div class="ki-t">' + VOLONG.ve(so, function (s) { return r(s.replace(/\*\*([^*]+)\*\*/g, '⟪$1⟫')).replace(/⟪/g, '<b>').replace(/⟫/g, '</b>'); }).join('') + '</div></details>';
   }
-  window.DON = { volong: volong, may: may, co: function (id) { return !!DAM[id]; }, ve: ve, kinh: kinh };
+  function vt() { // bảng phải thuộc của mục Võ Tiến
+    var h = '', mo = 0;
+    VTB.forEach(function (l) {
+      if (l[0] === '#') { h += (mo ? '</table></section>' : '') + '<section class="card ki vtb"><h2 class="muc">' + l.slice(1) + '</h2><table>'; mo = 1; return; }
+      var m = /^(.*)\|(VT[\d VT]+)$/.exec(l), x = tach(m[1]);
+      h += '<tr><th>' + r(x[0]) + '</th><td>' + r(x[1]) + '<span class="vtb-c">' + m[2].split(' ').map(function (c) { return '<a href="#vt/cau/' + c.slice(2) + '">' + c + '</a>'; }).join('') + '</span></td></tr>';
+    });
+    return h + '</table></section>';
+  }
+  window.DON = { vt: vt, volong: volong, may: may, co: function (id) { return !!DAM[id]; }, ve: ve, kinh: kinh };
 })();
