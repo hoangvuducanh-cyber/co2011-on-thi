@@ -18,12 +18,14 @@
   var GIO = { 2: 4, 5: 9, 10: 25 };
   function homNay() {
     var S = STORE.getState(), d = STORE.todayStr();
-    if (!S.plan || S.plan.d !== d || !S.plan.gio) datGio((S.plan && S.plan.gio) || 10);
+    if (!S.plan || S.plan.d !== d || S.plan.v !== 2) datGio((S.plan && S.plan.gio) || 10);
     return S.plan;
   }
   function datGio(g) {
     var S = STORE.getState(), d = STORE.todayStr(), cu = S.plan && S.plan.d === d ? S.plan : { tron: 0 };
-    S.plan = { d: d, gio: g, tron: cu.tron || 0, ds: THU_TU.filter(function (t) { return !xong(t) || STORE.nac(t).v === d; }).slice(0, GIO[g]) };
+    // dạng đã xong luôn ở lại danh sách và tô xanh, kể cả xong từ hôm trước. Cả ngày: đúng 25 dạng đầu; ít giờ: dạng đã xong + vài dạng kế
+    var n = 0, ds = g === 10 ? THU_TU.slice(0, GIO[g]) : THU_TU.filter(function (t) { return xong(t) || n++ < GIO[g]; });
+    S.plan = { v: 2, d: d, gio: g, tron: cu.tron || 0, ds: ds };
     STORE.save();
   }
   function daHoc() { return THU_TU.filter(xong); }
@@ -73,7 +75,7 @@
     var vt = VT.xong(), con = P.ds.filter(function (t) { return !xong(t); });
     var thi = (S.mocks || []).filter(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString() && (m.tong || m.total) >= 25 && !/^vt/.test(m.ma || ''); }).length;
     L.push(['vt', 'Võ Tiến, ' + VT.q.length + ' câu', vt ? 'đã làm ' + vt + '/' + VT.q.length : 'tài liệu ưu tiên số một', g > 2 ? 60 : 40, vt >= VT.q.length, '#vt']);
-    L.push(['dang', P.ds.length + ' dạng hay ra nhất', con.length ? 'xong ' + (P.ds.length - con.length) + '/' + P.ds.length : 'xong hết', P.ds.length * 10, !con.length, con.length ? '#' + con[0] + '/' + cua(con[0]) : '#dang']);
+    L.push(['dang', P.ds.length + ' dạng hay ra nhất', con.length ? 'xong ' + (P.ds.length - con.length) + '/' + P.ds.length : 'xong hết', (con.length || P.ds.length) * 10, !con.length, con.length ? '#' + con[0] + '/' + cua(con[0]) : '#dang']);
     L.push(['vet', 'Học vẹt: bắn 20 cặp', 'thấy chữ gì bật ra câu gì', 15, ngay('vet'), '#vet/ban']);
     L.push(['bay', 'Luyện 12 cái bẫy', 'né mấy chỗ mất điểm oan', 10, ngay('bay'), '#bay/don']);
     if (g > 2) L.push(['ly', 'Lý thuyết 20 câu', 'đúng hay sai', 10, ngay('ly'), '#ly/don']);
