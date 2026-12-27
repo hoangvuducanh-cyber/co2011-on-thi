@@ -102,7 +102,7 @@
     }
     function moDon() { // đòn nhanh nhất, y như sổ tay PDF; giải từng bước chỉ mở khi bấm
       cur = T.length - 1;
-      g.lg.innerHTML = DON.ve(q, x) + (q.luu ? '<p class="lg-luu"><b>File gốc:</b> ' + R.rich(q.luu) + '</p>' : '') + DON.may(q.tid, q.qid) + DON.kinh(q.tid);
+      g.lg.innerHTML = DON.ve(q, x) + (q.luu ? '<p class="lg-luu"><b>File gốc:</b> ' + R.rich(q.luu) + '</p>' : '') + DON.volong(q.tid) + DON.may(q.tid, q.qid) + DON.kinh(q.tid);
       cong(false); g.lg.querySelector('[data-h0]').textContent = 'Chưa hiểu, đi từng bước';
       R.vua(g.lg); viz.step(n, true); thanh();
       g.bar.querySelector('.cham').innerHTML = ''; g.bar.querySelector('[data-l]').hidden = true;

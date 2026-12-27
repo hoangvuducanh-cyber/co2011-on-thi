@@ -503,3 +503,14 @@ body.is-run .moi { display: none; }
 .bm .mau { display: flex; flex-wrap: wrap; gap: 4px 11px; align-items: center; margin: 7px 0; font-weight: 600; }
 .bm .ta-d { position: relative; padding: 4px 0 4px 24px; line-height: 1.55; font-weight: 600; } .bm .ta-d::before { content: ""; position: absolute; left: 3px; top: 12px; width: 11px; height: 11px; border-radius: 3px; background: var(--hl); transform: rotate(45deg); }
 .dm sub, .bm sub, .bm sup, .cs sup { font-size: .72em; line-height: 0; }
+
+/* vỡ lòng ma trận */
+.vl p{line-height:1.55;margin:5px 0;font-weight:600}.vl h4{display:flex;gap:9px;align-items:center;margin:4px 0;font-weight:900;font-size:1.08em}.vl h4 i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:#0a8a5f;color:#fff;display:grid;place-items:center;font-size:14px}
+.vl-h{display:block;width:100%;max-width:620px;height:auto;margin:6px 0}.vl-h text{font-family:'Be Vietnam Pro',sans-serif}
+.vl-n{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;font-weight:700}
+.vl-m{border:3px solid currentColor;border-width:0 3px;border-radius:10px;padding:3px 7px;display:grid;gap:4px}.vl-m>div{display:flex;gap:5px;align-items:center}.vl-m b{min-width:44px;padding:4px 7px;border-radius:7px;color:#fff;text-align:center}.vl-m.c b{color:inherit;border:2px solid currentColor}.vl-m small{font-size:12px;font-weight:700}
+.vl-m.nho{width:max-content;border-width:0 2px;padding:1px 4px;gap:0}.vl-m.nho b{color:inherit;min-width:28px;padding:0 4px;font-size:13.5px}
+.vl-r p{margin:3px 0;font-weight:800}.vl-r b{font-size:1.15em}
+.vl-b{border-collapse:collapse;margin:6px 0;width:100%;max-width:520px}.vl .vl-b th,.vl .vl-b td{width:auto;padding:6px 10px;text-align:center;border:1.5px solid #9aa6bf;font-weight:800}
+.vl-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:12px;margin-top:6px}.vl-5>div{display:grid;gap:5px;justify-items:center;align-content:start;text-align:center;font-size:13px;line-height:1.4}.vl-5 span{font-weight:600}.vl-h.vuong{max-width:150px;margin:0}
+.vl+.vl{margin-top:16px;padding-top:12px;border-top:2px dashed #9aa6bf88}

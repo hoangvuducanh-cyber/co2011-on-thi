@@ -47,5 +47,9 @@
       return '<p class="ta-d">' + r(x) + '</p>';
     }).join('') + '</div></details>';
   }
-  window.DON = { may: may, co: function (id) { return !!DAM[id]; }, ve: ve, kinh: kinh };
+  function volong(tid) {
+    var so = +tid.slice(1); if (!VOLONG.co(so)) return '';
+    return '<details class="ki" open><summary>Quên sạch rồi? Coi hình này</summary><div class="ki-t">' + VOLONG.ve(so, function (s) { return r(s.replace(/\*\*([^*]+)\*\*/g, '⟪$1⟫')).replace(/⟪/g, '<b>').replace(/⟫/g, '</b>'); }).join('') + '</div></details>';
+  }
+  window.DON = { volong: volong, may: may, co: function (id) { return !!DAM[id]; }, ve: ve, kinh: kinh };
 })();
