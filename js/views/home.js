@@ -82,7 +82,7 @@
     if (g > 2) L.push(['thi', 'Thi thử 25 câu', '80 phút, bấm giờ như thật', 80, thi >= 1, '#thithu']);
     if (g > 2) L.push(['solo', 'Làm lại câu sai', sai ? sai + ' câu đang chờ' : 'chưa có câu nào', 20, thi >= 1 && !sai, '#solo']);
     if (g > 5) L.push(['thi2', 'Thi thử lần hai', 'nhắm 24/25', 80, thi >= 2, '#thithu']);
-    L.push(['a4', 'Chép tờ A4', 'đã chép ' + Object.keys(S.chep).length + ' dạng', g > 2 ? 30 : 20, Object.keys(S.chep).length >= (g > 5 ? 25 : g > 2 ? 15 : 8), '#a4/chep']);
+    L.push(['a4', 'Chép tờ phao', 'đã chép ' + Object.keys(S.chep).length + ' dạng', g > 2 ? 30 : 20, Object.keys(S.chep).length >= (g > 5 ? 25 : g > 2 ? 15 : 8), '#a4/chep']);
     return L;
   }
   function render(box) {
