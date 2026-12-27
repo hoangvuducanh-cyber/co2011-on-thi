@@ -40,7 +40,7 @@
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 4.8v13.4c3.5-.2 6.5.2 8.5 1.8 2-1.6 5-2 8.5-1.8V4.8C17 4.6 14 5 12 6.5zM12 6.5V20"/></svg><small></small>';
     document.body.appendChild(b);
     function dat(y) { b.style.top = Math.max(70, Math.min(innerHeight - 150, y)) + 'px'; }
-    function dich() { var c = document.querySelector('#app .q-nhan .is-so'), x = SOTAY.o[duong(location.hash).v]; b.href = c ? c.href : SOTAY.url + (x ? '#page=' + x[1] : ''); b.lastChild.textContent = c ? c.textContent.replace(/^Mã | ·.*/g, '') : x ? 'D.' + x[0] : 'Sổ tay'; }
+    function dich() { var c = document.querySelector('#app .q-nhan .is-so'), x = SOTAY.o[duong(location.hash).v]; b.href = c ? c.href : SOTAY.url + (x ? '#page=' + x[1] : ''); b.lastChild.textContent = c ? c.textContent.replace(/^Mã | ·.*/g, '') : x ? (/^\d/.test(x[0]) ? 'D.' : '') + x[0] : 'Sổ tay'; }
     var luu = STORE.getState().on.soY; if (luu) dat(luu * innerHeight);
     addEventListener('resize', function () { if (b.style.top) dat(parseFloat(b.style.top)); });
     b.onpointerdown = function (e) { dich(); y0 = e.clientY; t0 = b.getBoundingClientRect().top; keo = false; try { b.setPointerCapture(e.pointerId); } catch (_) {} };

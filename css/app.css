@@ -525,3 +525,4 @@ body.is-run .moi { display: none; }
 @media (min-width:480px){.hm-t.rong{grid-column:span 2}}
 
 .hm-t figcaption .katex{font-size:1.18em}
+.vt-khoi>*{min-width:0}.vt-khoi .nut-hang{flex-wrap:wrap}
