@@ -23,7 +23,7 @@
     if (window.SCRATCH) SCRATCH.attach(null);
     STORE.setSessionHot(d.r, {});
     var muc = /^t\d/.test(d.v) ? 'dang' : { thithu: 'de', luyen: 'de', solo: 'de', nho: 'vet', video: 'dang' }[d.v] || d.v;
-    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === muc || (a.classList.contains('chi-dt') && /^(bay|ly|dang|a4|them)$/.test(muc))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === muc || (a.classList.contains('chi-dt') && /^(bay|ly|dang|a4|them|gio)$/.test(muc))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var w = (/^t\d/.test(d.v) ? VIEWS.topic : VIEWS[d.v]) || VIEWS.home;
     don = w.render(app, { tid: d.v, sub: d.sub }) || null;
     if (!/^(ai|cau|mau|dien|moi|tat)/.test(d.sub)) window.scrollTo(0, 0);
