@@ -70,7 +70,7 @@
 
   // các trạm của hôm nay: [mã, tên, phụ, phút, xong chưa, đường vào]
   function tram() {
-    var P = homNay(), S = STORE.getState(), O = S.on, g = P.gio, d = P.d, L = [], sai = STORE.activeMistakes().length;
+    var P = homNay(), S = STORE.getState(), O = S.on, g = P.gio, d = P.d, L = [VIEWS.gio.tram()], sai = STORE.activeMistakes().length;
     function ngay(k) { return O.ngay[k] === d; }
     var vt = VT.xong(), con = P.ds.filter(function (t) { return !xong(t); });
     var thi = (S.mocks || []).filter(function (m) { return new Date(m.ts).toDateString() === new Date().toDateString() && (m.tong || m.total) >= 25 && !/^vt/.test(m.ma || ''); }).length;

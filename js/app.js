@@ -11,7 +11,7 @@
 
   function duong(h) {
     h = String(h || '').replace(/^#/, '').trim();
-    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|vt|vet|bay|ly|de|dang|them|luyen|solo|nho|thithu|a4|video)(?:\/([\w\/]+))?$/.exec(h);
+    var m = /^(t\d{2})(?:\/(nghich|mau|dien|ai|moi|tat|(?:cau|xem)\/\w+))?/.exec(h) || /^(home|vt|vet|bay|ly|de|dang|them|luyen|solo|nho|thithu|a4|video|gio)(?:\/([\w\/]+))?$/.exec(h);
     return m ? { v: m[1], sub: m[2] || '', r: m[1] + (m[2] ? '/' + m[2] : '') } : { v: 'home', sub: '', r: 'home' };
   }
 
@@ -51,11 +51,11 @@
   })();
 
   // dải "Mới thêm": hiện ở đầu các trang chính cho tới khi bấm tắt
-  var MOI = '2712a', dai = document.getElementById('moi');
+  var MOI = '2712b', dai = document.getElementById('moi');
   function baoMoi(v) {
     dai.hidden = STORE.getState().on.moi === MOI || !/^(home|vet|bay|ly|de|dang|a4)$/.test(v || '');
     if (dai.hidden) return;
-    dai.innerHTML = '<div class="moi-dau"><b>Mới thêm</b><button type="button" class="ib" aria-label="Tắt dải này">✕</button></div>' + [[SOTAY.url, 'Sổ tay PDF', 'bấm máy thay kẻ bảng, mẹo tà đạo'], ['#vt', 'Võ Tiến', 'đã làm ' + VT.xong() + '/' + VT.q.length + ' câu']].map(function (z) { return '<a' + (/^http/.test(z[0]) ? ' target="_blank" rel="noopener"' : '') + ' href="' + z[0] + '"><b>' + z[1] + '</b><span>' + z[2] + '</span></a>'; }).join('');
+    dai.innerHTML = '<div class="moi-dau"><b>Mới thêm</b><button type="button" class="ib" aria-label="Tắt dải này">✕</button></div>' + [['#gio', '1 tiếng cuối', 'dạng chưa học, dễ ra trước'], ['#a4', 'Tờ phao mới', 'một công thức chung, SHIFT SOLVE'], ['#vt', 'Võ Tiến', 'đã làm ' + VT.xong() + '/' + VT.q.length + ' câu']].map(function (z) { return '<a' + (/^http/.test(z[0]) ? ' target="_blank" rel="noopener"' : '') + ' href="' + z[0] + '"><b>' + z[1] + '</b><span>' + z[2] + '</span></a>'; }).join('');
     dai.querySelector('button').onclick = function () { STORE.getState().on.moi = MOI; STORE.save(); dai.hidden = true; };
   }
 
