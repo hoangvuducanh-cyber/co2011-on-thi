@@ -551,4 +551,3 @@ body.is-run .moi { display: none; }
 .gi-giai { margin-top: 12px; } .gi-giai p { margin: 6px 0; } .gi-kq { font-weight: 900; font-size: 1.15rem; } .gi-kq.is-ok { color: var(--c-ok); } .gi-kq.is-bad { color: var(--c-bad); }
 @media (max-width: 699px) { .gi-ky { grid-template-columns: 1fr; } }
 .gi-cach summary::before, .gi-giai summary::before { content: '▸'; margin-right: 8px; } .gi-cach[open] summary::before, .gi-giai details[open] summary::before { content: '▾'; }
-.gi-q { scroll-margin-top: calc(86px + env(safe-area-inset-top)); }
