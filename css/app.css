@@ -494,3 +494,12 @@ body.is-run .moi { display: none; }
 .ki-t { padding: 0 16px 12px; overflow-x: auto; } .ki h4 { margin: 14px 0 2px; font-size: 1.02rem; font-weight: 900; } .ki .dn { font-weight: 700; margin-bottom: 6px; }
 .ki table { width: 100%; border-collapse: collapse; } .ki tr + tr { border-top: 1px solid var(--line); }
 .ki th, .ki td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; line-height: 1.5; font-size: .97rem; } .ki th { font-weight: 800; width: 36%; } .ki .m { white-space: nowrap; } .ki .d { font-weight: 900; color: var(--c-ok); } .ki .do { color: var(--c-bad); }
+
+.dm .b, .bm .b { display: flex; flex-wrap: wrap; font-family: var(--font-mono); font-weight: 700; font-size: .95rem; margin: 6px 0; }
+.bm .b u { text-decoration: none; background: var(--ink); color: var(--card); padding: 5px 11px; border-radius: 9px 0 0 9px; } .bm .b s { text-decoration: none; background: var(--c-ok); color: var(--card); padding: 5px 11px; border-radius: 0 9px 9px 0; }
+.cs { display: grid; gap: 8px; justify-items: start; margin: 6px 0; padding: 11px 13px; border-radius: 14px; background: #14203b; color: #fff; }
+.cs code, .bm .mau code { font: 700 1rem/1.55 var(--font-mono); background: #cfe3c4; color: #14203b; border-radius: 8px; padding: 4px 11px; overflow-wrap: anywhere; }
+.cs > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; font-size: .95rem; } .cs kbd { font: 800 .88rem var(--font-body, inherit); background: #fff; color: #14203b; border-radius: 7px; padding: 3px 10px; box-shadow: 0 2px 0 #8b97b3; } .cs b { color: #ffe04a; }
+.bm .mau { display: flex; flex-wrap: wrap; gap: 4px 11px; align-items: center; margin: 7px 0; font-weight: 600; }
+.bm .ta-d { position: relative; padding: 4px 0 4px 24px; line-height: 1.55; font-weight: 600; } .bm .ta-d::before { content: ""; position: absolute; left: 3px; top: 12px; width: 11px; height: 11px; border-radius: 3px; background: var(--hl); transform: rotate(45deg); }
+.dm sub, .bm sub, .bm sup, .cs sup { font-size: .72em; line-height: 0; }

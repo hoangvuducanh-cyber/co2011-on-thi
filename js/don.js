@@ -6,9 +6,6 @@
   function r(s) {
     return R.rich(String(s == null ? '' : s).replace(/`([^`]+)`/g, '⟦$1⟧').replace(/([Dd]ạng )?\[\[(\d+)\]\]/g, 'dạng $2').replace(/\[\[([^\]]+)\]\]/g, 'câu $1')).replace(/⟦/g, '<code>').replace(/⟧/g, '</code>');
   }
-  function phim(s) {
-    return s.replace(/\*/g, '×').replace(/\//g, '÷').replace(/sqrt\(/g, '√(').replace(/√\((\d[\d.]*)\)/g, '√$1').replace(/pi/g, 'π').replace(/\^\(([^()]*(?:\([^()]*\))?[^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?[\d.]+)/g, '<sup>$1</sup>').replace(/(\d)\.(\d)/g, '$1,$2').replace(/-/g, '−');
-  }
   function ve(q, x) {
     var m = {}, v = DAM[q.qid], h = '<h3>' + r(v[0]) + '</h3>', nh = [];
     // chữ gốc trong sổ -> chữ đang hiện trên màn (đáp án đã xáo): so theo nội dung
@@ -20,7 +17,8 @@
       var k = l[1] === ' ' ? l[0] : '', s = k ? l.slice(2) : l, p;
       if (k === 'n') { nh.push(s); return; } xa();
       if (k === 'x' || k === 'v') { p = tach(s); h += '<p class="' + k + '">' + chu(p[0]) + (p[1] ? '<span>' + r(d(p[1])) + '</span>' : '') + '</p>'; }
-      else if (k === 'b') { p = s.split(' = '); h += '<p class="b"><u>' + phim(p[0]) + '</u><s>' + p[1].replace('.', ',') + '</s></p>'; }
+      else if (k === 'b') h += CASIO.b(s);
+      else if (k === 'k') h += CASIO.k(s);
       else if (k === '?') h += '<div class="sao"><b>Sao biết mà chọn?</b> ' + r(d(s)) + '</div>';
       else h += '<p' + (k === '!' ? ' class="w"' : '') + '>' + r(d(s)) + '</p>';
     }); xa();
@@ -37,5 +35,17 @@
       bang('Nghe câu này, viết liền', g['%'], function (x) { return '<th>' + r(x[0]) + '</th>' + t(x[1]); });
     return '<details class="ki"><summary>Cúp học thì đọc: kiến thức kinh điển của dạng này</summary><div class="ki-t">' + h + '</div></details>';
   }
-  window.DON = { co: function (id) { return !!DAM[id]; }, ve: ve, kinh: kinh };
+  function may(tid, qid) { // dòng nào câu này đã có ở trên thì thôi
+    var co = DAM[qid] || [];
+    if (!MAY[tid]) return '';
+    return '<details class="ki bm" open><summary>Bấm máy và mẹo tà đạo của dạng này</summary><div class="ki-t">' + MAY[tid].filter(function (l) { return co.indexOf(l) < 0; }).map(function (l) {
+      var x = l.slice(2), p;
+      if (l[0] === '=') return '<p class="dn">' + r(x) + '</p>';
+      if (l[0] === 'k') return CASIO.k(x);
+      if (l[0] === 'b') return CASIO.b(x);
+      if (l[0] === 'm') { p = x.split('|'); return '<p class="mau"><code>' + CASIO.phim(p[0]) + '</code><span>' + r(p[1]) + '</span></p>'; }
+      return '<p class="ta-d">' + r(x) + '</p>';
+    }).join('') + '</div></details>';
+  }
+  window.DON = { may: may, co: function (id) { return !!DAM[id]; }, ve: ve, kinh: kinh };
 })();
