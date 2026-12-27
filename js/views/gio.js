@@ -168,7 +168,7 @@
     }
     tick(); iv = setInterval(tick, 500);
     function qua() { var k = ke(ds(), ds().indexOf(c)); location.hash = k && k !== c ? duong(k) : '#gio'; }
-    $('[data-n]').onclick = function () { if (window.SCRATCH) SCRATCH.open(); };
+    $('[data-n]').onclick = function () { if (window.SCRATCH) SCRATCH.open(); var e = $('[data-q="' + c.q[Math.min(dangQ, c.q.length - 1)] + '"]'); setTimeout(function () { e.scrollIntoView({ block: 'start' }); }, 120); };
     $('[data-l]').onclick = function () { location.hash = duong(L[i - 1]); };
     $('[data-s]').onclick = qua;
     $('[data-ke]').onclick = function () {
